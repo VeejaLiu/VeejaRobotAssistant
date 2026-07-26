@@ -13,3 +13,6 @@ obj/
 # Local logs and crash dumps
 *.log
 *.dmp
+
+# Local editor backup copies
+*.bak*
