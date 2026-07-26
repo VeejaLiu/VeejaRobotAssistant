@@ -1,0 +1,15 @@
+# .NET and tModLoader build output
+bin/
+obj/
+*.tmod
+
+# IDE and local operating-system files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+
+# Local logs and crash dumps
+*.log
+*.dmp

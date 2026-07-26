@@ -1,0 +1,114 @@
+Items: {
+	GardenSentinelRemote: {
+		DisplayName: Folded Garden Sentinel
+		Tooltip: Deploys this resident garden robot. Recall it to preserve its name and inventory in folded form.
+		TypeName: Folded Garden Sentinel
+		StateWorking: Automation: working
+		StatePaused: Automation: paused
+		PackedState: "{0}"
+		PackedInventory: Storage: {0}/40 slots, {1} items
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: Folded Woodland Sentinel
+		Tooltip: Deploys this resident tree-cutting robot. Recall it to preserve its name and inventory.
+		TypeName: Folded Woodland Sentinel
+		PackedInventory: Storage: {0}/40 slots, {1} items
+	}
+}
+
+NPCs: {
+	GardenSentinelRobot.DisplayName: Garden Sentinel
+	WoodlandSentinelRobot.DisplayName: Woodland Sentinel Robot
+}
+
+Dialogue: {
+	Working: Working
+	Paused: Paused
+	Left: left
+	Right: right
+	Resting: idling
+	Patrolling: patrolling
+	Executing: executing {0} at {1}, {2}
+
+	Job: {
+		Harvest: a harvest job
+		ClearWeed: a planter cleanup job
+		Plant: a planting job
+		Pickup: a pickup job
+	}
+
+	Status: The Garden Sentinel is {0} and {1}. Farm center: {2}, {3}; current position: {4}, {5}; queued jobs: {6}; seed stock: {7}. Check the client log for work actions.
+	WoodlandStatus: "{0}. Forest center: {1}, {2}; current position: {3}, {4}; state: {5}; queued jobs: {6}; acorns: {7}."
+}
+
+Logs: {
+	Woodland: {
+		Deployed: Deployed. Forest center: {0}, {1}; scanning every 5 seconds.
+		ScanStarted: Scan started. Center: {0}, {1}; acorns: {2}.
+		ScanFound: Scan found {0} job(s); eligible trees: {1}; queue: {2}.
+		ScanIdle: Scan found no work; eligible trees: {0}. Continuing patrol.
+		Selected: Selected {0}; queue: {1}.
+		Completed: Completed {0}.
+		Discarded: Discarded changed {0}.
+		Unreachable: Discarded unreachable {0} (height difference).
+		Cutting: Cutting tree at {0}, {1}.
+		Collecting: Collecting {0}.
+		Planted: Planted an acorn at {0}, {1}.
+		PickedUp: Picked up {0}x {1}.
+		Resting: Patrol resting for {0:0.0}s.
+		Heading: Patrol heading {0} for up to {1:0.0}s.
+		Obstacle: Obstacle: returned to forest center and discarded {0}.
+		PatrolObstacle: Patrol obstacle: returned to forest center.
+
+		Job: {
+			ChopTree: Chop tree ({0}, {1})
+			ClearWeed: Clear weed ({0}, {1})
+			PlantAcorn: Plant acorn ({0}, {1})
+			Pickup: Pickup item #{0} ({1}, {2})
+			None: no job
+		}
+	}
+
+	Garden: {
+		ScanFound: Scan found {0} job(s); queue: {1}.
+		ScanIdle: Scan found no new jobs.
+		Selected: Selected {0}; queue: {1}.
+		Completed: Completed {0}.
+		Discarded: Discarded invalid {0}.
+		PickedUp: Picked up {0}x {1}.
+	}
+}
+
+UI: {
+	Storage: Storage
+	StorageTitle: Garden Sentinel Storage
+	StorageHint: Drag the title bar; Shift-click to quick deposit or withdraw
+	Rename: Rename
+	RenameTitle: Rename Garden Sentinel
+	RenameHint: Enter a name (up to 20 characters)
+	Confirm: Confirm
+	Cancel: Cancel
+	Recall: Recall
+}
+
+Configs: {
+	GardenSentinelClientConfig: {
+		DisplayName: Garden Sentinel
+
+		EnableDebugLogging: {
+			Label: Enable debug logging
+			Tooltip: Writes detailed farm scans, tasks, planting, and pickup events to the tModLoader client log, and sends key summaries to the chat. Errors are always logged.
+		}
+	}
+}
+
+Messages: {
+	RemoteGranted: Folded Garden Sentinel received. Research it in Journey Mode to duplicate it.
+	NoRobot: No Garden Sentinel is currently deployed.
+	RobotPacked: Garden Sentinel recalled into folded form with its name and inventory preserved.
+	RobotRenamed: Robot renamed to "{0}".
+	SeedsGranted: Received 25 of each potion-herb seed.
+	TestKitGranted: Garden Sentinel test kit received: folded robot, seven seed types, 50 clay pots, and a Dirt Rod.
+	StorageMultiplayerUnavailable: Storage transfer is temporarily disabled in multiplayer to protect items. Drop seeds and herbs beside the robot to deposit them.
+}

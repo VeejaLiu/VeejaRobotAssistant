@@ -1,0 +1,114 @@
+Items: {
+	GardenSentinelRemote: {
+		DisplayName: 折叠花圃巡卫
+		Tooltip: 在当前位置部署这台驻守型种植机器人。部署后会收起为世界中的机器人；收回后将保留名称和库存。
+		TypeName: 折叠花圃巡卫
+		StateWorking: 自动化：工作中
+		StatePaused: 自动化：已暂停
+		PackedState: "{0}"
+		PackedInventory: 仓库：{0}/40 格，{1} 件物品
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: 折叠林地巡卫
+		Tooltip: 在当前位置部署这台驻守型砍树机器人。收回后将保留名称和仓库物品。
+		TypeName: 折叠林地巡卫
+		PackedInventory: 仓库：{0}/40 格，{1} 件物品
+	}
+}
+
+NPCs: {
+	GardenSentinelRobot.DisplayName: 花圃巡卫
+	// WoodlandSentinelRobot.DisplayName: Woodland Sentinel Robot
+}
+
+Dialogue: {
+	Working: 正在工作
+	Paused: 已暂停
+	Left: 左
+	Right: 右
+	Resting: 正在闲逛
+	Patrolling: 正在巡逻
+	Executing: 正在执行{0}，目标：{1}, {2}
+
+	Job: {
+		Harvest: 收割任务
+		ClearWeed: 花盆清理任务
+		Plant: 补种任务
+		Pickup: 拾取任务
+	}
+
+	Status: 花圃巡卫{0}，{1}。农场中心：{2}, {3}；当前位置：{4}, {5}；队列任务：{6}；种子库存：{7}。工作动作请查看客户端日志。
+	WoodlandStatus: "{0}。林场中心：{1}, {2}；当前位置：{3}, {4}；状态：{5}；队列任务：{6}；橡实：{7}。"
+}
+
+Logs: {
+	Woodland: {
+		Deployed: 已部署。林场中心：{0}, {1}；每 5 秒巡视一次。
+		ScanStarted: 开始巡视。中心：{0}, {1}；橡实：{2}。
+		ScanFound: 巡视发现 {0} 个任务；合格树木：{1}；队列：{2}。
+		ScanIdle: 巡视未发现工作；合格树木：{0}。继续巡逻。
+		Selected: 选择了 {0}；队列：{1}。
+		Completed: 完成了 {0}。
+		Discarded: 放弃了已变化的 {0}。
+		Unreachable: 放弃不可到达的 {0}（高度差过大）。
+		Cutting: 正在砍伐 {0}, {1} 的树。
+		Collecting: 正在拾取 {0}。
+		Planted: 已在 {0}, {1} 种下橡实。
+		PickedUp: 已拾取 {0} 个 {1}。
+		Resting: 巡逻停留 {0:0.0} 秒。
+		Heading: 巡逻向{0}行走，最多 {1:0.0} 秒。
+		Obstacle: 遇到障碍：返回林场中心并放弃 {0}。
+		PatrolObstacle: 巡逻遇到障碍：已返回林场中心。
+
+		Job: {
+			ChopTree: 砍树（{0}, {1}）
+			ClearWeed: 清理杂草（{0}, {1}）
+			PlantAcorn: 种植橡实（{0}, {1}）
+			Pickup: 拾取物品 #{0}（{1}, {2}）
+			None: 无任务
+		}
+	}
+
+	Garden: {
+		ScanFound: 巡视发现 {0} 个任务；队列：{1}。
+		ScanIdle: 巡视未发现新任务。
+		Selected: 选择了 {0}；队列：{1}。
+		Completed: 完成了 {0}。
+		Discarded: 放弃了无效的 {0}。
+		PickedUp: 已拾取 {0} 个 {1}。
+	}
+}
+
+UI: {
+	Storage: 仓库
+	StorageTitle: 花圃巡卫仓库
+	StorageHint: 拖动标题栏移动窗口；Shift 点击可快速存入或取出
+	Rename: 重命名
+	RenameTitle: 重命名花圃巡卫
+	RenameHint: 输入新名称（最多 20 个字符）
+	Confirm: 确认
+	Cancel: 取消
+	Recall: 收回
+}
+
+Configs: {
+	GardenSentinelClientConfig: {
+		DisplayName: 花圃巡卫
+
+		EnableDebugLogging: {
+			Label: 启用调试日志
+			Tooltip: 将详细的花田扫描、任务、种植和拾取事件写入 tModLoader 客户端日志，并将关键摘要显示在聊天框。错误始终会记录。
+		}
+	}
+}
+
+Messages: {
+	RemoteGranted: 已获得折叠花圃巡卫。请在旅行模式研究后无限复制。
+	NoRobot: 当前没有已部署的花圃巡卫。
+	RobotPacked: 花圃巡卫已收回为折叠形态，名称和仓库物品均已保留。
+	RobotRenamed: 已将机器人命名为“{0}”。
+	SeedsGranted: 已获得 7 类药草种子各 25 个。
+	TestKitGranted: 已获得花圃巡卫测试套件：折叠机器人、7 类种子、50 个黏土盆和一根土块魔杖。
+	StorageMultiplayerUnavailable: 为保护物品，多人模式暂时禁用仓库转移。请将种子和药草丢在机器人旁边投入。
+}
