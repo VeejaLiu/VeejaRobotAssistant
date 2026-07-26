@@ -6,14 +6,17 @@ Items: {
 		StateWorking: 自动化：工作中
 		StatePaused: 自动化：已暂停
 		PackedState: "{0}"
-		PackedInventory: 仓库：{0}/40 格，{1} 件物品
+		PackedInventory: 仓库：{0}/{1} 格，{2} 件物品
 	}
 
 	WoodlandSentinelRemote: {
 		DisplayName: 折叠林地巡卫
 		Tooltip: 在当前位置部署这台驻守型砍树机器人。收回后将保留名称和仓库物品。
 		TypeName: 折叠林地巡卫
-		PackedInventory: 仓库：{0}/40 格，{1} 件物品
+		StateWorking: 自动化：工作中
+		StatePaused: 自动化：已暂停
+		PackedState: "{0}"
+		PackedInventory: 仓库：{0}/{1} 格，{2} 件物品
 	}
 }
 
@@ -43,6 +46,9 @@ Dialogue: {
 }
 
 Logs: {
+	WorkAreaMoved: 工作区已移动。新中心：{0}, {1}。
+	WorkAreaResized: 工作区尺寸已调整。左右半径：{0}；上下半径：{1}。
+
 	Woodland: {
 		Deployed: 已部署。林场中心：{0}, {1}；每 5 秒巡视一次。
 		ScanStarted: 开始巡视。中心：{0}, {1}；橡实：{2}。
@@ -81,11 +87,27 @@ Logs: {
 }
 
 UI: {
-	Storage: 仓库
-	StorageTitle: 花圃巡卫仓库
+	Storage: 管理
+	ManagementTitle: "{0}的管理"
 	StorageHint: 拖动标题栏移动窗口；Shift 点击可快速存入或取出
+	WorkAreaCenter: 中心：{0}, {1} | 范围：左右+/-{2}，上下+/-{3}
 	Rename: 重命名
-	RenameTitle: 重命名花圃巡卫
+	Close: 关闭
+	ShowWorkArea: 显示工作范围
+	HideWorkArea: 隐藏工作范围
+	MoveWorkAreaUp: 工作区向上移动 1 格
+	MoveWorkAreaDown: 工作区向下移动 1 格
+	MoveWorkAreaLeft: 工作区向左移动 1 格
+	MoveWorkAreaRight: 工作区向右移动 1 格
+	HorizontalShrink: 横-
+	HorizontalExpand: 横+
+	VerticalShrink: 纵-
+	VerticalExpand: 纵+
+	HorizontalShrinkHint: 工作区左右各缩小 1 格
+	HorizontalExpandHint: 工作区左右各扩大 1 格
+	VerticalShrinkHint: 工作区上下各缩小 1 格
+	VerticalExpandHint: 工作区上下各扩大 1 格
+	RenameTitle: 重命名机器人
 	RenameHint: 输入新名称（最多 20 个字符）
 	Confirm: 确认
 	Cancel: 取消
@@ -93,12 +115,32 @@ UI: {
 }
 
 Configs: {
-	GardenSentinelClientConfig: {
-		DisplayName: 花圃巡卫
+	RobotAssistantClientConfig: {
+		DisplayName: Veeja 的机器人助手
 
 		EnableDebugLogging: {
 			Label: 启用调试日志
-			Tooltip: 将详细的花田扫描、任务、种植和拾取事件写入 tModLoader 客户端日志，并将关键摘要显示在聊天框。错误始终会记录。
+			Tooltip: 将详细的机器人巡视与任务事件写入客户端日志，并将关键摘要显示在聊天框。默认关闭；错误始终会记录。
+		}
+
+		ScanIntervalSeconds: {
+			Label: 巡视间隔（秒）
+			Tooltip: 闲置机器人检查工作范围内新任务的固定时间间隔。
+		}
+
+		GardenWorkRadius: {
+			Label: 花园工作半径（格）
+			Tooltip: 花园机器人从部署中心向左右管理的距离。
+		}
+
+		WoodlandWorkRadius: {
+			Label: 林地工作半径（格）
+			Tooltip: 林地机器人从部署中心向左右管理的距离。
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: 部署时显示工作范围
+			Tooltip: 每次部署机器人时默认显示范围叠加层；仍可在“管理”中开关。
 		}
 	}
 }

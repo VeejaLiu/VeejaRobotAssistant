@@ -1,4 +1,4 @@
-# Veeja's Garden Sentinel
+# Veeja Robot Assistant
 
 ## First playable version
 
@@ -16,13 +16,13 @@ Type `/vjgs init` to receive the full test kit: the remote, 25 of each herb seed
 
 Type `/vjgs s` to see the farm center, current position, active or queued work, and seed stock. When idle, the robot scans every five seconds and wanders between the work-area endpoints, with random rests of 3 to 20 seconds. When a scan finds mature herbs, empty planters, or dropped herbs and seeds, it queues distinct jobs, selects the nearest target, and works continuously until the queue is empty. The robot walks to dropped items before picking them up. Each target is revalidated before execution, so a job already handled by a player is discarded rather than repeated. It jumps at walls and returns to the farm center after being stuck. Detailed job events are written to the tModLoader client log.
 
-Right-click the robot and select **Storage** to open its 40 inventory slots in single-player. Your player inventory opens at the same time while the interaction menu remains visible and the robot stays paused: use normal click, right-click, or shift-click transfers. Press Esc to close the storage. Drop seeds and herbs near it to deposit them automatically. Right-click and select **Recall** to pack it up; its remote and every stored item will drop at the robot's location. The `/vjgs r` command remains available only as a development shortcut.
+Right-click the robot and select **Manage** to open its 20 inventory slots in single-player. Your player inventory opens at the same time while the interaction menu remains visible and the robot stays paused: use normal click, right-click, or shift-click transfers. Press Esc to close the management window. Drop seeds and herbs near it to deposit them automatically. Right-click and select **Recall** to pack it up; its remote and every stored item will drop at the robot's location. The `/vjgs r` command remains available only as a development shortcut.
 
 While its dialogue is open, the robot pauses in place and defers patrol and task execution until the dialogue closes.
 
 ## Debug logging
 
-The Mod Configuration menu includes **Garden Sentinel -> Enable debug logging**. It is enabled by default during development. With it enabled, key scan/task summaries appear in chat while the full per-planter snapshot remains in the client log. Automation errors are logged even when this option is disabled.
+The Mod Configuration menu includes **Veeja Robot Assistant -> Enable debug logging**. It is disabled by default. When enabled, key scan/task summaries appear in chat while the full per-planter snapshot remains in the client log. Automation errors are logged even when this option is disabled.
 
 The first version uses vanilla placeholder art (a wrench and a probe) while the automation loop is tested. The next milestone is a dedicated robot sprite and a storage/settings interface.
 

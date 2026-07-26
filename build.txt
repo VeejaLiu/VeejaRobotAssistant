@@ -1,4 +1,4 @@
-displayName = Veeja&#39;s Garden Sentinel
+displayName = Veeja Robot Assistant
 author = Veeja
 version = 0.1
-description = Deploy a resident robot to harvest and replant potion herbs.
+description = Deploy configurable resident robots to tend potion-herb farms and managed woodlands.

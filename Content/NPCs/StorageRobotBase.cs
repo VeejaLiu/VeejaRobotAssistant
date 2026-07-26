@@ -1,0 +1,715 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Audio;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using VeejaRobotAssistant.Common.Configs;
+
+namespace VeejaRobotAssistant.Content.NPCs;
+
+// The job payload both robots queue: a typed position plus an optional world-item index for pickups.
+public interface ISentinelJob
+{
+    Point16 Position { get; }
+    int ItemIndex { get; }
+    bool IsPickup { get; }
+    byte TypeByte { get; }
+}
+
+// Shared implementation for the resident storage robots: 40-slot inventory, job queue,
+// patrol/stuck movement, pickup animation, dialogue buttons, persistence, and network sync.
+// A subclass supplies its job struct, work scan, and job execution; robot-specific wording
+// and localization keys stay in the subclass through the abstract hooks below.
+public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob : struct, ISentinelJob
+{
+    protected const int InventorySlots = 20;
+    protected const int IdleWalkMinimum = 45;
+    private const int IdleWalkMaximum = 210;
+    private const int IdleRestMinimum = 180;
+    private const int IdleRestMaximum = 1200;
+    protected const float TaskReachHorizontalDistance = 24f;
+    private const int PickupAnimationFrames = 20;
+    private const int MinimumWorkAreaRadius = 5;
+    private const int MaximumWorkAreaRadius = 100;
+    private const int MinimumWorkAreaHeight = 3;
+    private const int MaximumWorkAreaHeight = 60;
+
+    protected readonly Item[] inventory = Enumerable.Range(0, InventorySlots).Select(_ => new Item()).ToArray();
+    private readonly List<Item> pendingOverflowItems = [];
+    protected readonly List<TJob> jobs = new();
+    protected Point16 workCenter;
+    protected TJob? currentJob;
+    private int scanTimer;
+    protected int idleBehaviorTimer = IdleWalkMinimum;
+    protected float idleTargetX;
+    private int stuckTimer;
+    private int noProgressTimer;
+    private int movementLogTimer;
+    // Movement progress must be measured along the requested horizontal route.  A robot that
+    // jumps against a wall changes Y every frame, but has made no progress toward its target.
+    private float lastHorizontalDistance = float.MaxValue;
+    private float lastMovementTargetX = float.NaN;
+    protected int patrolDirection = 1;
+    protected bool idleResting;
+    private int pickupAnimationTimer;
+    private int pickupAnimationItemIndex = -1;
+    private int interactionPauseLogTimer;
+    private bool interactionWasOpen;
+    private int activeJobTimer;
+    private int aiHeartbeatTimer;
+    private bool showWorkArea;
+    private int workAreaRadius;
+    private int workAreaHeight;
+    protected string customName = string.Empty;
+    protected bool enabled = true;
+    // Clients never hold the real job queue; this is the last synced count for status text.
+    private int syncedJobCount;
+
+    // Robot-specific hooks.
+    protected abstract int DefaultWorkRadius { get; }
+    protected abstract int DefaultWorkAreaHeight { get; }
+    protected abstract string CenterTagKey { get; }
+    protected abstract string ErrorLogName { get; }
+    protected abstract string LogKeyPrefix { get; }
+    protected abstract void LogDeployed();
+    protected abstract void DiscoverJobs();
+    protected abstract void ExecuteJob(TJob job);
+    protected abstract bool IsValidPickupIndex(int itemIndex);
+    protected abstract bool TryStorePickup(int itemIndex);
+    protected abstract string DescribeJob(TJob? job);
+    protected abstract void LogJobSelected(TJob job);
+    protected abstract string JobFinishedMessage(TJob job, bool completed);
+    protected abstract TJob ReadJobExtraAI(BinaryReader reader);
+    protected abstract void DropPackedRemote(IEntitySource source);
+    protected abstract void OnMovementStuck();
+    public abstract string GetStatusText();
+    protected virtual void OnIdleRestStarted() { }
+    protected virtual void OnIdleWalkChosen() { }
+    protected virtual void OnPickupAnimationStarted(int itemIndex) { }
+    protected virtual void OnJobFinishing(TJob job) { }
+
+    public override string Texture => $"Terraria/Images/NPC_{NPCID.Probe}";
+
+    public override void OnSpawn(IEntitySource source)
+    {
+        workAreaRadius = Math.Clamp(DefaultWorkRadius, MinimumWorkAreaRadius, MaximumWorkAreaRadius);
+        workAreaHeight = Math.Clamp(DefaultWorkAreaHeight, MinimumWorkAreaHeight, MaximumWorkAreaHeight);
+        workCenter = NPC.Center.ToTileCoordinates16();
+        ClampWorkCenterToWorld();
+        patrolDirection = NPC.direction == 0 ? 1 : NPC.direction;
+        showWorkArea = RobotConfig.ShowWorkAreaByDefault;
+        if (Main.netMode != NetmodeID.MultiplayerClient)
+            ChooseIdleWalk();
+    }
+
+    public override bool NeedSaving() => true;
+
+    public string CustomDisplayName => string.IsNullOrWhiteSpace(customName) ? NPC.TypeName : customName;
+    public string CustomName => customName;
+    public Item[] InventoryItems => inventory;
+    public bool ShowWorkArea => showWorkArea;
+    protected int WorkRadius => workAreaRadius;
+    protected int WorkHeight => workAreaHeight;
+    public int WorkAreaRadius => workAreaRadius;
+    public int WorkAreaHeight => workAreaHeight;
+    public Point16 WorkCenter => workCenter;
+    public Point16? ActiveJobPosition => currentJob is TJob job ? job.Position : null;
+
+    public override void ModifyTypeName(ref string typeName)
+    {
+        if (!string.IsNullOrWhiteSpace(customName))
+            typeName = customName;
+    }
+
+    public void Rename(string name)
+    {
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)VeejaRobotAssistant.PacketType.RenameRobot);
+            packet.Write(NPC.whoAmI);
+            packet.Write(name.Trim());
+            packet.Send();
+            return;
+        }
+        customName = name.Trim();
+        NPC.netUpdate = true;
+        Log($"Renamed to {CustomDisplayName}.");
+    }
+
+    public bool AutomationEnabled => enabled;
+
+    public void ToggleWorkArea() => showWorkArea = !showWorkArea;
+
+    public void HideWorkArea() => showWorkArea = false;
+
+    public void MoveWorkArea(int horizontalTiles, int verticalTiles)
+    {
+        // Each UI press is one tile. Reject arbitrary packet values so a multiplayer client
+        // cannot move a robot's work area across the world in one request.
+        if ((Math.Abs(horizontalTiles) + Math.Abs(verticalTiles) != 1)
+            || Math.Abs(horizontalTiles) > 1 || Math.Abs(verticalTiles) > 1)
+            return;
+
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)VeejaRobotAssistant.PacketType.MoveWorkArea);
+            packet.Write(NPC.whoAmI);
+            packet.Write(horizontalTiles);
+            packet.Write(verticalTiles);
+            packet.Send();
+            return;
+        }
+
+        int minX = WorkRadius + 1;
+        int maxX = Main.maxTilesX - WorkRadius - 2;
+        int minY = WorkAreaHeight + 1;
+        int maxY = Main.maxTilesY - WorkAreaHeight - 2;
+        int nextX = Math.Clamp(workCenter.X + horizontalTiles, minX, maxX);
+        int nextY = Math.Clamp(workCenter.Y + verticalTiles, minY, maxY);
+        if (nextX == workCenter.X && nextY == workCenter.Y)
+            return;
+
+        workCenter = new Point16((short)nextX, (short)nextY);
+        ResetJobsAfterWorkAreaChange();
+        Log(Text("Logs.WorkAreaMoved", workCenter.X, workCenter.Y));
+        DebugChat(Text("Logs.WorkAreaMoved", workCenter.X, workCenter.Y));
+    }
+
+    public void AdjustWorkAreaSize(int horizontalTiles, int verticalTiles)
+    {
+        if ((Math.Abs(horizontalTiles) + Math.Abs(verticalTiles) != 1)
+            || Math.Abs(horizontalTiles) > 1 || Math.Abs(verticalTiles) > 1)
+            return;
+
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)VeejaRobotAssistant.PacketType.AdjustWorkAreaSize);
+            packet.Write(NPC.whoAmI);
+            packet.Write(horizontalTiles);
+            packet.Write(verticalTiles);
+            packet.Send();
+            return;
+        }
+
+        int maxHorizontalAtCenter = Math.Max(MinimumWorkAreaRadius, Math.Min(MaximumWorkAreaRadius, Math.Min(workCenter.X - 1, Main.maxTilesX - workCenter.X - 2)));
+        int maxVerticalAtCenter = Math.Max(MinimumWorkAreaHeight, Math.Min(MaximumWorkAreaHeight, Math.Min(workCenter.Y - 1, Main.maxTilesY - workCenter.Y - 2)));
+        int nextRadius = horizontalTiles == 0 ? WorkRadius : Math.Clamp(WorkRadius + horizontalTiles, MinimumWorkAreaRadius, maxHorizontalAtCenter);
+        int nextHeight = verticalTiles == 0 ? WorkHeight : Math.Clamp(WorkHeight + verticalTiles, MinimumWorkAreaHeight, maxVerticalAtCenter);
+        if (nextRadius == WorkRadius && nextHeight == WorkHeight)
+            return;
+
+        workAreaRadius = nextRadius;
+        workAreaHeight = nextHeight;
+        ResetJobsAfterWorkAreaChange();
+        Log(Text("Logs.WorkAreaResized", WorkRadius, WorkHeight));
+        DebugChat(Text("Logs.WorkAreaResized", WorkRadius, WorkHeight));
+    }
+
+    private void ResetJobsAfterWorkAreaChange()
+    {
+        // Existing jobs were discovered against the old rectangle. Reusing any of them could
+        // make a robot work outside its newly selected area, so discard them atomically.
+        jobs.Clear();
+        currentJob = null;
+        activeJobTimer = 0;
+        pickupAnimationTimer = 0;
+        pickupAnimationItemIndex = -1;
+        scanTimer = ScanIntervalFrames - 1;
+        idleResting = true;
+        idleBehaviorTimer = 0;
+        NPC.velocity = Vector2.Zero;
+        NPC.netUpdate = true;
+    }
+
+    private void ClampWorkCenterToWorld()
+    {
+        int minX = WorkRadius + 1;
+        int maxX = Main.maxTilesX - WorkRadius - 2;
+        int minY = WorkHeight + 1;
+        int maxY = Main.maxTilesY - WorkHeight - 2;
+        workCenter = new Point16(
+            (short)Math.Clamp(workCenter.X, minX, maxX),
+            (short)Math.Clamp(workCenter.Y, minY, maxY));
+    }
+
+    public void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null)
+    {
+        customName = name;
+        enabled = packedEnabled;
+        for (int i = 0; i < inventory.Length && i < packedInventory.Length; i++)
+            inventory[i] = packedInventory[i].Clone();
+        if (packedOverflow is not null)
+            pendingOverflowItems.AddRange(packedOverflow.Where(item => !item.IsAir).Select(item => item.Clone()));
+        NPC.netUpdate = true;
+        // NPC.NewNPC invokes OnSpawn before the folded item restores the custom name.  Log only
+        // after that restore so every entry for this robot uses the same final display name.
+        LogDeployed();
+    }
+
+    public override void AI()
+    {
+        NPC.timeLeft = 750;
+        ReleasePendingOverflowItems();
+        // Keep the robot still while its dialogue or storage is open so players can interact reliably.
+        bool dialogueOpen = Main.netMode != NetmodeID.Server && Main.LocalPlayer.talkNPC == NPC.whoAmI;
+        bool storageOpen = Main.netMode != NetmodeID.Server && Common.UI.RobotManagementSystem.IsOpenFor(NPC.whoAmI);
+        if (dialogueOpen || storageOpen)
+        {
+            NPC.velocity.X = 0f;
+            // This is deliberately throttled: it makes a genuine interaction pause visible in
+            // the debug log without turning an idle robot into a log flood.
+            if (!interactionWasOpen || ++interactionPauseLogTimer >= 300)
+            {
+                interactionWasOpen = true;
+                interactionPauseLogTimer = 0;
+                Log($"Automation paused for player interaction ({(storageOpen ? "storage" : "dialogue")}).");
+            }
+            return;
+        }
+
+        interactionWasOpen = false;
+        interactionPauseLogTimer = 0;
+
+        if (!enabled || Main.netMode == NetmodeID.MultiplayerClient)
+            return;
+
+        // Keep all mutable world work inside this boundary: a bad tile/item state pauses this robot, not the game.
+        try
+        {
+            RunServerAI();
+        }
+        catch (Exception exception)
+        {
+            enabled = false;
+            NPC.velocity = Vector2.Zero;
+            NPC.netUpdate = true;
+            Mod.Logger.Error($"[{ErrorLogName} #{NPC.whoAmI}] Paused after an unexpected automation error.", exception);
+        }
+    }
+
+    // Scan only when idle, then execute a stable nearest-first queue. World changes
+    // invalidate a job instead of retrying forever.
+    private void RunServerAI()
+    {
+        // A compact heartbeat makes it clear in the debug log whether this NPC is still receiving
+        // AI ticks, without producing the per-frame noise that hid earlier movement faults.
+        if (++aiHeartbeatTimer >= 300)
+        {
+            aiHeartbeatTimer = 0;
+            Log($"AI heartbeat: position={NPC.Center.ToTileCoordinates().X},{NPC.Center.ToTileCoordinates().Y}; active={DescribeJob(currentJob)}; queued={jobs.Count}; idleResting={idleResting}.");
+        }
+
+        if (currentJob is null && jobs.Count == 0 && ++scanTimer >= ScanIntervalFrames)
+        {
+            scanTimer = 0;
+            DiscoverJobs();
+        }
+
+        if (currentJob is null && jobs.Count > 0)
+            SelectNearestJob();
+
+        if (currentJob is TJob job)
+        {
+            // A malformed item/tile state must never hold the sole active-job slot forever.
+            // This is a last-resort guard; normal walking, chopping, and pickup work finish far sooner.
+            if (++activeJobTimer >= 1200)
+            {
+                Log($"Timed out after 20s while executing {DescribeJob(job)}; discarded the job and resumed patrol.");
+                FinishJob(job, false);
+                return;
+            }
+            ExecuteJob(job);
+            return;
+        }
+
+        activeJobTimer = 0;
+        IdlePatrol();
+    }
+
+    private void SelectNearestJob()
+    {
+        // Nearest-target routing is predictable and inexpensive in these work areas.
+        int index = 0;
+        float bestDistance = float.MaxValue;
+        for (int i = 0; i < jobs.Count; i++)
+        {
+            float distance = Vector2.DistanceSquared(NPC.Center, jobs[i].Position.ToWorldCoordinates());
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                index = i;
+            }
+        }
+
+        currentJob = jobs[index];
+        jobs.RemoveAt(index);
+        activeJobTimer = 0;
+        LogJobSelected(currentJob.Value);
+    }
+
+    protected void AnimatePickup(TJob job)
+    {
+        if (!IsValidPickupIndex(job.ItemIndex))
+        {
+            FinishJob(job, false);
+            return;
+        }
+
+        if (pickupAnimationItemIndex != job.ItemIndex)
+        {
+            pickupAnimationItemIndex = job.ItemIndex;
+            pickupAnimationTimer = PickupAnimationFrames;
+            Log($"Reached pickup item #{job.ItemIndex}; beginning collection animation.");
+            OnPickupAnimationStarted(job.ItemIndex);
+        }
+
+        Item item = Main.item[job.ItemIndex];
+        item.velocity = (NPC.Center - item.Center) * 0.18f;
+        item.noGrabDelay = 0;
+
+        if (--pickupAnimationTimer > 0)
+            return;
+
+        bool completed = TryStorePickup(job.ItemIndex);
+        if (completed)
+        {
+            SoundEngine.PlaySound(SoundID.Grab, NPC.Center);
+            for (int i = 0; i < 8; i++)
+            {
+                Dust dust = Dust.NewDustPerfect(NPC.Center, DustID.TintableDustLighted, Main.rand.NextVector2Circular(1.5f, 1.5f), 0, new Color(151, 215, 255), 0.8f);
+                dust.noGravity = true;
+            }
+        }
+
+        pickupAnimationTimer = 0;
+        pickupAnimationItemIndex = -1;
+        FinishJob(job, completed);
+    }
+
+    protected void FinishJob(TJob job, bool completed)
+    {
+        // A target can be altered by the player, growth, or another mod while waiting in the queue.
+        // Either result consumes the job, preventing duplicate execution and an infinite retry loop.
+        OnJobFinishing(job);
+        Log(JobFinishedMessage(job, completed));
+        DebugChat(Text($"{LogKeyPrefix}.{(completed ? "Completed" : "Discarded")}", DescribeJob(job)));
+        currentJob = null;
+        activeJobTimer = 0;
+        NPC.netUpdate = true;
+    }
+
+    private void IdlePatrol()
+    {
+        if (idleResting)
+        {
+            NPC.velocity.X = 0f;
+            if (--idleBehaviorTimer <= 0)
+                ChooseIdleWalk();
+            return;
+        }
+
+        bool reachedTarget = patrolDirection < 0 ? NPC.Center.X <= idleTargetX : NPC.Center.X >= idleTargetX;
+        if (reachedTarget || --idleBehaviorTimer <= 0)
+        {
+            idleResting = true;
+            idleBehaviorTimer = Main.rand.Next(IdleRestMinimum, IdleRestMaximum + 1);
+            NPC.velocity.X = 0f;
+            OnIdleRestStarted();
+            NPC.netUpdate = true;
+            return;
+        }
+
+        MoveToward(idleTargetX);
+    }
+
+    private void ChooseIdleWalk(bool preferOppositeDirection = false)
+    {
+        float left = (workCenter.X - WorkRadius) * 16f;
+        float right = (workCenter.X + WorkRadius) * 16f;
+        patrolDirection = preferOppositeDirection ? -patrolDirection : (Main.rand.NextBool() ? 1 : -1);
+        float maximumDistance = Main.rand.Next(4, WorkRadius + 1) * 16f;
+        idleTargetX = MathHelper.Clamp(NPC.Center.X + patrolDirection * maximumDistance, left, right);
+        // If the selected side is already at the boundary, walk toward a random point on the other side instead.
+        if (Math.Abs(idleTargetX - NPC.Center.X) < 8f)
+            idleTargetX = MathHelper.Clamp(NPC.Center.X - patrolDirection * maximumDistance, left, right);
+        patrolDirection = NPC.Center.X <= idleTargetX ? 1 : -1;
+        idleResting = false;
+        idleBehaviorTimer = Main.rand.Next(IdleWalkMinimum, IdleWalkMaximum + 1);
+        OnIdleWalkChosen();
+        NPC.netUpdate = true;
+    }
+
+    protected void MoveToward(float targetX)
+    {
+        float horizontalDistance = targetX - NPC.Center.X;
+        if (Math.Abs(horizontalDistance) <= TaskReachHorizontalDistance)
+        {
+            NPC.velocity.X = 0f;
+            stuckTimer = 0;
+            noProgressTimer = 0;
+            ResetMovementProgress(targetX);
+            return;
+        }
+
+        int desiredDirection = horizontalDistance > 0f ? 1 : -1;
+        NPC.direction = desiredDirection;
+        NPC.spriteDirection = desiredDirection;
+        NPC.velocity.X = desiredDirection * 1.25f;
+
+        if (++movementLogTimer >= 60)
+        {
+            movementLogTimer = 0;
+            string job = currentJob is TJob active ? DescribeJob(active) : "patrol";
+            Log($"Moving {job}: x gap={horizontalDistance:0}px, position={NPC.Center.ToTileCoordinates().X},{NPC.Center.ToTileCoordinates().Y}, collision={NPC.collideX}.");
+        }
+
+        if (NPC.collideX && NPC.velocity.Y == 0f)
+        {
+            NPC.velocity.Y = -5f;
+            stuckTimer++;
+        }
+        else
+        {
+            stuckTimer = 0;
+        }
+
+        // Do not count vertical jumping as route progress.  It previously reset this counter
+        // while a robot repeatedly jumped into a wall, leaving it vibrating at the patrol edge.
+        float distanceToTarget = Math.Abs(horizontalDistance);
+        if (Math.Abs(targetX - lastMovementTargetX) > 2f)
+        {
+            lastMovementTargetX = targetX;
+            lastHorizontalDistance = distanceToTarget;
+            noProgressTimer = 0;
+        }
+        else if (distanceToTarget < lastHorizontalDistance - 0.25f)
+        {
+            lastHorizontalDistance = distanceToTarget;
+            noProgressTimer = 0;
+        }
+        else
+        {
+            noProgressTimer++;
+        }
+
+        if (stuckTimer >= 45 || noProgressTimer >= 90)
+        {
+            bool wasExecutingJob = currentJob is not null;
+            // Never relocate a visible NPC to recover from terrain.  An unreachable task is
+            // discarded at the robot's actual position, then it resumes a natural patrol.
+            NPC.velocity = Vector2.Zero;
+            stuckTimer = 0;
+            noProgressTimer = 0;
+            movementLogTimer = 0;
+            ResetMovementProgress(float.NaN);
+            Log($"Movement stalled while {(wasExecutingJob ? DescribeJob(currentJob) : "patrolling")}; {(wasExecutingJob ? "discarded the unreachable job and resumed patrol" : "reversing patrol direction")}.");
+            if (wasExecutingJob)
+                OnMovementStuck();
+            ChooseIdleWalk(preferOppositeDirection: !wasExecutingJob);
+        }
+    }
+
+    private void ResetMovementProgress(float targetX)
+    {
+        lastMovementTargetX = targetX;
+        lastHorizontalDistance = float.MaxValue;
+    }
+
+    protected int CountItem(int type) => inventory.Where(item => !item.IsAir && item.type == type).Sum(item => item.stack);
+
+    protected bool CanStore(Item item)
+    {
+        int remaining = item.stack;
+        foreach (Item slot in inventory)
+            if (!slot.IsAir && slot.type == item.type)
+                remaining -= Math.Max(0, slot.maxStack - slot.stack);
+        remaining -= inventory.Count(slot => slot.IsAir) * item.maxStack;
+        return remaining <= 0;
+    }
+
+    protected bool HasFreeStorage() => inventory.Any(slot => slot.IsAir || slot.stack < slot.maxStack);
+
+    protected void RemoveOne(int type)
+    {
+        Item? item = inventory.FirstOrDefault(slot => !slot.IsAir && slot.type == type && slot.stack > 0);
+        if (item is null)
+            return;
+        if (--item.stack == 0)
+            item.TurnToAir();
+    }
+
+    public override bool CanChat() => true;
+    public override string GetChat() => GetStatusText();
+
+    public ref Item GetInventoryItem(int slot) => ref inventory[slot];
+
+    public override void SetChatButtons(ref string button, ref string button2)
+    {
+        button = Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Storage");
+        button2 = Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Recall");
+    }
+
+    public override void OnChatButtonClicked(bool firstButton, ref string shop)
+    {
+        if (firstButton)
+        {
+            if (Main.netMode == NetmodeID.SinglePlayer)
+            {
+                ModContent.GetInstance<Common.UI.RobotManagementSystem>().Open(NPC.whoAmI);
+            }
+            else
+            {
+                Main.npcChatText = Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.StorageMultiplayerUnavailable");
+            }
+            return;
+        }
+
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)VeejaRobotAssistant.PacketType.RecallRobot);
+            packet.Write(NPC.whoAmI);
+            packet.Send();
+        }
+        else
+        {
+            PackUp(Main.LocalPlayer.GetSource_GiftOrReward());
+        }
+    }
+
+    // The authoritative queue lives on the server; clients report the last synced count.
+    protected int QueuedJobCount => Main.netMode == NetmodeID.MultiplayerClient ? syncedJobCount : jobs.Count;
+
+    protected static bool DebugLogging => ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging;
+    protected static RobotAssistantClientConfig RobotConfig => ModContent.GetInstance<RobotAssistantClientConfig>();
+    private static int ScanIntervalFrames => RobotConfig.ScanIntervalSeconds * 60;
+
+    protected void Log(string message)
+    {
+        if (ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging)
+            Mod.Logger.Info($"[{CustomDisplayName} #{NPC.whoAmI}] {message}");
+    }
+
+    protected void DebugChat(string message)
+    {
+        if (Main.netMode != NetmodeID.Server && ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging)
+            Main.NewText($"[{CustomDisplayName} #{NPC.whoAmI}] {message}", Color.LightSkyBlue);
+    }
+
+    protected static string Text(string key, params object[] args) => Language.GetTextValue($"Mods.VeejaRobotAssistant.{key}", args);
+
+    public void PackUp(IEntitySource source)
+    {
+        if (!NPC.active || Main.netMode == NetmodeID.MultiplayerClient)
+            return;
+        ReleasePendingOverflowItems();
+        if (pendingOverflowItems.Count > 0)
+        {
+            Mod.Logger.Warn($"[{ErrorLogName} #{NPC.whoAmI}] Recall deferred because migration overflow could not be dropped safely.");
+            return;
+        }
+        DropPackedRemote(source);
+        NPC.active = false;
+        NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
+    }
+
+    public override void SaveData(TagCompound tag)
+    {
+        tag[CenterTagKey] = workCenter;
+        tag["workAreaRadius"] = workAreaRadius;
+        tag["workAreaHeight"] = workAreaHeight;
+        tag["inventory"] = inventory.Select(ItemIO.Save).ToList();
+        if (pendingOverflowItems.Count > 0)
+            tag["pendingOverflowItems"] = pendingOverflowItems.Select(ItemIO.Save).ToList();
+        tag["patrolDirection"] = patrolDirection;
+        tag["enabled"] = enabled;
+        tag["idleBehaviorTimer"] = idleBehaviorTimer;
+        tag["idleResting"] = idleResting;
+        tag["idleTargetX"] = idleTargetX;
+        tag["customName"] = customName;
+    }
+
+    public override void LoadData(TagCompound tag)
+    {
+        workCenter = tag.Get<Point16>(CenterTagKey);
+        workAreaRadius = tag.ContainsKey("workAreaRadius") ? tag.GetInt("workAreaRadius") : Math.Clamp(DefaultWorkRadius, MinimumWorkAreaRadius, MaximumWorkAreaRadius);
+        workAreaHeight = tag.ContainsKey("workAreaHeight") ? tag.GetInt("workAreaHeight") : Math.Clamp(DefaultWorkAreaHeight, MinimumWorkAreaHeight, MaximumWorkAreaHeight);
+        ClampWorkCenterToWorld();
+        patrolDirection = tag.ContainsKey("patrolDirection") ? tag.GetInt("patrolDirection") : 1;
+        enabled = !tag.ContainsKey("enabled") || tag.GetBool("enabled");
+        idleBehaviorTimer = tag.ContainsKey("idleBehaviorTimer") ? tag.GetInt("idleBehaviorTimer") : IdleWalkMinimum;
+        idleResting = tag.ContainsKey("idleResting") && tag.GetBool("idleResting");
+        idleTargetX = tag.ContainsKey("idleTargetX") ? tag.GetFloat("idleTargetX") : NPC.Center.X;
+        customName = tag.ContainsKey("customName") ? tag.GetString("customName") : string.Empty;
+        IList<TagCompound> savedInventory = tag.GetList<TagCompound>("inventory");
+        for (int i = 0; i < Math.Min(inventory.Length, savedInventory.Count); i++)
+            inventory[i] = ItemIO.Load(savedInventory[i]);
+        for (int i = inventory.Length; i < savedInventory.Count; i++)
+            pendingOverflowItems.Add(ItemIO.Load(savedInventory[i]));
+        if (tag.ContainsKey("pendingOverflowItems"))
+            pendingOverflowItems.AddRange(tag.GetList<TagCompound>("pendingOverflowItems").Select(ItemIO.Load));
+    }
+
+    public override void SendExtraAI(BinaryWriter writer)
+    {
+        writer.Write(workCenter.X);
+        writer.Write(workCenter.Y);
+        writer.Write(workAreaRadius);
+        writer.Write(workAreaHeight);
+        writer.Write(patrolDirection);
+        writer.Write(enabled);
+        writer.Write(idleBehaviorTimer);
+        writer.Write(idleResting);
+        writer.Write(idleTargetX);
+        writer.Write(customName);
+        writer.Write(jobs.Count);
+        writer.Write(currentJob.HasValue);
+        if (currentJob is TJob job)
+        {
+            writer.Write(job.TypeByte);
+            writer.Write(job.Position.X);
+            writer.Write(job.Position.Y);
+        }
+    }
+
+    public override void ReceiveExtraAI(BinaryReader reader)
+    {
+        workCenter = new Point16(reader.ReadInt16(), reader.ReadInt16());
+        workAreaRadius = reader.ReadInt32();
+        workAreaHeight = reader.ReadInt32();
+        patrolDirection = reader.ReadInt32();
+        enabled = reader.ReadBoolean();
+        idleBehaviorTimer = reader.ReadInt32();
+        idleResting = reader.ReadBoolean();
+        idleTargetX = reader.ReadSingle();
+        customName = reader.ReadString();
+        syncedJobCount = reader.ReadInt32();
+        bool hasJob = reader.ReadBoolean();
+        currentJob = hasJob ? ReadJobExtraAI(reader) : null;
+        // Clients receive status only; the authoritative queue remains on the server.
+        jobs.Clear();
+    }
+
+    private void ReleasePendingOverflowItems()
+    {
+        if (pendingOverflowItems.Count == 0 || Main.netMode == NetmodeID.MultiplayerClient)
+            return;
+
+        for (int i = pendingOverflowItems.Count - 1; i >= 0; i--)
+        {
+            Item item = pendingOverflowItems[i];
+            if (item.IsAir || Item.NewItem(NPC.GetSource_FromAI(), NPC.Hitbox, item.type, item.stack) >= 0)
+                pendingOverflowItems.RemoveAt(i);
+        }
+    }
+}

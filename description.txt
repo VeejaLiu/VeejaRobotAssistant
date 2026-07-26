@@ -1,1 +1,1 @@
-Deploy a resident garden robot that patrols a potion-herb farm. It harvests mature herbs, stores nearby drops, and replants empty pots and planter boxes from its seed inventory.
+Deploy resident robot assistants for potion-herb farms and managed woodlands. They patrol their assigned areas, handle nearby drops, and automate their specialized tasks.

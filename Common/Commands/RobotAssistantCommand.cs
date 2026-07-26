@@ -3,13 +3,13 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using VeejasGardenSentinel.Content.Items;
-using VeejasGardenSentinel.Content.NPCs;
+using VeejaRobotAssistant.Content.Items;
+using VeejaRobotAssistant.Content.NPCs;
 
-namespace VeejasGardenSentinel.Common.Commands;
+namespace VeejaRobotAssistant.Common.Commands;
 
 // A development shortcut lets Journey characters research the first remote without gathering materials.
-public sealed class GardenSentinelCommand : ModCommand
+public sealed class RobotAssistantCommand : ModCommand
 {
     private static readonly int[] HerbSeeds =
     {
@@ -37,7 +37,7 @@ public sealed class GardenSentinelCommand : ModCommand
             GardenSentinelRobot? robot = FindNearestRobot(caller.Player);
             if (robot is null)
             {
-                caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.NoRobot"));
+                caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.NoRobot"));
                 return;
             }
 
@@ -45,7 +45,8 @@ public sealed class GardenSentinelCommand : ModCommand
             if (name.Length > 20)
                 name = name[..20];
             robot.Rename(name);
-            caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.RobotRenamed", robot.CustomDisplayName));
+            // In multiplayer the rename is applied server-side, so reply with the requested name.
+            caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.RobotRenamed", name));
             return;
         }
 
@@ -54,7 +55,7 @@ public sealed class GardenSentinelCommand : ModCommand
             int index = NPC.FindFirstNPC(ModContent.NPCType<GardenSentinelRobot>());
             if (index < 0)
             {
-                caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.NoRobot"));
+                caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.NoRobot"));
                 return;
             }
 
@@ -67,12 +68,12 @@ public sealed class GardenSentinelCommand : ModCommand
             int index = NPC.FindFirstNPC(ModContent.NPCType<GardenSentinelRobot>());
             if (index < 0)
             {
-                caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.NoRobot"));
+                caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.NoRobot"));
                 return;
             }
 
             ((GardenSentinelRobot)Main.npc[index].ModNPC).PackUp(caller.Player.GetSource_GiftOrReward());
-            caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.RobotPacked"));
+            caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.RobotPacked"));
             return;
         }
 
@@ -81,7 +82,7 @@ public sealed class GardenSentinelCommand : ModCommand
             foreach (int seedType in HerbSeeds)
                 caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), seedType, 25);
 
-            caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.SeedsGranted"));
+            caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.SeedsGranted"));
             return;
         }
 
@@ -94,12 +95,12 @@ public sealed class GardenSentinelCommand : ModCommand
             caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ItemID.Acorn, 50);
             caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ItemID.ClayPot, 50);
             caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ItemID.DirtRod);
-            caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.TestKitGranted"));
+            caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.TestKitGranted"));
             return;
         }
 
         caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<GardenSentinelRemote>());
-        caller.Reply(Language.GetTextValue("Mods.VeejasGardenSentinel.Messages.RemoteGranted"));
+        caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.RemoteGranted"));
     }
 
     private static GardenSentinelRobot? FindNearestRobot(Player player)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -10,58 +11,39 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
-using VeejasGardenSentinel.Common.Configs;
-using VeejasGardenSentinel.Content.Items;
+using VeejaRobotAssistant.Common;
+using VeejaRobotAssistant.Content.Items;
 
-namespace VeejasGardenSentinel.Content.NPCs;
+namespace VeejaRobotAssistant.Content.NPCs;
 
 // Conservative first pass: manages only ordinary vanilla trees rooted in dirt or grass.
-public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
+public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRobot.Job>
 {
-    private const int WorkRadius = 60;
-    private const int WorkHeight = 30;
-    private const int ScanInterval = 300;
     private const int MinimumSaplingClearance = 9;
-    private const int IdleWalkMinimum = 45;
-    private const int IdleWalkMaximum = 210;
-    private const int IdleRestMinimum = 180;
-    private const int IdleRestMaximum = 1200;
-    private const float TaskReachHorizontalDistance = 24f;
+    private const int MaximumTreeTrunkSearchHeight = 60;
     private const float TaskReachVerticalDistance = 96f;
-    private const int PickupAnimationFrames = 20;
     private const int ChopAnimationFrames = 72;
-    private enum JobType : byte { ChopTree, ClearWeed, PlantAcorn, Pickup }
-    private readonly record struct Job(JobType Type, Point16 Position, int ItemIndex = -1);
 
-    private readonly Item[] inventory = Enumerable.Range(0, 40).Select(_ => new Item()).ToArray();
-    private readonly List<Job> jobs = new();
+    public enum JobType : byte { ChopTree, ClearWeed, PlantAcorn, Pickup }
+
+    public readonly record struct Job(JobType Type, Point16 Position, int ItemIndex = -1) : ISentinelJob
+    {
+        public bool IsPickup => Type == JobType.Pickup;
+        public byte TypeByte => (byte)Type;
+    }
+
     // A failed placement is skipped only while its surrounding terrain is unchanged. Players
     // can clear an obstruction or reshape soil, which automatically makes the site eligible
     // for the next scan instead of being permanently blacklisted.
     private readonly Dictionary<Point16, int> rejectedPlantSiteSignatures = new();
-    private Point16 forestCenter;
-    private Job? currentJob;
-    private int scanTimer;
-    private int idleBehaviorTimer = IdleWalkMinimum;
-    private float idleTargetX;
-    private int stuckTimer;
-    private int noProgressTimer;
-    private int movementLogTimer;
-    private Vector2 lastProgressPosition;
-    private int patrolDirection = 1;
-    private bool idleResting;
-    private int pickupAnimationTimer;
-    private int pickupAnimationItemIndex = -1;
     private int chopAnimationTimer;
     private Point16 chopAnimationRoot;
-    private string customName = string.Empty;
-    private bool enabled = true;
 
-    public override string Texture => $"Terraria/Images/NPC_{NPCID.Probe}";
-    public Item[] InventoryItems => inventory;
-    public string CustomName => customName;
-    public string CustomDisplayName => string.IsNullOrWhiteSpace(customName) ? NPC.TypeName : customName;
+    protected override int DefaultWorkRadius => RobotConfig.WoodlandWorkRadius;
+    protected override int DefaultWorkAreaHeight => 30;
+    protected override string CenterTagKey => "forestCenter";
+    protected override string ErrorLogName => "Woodland Sentinel";
+    protected override string LogKeyPrefix => "Logs.Woodland";
 
     public override void SetDefaults()
     {
@@ -78,91 +60,20 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
         NPCID.Sets.NoTownNPCHappiness[Type] = true;
     }
 
-    public override void OnSpawn(IEntitySource source)
+    protected override void LogDeployed()
     {
-        forestCenter = NPC.Center.ToTileCoordinates16();
-        patrolDirection = NPC.direction == 0 ? 1 : NPC.direction;
-        if (Main.netMode != NetmodeID.MultiplayerClient)
-            ChooseIdleWalk();
-        Log(Text("Logs.Woodland.Deployed", forestCenter.X, forestCenter.Y));
-        DebugChat(Text("Logs.Woodland.Deployed", forestCenter.X, forestCenter.Y));
+        Log(Text("Logs.Woodland.Deployed", workCenter.X, workCenter.Y));
+        DebugChat(Text("Logs.Woodland.Deployed", workCenter.X, workCenter.Y));
     }
 
-    public override bool NeedSaving() => true;
-
-    public override void ModifyTypeName(ref string typeName)
-    {
-        if (!string.IsNullOrWhiteSpace(customName))
-            typeName = customName;
-    }
-
-    public void Rename(string name)
-    {
-        customName = name.Trim();
-        NPC.netUpdate = true;
-        Log($"Renamed to {CustomDisplayName}.");
-    }
-
-    public void RestoreFromPackedItem(string name, Item[] packedInventory)
-    {
-        customName = name;
-        for (int i = 0; i < inventory.Length && i < packedInventory.Length; i++)
-            inventory[i] = packedInventory[i].Clone();
-        NPC.netUpdate = true;
-    }
-
-    public override void AI()
-    {
-        NPC.timeLeft = 750;
-        if (Main.netMode != NetmodeID.Server && (Main.LocalPlayer.talkNPC == NPC.whoAmI
-            || Common.UI.GardenSentinelStorageSystem.IsOpenFor(NPC.whoAmI)))
-        {
-            NPC.velocity.X = 0f;
-            return;
-        }
-        if (!enabled || Main.netMode == NetmodeID.MultiplayerClient)
-            return;
-
-        try { RunServerAI(); }
-        catch (Exception exception)
-        {
-            enabled = false;
-            NPC.velocity = Vector2.Zero;
-            NPC.netUpdate = true;
-            Mod.Logger.Error($"[Woodland Sentinel #{NPC.whoAmI}] Paused after an automation error.", exception);
-        }
-    }
-
-    // This deliberately mirrors GardenSentinelRobot: scan only when idle, then execute a
-    // stable nearest-first queue. World changes invalidate a job instead of retrying forever.
-    private void RunServerAI()
-    {
-        if (currentJob is null && jobs.Count == 0 && ++scanTimer >= ScanInterval)
-        {
-            scanTimer = 0;
-            DiscoverJobs();
-        }
-
-        if (currentJob is null && jobs.Count > 0)
-            SelectNearestJob();
-
-        if (currentJob is Job job)
-        {
-            ExecuteJob(job);
-            return;
-        }
-
-        IdlePatrol();
-    }
-
-    private void DiscoverJobs()
+    protected override void DiscoverJobs()
     {
         int trees = 0;
         int added = 0;
-        Log(Text("Logs.Woodland.ScanStarted", forestCenter.X, forestCenter.Y, CountItem(ItemID.Acorn)));
-        DebugChat(Text("Logs.Woodland.ScanStarted", forestCenter.X, forestCenter.Y, CountItem(ItemID.Acorn)));
-        for (int x = forestCenter.X - WorkRadius; x <= forestCenter.X + WorkRadius; x++)
-        for (int y = forestCenter.Y - WorkHeight; y <= forestCenter.Y + WorkHeight; y++)
+        Log(Text("Logs.Woodland.ScanStarted", workCenter.X, workCenter.Y, CountItem(ItemID.Acorn)));
+        DebugChat(Text("Logs.Woodland.ScanStarted", workCenter.X, workCenter.Y, CountItem(ItemID.Acorn)));
+        for (int x = workCenter.X - WorkRadius; x <= workCenter.X + WorkRadius; x++)
+        for (int y = workCenter.Y - WorkHeight; y <= workCenter.Y + WorkHeight; y++)
         {
             Point16 point = new(x, y);
             if (TryGetTreeRoot(point, out int height))
@@ -172,7 +83,8 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
                 {
                     jobs.Add(new Job(JobType.ChopTree, point));
                     added++;
-                    Log($"Queued ordinary tree at {x},{y}; height={height}.");
+                    if (DebugLogging)
+                        Log($"Queued ordinary tree at {x},{y}; height={height}.");
                 }
                 continue;
             }
@@ -188,7 +100,8 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
                 continue;
             jobs.Add(new Job(JobType.Pickup, item.Center.ToTileCoordinates16(), i));
             added++;
-            Log($"Queued pickup #{i}: {item.stack}x {Lang.GetItemNameValue(item.type)} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}.");
+            if (DebugLogging)
+                Log($"Queued pickup #{i}: {item.stack}x {Lang.GetItemNameValue(item.type)} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}.");
         }
 
         int weeds = 0;
@@ -200,9 +113,10 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
             jobs.Add(new Job(JobType.ClearWeed, point));
             weeds++;
             added++;
-            Log($"Queued grass cleanup at {point.X},{point.Y}; tile above is {Framing.GetTileSafely(point.X, point.Y - 1).TileType}.");
+            if (DebugLogging)
+                Log($"Queued grass cleanup at {point.X},{point.Y}; tile above is {Framing.GetTileSafely(point.X, point.Y - 1).TileType}.");
         }
-        if (weeds > 0)
+        if (weeds > 0 && DebugLogging)
             Log($"Reforestation scan found {weeds} clearable grass/weed site(s).");
 
         if (HasAcorn())
@@ -223,10 +137,12 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
                 added++;
                 plantingBudget--;
             }
-            Log($"Reforestation scan found {plantingSites} open dirt/grass site(s) for acorns.");
+            if (DebugLogging)
+                Log($"Reforestation scan found {plantingSites} open dirt/grass site(s) for acorns.");
         }
 
-        Log($"Scan inspected {trees} eligible tree root(s), added {added} job(s).");
+        if (DebugLogging)
+            Log($"Scan inspected {trees} eligible tree root(s), added {added} job(s).");
         if (added > 0)
         {
             idleResting = false;
@@ -247,12 +163,35 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
         if (!IsPlantableSoil(point) || !trunk.HasTile || trunk.TileType != TileID.Trees)
             return false;
 
-        for (int y = point.Y - 1; y >= point.Y - WorkHeight && Framing.GetTileSafely(point.X, y).HasTile
-             && Framing.GetTileSafely(point.X, y).TileType == TileID.Trees; y--)
-            height++;
+        height = GetTrunkHeight(point);
+        // A vanilla tree's bottom can span several adjacent soil columns.  Only its tallest
+        // vertical trunk is the actual chop point; the short side-root columns otherwise got
+        // queued as separate "trees" and left an unnatural pole after the first chop.
+        for (int offset = -1; offset <= 1; offset++)
+        {
+            if (offset == 0)
+                continue;
+
+            Point16 neighbor = new(point.X + offset, point.Y);
+            int neighborHeight = GetTrunkHeight(neighbor);
+            if (neighborHeight > height || (neighborHeight == height && neighborHeight > 0 && neighbor.X < point.X))
+                return false;
+        }
         // A trunk tile means the sapling has already matured. Vanilla can generate short trees,
         // so do not leave them indefinitely just because they are below an arbitrary height.
         return height > 0;
+    }
+
+    private static int GetTrunkHeight(Point16 point)
+    {
+        if (!IsPlantableSoil(point))
+            return 0;
+
+        int height = 0;
+        for (int y = point.Y - 1; y >= point.Y - MaximumTreeTrunkSearchHeight && Framing.GetTileSafely(point.X, y).HasTile
+             && Framing.GetTileSafely(point.X, y).TileType == TileID.Trees; y--)
+            height++;
+        return height;
     }
 
     private static bool IsPlantableSoil(Point16 point)
@@ -261,7 +200,7 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
         if (!soil.HasTile)
             return false;
         // Dirt and grass are intentionally the only initial whitelist: no special-biome trees.
-        return soil.TileType is TileID.Dirt or TileID.Grass && !Framing.GetTileSafely(point.X, point.Y - 1).IsHalfBlock;
+        return (soil.TileType is TileID.Dirt or TileID.Grass) && !Framing.GetTileSafely(point.X, point.Y - 1).IsHalfBlock;
     }
 
     private bool CanQueueSaplingAt(Point16 point)
@@ -325,29 +264,27 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
 
     private IEnumerable<Point16> ForestTiles()
     {
-        for (int x = forestCenter.X - WorkRadius; x <= forestCenter.X + WorkRadius; x++)
-        for (int y = forestCenter.Y - WorkHeight; y <= forestCenter.Y + WorkHeight; y++)
+        for (int x = workCenter.X - WorkRadius; x <= workCenter.X + WorkRadius; x++)
+        for (int y = workCenter.Y - WorkHeight; y <= workCenter.Y + WorkHeight; y++)
             yield return new Point16(x, y);
     }
 
-    private void SelectNearestJob()
+    protected override void LogJobSelected(Job job)
     {
-        int index = 0;
-        float best = float.MaxValue;
-        for (int i = 0; i < jobs.Count; i++)
-        {
-            float distance = Vector2.DistanceSquared(NPC.Center, jobs[i].Position.ToWorldCoordinates());
-            if (distance < best) { best = distance; index = i; }
-        }
-        currentJob = jobs[index];
-        jobs.RemoveAt(index);
-        Log($"Selected {currentJob.Value.Type} at {currentJob.Value.Position.X},{currentJob.Value.Position.Y}; {jobs.Count} queued.");
-        DebugChat(Text("Logs.Woodland.Selected", DescribeJob(currentJob), jobs.Count));
+        Log($"Selected {job.Type} at {job.Position.X},{job.Position.Y}; {jobs.Count} queued.");
+        DebugChat(Text("Logs.Woodland.Selected", DescribeJob(job), jobs.Count));
     }
 
-    private void ExecuteJob(Job job)
+    protected override string JobFinishedMessage(Job job, bool completed)
     {
-        Vector2 target = job.Type == JobType.Pickup && IsValidPickup(job.ItemIndex) ? Main.item[job.ItemIndex].Center : job.Position.ToWorldCoordinates();
+        return completed
+            ? $"Completed {job.Type} at {job.Position.X},{job.Position.Y}."
+            : $"Discarded changed {job.Type} at {job.Position.X},{job.Position.Y}.";
+    }
+
+    protected override void ExecuteJob(Job job)
+    {
+        Vector2 target = job.IsPickup && IsValidPickupIndex(job.ItemIndex) ? Main.item[job.ItemIndex].Center : job.Position.ToWorldCoordinates();
         // Forest terrain is uneven. Requiring the robot's center to overlap a soil tile makes
         // it endlessly reverse on slopes, even though it can work from beside the target.
         if (!IsWithinWorkReach(target))
@@ -367,7 +304,7 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
             return;
         }
         NPC.velocity.X = 0f;
-        if (job.Type == JobType.Pickup)
+        if (job.IsPickup)
         {
             AnimatePickup(job);
             return;
@@ -431,56 +368,18 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
         FinishJob(job, completed);
     }
 
-    private void AnimatePickup(Job job)
+    protected override void OnPickupAnimationStarted(int itemIndex)
     {
-        if (!IsValidPickup(job.ItemIndex))
-        {
-            FinishJob(job, false);
-            return;
-        }
-
-        if (pickupAnimationItemIndex != job.ItemIndex)
-        {
-            pickupAnimationItemIndex = job.ItemIndex;
-            pickupAnimationTimer = PickupAnimationFrames;
-            Log($"Reached pickup item #{job.ItemIndex}; beginning collection animation.");
-            DebugChat(Text("Logs.Woodland.Collecting", Lang.GetItemNameValue(Main.item[job.ItemIndex].type)));
-        }
-
-        Item item = Main.item[job.ItemIndex];
-        item.velocity = (NPC.Center - item.Center) * 0.18f;
-        item.noGrabDelay = 0;
-        if (--pickupAnimationTimer > 0)
-            return;
-
-        bool completed = Pickup(job.ItemIndex);
-        if (completed)
-        {
-            SoundEngine.PlaySound(SoundID.Grab, NPC.Center);
-            for (int i = 0; i < 8; i++)
-            {
-                Dust dust = Dust.NewDustPerfect(NPC.Center, DustID.TintableDustLighted,
-                    Main.rand.NextVector2Circular(1.5f, 1.5f), 0, new Color(151, 215, 255), 0.8f);
-                dust.noGravity = true;
-            }
-        }
-
-        pickupAnimationTimer = 0;
-        pickupAnimationItemIndex = -1;
-        FinishJob(job, completed);
+        DebugChat(Text("Logs.Woodland.Collecting", Lang.GetItemNameValue(Main.item[itemIndex].type)));
     }
 
-    private void FinishJob(Job job, bool completed)
+    protected override void OnJobFinishing(Job job)
     {
         if (job.Type == JobType.ChopTree)
         {
             chopAnimationTimer = 0;
             chopAnimationRoot = default;
         }
-        Log(completed ? $"Completed {job.Type} at {job.Position.X},{job.Position.Y}." : $"Discarded changed {job.Type} at {job.Position.X},{job.Position.Y}.");
-        DebugChat(completed ? Text("Logs.Woodland.Completed", DescribeJob(job)) : Text("Logs.Woodland.Discarded", DescribeJob(job)));
-        currentJob = null;
-        NPC.netUpdate = true;
     }
 
     private bool ChopTree(Point16 root)
@@ -596,14 +495,14 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
         return true;
     }
 
-    private bool Pickup(int index)
+    protected override bool TryStorePickup(int index)
     {
-        if (!IsValidPickup(index) || !CanStore(Main.item[index]))
+        if (!IsValidPickupIndex(index) || !CanStore(Main.item[index]))
             return false;
         Item item = Main.item[index];
         int stack = item.stack;
         string name = Lang.GetItemNameValue(item.type);
-        Store(item);
+        InventoryTransfer.Store(inventory, item);
         item.TurnToAir();
         item.active = false;
         Log($"Picked up {stack}x {name}.");
@@ -612,200 +511,47 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
     }
 
     private static bool IsForestItem(Item item) => item.type is ItemID.Wood or ItemID.Acorn;
-    private bool IsValidPickup(int index) => index >= 0 && index < Main.maxItems && Main.item[index].active && !Main.item[index].IsAir && IsForestItem(Main.item[index]);
-    private bool InForest(Point point) => point.X >= forestCenter.X - WorkRadius && point.X <= forestCenter.X + WorkRadius && point.Y >= forestCenter.Y - WorkHeight && point.Y <= forestCenter.Y + WorkHeight;
+    protected override bool IsValidPickupIndex(int index) => index >= 0 && index < Main.maxItems && Main.item[index].active && !Main.item[index].IsAir && IsForestItem(Main.item[index]);
+    private bool InForest(Point point) => point.X >= workCenter.X - WorkRadius && point.X <= workCenter.X + WorkRadius && point.Y >= workCenter.Y - WorkHeight && point.Y <= workCenter.Y + WorkHeight;
     private bool HasJob(JobType type, Point16 position) => (currentJob is Job active && active.Type == type && active.Position.Equals(position)) || jobs.Any(job => job.Type == type && job.Position.Equals(position));
     private bool HasPickup(int index) => (currentJob is Job active && active.Type == JobType.Pickup && active.ItemIndex == index) || jobs.Any(job => job.Type == JobType.Pickup && job.ItemIndex == index);
     private bool HasAcorn() => CountItem(ItemID.Acorn) > 0;
-    private int CountItem(int type) => inventory.Where(item => !item.IsAir && item.type == type).Sum(item => item.stack);
 
-    private bool CanStore(Item item)
+    protected override void OnIdleRestStarted()
     {
-        int remaining = item.stack;
-        foreach (Item slot in inventory)
-            if (!slot.IsAir && slot.type == item.type)
-                remaining -= Math.Max(0, slot.maxStack - slot.stack);
-        remaining -= inventory.Count(slot => slot.IsAir) * item.maxStack;
-        return remaining <= 0;
+        Log($"Patrol reached a rest point; pausing for {idleBehaviorTimer / 60f:0.0}s.");
+        DebugChat(Text("Logs.Woodland.Resting", idleBehaviorTimer / 60f));
     }
 
-    private bool HasFreeStorage() => inventory.Any(slot => slot.IsAir || slot.stack < slot.maxStack);
-
-    private void Store(Item item)
+    protected override void OnIdleWalkChosen()
     {
-        for (int i = 0; i < inventory.Length && item.stack > 0; i++)
-        {
-            Item slot = inventory[i];
-            if (slot.IsAir || slot.type != item.type || slot.stack >= slot.maxStack) continue;
-            int moved = Math.Min(item.stack, slot.maxStack - slot.stack);
-            slot.stack += moved; item.stack -= moved;
-        }
-        for (int i = 0; i < inventory.Length && item.stack > 0; i++)
-            if (inventory[i].IsAir) { inventory[i] = item.Clone(); inventory[i].stack = item.stack; item.stack = 0; }
-    }
-
-    private void RemoveOne(int type)
-    {
-        Item? item = inventory.FirstOrDefault(slot => !slot.IsAir && slot.type == type && slot.stack > 0);
-        if (item is null) return;
-        if (--item.stack == 0) item.TurnToAir();
-    }
-
-    private void IdlePatrol()
-    {
-        if (idleResting)
-        {
-            NPC.velocity.X = 0f;
-            if (--idleBehaviorTimer <= 0)
-                ChooseIdleWalk();
-            return;
-        }
-
-        bool reachedTarget = patrolDirection < 0 ? NPC.Center.X <= idleTargetX : NPC.Center.X >= idleTargetX;
-        if (reachedTarget || --idleBehaviorTimer <= 0)
-        {
-            idleResting = true;
-            idleBehaviorTimer = Main.rand.Next(IdleRestMinimum, IdleRestMaximum + 1);
-            NPC.velocity.X = 0f;
-            Log($"Patrol reached a rest point; pausing for {idleBehaviorTimer / 60f:0.0}s.");
-            DebugChat(Text("Logs.Woodland.Resting", idleBehaviorTimer / 60f));
-            NPC.netUpdate = true;
-            return;
-        }
-        MoveToward(idleTargetX);
-    }
-
-    private void ChooseIdleWalk()
-    {
-        float left = (forestCenter.X - WorkRadius) * 16f;
-        float right = (forestCenter.X + WorkRadius) * 16f;
-        patrolDirection = Main.rand.NextBool() ? 1 : -1;
-        float maximumDistance = Main.rand.Next(4, WorkRadius + 1) * 16f;
-        idleTargetX = MathHelper.Clamp(NPC.Center.X + patrolDirection * maximumDistance, left, right);
-        if (Math.Abs(idleTargetX - NPC.Center.X) < 8f)
-            idleTargetX = MathHelper.Clamp(NPC.Center.X - patrolDirection * maximumDistance, left, right);
-        patrolDirection = NPC.Center.X <= idleTargetX ? 1 : -1;
-        idleResting = false;
-        idleBehaviorTimer = Main.rand.Next(IdleWalkMinimum, IdleWalkMaximum + 1);
         Log($"Patrol heading to {idleTargetX / 16f:0.0}; walking for up to {idleBehaviorTimer / 60f:0.0}s.");
-        DebugChat(Text("Logs.Woodland.Heading", Language.GetTextValue(patrolDirection < 0 ? "Mods.VeejasGardenSentinel.Dialogue.Left" : "Mods.VeejasGardenSentinel.Dialogue.Right"), idleBehaviorTimer / 60f));
-        NPC.netUpdate = true;
+        DebugChat(Text("Logs.Woodland.Heading", Language.GetTextValue(patrolDirection < 0 ? "Mods.VeejaRobotAssistant.Dialogue.Left" : "Mods.VeejaRobotAssistant.Dialogue.Right"), idleBehaviorTimer / 60f));
     }
 
-    private void MoveToward(float targetX)
+    protected override void OnMovementStuck()
     {
-        float horizontalDistance = targetX - NPC.Center.X;
-        if (Math.Abs(horizontalDistance) <= TaskReachHorizontalDistance)
+        if (currentJob is Job job)
         {
-            NPC.velocity.X = 0f;
-            stuckTimer = 0;
-            noProgressTimer = 0;
-            lastProgressPosition = NPC.Center;
-            return;
-        }
-
-        int desiredDirection = horizontalDistance > 0f ? 1 : -1;
-        NPC.direction = desiredDirection;
-        NPC.spriteDirection = desiredDirection;
-        NPC.velocity.X = desiredDirection * 1.25f;
-
-        if (++movementLogTimer >= 60)
-        {
-            movementLogTimer = 0;
-            string job = currentJob is Job active ? DescribeJob(active) : "patrol";
-            Log($"Moving {job}: x gap={horizontalDistance:0}px, position={NPC.Center.ToTileCoordinates().X},{NPC.Center.ToTileCoordinates().Y}, collision={NPC.collideX}.");
-        }
-
-        if (NPC.collideX && NPC.velocity.Y == 0f)
-        {
-            NPC.velocity.Y = -5f;
-            stuckTimer++;
+            currentJob = null;
+            Log($"Could not clear an obstacle while approaching {DescribeJob(job)}; discarded the unreachable job and resumed patrol.");
+            DebugChat(Text("Logs.Woodland.Obstacle", DescribeJob(job)));
         }
         else
         {
-            stuckTimer = 0;
-        }
-
-        // Collision flags alone do not catch slopes and one-tile ledges. Measure real progress
-        // toward the target so the worker retreats rather than vibrating indefinitely.
-        if (Vector2.DistanceSquared(NPC.Center, lastProgressPosition) >= 16f)
-        {
-            lastProgressPosition = NPC.Center;
-            noProgressTimer = 0;
-        }
-        else
-        {
-            noProgressTimer++;
-        }
-
-        if (stuckTimer >= 45 || noProgressTimer >= 90)
-        {
-            NPC.Center = forestCenter.ToWorldCoordinates();
-            NPC.velocity = Vector2.Zero;
-            stuckTimer = 0;
-            noProgressTimer = 0;
-            movementLogTimer = 0;
-            lastProgressPosition = NPC.Center;
-            if (currentJob is Job job)
-            {
-                currentJob = null;
-                Log($"Could not clear an obstacle while approaching {DescribeJob(job)}; returned to forest center and discarded the changed job.");
-                DebugChat(Text("Logs.Woodland.Obstacle", DescribeJob(job)));
-            }
-            else
-            {
-                Log("Could not clear an obstacle while patrolling; returned to forest center.");
-                DebugChat(Text("Logs.Woodland.PatrolObstacle"));
-            }
-            ChooseIdleWalk();
+            Log("Could not clear an obstacle while patrolling; reversing patrol direction.");
+            DebugChat(Text("Logs.Woodland.PatrolObstacle"));
         }
     }
 
-    public override bool CanChat() => true;
-    public override string GetChat() => GetStatusText();
-    public override void SetChatButtons(ref string button, ref string button2)
-    {
-        button = Language.GetTextValue("Mods.VeejasGardenSentinel.UI.Storage");
-        button2 = Language.GetTextValue("Mods.VeejasGardenSentinel.UI.Recall");
-    }
-
-    public override void OnChatButtonClicked(bool firstButton, ref string shop)
-    {
-        if (firstButton && Main.netMode == NetmodeID.SinglePlayer)
-            ModContent.GetInstance<Common.UI.GardenSentinelStorageSystem>().Open(NPC.whoAmI);
-        else if (!firstButton && Main.netMode != NetmodeID.MultiplayerClient)
-            PackUp(Main.LocalPlayer.GetSource_GiftOrReward());
-    }
-
-    public string GetStatusText()
+    public override string GetStatusText()
     {
         Point position = NPC.Center.ToTileCoordinates();
         string mode = currentJob is Job job ? job.Type.ToString() : "patrolling";
-        return Language.GetTextValue("Mods.VeejasGardenSentinel.Dialogue.WoodlandStatus", CustomDisplayName, forestCenter.X, forestCenter.Y, position.X, position.Y, mode, jobs.Count, CountItem(ItemID.Acorn));
+        return Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.WoodlandStatus", CustomDisplayName, workCenter.X, workCenter.Y, position.X, position.Y, mode, QueuedJobCount, CountItem(ItemID.Acorn));
     }
 
-    public void PackUp(IEntitySource source)
-    {
-        if (!NPC.active || Main.netMode == NetmodeID.MultiplayerClient) return;
-        int index = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<WoodlandSentinelRemote>());
-        if (index >= 0 && Main.item[index].ModItem is WoodlandSentinelRemote packed) packed.StoreRobot(this);
-        NPC.active = false;
-        NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
-    }
-
-    private void Log(string message)
-    {
-        if (ModContent.GetInstance<GardenSentinelClientConfig>().EnableDebugLogging)
-            Mod.Logger.Info($"[{CustomDisplayName} #{NPC.whoAmI}] {message}");
-    }
-
-    private void DebugChat(string message)
-    {
-        if (Main.netMode != NetmodeID.Server && ModContent.GetInstance<GardenSentinelClientConfig>().EnableDebugLogging)
-            Main.NewText($"[{CustomDisplayName} #{NPC.whoAmI}] {message}", Color.LightSkyBlue);
-    }
-
-    private static string DescribeJob(Job? job)
+    protected override string DescribeJob(Job? job)
     {
         if (job is not Job value)
             return Text("Logs.Woodland.Job.None");
@@ -822,20 +568,15 @@ public sealed class WoodlandSentinelRobot : ModNPC, IStorageRobot
             : Text(key, value.Position.X, value.Position.Y);
     }
 
-    private static string Text(string key, params object[] args) => Language.GetTextValue($"Mods.VeejasGardenSentinel.{key}", args);
-
-    public override void SaveData(TagCompound tag)
+    protected override void DropPackedRemote(IEntitySource source)
     {
-        tag["forestCenter"] = forestCenter;
-        tag["inventory"] = inventory.Select(ItemIO.Save).ToList();
-        tag["customName"] = customName;
+        int index = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<WoodlandSentinelRemote>());
+        if (index >= 0 && Main.item[index].ModItem is WoodlandSentinelRemote packed)
+            packed.StoreRobot(this);
     }
 
-    public override void LoadData(TagCompound tag)
+    protected override Job ReadJobExtraAI(BinaryReader reader)
     {
-        forestCenter = tag.Get<Point16>("forestCenter");
-        customName = tag.ContainsKey("customName") ? tag.GetString("customName") : string.Empty;
-        IList<TagCompound> saved = tag.GetList<TagCompound>("inventory");
-        for (int i = 0; i < inventory.Length && i < saved.Count; i++) inventory[i] = ItemIO.Load(saved[i]);
+        return new Job((JobType)reader.ReadByte(), new Point16(reader.ReadInt16(), reader.ReadInt16()));
     }
 }

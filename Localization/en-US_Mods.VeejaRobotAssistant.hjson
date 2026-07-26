@@ -6,14 +6,17 @@ Items: {
 		StateWorking: Automation: working
 		StatePaused: Automation: paused
 		PackedState: "{0}"
-		PackedInventory: Storage: {0}/40 slots, {1} items
+		PackedInventory: Storage: {0}/{1} slots, {2} items
 	}
 
 	WoodlandSentinelRemote: {
 		DisplayName: Folded Woodland Sentinel
 		Tooltip: Deploys this resident tree-cutting robot. Recall it to preserve its name and inventory.
 		TypeName: Folded Woodland Sentinel
-		PackedInventory: Storage: {0}/40 slots, {1} items
+		StateWorking: Automation: working
+		StatePaused: Automation: paused
+		PackedState: "{0}"
+		PackedInventory: Storage: {0}/{1} slots, {2} items
 	}
 }
 
@@ -43,6 +46,9 @@ Dialogue: {
 }
 
 Logs: {
+	WorkAreaMoved: Work area moved. New center: {0}, {1}.
+	WorkAreaResized: Work area resized. Horizontal radius: {0}; vertical radius: {1}.
+
 	Woodland: {
 		Deployed: Deployed. Forest center: {0}, {1}; scanning every 5 seconds.
 		ScanStarted: Scan started. Center: {0}, {1}; acorns: {2}.
@@ -81,11 +87,27 @@ Logs: {
 }
 
 UI: {
-	Storage: Storage
-	StorageTitle: Garden Sentinel Storage
+	Storage: Manage
+	ManagementTitle: Manage {0}
 	StorageHint: Drag the title bar; Shift-click to quick deposit or withdraw
+	WorkAreaCenter: Center: {0}, {1} | Range: +/-{2} x +/-{3}
 	Rename: Rename
-	RenameTitle: Rename Garden Sentinel
+	Close: Close
+	ShowWorkArea: Show Work Area
+	HideWorkArea: Hide Work Area
+	MoveWorkAreaUp: Move work area up one tile
+	MoveWorkAreaDown: Move work area down one tile
+	MoveWorkAreaLeft: Move work area left one tile
+	MoveWorkAreaRight: Move work area right one tile
+	HorizontalShrink: H-
+	HorizontalExpand: H+
+	VerticalShrink: V-
+	VerticalExpand: V+
+	HorizontalShrinkHint: Reduce horizontal work range by one tile on each side
+	HorizontalExpandHint: Increase horizontal work range by one tile on each side
+	VerticalShrinkHint: Reduce vertical work range by one tile above and below
+	VerticalExpandHint: Increase vertical work range by one tile above and below
+	RenameTitle: Rename Robot
 	RenameHint: Enter a name (up to 20 characters)
 	Confirm: Confirm
 	Cancel: Cancel
@@ -93,12 +115,32 @@ UI: {
 }
 
 Configs: {
-	GardenSentinelClientConfig: {
-		DisplayName: Garden Sentinel
+	RobotAssistantClientConfig: {
+		DisplayName: Veeja Robot Assistant
 
 		EnableDebugLogging: {
 			Label: Enable debug logging
-			Tooltip: Writes detailed farm scans, tasks, planting, and pickup events to the tModLoader client log, and sends key summaries to the chat. Errors are always logged.
+			Tooltip: Writes detailed robot scans and task events to the client log, and sends key summaries to chat. Disabled by default; errors are always logged.
+		}
+
+		ScanIntervalSeconds: {
+			Label: Scan interval (seconds)
+			Tooltip: How often idle robots inspect their assigned areas for new work.
+		}
+
+		GardenWorkRadius: {
+			Label: Garden work radius (tiles)
+			Tooltip: Horizontal distance a garden robot manages from its deployment center.
+		}
+
+		WoodlandWorkRadius: {
+			Label: Woodland work radius (tiles)
+			Tooltip: Horizontal distance a woodland robot manages from its deployment center.
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: Show work area on deployment
+			Tooltip: Displays the work-area overlay whenever a robot is deployed. It can still be toggled in Manage.
 		}
 	}
 }
