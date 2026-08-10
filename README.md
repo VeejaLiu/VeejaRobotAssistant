@@ -24,7 +24,7 @@ See [Gameplay guide](docs/gameplay.md) for recipes, controls, and testing notes.
 
 ## Languages
 
-The project includes English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese, and Russian. See [Localization](docs/localization.md) before changing player-facing text.
+The project includes English and Simplified Chinese. Additional official Terraria interface languages are planned after native-speaker review. See [Localization](docs/localization.md) before changing player-facing text.
 
 ## Development
 
