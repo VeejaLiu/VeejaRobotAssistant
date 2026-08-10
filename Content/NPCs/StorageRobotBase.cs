@@ -35,7 +35,11 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     private const int IdleRestMinimum = 180;
     private const int IdleRestMaximum = 1200;
     protected const float TaskReachHorizontalDistance = 24f;
-    private const int PickupAnimationFrames = 20;
+    // Drops can land just outside a managed tile rectangle. This buffer only applies to pickup
+    // jobs; planting, harvesting, and forestry work remain inside the configured work area.
+    protected const int PickupRangeMargin = 3;
+    private const float ItemAttractionRange = 160f;
+    private const float ItemAbsorbRange = 20f;
     private const int MinimumWorkAreaRadius = 5;
     private const int MaximumWorkAreaRadius = 100;
     private const int MinimumWorkAreaHeight = 3;
@@ -58,7 +62,6 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     private float lastMovementTargetX = float.NaN;
     protected int patrolDirection = 1;
     protected bool idleResting;
-    private int pickupAnimationTimer;
     private int pickupAnimationItemIndex = -1;
     private int interactionPauseLogTimer;
     private bool interactionWasOpen;
@@ -89,7 +92,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     protected abstract TJob ReadJobExtraAI(BinaryReader reader);
     protected abstract void DropPackedRemote(IEntitySource source);
     protected abstract void OnMovementStuck();
-    public abstract string GetStatusText();
+    protected abstract string GetActivityStatusText();
+    protected abstract string GetInventoryStatusText();
     protected virtual void OnIdleRestStarted() { }
     protected virtual void OnIdleWalkChosen() { }
     protected virtual void OnPickupAnimationStarted(int itemIndex) { }
@@ -148,6 +152,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public void ToggleWorkArea() => showWorkArea = !showWorkArea;
 
+    public void EnableWorkAreaOverlay() => showWorkArea = true;
+
     public void HideWorkArea() => showWorkArea = false;
 
     public void MoveWorkArea(int horizontalTiles, int verticalTiles)
@@ -182,6 +188,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         ResetJobsAfterWorkAreaChange();
         Log(Text("Logs.WorkAreaMoved", workCenter.X, workCenter.Y));
         DebugChat(Text("Logs.WorkAreaMoved", workCenter.X, workCenter.Y));
+        NotifyPlayer("Messages.WorkAreaMoved", CustomDisplayName, workCenter.X, workCenter.Y);
     }
 
     public void AdjustWorkAreaSize(int horizontalTiles, int verticalTiles)
@@ -213,6 +220,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         ResetJobsAfterWorkAreaChange();
         Log(Text("Logs.WorkAreaResized", WorkRadius, WorkHeight));
         DebugChat(Text("Logs.WorkAreaResized", WorkRadius, WorkHeight));
+        NotifyPlayer("Messages.WorkAreaResized", CustomDisplayName, WorkRadius, WorkHeight);
     }
 
     private void ResetJobsAfterWorkAreaChange()
@@ -222,7 +230,6 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         jobs.Clear();
         currentJob = null;
         activeJobTimer = 0;
-        pickupAnimationTimer = 0;
         pickupAnimationItemIndex = -1;
         scanTimer = ScanIntervalFrames - 1;
         idleResting = true;
@@ -251,6 +258,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         if (packedOverflow is not null)
             pendingOverflowItems.AddRange(packedOverflow.Where(item => !item.IsAir).Select(item => item.Clone()));
         NPC.netUpdate = true;
+        NotifyPlayer("Messages.RobotDeployed", CustomDisplayName, workCenter.X, workCenter.Y);
         // NPC.NewNPC invokes OnSpawn before the folded item restores the custom name.  Log only
         // after that restore so every entry for this robot uses the same final display name.
         LogDeployed();
@@ -301,6 +309,10 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     // invalidate a job instead of retrying forever.
     private void RunServerAI()
     {
+        // Nearby drops behave like vanilla player pickups: items visibly fly toward the robot
+        // and are only transferred after reaching it. Distant drops still become walk-to jobs.
+        AttractNearbyItems();
+
         // A compact heartbeat makes it clear in the debug log whether this NPC is still receiving
         // AI ticks, without producing the per-frame noise that hid earlier movement faults.
         if (++aiHeartbeatTimer >= 300)
@@ -361,6 +373,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     {
         if (!IsValidPickupIndex(job.ItemIndex))
         {
+            pickupAnimationItemIndex = -1;
             FinishJob(job, false);
             return;
         }
@@ -368,32 +381,63 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         if (pickupAnimationItemIndex != job.ItemIndex)
         {
             pickupAnimationItemIndex = job.ItemIndex;
-            pickupAnimationTimer = PickupAnimationFrames;
-            Log($"Reached pickup item #{job.ItemIndex}; beginning collection animation.");
+            Log($"Reached pickup item #{job.ItemIndex}; beginning item attraction.");
             OnPickupAnimationStarted(job.ItemIndex);
         }
 
         Item item = Main.item[job.ItemIndex];
-        item.velocity = (NPC.Center - item.Center) * 0.18f;
-        item.noGrabDelay = 0;
-
-        if (--pickupAnimationTimer > 0)
+        if (!AttractItem(item, out float distance) || distance > ItemAbsorbRange)
             return;
 
         bool completed = TryStorePickup(job.ItemIndex);
         if (completed)
-        {
-            SoundEngine.PlaySound(SoundID.Grab, NPC.Center);
-            for (int i = 0; i < 8; i++)
-            {
-                Dust dust = Dust.NewDustPerfect(NPC.Center, DustID.TintableDustLighted, Main.rand.NextVector2Circular(1.5f, 1.5f), 0, new Color(151, 215, 255), 0.8f);
-                dust.noGravity = true;
-            }
-        }
+            PlayPickupEffects();
 
-        pickupAnimationTimer = 0;
         pickupAnimationItemIndex = -1;
         FinishJob(job, completed);
+    }
+
+    private void AttractNearbyItems()
+    {
+        for (int itemIndex = 0; itemIndex < Main.maxItems; itemIndex++)
+        {
+            if (!IsValidPickupIndex(itemIndex))
+                continue;
+
+            Item item = Main.item[itemIndex];
+            if (!CanStore(item) || !AttractItem(item, out float distance) || distance > ItemAbsorbRange)
+                continue;
+
+            if (TryStorePickup(itemIndex))
+                PlayPickupEffects();
+        }
+    }
+
+    private bool AttractItem(Item item, out float distance)
+    {
+        Vector2 offset = NPC.Center - item.Center;
+        distance = offset.Length();
+        if (distance > ItemAttractionRange
+            || !Collision.CanHitLine(item.position, item.width, item.height, NPC.position, NPC.width, NPC.height))
+            return false;
+
+        item.noGrabDelay = 0;
+        float speed = MathHelper.Lerp(5f, 15f, 1f - distance / ItemAttractionRange);
+        Vector2 targetVelocity = offset.SafeNormalize(Vector2.Zero) * speed;
+        item.velocity = Vector2.Lerp(item.velocity, targetVelocity, 0.3f);
+        if (Main.netMode == NetmodeID.Server)
+            NetMessage.SendData(MessageID.SyncItem, number: item.whoAmI);
+        return true;
+    }
+
+    private void PlayPickupEffects()
+    {
+        SoundEngine.PlaySound(SoundID.Grab, NPC.Center);
+        for (int i = 0; i < 8; i++)
+        {
+            Dust dust = Dust.NewDustPerfect(NPC.Center, DustID.TintableDustLighted, Main.rand.NextVector2Circular(1.5f, 1.5f), 0, new Color(151, 215, 255), 0.8f);
+            dust.noGravity = true;
+        }
     }
 
     protected void FinishJob(TJob job, bool completed)
@@ -551,6 +595,15 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     public override bool CanChat() => true;
     public override string GetChat() => GetStatusText();
 
+    public string GetStatusText()
+    {
+        string state = Language.GetTextValue(enabled
+            ? "Mods.VeejaRobotAssistant.Dialogue.Working"
+            : "Mods.VeejaRobotAssistant.Dialogue.Paused");
+        return Text("Dialogue.StatusCard", CustomDisplayName, state, GetActivityStatusText(),
+            workCenter.X, workCenter.Y, WorkRadius, WorkHeight, QueuedJobCount, GetInventoryStatusText());
+    }
+
     public ref Item GetInventoryItem(int slot) => ref inventory[slot];
 
     public override void SetChatButtons(ref string button, ref string button2)
@@ -604,6 +657,12 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     {
         if (Main.netMode != NetmodeID.Server && ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging)
             Main.NewText($"[{CustomDisplayName} #{NPC.whoAmI}] {message}", Color.LightSkyBlue);
+    }
+
+    protected void NotifyPlayer(string key, params object[] args)
+    {
+        if (Main.netMode != NetmodeID.Server)
+            Main.NewText(Text(key, args), Color.LightGreen);
     }
 
     protected static string Text(string key, params object[] args) => Language.GetTextValue($"Mods.VeejaRobotAssistant.{key}", args);

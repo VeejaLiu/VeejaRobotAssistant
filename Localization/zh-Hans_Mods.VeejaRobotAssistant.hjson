@@ -32,7 +32,16 @@ Dialogue: {
 	Right: 右
 	Resting: 正在闲逛
 	Patrolling: 正在巡逻
-	Executing: 正在执行{0}，目标：{1}, {2}
+	ActivityPaused: 自动化已暂停
+	SeedInventory: 种子：{0}
+	AcornInventory: 橡实：{0}
+	StatusCard:
+		'''
+		{0} · {1}
+		{2}
+		工作区：中心 {3}, {4}｜左右 +/-{5}｜上下 +/-{6}
+		队列：{7}｜{8}
+		'''
 
 	Job: {
 		Harvest: 收割任务
@@ -41,8 +50,19 @@ Dialogue: {
 		Pickup: 拾取任务
 	}
 
-	Status: 花圃巡卫{0}，{1}。农场中心：{2}, {3}；当前位置：{4}, {5}；队列任务：{6}；种子库存：{7}。工作动作请查看客户端日志。
-	WoodlandStatus: "{0}。林场中心：{1}, {2}；当前位置：{3}, {4}；状态：{5}；队列任务：{6}；橡实：{7}。"
+	GardenActivity: {
+		Harvest: 正在收割 {0}, {1} 的药草
+		ClearWeed: 正在清理 {0}, {1} 的花盆杂草
+		Plant: 正在向 {0}, {1} 补种
+		Pickup: 正在拾取 {0}, {1} 的物资
+	}
+
+	WoodlandActivity: {
+		ChopTree: 正在砍伐 {0}, {1} 的树木
+		ClearWeed: 正在清理 {0}, {1} 的地表杂草
+		PlantAcorn: 正在向 {0}, {1} 种植橡实
+		Pickup: 正在拾取 {0}, {1} 的物资
+	}
 }
 
 Logs: {
@@ -99,10 +119,8 @@ UI: {
 	MoveWorkAreaDown: 工作区向下移动 1 格
 	MoveWorkAreaLeft: 工作区向左移动 1 格
 	MoveWorkAreaRight: 工作区向右移动 1 格
-	HorizontalShrink: 横-
-	HorizontalExpand: 横+
-	VerticalShrink: 纵-
-	VerticalExpand: 纵+
+	HorizontalWorkArea: 横向工作区
+	VerticalWorkArea: 纵向工作区
 	HorizontalShrinkHint: 工作区左右各缩小 1 格
 	HorizontalExpandHint: 工作区左右各扩大 1 格
 	VerticalShrinkHint: 工作区上下各缩小 1 格
@@ -153,4 +171,8 @@ Messages: {
 	SeedsGranted: 已获得 7 类药草种子各 25 个。
 	TestKitGranted: 已获得花圃巡卫测试套件：折叠机器人、7 类种子、50 个黏土盆和一根土块魔杖。
 	StorageMultiplayerUnavailable: 为保护物品，多人模式暂时禁用仓库转移。请将种子和药草丢在机器人旁边投入。
+	RobotDeployed: "{0} 已部署。工作区中心：{1}, {2}。"
+	WorkAreaMoved: "{0}：工作区已移动到 {1}, {2}。"
+	WorkAreaResized: "{0}：工作区已调整为左右 +/-{1}、上下 +/-{2}。"
+	ManagementClosed: 已关闭 {0} 的管理页面，工作区已隐藏。
 }

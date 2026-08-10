@@ -18,6 +18,7 @@ public interface IStorageRobot
     void Rename(string name);
     void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null);
     void ToggleWorkArea();
+    void EnableWorkAreaOverlay();
     void HideWorkArea();
     void MoveWorkArea(int horizontalTiles, int verticalTiles);
     void AdjustWorkAreaSize(int horizontalTiles, int verticalTiles);

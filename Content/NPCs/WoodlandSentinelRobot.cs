@@ -96,7 +96,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         for (int i = 0; i < Main.maxItems; i++)
         {
             Item item = Main.item[i];
-            if (!item.active || item.IsAir || !IsForestItem(item) || !InForest(item.Center.ToTileCoordinates()) || HasPickup(i))
+            if (!item.active || item.IsAir || !IsForestItem(item) || !IsWithinPickupRange(item.Center.ToTileCoordinates()) || HasPickup(i))
                 continue;
             jobs.Add(new Job(JobType.Pickup, item.Center.ToTileCoordinates16(), i));
             added++;
@@ -284,6 +284,12 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 
     protected override void ExecuteJob(Job job)
     {
+        if (job.IsPickup && !IsValidPickupIndex(job.ItemIndex))
+        {
+            FinishJob(job, false);
+            return;
+        }
+
         Vector2 target = job.IsPickup && IsValidPickupIndex(job.ItemIndex) ? Main.item[job.ItemIndex].Center : job.Position.ToWorldCoordinates();
         // Forest terrain is uneven. Requiring the robot's center to overlap a soil tile makes
         // it endlessly reverse on slopes, even though it can work from beside the target.
@@ -511,8 +517,13 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     }
 
     private static bool IsForestItem(Item item) => item.type is ItemID.Wood or ItemID.Acorn;
-    protected override bool IsValidPickupIndex(int index) => index >= 0 && index < Main.maxItems && Main.item[index].active && !Main.item[index].IsAir && IsForestItem(Main.item[index]);
+    protected override bool IsValidPickupIndex(int index) => index >= 0 && index < Main.maxItems && Main.item[index].active && !Main.item[index].IsAir
+        && IsForestItem(Main.item[index]) && IsWithinPickupRange(Main.item[index].Center.ToTileCoordinates());
     private bool InForest(Point point) => point.X >= workCenter.X - WorkRadius && point.X <= workCenter.X + WorkRadius && point.Y >= workCenter.Y - WorkHeight && point.Y <= workCenter.Y + WorkHeight;
+    private bool IsWithinPickupRange(Point point) => point.X >= workCenter.X - WorkRadius - PickupRangeMargin
+        && point.X <= workCenter.X + WorkRadius + PickupRangeMargin
+        && point.Y >= workCenter.Y - WorkHeight - PickupRangeMargin
+        && point.Y <= workCenter.Y + WorkHeight + PickupRangeMargin;
     private bool HasJob(JobType type, Point16 position) => (currentJob is Job active && active.Type == type && active.Position.Equals(position)) || jobs.Any(job => job.Type == type && job.Position.Equals(position));
     private bool HasPickup(int index) => (currentJob is Job active && active.Type == JobType.Pickup && active.ItemIndex == index) || jobs.Any(job => job.Type == JobType.Pickup && job.ItemIndex == index);
     private bool HasAcorn() => CountItem(ItemID.Acorn) > 0;
@@ -544,12 +555,18 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         }
     }
 
-    public override string GetStatusText()
+    protected override string GetActivityStatusText()
     {
-        Point position = NPC.Center.ToTileCoordinates();
-        string mode = currentJob is Job job ? job.Type.ToString() : "patrolling";
-        return Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.WoodlandStatus", CustomDisplayName, workCenter.X, workCenter.Y, position.X, position.Y, mode, QueuedJobCount, CountItem(ItemID.Acorn));
+        if (!enabled)
+            return Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.ActivityPaused");
+        if (currentJob is Job job)
+            return Language.GetTextValue($"Mods.VeejaRobotAssistant.Dialogue.WoodlandActivity.{job.Type}", job.Position.X, job.Position.Y);
+        return Language.GetTextValue(idleResting
+            ? "Mods.VeejaRobotAssistant.Dialogue.Resting"
+            : "Mods.VeejaRobotAssistant.Dialogue.Patrolling");
     }
+
+    protected override string GetInventoryStatusText() => Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.AcornInventory", CountItem(ItemID.Acorn));
 
     protected override string DescribeJob(Job? job)
     {

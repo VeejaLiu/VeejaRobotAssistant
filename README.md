@@ -3,7 +3,7 @@
 ## First playable version
 
 1. In tModLoader, open **Workshop -> Develop Mods** and use **Build + Reload** for this project.
-2. At an anvil, craft the Garden Sentinel Remote from 12 Iron Bars, 20 Wire, and 3 Daybloom Seeds.
+2. At an anvil, craft the Garden Sentinel Remote from 12 Iron or Lead Bars, 20 Wood, and 3 Daybloom Seeds.
 3. Stand at the center of a horizontal farm and use the remote. The robot patrols a work area 20 tiles to either side and 10 tiles above or below that point.
 4. Drop herb seeds beside it. It stores nearby item drops, harvests mature vanilla potion herbs, and replants empty clay pots or planter boxes from its own seed stock.
 5. Mine or defeat the robot to recover the remote and every stored item.

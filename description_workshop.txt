@@ -1,1 +1,49 @@
-This description will show up on the steam page, check out https://steamcommunity.com/comment/Guide/formattinghelp.
+[h1]Veeja Robot Assistant[/h1]
+
+Deploy resident robot assistants that take care of the routine work, so you can spend more time exploring, building, and fighting.
+
+[h2]Features[/h2]
+[list]
+[*][b]Garden Sentinel:[/b] manages potion-herb planters: harvests mature herbs, clears unwanted growth, plants supplied seeds, and collects nearby supplies.
+[*][b]Woodland Sentinel:[/b] manages a woodland: chops eligible trees, clears ground cover when appropriate, plants supplied acorns, and collects nearby supplies.
+[*][b]Management panel:[/b] rename each robot, inspect its inventory, move its work-area center, resize its horizontal and vertical work area, and show its work-area overlay.
+[*][b]Portable robots:[/b] recall a robot into folded form while preserving its name and inventory; deploy it again wherever you want a new work-area center.
+[*][b]Configurable behavior:[/b] adjust scan frequency, default work radii, debug logging, and default work-area visibility in Mod Configuration.
+[/list]
+
+[h2]Getting started[/h2]
+[list]
+[*]Craft a Folded Garden Sentinel or Folded Woodland Sentinel.
+[*]Use it to deploy the robot where you want it to work.
+[*]Talk to the robot and choose [b]Manage[/b] to configure its work area and inventory.
+[*]Put seeds or acorns in its inventory, or drop them near the robot for it to collect.
+[/list]
+
+[h2]Language support[/h2]
+English and Simplified Chinese are currently available. More official Terraria interface languages are being prepared for subsequent updates.
+
+[h2]Early release note[/h2]
+This is an early public release. Please report reproducible issues with your tModLoader version, singleplayer or multiplayer mode, and the relevant section of client.log.
+
+[h1]中文说明[/h1]
+
+部署常驻机器人助手，让它们承担重复的花园与林地工作；你可以把时间留给探索、建造与战斗。
+
+[list]
+[*][b]花园哨兵：[/b]管理药草花盆，收割成熟药草、清理杂生植物、种下库存种子，并拾取附近物品。
+[*][b]林地哨兵：[/b]管理林地，砍伐合适的树木、按需清理地表杂草、种下橡实，并拾取附近物品。
+[*][b]管理面板：[/b]可重命名、查看库存、移动工作区中心、调整横向/纵向工作范围，以及显示工作范围。
+[*][b]可收回：[/b]收回后会保留机器人的名字与库存；重新部署时以当前位置作为新的工作区中心。
+[*][b]模组配置：[/b]可调整扫描频率、默认工作范围、调试日志与默认范围显示。
+[/list]
+
+[h2]快速开始[/h2]
+[list]
+[*]合成折叠花园哨兵或折叠林地哨兵。
+[*]在希望工作的地点使用它部署机器人。
+[*]与机器人对话，点击“管理”设置工作区和库存。
+[*]把种子或橡实放入库存，或丢在机器人附近让它拾取。
+[/list]
+
+[h2]早期版本说明[/h2]
+这是首个公开测试版本。若遇到可复现的问题，请反馈 tModLoader 版本、单人/多人模式，以及 client.log 中相关日志。

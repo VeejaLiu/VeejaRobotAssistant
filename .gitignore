@@ -2,6 +2,7 @@
 bin/
 obj/
 *.tmod
+tModLoader.targets
 
 # IDE and local operating-system files
 .vs/

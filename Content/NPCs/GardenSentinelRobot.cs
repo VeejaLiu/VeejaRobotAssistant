@@ -42,7 +42,9 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
     private readonly record struct HerbDefinition(int SeedType, int PlantStyle);
 
     protected override int DefaultWorkRadius => RobotConfig.GardenWorkRadius;
-    protected override int DefaultWorkAreaHeight => 10;
+    // Potion-herb planters are normally arranged in a shallow band. Start compact and let the
+    // player extend this one tile at a time from Manage when a taller farm needs it.
+    protected override int DefaultWorkAreaHeight => 3;
     protected override string CenterTagKey => "farmCenter";
     protected override string ErrorLogName => "Garden Sentinel";
     protected override string LogKeyPrefix => "Logs.Garden";
@@ -106,7 +108,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         for (int itemIndex = 0; itemIndex < Main.maxItems; itemIndex++)
         {
             Item item = Main.item[itemIndex];
-            if (!item.active || item.IsAir || !IsCollectibleFarmItem(item) || !IsWithinFarm(item.Center.ToTileCoordinates()) || HasQueuedPickup(itemIndex))
+            if (!item.active || item.IsAir || !IsCollectibleFarmItem(item) || !IsWithinPickupRange(item.Center.ToTileCoordinates()) || HasQueuedPickup(itemIndex))
                 continue;
 
             // Skip drops the storage cannot fully absorb; otherwise the job would be
@@ -239,6 +241,12 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
 
     protected override void ExecuteJob(FarmJob job)
     {
+        if (job.IsPickup && !IsValidPickupIndex(job.ItemIndex))
+        {
+            FinishJob(job, false);
+            return;
+        }
+
         Vector2 target = job.IsPickup && IsValidPickupIndex(job.ItemIndex)
             ? Main.item[job.ItemIndex].Center
             : job.Position.ToWorldCoordinates();
@@ -361,8 +369,14 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
     protected override bool IsValidPickupIndex(int itemIndex)
     {
         return itemIndex >= 0 && itemIndex < Main.maxItems && Main.item[itemIndex].active && !Main.item[itemIndex].IsAir
-            && IsCollectibleFarmItem(Main.item[itemIndex]);
+            && IsCollectibleFarmItem(Main.item[itemIndex])
+            && IsWithinPickupRange(Main.item[itemIndex].Center.ToTileCoordinates());
     }
+
+    private bool IsWithinPickupRange(Point position) => position.X >= workCenter.X - WorkRadius - PickupRangeMargin
+        && position.X <= workCenter.X + WorkRadius + PickupRangeMargin
+        && position.Y >= workCenter.Y - WorkHeight - PickupRangeMargin
+        && position.Y <= workCenter.Y + WorkHeight + PickupRangeMargin;
 
     protected override void OnMovementStuck()
     {
@@ -432,16 +446,18 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         return null;
     }
 
-    public override string GetStatusText()
+    protected override string GetActivityStatusText()
     {
-        int seeds = SeedCount();
-        string state = Language.GetTextValue(enabled ? "Mods.VeejaRobotAssistant.Dialogue.Working" : "Mods.VeejaRobotAssistant.Dialogue.Paused");
-        string mode = currentJob is FarmJob job
-            ? Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.Executing", Language.GetTextValue($"Mods.VeejaRobotAssistant.Dialogue.Job.{job.Type}"), job.Position.X, job.Position.Y)
-            : Language.GetTextValue(idleResting ? "Mods.VeejaRobotAssistant.Dialogue.Resting" : "Mods.VeejaRobotAssistant.Dialogue.Patrolling");
-        Point position = NPC.Center.ToTileCoordinates();
-        return $"{CustomDisplayName}: " + Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.Status", state, mode, workCenter.X, workCenter.Y, position.X, position.Y, QueuedJobCount, seeds);
+        if (!enabled)
+            return Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.ActivityPaused");
+        if (currentJob is FarmJob job)
+            return Language.GetTextValue($"Mods.VeejaRobotAssistant.Dialogue.GardenActivity.{job.Type}", job.Position.X, job.Position.Y);
+        return Language.GetTextValue(idleResting
+            ? "Mods.VeejaRobotAssistant.Dialogue.Resting"
+            : "Mods.VeejaRobotAssistant.Dialogue.Patrolling");
     }
+
+    protected override string GetInventoryStatusText() => Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.SeedInventory", SeedCount());
 
     public override void OnKill()
     {

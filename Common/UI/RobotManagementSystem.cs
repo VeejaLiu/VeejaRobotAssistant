@@ -49,6 +49,7 @@ public sealed class RobotManagementSystem : ModSystem
     {
         robotIndex = npcIndex;
         storageOpen = true;
+        GetRobot()?.EnableWorkAreaOverlay();
         // This call originates from an NPC chat button. Defer closing vanilla chat by one UI tick;
         // closing it during GUIChatDrawInner can make vanilla index its just-cleared button array.
         closeChatNextUpdate = true;
@@ -60,7 +61,13 @@ public sealed class RobotManagementSystem : ModSystem
     {
         // A parent close can bypass the modal's own cancel path (recall, reload, or NPC removal).
         storageState?.CloseRenamePopup();
-        GetRobot()?.HideWorkArea();
+        IStorageRobot? robot = GetRobot();
+        robot?.HideWorkArea();
+        if (storageOpen && robot is not null)
+        {
+            Main.NewText(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.ManagementClosed", robot.CustomDisplayName),
+                Color.LightGreen);
+        }
         robotIndex = -1;
         closeChatNextUpdate = false;
         storageOpen = false;
@@ -353,23 +360,33 @@ public sealed class RobotManagementSystem : ModSystem
             right.Top.Set(214f, 0f);
             panel.Append(right);
 
-            WorkAreaSizeButton narrower = new(owner, -1, 0, "HorizontalShrink", "HorizontalShrinkHint");
-            narrower.Left.Set(414f, 0f);
+            UIText horizontalWorkArea = new(Language.GetText("Mods.VeejaRobotAssistant.UI.HorizontalWorkArea"), 0.55f);
+            horizontalWorkArea.Left.Set(404f, 0f);
+            horizontalWorkArea.Top.Set(187f, 0f);
+            panel.Append(horizontalWorkArea);
+
+            WorkAreaSizeButton narrower = new(owner, -1, 0, "-", "HorizontalShrinkHint");
+            narrower.Left.Set(510f, 0f);
             narrower.Top.Set(180f, 0f);
             panel.Append(narrower);
 
-            WorkAreaSizeButton wider = new(owner, 1, 0, "HorizontalExpand", "HorizontalExpandHint");
-            wider.Left.Set(470f, 0f);
+            WorkAreaSizeButton wider = new(owner, 1, 0, "+", "HorizontalExpandHint");
+            wider.Left.Set(544f, 0f);
             wider.Top.Set(180f, 0f);
             panel.Append(wider);
 
-            WorkAreaSizeButton shorter = new(owner, 0, -1, "VerticalShrink", "VerticalShrinkHint");
-            shorter.Left.Set(414f, 0f);
+            UIText verticalWorkArea = new(Language.GetText("Mods.VeejaRobotAssistant.UI.VerticalWorkArea"), 0.55f);
+            verticalWorkArea.Left.Set(404f, 0f);
+            verticalWorkArea.Top.Set(221f, 0f);
+            panel.Append(verticalWorkArea);
+
+            WorkAreaSizeButton shorter = new(owner, 0, -1, "-", "VerticalShrinkHint");
+            shorter.Left.Set(510f, 0f);
             shorter.Top.Set(214f, 0f);
             panel.Append(shorter);
 
-            WorkAreaSizeButton taller = new(owner, 0, 1, "VerticalExpand", "VerticalExpandHint");
-            taller.Left.Set(470f, 0f);
+            WorkAreaSizeButton taller = new(owner, 0, 1, "+", "VerticalExpandHint");
+            taller.Left.Set(544f, 0f);
             taller.Top.Set(214f, 0f);
             panel.Append(taller);
 
@@ -390,8 +407,22 @@ public sealed class RobotManagementSystem : ModSystem
             Append(renamePopup);
         }
 
-        public void ProcessTextInput() => renamePopup?.ProcessTextInput();
+        public void ProcessTextInput()
+        {
+            if (renamePopup?.IsOpen == true)
+            {
+                renamePopup.ProcessTextInput();
+                return;
+            }
+
+            // The management window intentionally blocks vanilla input while open, so it must
+            // own the normal Escape-to-close behavior rather than relying on player inventory.
+            if (KeyTyped(Keys.Escape))
+                owner.CloseFromButton();
+        }
         public void CloseRenamePopup() => renamePopup?.CloseFromParent();
+
+        private static bool KeyTyped(Keys key) => Main.keyState.IsKeyDown(key) && !Main.oldKeyState.IsKeyDown(key);
 
         public override void Update(GameTime gameTime)
         {
@@ -722,17 +753,17 @@ public sealed class RobotManagementSystem : ModSystem
         private readonly RobotManagementSystem owner;
         private readonly int horizontalTiles;
         private readonly int verticalTiles;
-        private readonly string labelKey;
+        private readonly string symbol;
         private readonly string tooltipKey;
 
-        public WorkAreaSizeButton(RobotManagementSystem owner, int horizontalTiles, int verticalTiles, string labelKey, string tooltipKey)
+        public WorkAreaSizeButton(RobotManagementSystem owner, int horizontalTiles, int verticalTiles, string symbol, string tooltipKey)
         {
             this.owner = owner;
             this.horizontalTiles = horizontalTiles;
             this.verticalTiles = verticalTiles;
-            this.labelKey = labelKey;
+            this.symbol = symbol;
             this.tooltipKey = tooltipKey;
-            Width.Set(52f, 0f);
+            Width.Set(30f, 0f);
             Height.Set(30f, 0f);
             SetPadding(4f);
         }
@@ -747,8 +778,7 @@ public sealed class RobotManagementSystem : ModSystem
         {
             base.DrawSelf(spriteBatch);
             CalculatedStyle dimensions = GetDimensions();
-            string label = Language.GetTextValue($"Mods.VeejaRobotAssistant.UI.{labelKey}");
-            Utils.DrawBorderString(spriteBatch, label, dimensions.Position() + new Vector2(7f, 8f), Color.White, 0.6f);
+            Utils.DrawBorderString(spriteBatch, symbol, dimensions.Position() + new Vector2(10f, 7f), Color.White, 0.7f);
             if (IsMouseHovering)
                 Main.instance.MouseText(Language.GetTextValue($"Mods.VeejaRobotAssistant.UI.{tooltipKey}"));
         }
@@ -776,6 +806,8 @@ public sealed class RobotManagementSystem : ModSystem
             IgnoresMouseInteraction = false;
             Main.clrInput();
         }
+
+        public bool IsOpen => open;
 
         public override void Update(GameTime gameTime)
         {

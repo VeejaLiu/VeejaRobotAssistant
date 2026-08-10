@@ -32,7 +32,16 @@ Dialogue: {
 	Right: right
 	Resting: idling
 	Patrolling: patrolling
-	Executing: executing {0} at {1}, {2}
+	ActivityPaused: automation is paused
+	SeedInventory: Seeds: {0}
+	AcornInventory: Acorns: {0}
+	StatusCard:
+		'''
+		{0} · {1}
+		{2}
+		Work area: center {3}, {4} | horizontal +/-{5} | vertical +/-{6}
+		Queue: {7} | {8}
+		'''
 
 	Job: {
 		Harvest: a harvest job
@@ -41,8 +50,19 @@ Dialogue: {
 		Pickup: a pickup job
 	}
 
-	Status: The Garden Sentinel is {0} and {1}. Farm center: {2}, {3}; current position: {4}, {5}; queued jobs: {6}; seed stock: {7}. Check the client log for work actions.
-	WoodlandStatus: "{0}. Forest center: {1}, {2}; current position: {3}, {4}; state: {5}; queued jobs: {6}; acorns: {7}."
+	GardenActivity: {
+		Harvest: Harvesting herbs at {0}, {1}
+		ClearWeed: Clearing planter growth at {0}, {1}
+		Plant: Planting seeds at {0}, {1}
+		Pickup: Collecting supplies at {0}, {1}
+	}
+
+	WoodlandActivity: {
+		ChopTree: Chopping a tree at {0}, {1}
+		ClearWeed: Clearing ground cover at {0}, {1}
+		PlantAcorn: Planting an acorn at {0}, {1}
+		Pickup: Collecting supplies at {0}, {1}
+	}
 }
 
 Logs: {
@@ -99,10 +119,8 @@ UI: {
 	MoveWorkAreaDown: Move work area down one tile
 	MoveWorkAreaLeft: Move work area left one tile
 	MoveWorkAreaRight: Move work area right one tile
-	HorizontalShrink: H-
-	HorizontalExpand: H+
-	VerticalShrink: V-
-	VerticalExpand: V+
+	HorizontalWorkArea: Horizontal work area
+	VerticalWorkArea: Vertical work area
 	HorizontalShrinkHint: Reduce horizontal work range by one tile on each side
 	HorizontalExpandHint: Increase horizontal work range by one tile on each side
 	VerticalShrinkHint: Reduce vertical work range by one tile above and below
@@ -153,4 +171,8 @@ Messages: {
 	SeedsGranted: Received 25 of each potion-herb seed.
 	TestKitGranted: Garden Sentinel test kit received: folded robot, seven seed types, 50 clay pots, and a Dirt Rod.
 	StorageMultiplayerUnavailable: Storage transfer is temporarily disabled in multiplayer to protect items. Drop seeds and herbs beside the robot to deposit them.
+	RobotDeployed: "{0} deployed. Work area center: {1}, {2}."
+	WorkAreaMoved: "{0}: work area moved to {1}, {2}."
+	WorkAreaResized: "{0}: work area resized to horizontal +/-{1}, vertical +/-{2}."
+	ManagementClosed: Management closed for {0}. Work area hidden.
 }
