@@ -1,0 +1,22 @@
+# Architecture
+
+## Content
+
+- `Content/Items/` contains the folded robot items.
+- `Content/NPCs/` contains the deployed robots and shared storage-robot behavior.
+- `Common/UI/` contains the management panel and work-area overlay.
+- `Common/Configs/` contains client configuration.
+
+`StorageRobotBase` owns the shared inventory persistence, work-area state, scanning cadence, queue lifecycle, item attraction, safety boundaries, and network synchronization. Garden and woodland robots implement their own scan rules and task execution.
+
+## Work-area invariants
+
+- Deployment establishes the center.
+- Moving or resizing an area clears stale work and requests a new scan.
+- A queued job is revalidated before execution; changed tiles and items are discarded rather than executed again.
+- Pickup range is slightly larger than the work area, but specialized work never crosses the area boundary.
+- Unexpected automation exceptions are contained by the robot and reported to the log instead of intentionally propagating into the game loop.
+
+## UI safety
+
+The management panel must block world interaction while open, close with `Esc`, and hide the work-area overlay when closed. Rendering code must own its SpriteBatch `Begin`/`End` pair and keep an error boundary around optional overlays, because an invalid world-draw call can crash the game.
