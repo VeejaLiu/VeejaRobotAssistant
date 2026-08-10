@@ -20,7 +20,7 @@ Deploy resident robot assistants that take care of the routine work, so you can 
 [/list]
 
 [h2]Language support[/h2]
-English and Simplified Chinese are currently available. More official Terraria interface languages are being prepared for subsequent updates.
+English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese, and Russian are included.
 
 [h2]Early release note[/h2]
 This is an early public release. Please report reproducible issues with your tModLoader version, singleplayer or multiplayer mode, and the relevant section of client.log.
