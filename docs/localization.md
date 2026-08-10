@@ -6,6 +6,13 @@
 | --- | --- |
 | English | `en-US_Mods.VeejaRobotAssistant.hjson` |
 | Simplified Chinese | `zh-Hans_Mods.VeejaRobotAssistant.hjson` |
+| German | `de-DE_Mods.VeejaRobotAssistant.hjson` |
+| Spanish | `es-ES_Mods.VeejaRobotAssistant.hjson` |
+| French | `fr-FR_Mods.VeejaRobotAssistant.hjson` |
+| Italian | `it-IT_Mods.VeejaRobotAssistant.hjson` |
+| Polish | `pl-PL_Mods.VeejaRobotAssistant.hjson` |
+| Portuguese (Brazil) | `pt-BR_Mods.VeejaRobotAssistant.hjson` |
+| Russian | `ru-RU_Mods.VeejaRobotAssistant.hjson` |
 
 ## Rules
 

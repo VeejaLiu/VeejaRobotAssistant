@@ -22,7 +22,7 @@ Items: {
 
 NPCs: {
 	GardenSentinelRobot.DisplayName: 花圃巡卫
-	// WoodlandSentinelRobot.DisplayName: Woodland Sentinel Robot
+	WoodlandSentinelRobot.DisplayName: 林地巡卫机器人
 }
 
 Dialogue: {

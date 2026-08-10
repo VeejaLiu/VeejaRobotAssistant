@@ -1,0 +1,178 @@
+Items: {
+	GardenSentinelRemote: {
+		DisplayName: "Sentinela de jardim dobrada"
+		Tooltip: "Implanta este robô de jardim residente. Lembre-se dele para preservar seu nome e inventário dobrados."
+		TypeName: "Sentinela de jardim dobrada"
+		StateWorking: "Automação: trabalhando"
+		StatePaused: "Automação: pausada"
+		PackedState: "{0}"
+		PackedInventory: "Armazenamento: slots {0}/{1}, itens {2}"
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: "Sentinela da Floresta Dobrada"
+		Tooltip: "Implanta este robô residente para corte de árvores. Lembre-se dele para preservar seu nome e inventário."
+		TypeName: "Sentinela da Floresta Dobrada"
+		StateWorking: "Automação: trabalhando"
+		StatePaused: "Automação: pausada"
+		PackedState: "{0}"
+		PackedInventory: "Armazenamento: slots {0}/{1}, itens {2}"
+	}
+}
+
+NPCs: {
+	GardenSentinelRobot.DisplayName: "Sentinela do Jardim"
+	WoodlandSentinelRobot.DisplayName: "Robô Sentinela da Floresta"
+}
+
+Dialogue: {
+	Working: "Trabalhando"
+	Paused: "Pausado"
+	Left: "esquerda"
+	Right: "certo"
+	Resting: "inativo"
+	Patrolling: "patrulhando"
+	ActivityPaused: "a automação está pausada"
+	SeedInventory: "Sementes: {0}"
+	AcornInventory: "Bolotas: {0}"
+	StatusCard:
+		'''
+		{0} · {1}
+		{2}
+		Área de trabalho: centro {3}, {4} | horizontal +/-{5} | vertical +/-{6}
+		Fila: {7} | {8}
+		'''
+
+	Job: {
+		Harvest: "um trabalho de colheita"
+		ClearWeed: "um trabalho de limpeza de plantador"
+		Plant: "um trabalho de plantio"
+		Pickup: "um trabalho de coleta"
+	}
+
+	GardenActivity: {
+		Harvest: "Colhendo ervas em {0}, {1}"
+		ClearWeed: "Limpando o crescimento da plantadeira em {0}, {1}"
+		Plant: "Plantando sementes em {0}, {1}"
+		Pickup: "Coletando suprimentos em {0}, {1}"
+	}
+
+	WoodlandActivity: {
+		ChopTree: "Cortando uma árvore em {0}, {1}"
+		ClearWeed: "Limpeza da cobertura do solo em {0}, {1}"
+		PlantAcorn: "Plantando uma bolota em {0}, {1}"
+		Pickup: "Coletando suprimentos em {0}, {1}"
+	}
+}
+
+Logs: {
+	WorkAreaMoved: "Área de trabalho movida. Novo centro: {0}, {1}."
+	WorkAreaResized: "Área de trabalho redimensionada. Raio horizontal: {0}; raio vertical: {1}."
+
+	Woodland: {
+		Deployed: "Implantado. Centro florestal: {0}, {1}; digitalizando a cada 5 segundos."
+		ScanStarted: "A verificação foi iniciada. Centro: {0}, {1}; bolotas: {2}."
+		ScanFound: "Verificação encontrou trabalho(s) {0}; árvores elegíveis: {1}; fila: {2}."
+		ScanIdle: "A varredura não encontrou nenhum trabalho; árvores elegíveis: {0}. Continuação da patrulha."
+		Selected: "{0} selecionado; fila: {1}."
+		Completed: "{0} concluído."
+		Discarded: "{0} alterado descartado."
+		Unreachable: "Descartado {0} inacessível (diferença de altura)."
+		Cutting: "Cortando árvore em {0}, {1}."
+		Collecting: "Coletando {0}."
+		Planted: "Plantou uma bolota em {0}, {1}."
+		PickedUp: "Pegou {0}x {1}."
+		Resting: "Patrulha descansando para {0:0.0}s."
+		Heading: "Patrulhe rumo {0} para até {1:0.0}s."
+		Obstacle: "Obstáculo: retornou ao centro florestal e descartou {0}."
+		PatrolObstacle: "Obstáculo de patrulha: retornou ao centro florestal."
+
+		Job: {
+			ChopTree: "Cortar árvore ({0}, {1})"
+			ClearWeed: "Erva daninha clara ({0}, {1})"
+			PlantAcorn: "Bolota de planta ({0}, {1})"
+			Pickup: "Item de coleta #{0} ({1}, {2})"
+			None: "sem trabalho"
+		}
+	}
+
+	Garden: {
+		ScanFound: "Verificação encontrou trabalho(s) {0}; fila: {1}."
+		ScanIdle: "A verificação não encontrou novos trabalhos."
+		Selected: "{0} selecionado; fila: {1}."
+		Completed: "{0} concluído."
+		Discarded: "{0} inválido descartado."
+		PickedUp: "Pegou {0}x {1}."
+	}
+}
+
+	UI: {
+	Storage: "Gerenciar"
+	ManagementTitle: "Gerenciar {0}"
+	StorageHint: "Arraste a barra de título; Shift-clique para depositar ou sacar rapidamente"
+	WorkAreaCenter: "Centro: {0}, {1} | Faixa: +/-{2} x +/-{3}"
+	Rename: "Renomear"
+	Close: "Fechar"
+	ShowWorkArea: "Mostrar área de trabalho"
+	HideWorkArea: "Ocultar área de trabalho"
+	MoveWorkAreaUp: "Mova a área de trabalho um bloco para cima"
+	MoveWorkAreaDown: "Mover a área de trabalho um bloco para baixo"
+	MoveWorkAreaLeft: "Mover a área de trabalho um bloco para a esquerda"
+	MoveWorkAreaRight: "Mover a área de trabalho um bloco para a direita"
+	HorizontalWorkArea: "Área de trabalho horizontal"
+	VerticalWorkArea: "Área de trabalho vertical"
+	HorizontalShrinkHint: "Reduza o alcance de trabalho horizontal em um bloco de cada lado"
+	HorizontalExpandHint: "Aumentar o alcance de trabalho horizontal em um bloco de cada lado"
+	VerticalShrinkHint: "Reduza a faixa de trabalho vertical em um bloco acima e abaixo"
+	VerticalExpandHint: "Aumentar o alcance de trabalho vertical em um bloco acima e abaixo"
+	RenameTitle: "Renomear robô"
+	RenameHint: "Digite um nome (até 20 caracteres)"
+	Confirm: "Confirmar"
+	Cancel: "Cancelar"
+	Recall: "Lembrar"
+}
+
+Configs: {
+	RobotAssistantClientConfig: {
+		DisplayName: "Assistente Robô Veeja"
+
+		EnableDebugLogging: {
+			Label: "Habilitar registro de depuração"
+			Tooltip: "Grava varreduras detalhadas do robô e eventos de tarefas no log do cliente e envia resumos importantes para o chat. Desativado por padrão; erros são sempre registrados."
+		}
+
+		ScanIntervalSeconds: {
+			Label: "Intervalo de varredura (segundos)"
+			Tooltip: "Com que frequência os robôs ociosos inspecionam suas áreas atribuídas em busca de novos trabalhos."
+		}
+
+		GardenWorkRadius: {
+			Label: "Raio de trabalho do jardim (ladrilhos)"
+			Tooltip: "Distância horizontal que um robô de jardim gerencia a partir de seu centro de implantação."
+		}
+
+		WoodlandWorkRadius: {
+			Label: "Raio de trabalho da floresta (ladrilhos)"
+			Tooltip: "Distância horizontal que um robô florestal gerencia a partir de seu centro de implantação."
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: "Mostrar área de trabalho na implantação"
+			Tooltip: "Exibe a sobreposição da área de trabalho sempre que um robô é implantado. Ainda pode ser alternado em Gerenciar."
+		}
+	}
+}
+
+Messages: {
+	RemoteGranted: "Sentinela de jardim dobrada recebida. Pesquise-o no modo Jornada para duplicá-lo."
+	NoRobot: "Nenhum Garden Sentinel está implantado atualmente."
+	RobotPacked: "Garden Sentinel recuperado em forma dobrada com seu nome e inventário preservados."
+	RobotRenamed: "Robô renomeado para \"{0}\"."
+	SeedsGranted: "Recebeu 25 de cada semente de erva-poção."
+	TestKitGranted: "Kit de teste Garden Sentinel recebido: robô dobrado, sete tipos de sementes, 50 potes de barro e um Dirt Rod."
+	StorageMultiplayerUnavailable: "A transferência de armazenamento está temporariamente desativada no modo multijogador para proteger itens. Deixe cair sementes e ervas ao lado do robô para depositá-las."
+	RobotDeployed: "{0} implantado. Centro da área de trabalho: {1}, {2}."
+	WorkAreaMoved: "{0}: área de trabalho movida para {1}, {2}."
+	WorkAreaResized: "{0}: área de trabalho redimensionada para horizontal +/-{1}, vertical +/-{2}."
+	ManagementClosed: "Gestão fechada para {0}. Área de trabalho oculta."
+}

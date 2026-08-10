@@ -1,0 +1,178 @@
+Items: {
+	GardenSentinelRemote: {
+		DisplayName: "Sentinelle de jardin pliée"
+		Tooltip: "Déploie ce robot de jardin résident. Rappelez-le pour conserver son nom et son inventaire sous forme pliée."
+		TypeName: "Sentinelle de jardin pliée"
+		StateWorking: "Automatisation : fonctionne"
+		StatePaused: "Automatisation : en pause"
+		PackedState: "{0}"
+		PackedInventory: "Stockage : emplacements {0}/{1}, articles {2}"
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: "Sentinelle des bois pliée"
+		Tooltip: "Déploie ce robot coupe-arbre résident. Rappelez-le pour conserver son nom et son inventaire."
+		TypeName: "Sentinelle des bois pliée"
+		StateWorking: "Automatisation : fonctionne"
+		StatePaused: "Automatisation : en pause"
+		PackedState: "{0}"
+		PackedInventory: "Stockage : emplacements {0}/{1}, articles {2}"
+	}
+}
+
+NPCs: {
+	GardenSentinelRobot.DisplayName: "Sentinelle du jardin"
+	WoodlandSentinelRobot.DisplayName: "Robot sentinelle des bois"
+}
+
+Dialogue: {
+	Working: "Fonctionnement"
+	Paused: "En pause"
+	Left: "gauche"
+	Right: "droite"
+	Resting: "au ralenti"
+	Patrolling: "patrouiller"
+	ActivityPaused: "l'automatisation est en pause"
+	SeedInventory: "Graines : {0}"
+	AcornInventory: "Glands : {0}"
+	StatusCard:
+		'''
+		{0} · {1}
+		{2}
+		Zone de travail : centre {3}, {4} | horizontale +/-{5} | vertical +/-{6}
+		File d'attente : {7} | {8}
+		'''
+
+	Job: {
+		Harvest: "un travail de récolte"
+		ClearWeed: "un travail de nettoyage de jardinière"
+		Plant: "un travail de plantation"
+		Pickup: "un travail de ramassage"
+	}
+
+	GardenActivity: {
+		Harvest: "Récolte d'herbes à {0}, {1}"
+		ClearWeed: "Suppression de la croissance des planteurs à {0}, {1}"
+		Plant: "Planter des graines à {0}, {1}"
+		Pickup: "Collecte de fournitures à {0}, {1}"
+	}
+
+	WoodlandActivity: {
+		ChopTree: "Couper un arbre à {0}, {1}"
+		ClearWeed: "Déboisement du sol à {0}, {1}"
+		PlantAcorn: "Planter un gland à {0}, {1}"
+		Pickup: "Collecte de fournitures à {0}, {1}"
+	}
+}
+
+Logs: {
+	WorkAreaMoved: "Zone de travail déplacée. Nouveau centre : {0}, {1}."
+	WorkAreaResized: "Zone de travail redimensionnée. Rayon horizontal : {0} ; rayon vertical : {1}."
+
+	Woodland: {
+		Deployed: "Déployé. Centre forestier : {0}, {1} ; numérisation toutes les 5 secondes."
+		ScanStarted: "L'analyse a démarré. Centre : {0}, {1} ; glands : {2}."
+		ScanFound: "L'analyse a trouvé des travaux {0} ; arbres éligibles : {1} ; file d'attente : {2}."
+		ScanIdle: "L'analyse n'a trouvé aucun travail ; arbres éligibles : {0}. Poursuite de la patrouille."
+		Selected: "{0} sélectionné ; file d'attente : {1}."
+		Completed: "{0} terminé."
+		Discarded: "{0} modifié et rejeté."
+		Unreachable: "{0} inaccessible et rejeté (différence de hauteur)."
+		Cutting: "Arbre de coupe à {0}, {1}."
+		Collecting: "Collecte de {0}."
+		Planted: "J'ai planté un gland à {0}, {1}."
+		PickedUp: "Récupéré {0}x {1}."
+		Resting: "Patrouille au repos pour les {0:0.0}."
+		Heading: "Patrouillez en direction de {0} jusqu'à {1:0.0}."
+		Obstacle: "Obstacle : retourné au centre forestier et écarté {0}."
+		PatrolObstacle: "Obstacle de patrouille : retour au centre forestier."
+
+		Job: {
+			ChopTree: "Arbre à hacher ({0}, {1})"
+			ClearWeed: "Effacer les mauvaises herbes ({0}, {1})"
+			PlantAcorn: "Planter du gland ({0}, {1})"
+			Pickup: "Article à récupérer #{0} ({1}, {2})"
+			None: "pas de travail"
+		}
+	}
+
+	Garden: {
+		ScanFound: "L'analyse a trouvé des travaux {0} ; file d'attente : {1}."
+		ScanIdle: "L'analyse n'a trouvé aucun nouvel emploi."
+		Selected: "{0} sélectionné ; file d'attente : {1}."
+		Completed: "{0} terminé."
+		Discarded: "{0} non valide rejeté."
+		PickedUp: "Récupéré {0}x {1}."
+	}
+}
+
+UI: {
+	Storage: "Gérer"
+	ManagementTitle: "Gérer {0}"
+	StorageHint: "Faites glisser la barre de titre ; Maj-cliquez pour effectuer un dépôt ou un retrait rapide"
+	WorkAreaCenter: "Centre : {0}, {1} | Plage : +/-{2} x +/-{3}"
+	Rename: "Rebaptiser"
+	Close: "Fermer"
+	ShowWorkArea: "Afficher la zone de travail"
+	HideWorkArea: "Masquer la zone de travail"
+	MoveWorkAreaUp: "Déplacer la zone de travail d'une tuile vers le haut"
+	MoveWorkAreaDown: "Déplacer la zone de travail vers le bas d'une vignette"
+	MoveWorkAreaLeft: "Déplacer la zone de travail d'une tuile vers la gauche"
+	MoveWorkAreaRight: "Déplacer la zone de travail d'une tuile vers la droite"
+	HorizontalWorkArea: "Zone de travail horizontale"
+	VerticalWorkArea: "Zone de travail verticale"
+	HorizontalShrinkHint: "Réduisez la plage de travail horizontale d’une tuile de chaque côté"
+	HorizontalExpandHint: "Augmentez la plage de travail horizontale d'une tuile de chaque côté"
+	VerticalShrinkHint: "Réduisez la plage de travail verticale d’une tuile au-dessus et en dessous"
+	VerticalExpandHint: "Augmentez la plage de travail verticale d'une tuile au-dessus et en dessous"
+	RenameTitle: "Renommer le robot"
+	RenameHint: "Entrez un nom (jusqu'à 20 caractères)"
+	Confirm: "Confirmer"
+	Cancel: "Annuler"
+	Recall: "Rappel"
+}
+
+Configs: {
+	RobotAssistantClientConfig: {
+		DisplayName: "Assistant robot Veeja"
+
+		EnableDebugLogging: {
+			Label: "Activer la journalisation du débogage"
+			Tooltip: "Écrit des analyses détaillées du robot et des événements de tâches dans le journal du client, et envoie des résumés clés pour discuter. Désactivé par défaut ; les erreurs sont toujours enregistrées."
+		}
+
+		ScanIntervalSeconds: {
+			Label: "Intervalle d'analyse (secondes)"
+			Tooltip: "À quelle fréquence les robots inactifs inspectent les zones qui leur sont assignées pour de nouveaux travaux."
+		}
+
+		GardenWorkRadius: {
+			Label: "Rayon de travaux de jardin (carrelage)"
+			Tooltip: "Distance horizontale qu'un robot de jardin gère depuis son centre de déploiement."
+		}
+
+		WoodlandWorkRadius: {
+			Label: "Rayon de travaux forestiers (tuiles)"
+			Tooltip: "Distance horizontale qu'un robot forestier gère depuis son centre de déploiement."
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: "Afficher la zone de travail lors du déploiement"
+			Tooltip: "Affiche la superposition de la zone de travail chaque fois qu'un robot est déployé. Il peut toujours être activé dans Gérer."
+		}
+	}
+}
+
+Messages: {
+	RemoteGranted: "Sentinelle de jardin pliée reçue. Recherchez-le en mode Voyage pour le dupliquer."
+	NoRobot: "Aucun Garden Sentinel n’est actuellement déployé."
+	RobotPacked: "Garden Sentinel rappelé sous forme pliée avec son nom et son inventaire conservés."
+	RobotRenamed: "Robot renommé \"{0}\"."
+	SeedsGranted: "J'ai reçu 25 graines de chaque potion-herbe."
+	TestKitGranted: "Kit de test Garden Sentinel reçu : robot plié, sept types de graines, 50 pots en argile et un Dirt Rod."
+	StorageMultiplayerUnavailable: "Le transfert de stockage est temporairement désactivé en multijoueur pour protéger les éléments. Déposez des graines et des herbes à côté du robot pour les déposer."
+	RobotDeployed: "{0} déployé. Centre de la zone de travail : {1}, {2}."
+	WorkAreaMoved: "{0} : zone de travail déplacée vers {1}, {2}."
+	WorkAreaResized: "{0} : zone de travail redimensionnée à l'horizontale +/-{1}, à la verticale +/-{2}."
+	ManagementClosed: "Gestion fermée pour {0}. Zone de travail masquée."
+}

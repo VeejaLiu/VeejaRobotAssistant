@@ -1,0 +1,178 @@
+Items: {
+	GardenSentinelRemote: {
+		DisplayName: "Złożony Strażnik Ogrodowy"
+		Tooltip: "Wdraża tego rezydentnego robota ogrodowego. Przywołaj go, aby zachować jego nazwę i wyposażenie w złożonej formie."
+		TypeName: "Złożony Strażnik Ogrodowy"
+		StateWorking: "Automatyka: działa"
+		StatePaused: "Automatyka: wstrzymana"
+		PackedState: "{0}"
+		PackedInventory: "Przechowywanie: sloty {0}/{1}, przedmioty {2}"
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: "Złożony Strażnik Leśny"
+		Tooltip: "Wykorzystuje tego rezydentnego robota do ścinania drzew. Przywołaj go, aby zachować jego nazwę i wyposażenie."
+		TypeName: "Złożony Strażnik Leśny"
+		StateWorking: "Automatyka: działa"
+		StatePaused: "Automatyka: wstrzymana"
+		PackedState: "{0}"
+		PackedInventory: "Przechowywanie: sloty {0}/{1}, przedmioty {2}"
+	}
+}
+
+NPCs: {
+	GardenSentinelRobot.DisplayName: "Strażnik Ogrodu"
+	WoodlandSentinelRobot.DisplayName: "Robot Strażniczy Lasu"
+}
+
+Dialogue: {
+	Working: "Pracujący"
+	Paused: "Wstrzymano"
+	Left: "lewy"
+	Right: "Prawidłowy"
+	Resting: "na biegu jałowym"
+	Patrolling: "patrolowanie"
+	ActivityPaused: "automatyka jest wstrzymana"
+	SeedInventory: "Nasiona: {0}"
+	AcornInventory: "Żołędzie: {0}"
+	StatusCard:
+		'''
+		{0} · {1}
+		{2}
+		Obszar roboczy: środek {3}, {4} | poziomy +/-{5} | pionowy +/-{6}
+		Kolejka: {7} | {8}
+		'''
+
+	Job: {
+		Harvest: "praca przy żniwach"
+		ClearWeed: "praca przy sprzątaniu plantacji"
+		Plant: "praca przy sadzeniu"
+		Pickup: "praca na pickupie"
+	}
+
+	GardenActivity: {
+		Harvest: "Zbieranie ziół w {0}, {1}"
+		ClearWeed: "Usuwanie wzrostu sadzarki w {0}, {1}"
+		Plant: "Sadzenie nasion w {0}, {1}"
+		Pickup: "Zbiórka materiałów eksploatacyjnych w {0}, {1}"
+	}
+
+	WoodlandActivity: {
+		ChopTree: "Ścinanie drzewa w {0}, {1}"
+		ClearWeed: "Oczyszczanie pokrycia terenu w {0}, {1}"
+		PlantAcorn: "Sadzenie żołędzia w {0}, {1}"
+		Pickup: "Zbiórka materiałów eksploatacyjnych w {0}, {1}"
+	}
+}
+
+Logs: {
+	WorkAreaMoved: "Obszar roboczy został przeniesiony. Nowe centrum: {0}, {1}."
+	WorkAreaResized: "Zmieniono rozmiar obszaru roboczego. Promień poziomy: {0}; promień pionowy: {1}."
+
+	Woodland: {
+		Deployed: "Wdrożony. Ośrodek leśny: {0}, {1}; skanowanie co 5 sekund."
+		ScanStarted: "Skanowanie rozpoczęte. Środek: {0}, {1}; żołędzie: {2}."
+		ScanFound: "Skanowanie znalazło zadania {0}; kwalifikujące się drzewa: {1}; kolejka: {2}."
+		ScanIdle: "Skanowanie nie wykazało działania; kwalifikujące się drzewa: {0}. Kontynuacja patrolu."
+		Selected: "Wybrano {0}; kolejka: {1}."
+		Completed: "Ukończono {0}."
+		Discarded: "Odrzucony, zmieniony {0}."
+		Unreachable: "Odrzucony nieosiągalny {0} (różnica wysokości)."
+		Cutting: "Cięcie drzewa w {0}, {1}."
+		Collecting: "Zbieranie {0}."
+		Planted: "Zasadziłem żołądź w {0}, {1}."
+		PickedUp: "Odebrano {0}x {1}."
+		Resting: "Patrol odpoczywa dla {0:0.0}."
+		Heading: "Patroluj kurs {0} dla maksymalnie {1:0.0}."
+		Obstacle: "Przeszkoda: wróciła do centrum lasu i odrzuciła {0}."
+		PatrolObstacle: "Patrolowa przeszkoda: wróciła do centrum leśnego."
+
+		Job: {
+			ChopTree: "Posiekaj drzewo ({0}, {1})"
+			ClearWeed: "Usuń chwasty ({0}, {1})"
+			PlantAcorn: "Żołądź roślinny ({0}, {1})"
+			Pickup: "Przedmiot do odbioru #{0} ({1}, {2})"
+			None: "nie ma pracy"
+		}
+	}
+
+	Garden: {
+		ScanFound: "Skanowanie znalazło zadania {0}; kolejka: {1}."
+		ScanIdle: "Skanowanie nie znalazło nowych ofert pracy."
+		Selected: "Wybrano {0}; kolejka: {1}."
+		Completed: "Ukończono {0}."
+		Discarded: "Odrzucony nieprawidłowy {0}."
+		PickedUp: "Odebrano {0}x {1}."
+	}
+}
+
+UI: {
+	Storage: "Zarządzać"
+	ManagementTitle: "Zarządzaj {0}"
+	StorageHint: "Przeciągnij pasek tytułu; Kliknij z wciśniętym klawiszem Shift, aby szybko dokonać wpłaty lub wypłaty"
+	WorkAreaCenter: "Środek: {0}, {1} | Zakres: +/-{2} x +/-{3}"
+	Rename: "Przemianować"
+	Close: "Zamknąć"
+	ShowWorkArea: "Pokaż obszar roboczy"
+	HideWorkArea: "Ukryj obszar roboczy"
+	MoveWorkAreaUp: "Przesuń obszar roboczy o jedno pole w górę"
+	MoveWorkAreaDown: "Przesuń obszar roboczy o jedno pole w dół"
+	MoveWorkAreaLeft: "Przesuń obszar roboczy w lewo o jedno pole"
+	MoveWorkAreaRight: "Przesuń obszar roboczy w prawo o jedno pole"
+	HorizontalWorkArea: "Poziomy obszar roboczy"
+	VerticalWorkArea: "Pionowy obszar roboczy"
+	HorizontalShrinkHint: "Zmniejsz poziomy zakres pracy o jedną płytkę z każdej strony"
+	HorizontalExpandHint: "Zwiększ poziomy zasięg pracy o jedną płytkę z każdej strony"
+	VerticalShrinkHint: "Zmniejsz zakres pracy w pionie o jedną płytkę powyżej i poniżej"
+	VerticalExpandHint: "Zwiększ zakres pracy w pionie o jedną płytkę powyżej i poniżej"
+	RenameTitle: "Zmień nazwę robota"
+	RenameHint: "Wpisz nazwę (do 20 znaków)"
+	Confirm: "Potwierdzać"
+	Cancel: "Anulować"
+	Recall: "Przypomnienie sobie czegoś"
+}
+
+Configs: {
+	RobotAssistantClientConfig: {
+		DisplayName: "Asystent robota Veeja"
+
+		EnableDebugLogging: {
+			Label: "Włącz rejestrowanie debugowania"
+			Tooltip: "Zapisuje szczegółowe skany robota i zdarzenia zadań w dzienniku klienta oraz wysyła najważniejsze podsumowania na czat. Domyślnie wyłączone; błędy są zawsze rejestrowane."
+		}
+
+		ScanIntervalSeconds: {
+			Label: "Interwał skanowania (sekundy)"
+			Tooltip: "Jak często bezczynne roboty sprawdzają przydzielone im obszary pod kątem nowej pracy."
+		}
+
+		GardenWorkRadius: {
+			Label: "Promień prac ogrodowych (płytki)"
+			Tooltip: "Odległość pozioma, którą robot ogrodowy radzi sobie ze swoim centrum wdrażania."
+		}
+
+		WoodlandWorkRadius: {
+			Label: "Promień pracy w lesie (płytki)"
+			Tooltip: "Odległość pozioma, jaką radzi sobie robot leśny ze swojego centrum rozmieszczania."
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: "Pokaż obszar roboczy podczas wdrażania"
+			Tooltip: "Wyświetla nakładkę obszaru roboczego po każdym rozmieszczeniu robota. Nadal można to przełączać w Zarządzaj."
+		}
+	}
+}
+
+Messages: {
+	RemoteGranted: "Otrzymano złożonego Strażnika Ogrodu. Zbadaj go w trybie podróży, aby go zduplikować."
+	NoRobot: "Żaden Garden Sentinel nie jest obecnie wdrożony."
+	RobotPacked: "Garden Sentinel przywołany w złożonej formie, z zachowaną nazwą i inwentarzem."
+	RobotRenamed: "Zmieniono nazwę robota na „{0}”."
+	SeedsGranted: "Otrzymano 25 sztuk każdego nasienia mikstury-zioła."
+	TestKitGranted: "Otrzymano zestaw testowy Garden Sentinel: złożony robot, siedem rodzajów nasion, 50 glinianych doniczek i Dirt Rod."
+	StorageMultiplayerUnavailable: "Transfer pamięci jest tymczasowo wyłączony w trybie wieloosobowym, aby chronić przedmioty. Upuść nasiona i zioła obok robota, aby je zdeponować."
+	RobotDeployed: "Wdrożono {0}. Środek obszaru roboczego: {1}, {2}."
+	WorkAreaMoved: "{0}: obszar roboczy został przeniesiony do {1}, {2}."
+	WorkAreaResized: "{0}: obszar roboczy zmieniony na poziomy +/-{1}, pionowy +/-{2}."
+	ManagementClosed: "Zarządzanie zamknięte dla {0}. Obszar roboczy ukryty."
+}
