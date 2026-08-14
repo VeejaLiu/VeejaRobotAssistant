@@ -16,8 +16,8 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
 {
     private string customName = string.Empty;
     private const int StorageSlots = 20;
-    private readonly Item[] storedInventory = Enumerable.Range(0, StorageSlots).Select(_ => new Item()).ToArray();
-    private readonly List<Item> overflowInventory = [];
+    private Item[] storedInventory = Enumerable.Range(0, StorageSlots).Select(_ => new Item()).ToArray();
+    private List<Item> overflowInventory = [];
     private bool automationEnabled = true;
 
     // The folded item uses the same robot sprite as its deployed form, not the old wrench placeholder.
@@ -59,6 +59,19 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
     }
 
     public override void UpdateInventory(Player player) => UpdateDisplayName();
+
+    // Item instances are cloned by recipes, stack operations, Journey duplication, and other
+    // vanilla workflows. The packed inventories must be deep-copied so one folded robot cannot
+    // mutate another folded robot's stored items.
+    public override ModItem Clone(Item newEntity)
+    {
+        SentinelRemote<TRobot> clone = (SentinelRemote<TRobot>)base.Clone(newEntity);
+        clone.customName = customName;
+        clone.automationEnabled = automationEnabled;
+        clone.storedInventory = storedInventory.Select(item => item.Clone()).ToArray();
+        clone.overflowInventory = overflowInventory.Select(item => item.Clone()).ToList();
+        return clone;
+    }
 
     public void StoreRobot(TRobot robot)
     {
