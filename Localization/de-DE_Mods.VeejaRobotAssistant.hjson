@@ -1,143 +1,172 @@
 Items: {
 	GardenSentinelRemote: {
-	DisplayName: "Gefalteter Gartensentinel"
-	Tooltip: "Setzt diesen Gartenroboter ein. Beim Einpacken bleiben Name und Inventar erhalten."
-	TypeName: "Gefalteter Gartensentinel"
-	StateWorking: "Automatisierung: aktiv"
-	StatePaused: "Automatisierung: pausiert"
-	PackedState: "{0}"
-	PackedInventory: "Lager: {0}/{1} Plätze, {2} Gegenstände"
+		DisplayName: Gefalteter Gartensentinel
+		Tooltip: Setzt diesen Gartenroboter ein. Beim Einpacken bleiben Name und Inventar erhalten.
+		TypeName: Gefalteter Gartensentinel
+		StateWorking: Automatisierung: aktiv
+		StatePaused: Automatisierung: pausiert
+		PackedState: "{0}"
+		PackedInventory: Lager: {0}/{1} Plätze, {2} Gegenstände
 	}
+
 	WoodlandSentinelRemote: {
-	DisplayName: "Gefalteter Waldsentinel"
-	Tooltip: "Setzt diesen Holzfällerroboter ein. Beim Einpacken bleiben Name und Inventar erhalten."
-	TypeName: "Gefalteter Waldsentinel"
-	StateWorking: "Automatisierung: aktiv"
-	StatePaused: "Automatisierung: pausiert"
-	PackedState: "{0}"
-	PackedInventory: "Lager: {0}/{1} Plätze, {2} Gegenstände"
+		DisplayName: Gefalteter Waldsentinel
+		Tooltip: Setzt diesen Holzfällerroboter ein. Beim Einpacken bleiben Name und Inventar erhalten.
+		TypeName: Gefalteter Waldsentinel
+		StateWorking: Automatisierung: aktiv
+		StatePaused: Automatisierung: pausiert
+		PackedState: "{0}"
+		PackedInventory: Lager: {0}/{1} Plätze, {2} Gegenstände
 	}
 }
-	NPCs: {
-	GardenSentinelRobot.DisplayName: "Gartensentinel"
-	WoodlandSentinelRobot.DisplayName: "Waldsentinel-Roboter"
-	}
-	Dialogue: {
-	Working: "Arbeitet"
-	Paused: "Pausiert"
-	Left: "links"
-	Right: "rechts"
-	Resting: "ruht"
-	Patrolling: "patrouilliert"
-	ActivityPaused: "Automatisierung ist pausiert"
-	SeedInventory: "Samen: {0}"
-	AcornInventory: "Eicheln: {0}"
+
+NPCs: {
+	GardenSentinelRobot.DisplayName: Gartensentinel
+	WoodlandSentinelRobot.DisplayName: Waldsentinel-Roboter
+}
+
+Dialogue: {
+	Working: Arbeitet
+	Paused: Pausiert
+	Left: links
+	Right: rechts
+	Resting: ruht
+	Patrolling: patrouilliert
+	ActivityPaused: Automatisierung ist pausiert
+	SeedInventory: Samen: {0}
+	AcornInventory: Eicheln: {0}
 	StatusCard: '''{0} · {1}\n{2}\nArbeitsbereich: Mitte {3}, {4} | horizontal +/-{5} | vertikal +/-{6}\nWarteschlange: {7} | {8}'''
+
 	Job: {
-	Harvest: "ein Ernteauftrag"
-	ClearWeed: "ein Reinigungsauftrag"
-	Plant: "ein Pflanzauftrag"
-	Pickup: "ein Sammelauftrag" }
+		Harvest: ein Ernteauftrag
+		ClearWeed: ein Reinigungsauftrag
+		Plant: ein Pflanzauftrag
+		Pickup: ein Sammelauftrag
+	}
+
 	GardenActivity: {
-	Harvest: "Erntet Kräuter bei {0}, {1}"
-	ClearWeed: "Reinigt Pflanztopf bei {0}, {1}"
-	Plant: "Pflanzt Samen bei {0}, {1}"
-	Pickup: "Sammelt Vorräte bei {0}, {1}" }
+		Harvest: Erntet Kräuter bei {0}, {1}
+		ClearWeed: Reinigt Pflanztopf bei {0}, {1}
+		Plant: Pflanzt Samen bei {0}, {1}
+		Pickup: Sammelt Vorräte bei {0}, {1}
+	}
+
 	WoodlandActivity: {
-	ChopTree: "Fällt Baum bei {0}, {1}"
-	ClearWeed: "Reinigt Boden bei {0}, {1}"
-	PlantAcorn: "Pflanzt Eichel bei {0}, {1}"
-	Pickup: "Sammelt Vorräte bei {0}, {1}" } }
-	Logs: {
-	WorkAreaMoved: "Arbeitsbereich verschoben. Neue Mitte: {0}, {1}."
-	WorkAreaResized: "Arbeitsbereich angepasst. Horizontaler Radius: {0}; vertikaler Radius: {1}."
-	Woodland: {
-	Deployed: "Eingesetzt. Waldmitte: {0}, {1}; Scan alle 5 Sekunden."
-	ScanStarted: "Scan gestartet. Mitte: {0}, {1}; Eicheln: {2}."
-	ScanFound: "Scan fand {0} Aufgabe(n); geeignete Bäume: {1}; Warteschlange: {2}."
-	ScanIdle: "Scan fand keine Arbeit; geeignete Bäume: {0}. Patrouille wird fortgesetzt."
-	Selected: "Ausgewählt: {0}; Warteschlange: {1}."
-	Completed: "Abgeschlossen: {0}."
-	Discarded: "Verworfen, weil verändert: {0}."
-	Unreachable: "Unerreichbar verworfen: {0} (Höhenunterschied)."
-	Cutting: "Fällt Baum bei {0}, {1}."
-	Collecting: "Sammelt {0}."
-	Planted: "Eichel bei {0}, {1} gepflanzt."
-	PickedUp: "{0}x {1} aufgehoben."
-	Resting: "Patrouille ruht {0:0.0} s."
-	Heading: "Patrouille läuft {0} für bis zu {1:0.0} s."
-	Obstacle: "Hindernis: Zurück zur Waldmitte; {0} verworfen."
-	PatrolObstacle: "Patrouillen-Hindernis: Zurück zur Waldmitte."
-	Job: {
-	ChopTree: "Baum fällen ({0}, {1})"
-	ClearWeed: "Unkraut entfernen ({0}, {1})"
-	PlantAcorn: "Eichel pflanzen ({0}, {1})"
-	Pickup: "Gegenstand #{0} aufheben ({1}, {2})"
-	None: "keine Aufgabe" }
-	}
-	Garden: {
-	ScanFound: "Scan fand {0} Aufgabe(n); Warteschlange: {1}."
-	ScanIdle: "Scan fand keine neuen Aufgaben."
-	Selected: "Ausgewählt: {0}; Warteschlange: {1}."
-	Completed: "Abgeschlossen: {0}."
-	Discarded: "Ungültig verworfen: {0}."
-	PickedUp: "{0}x {1} aufgehoben." }
-	}
-	UI: {
-	Storage: "Verwalten"
-	ManagementTitle: "{0} verwalten"
-	StorageHint: "Titelleiste ziehen; Umschalt-Klick für schnelles Ein- oder Auslagern"
-	WorkAreaCenter: "Mitte: {0}, {1} | Bereich: +/-{2} x +/-{3}"
-	Rename: "Umbenennen"
-	Close: "Schließen"
-	ShowWorkArea: "Arbeitsbereich anzeigen"
-	HideWorkArea: "Arbeitsbereich ausblenden"
-	MoveWorkAreaUp: "Arbeitsbereich ein Feld hoch bewegen"
-	MoveWorkAreaDown: "Arbeitsbereich ein Feld herunter bewegen"
-	MoveWorkAreaLeft: "Arbeitsbereich ein Feld nach links bewegen"
-	MoveWorkAreaRight: "Arbeitsbereich ein Feld nach rechts bewegen"
-	HorizontalWorkArea: "Horizontaler Arbeitsbereich"
-	VerticalWorkArea: "Vertikaler Arbeitsbereich"
-	HorizontalShrinkHint: "Horizontalen Bereich auf jeder Seite um ein Feld verkleinern"
-	HorizontalExpandHint: "Horizontalen Bereich auf jeder Seite um ein Feld vergrößern"
-	VerticalShrinkHint: "Vertikalen Bereich oben und unten um ein Feld verkleinern"
-	VerticalExpandHint: "Vertikalen Bereich oben und unten um ein Feld vergrößern"
-	RenameTitle: "Roboter umbenennen"
-	RenameHint: "Name eingeben (maximal 20 Zeichen)"
-	Confirm: "Bestätigen"
-	Cancel: "Abbrechen"
-	Recall: "Einpacken" }
-	Configs: {
-	RobotAssistantClientConfig: {
-	DisplayName: "Veeja Robot Assistant"
-	EnableDebugLogging: {
-	Label: "Debug-Protokollierung aktivieren"
-	Tooltip: "Schreibt detaillierte Scans und Aufgaben in client.log und wichtige Zusammenfassungen in den Chat. Standardmäßig aus; Fehler werden immer protokolliert." }
-	ScanIntervalSeconds: {
-	Label: "Scanintervall (Sekunden)"
-	Tooltip: "Wie oft untätige Roboter ihren Bereich prüfen." }
-	GardenWorkRadius: {
-	Label: "Gartenradius (Felder)"
-	Tooltip: "Horizontaler Bereich des Gartenroboters." }
-	WoodlandWorkRadius: {
-	Label: "Waldradius (Felder)"
-	Tooltip: "Horizontaler Bereich des Waldroboters." }
-	ShowWorkAreaByDefault: {
-	Label: "Bereich beim Einsatz anzeigen"
-	Tooltip: "Zeigt den Bereich beim Einsatz eines Roboters. In Verwalten umschaltbar."
-	}
+		ChopTree: Fällt Baum bei {0}, {1}
+		ClearWeed: Reinigt Boden bei {0}, {1}
+		PlantAcorn: Pflanzt Eichel bei {0}, {1}
+		Pickup: Sammelt Vorräte bei {0}, {1}
 	}
 }
-	Messages: {
-	RemoteGranted: "Gefalteten Gartensentinel erhalten. Im Reisemodus erforschen, um ihn zu duplizieren."
-	NoRobot: "Kein Gartensentinel ist eingesetzt."
-	RobotPacked: "Gartensentinel eingepackt; Name und Inventar bleiben erhalten."
-	RobotRenamed: "Roboter in \"{0}\" umbenannt."
-	SeedsGranted: "Je 25 Samen aller Trankkräuter erhalten."
-	TestKitGranted: "Garten-Testset erhalten: gefalteter Roboter, sieben Samenarten, 50 Tontöpfe und ein Erd-Stab."
-	StorageMultiplayerUnavailable: "Lagerverschiebung ist im Mehrspieler vorübergehend deaktiviert, um Gegenstände zu schützen. Lass Samen und Kräuter neben dem Roboter fallen."
-	RobotDeployed: "\"{0}\" eingesetzt. Bereichsmitte: {1}, {2}."
+
+Logs: {
+	WorkAreaMoved: Arbeitsbereich verschoben. Neue Mitte: {0}, {1}.
+	WorkAreaResized: Arbeitsbereich angepasst. Horizontaler Radius: {0}; vertikaler Radius: {1}.
+
+	Woodland: {
+		Deployed: Eingesetzt. Waldmitte: {0}, {1}; Scan alle 5 Sekunden.
+		ScanStarted: Scan gestartet. Mitte: {0}, {1}; Eicheln: {2}.
+		ScanFound: Scan fand {0} Aufgabe(n); geeignete Bäume: {1}; Warteschlange: {2}.
+		ScanIdle: Scan fand keine Arbeit; geeignete Bäume: {0}. Patrouille wird fortgesetzt.
+		Selected: Ausgewählt: {0}; Warteschlange: {1}.
+		Completed: Abgeschlossen: {0}.
+		Discarded: Verworfen, weil verändert: {0}.
+		Unreachable: Unerreichbar verworfen: {0} (Höhenunterschied).
+		Cutting: Fällt Baum bei {0}, {1}.
+		Collecting: Sammelt {0}.
+		Planted: Eichel bei {0}, {1} gepflanzt.
+		PickedUp: "{0}x {1} aufgehoben."
+		Resting: Patrouille ruht {0:0.0} s.
+		Heading: Patrouille läuft {0} für bis zu {1:0.0} s.
+		Obstacle: Hindernis: Zurück zur Waldmitte; {0} verworfen.
+		PatrolObstacle: Patrouillen-Hindernis: Zurück zur Waldmitte.
+
+		Job: {
+			ChopTree: Baum fällen ({0}, {1})
+			ClearWeed: Unkraut entfernen ({0}, {1})
+			PlantAcorn: Eichel pflanzen ({0}, {1})
+			Pickup: Gegenstand #{0} aufheben ({1}, {2})
+			None: keine Aufgabe
+		}
+	}
+
+	Garden: {
+		ScanFound: Scan fand {0} Aufgabe(n); Warteschlange: {1}.
+		ScanIdle: Scan fand keine neuen Aufgaben.
+		Selected: Ausgewählt: {0}; Warteschlange: {1}.
+		Completed: Abgeschlossen: {0}.
+		Discarded: Ungültig verworfen: {0}.
+		PickedUp: "{0}x {1} aufgehoben."
+	}
+}
+
+UI: {
+	Storage: Verwalten
+	ManagementTitle: "{0} verwalten"
+	StorageHint: Titelleiste ziehen; Umschalt-Klick für schnelles Ein- oder Auslagern
+	WorkAreaCenter: Mitte: {0}, {1} | Bereich: +/-{2} x +/-{3}
+	Rename: Umbenennen
+	Close: Schließen
+	ShowWorkArea: Arbeitsbereich anzeigen
+	HideWorkArea: Arbeitsbereich ausblenden
+	MoveWorkAreaUp: Arbeitsbereich ein Feld hoch bewegen
+	MoveWorkAreaDown: Arbeitsbereich ein Feld herunter bewegen
+	MoveWorkAreaLeft: Arbeitsbereich ein Feld nach links bewegen
+	MoveWorkAreaRight: Arbeitsbereich ein Feld nach rechts bewegen
+	HorizontalWorkArea: Horizontaler Arbeitsbereich
+	VerticalWorkArea: Vertikaler Arbeitsbereich
+	HorizontalShrinkHint: Horizontalen Bereich auf jeder Seite um ein Feld verkleinern
+	HorizontalExpandHint: Horizontalen Bereich auf jeder Seite um ein Feld vergrößern
+	VerticalShrinkHint: Vertikalen Bereich oben und unten um ein Feld verkleinern
+	VerticalExpandHint: Vertikalen Bereich oben und unten um ein Feld vergrößern
+	RenameTitle: Roboter umbenennen
+	RenameHint: Name eingeben (maximal 20 Zeichen)
+	Confirm: Bestätigen
+	Cancel: Abbrechen
+	Recall: Einpacken
+}
+
+Configs: {
+	RobotAssistantClientConfig: {
+		DisplayName: Veeja Robot Assistant
+
+		EnableDebugLogging: {
+			Label: Debug-Protokollierung aktivieren
+			Tooltip: Schreibt detaillierte Scans und Aufgaben in client.log und wichtige Zusammenfassungen in den Chat. Standardmäßig aus; Fehler werden immer protokolliert.
+		}
+
+		ScanIntervalSeconds: {
+			Label: Scanintervall (Sekunden)
+			Tooltip: Wie oft untätige Roboter ihren Bereich prüfen.
+		}
+
+		GardenWorkRadius: {
+			Label: Gartenradius (Felder)
+			Tooltip: Horizontaler Bereich des Gartenroboters.
+		}
+
+		WoodlandWorkRadius: {
+			Label: Waldradius (Felder)
+			Tooltip: Horizontaler Bereich des Waldroboters.
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: Bereich beim Einsatz anzeigen
+			Tooltip: Zeigt den Bereich beim Einsatz eines Roboters. In Verwalten umschaltbar.
+		}
+	}
+}
+
+Messages: {
+	RemoteGranted: Gefalteten Gartensentinel erhalten. Im Reisemodus erforschen, um ihn zu duplizieren.
+	NoRobot: Kein Gartensentinel ist eingesetzt.
+	RobotPacked: Gartensentinel eingepackt; Name und Inventar bleiben erhalten.
+	RobotRenamed: Roboter in "{0}" umbenannt.
+	SeedsGranted: Je 25 Samen aller Trankkräuter erhalten.
+	TestKitGranted: Garten-Testset erhalten: gefalteter Roboter, sieben Samenarten, 50 Tontöpfe und ein Erd-Stab.
+	StorageMultiplayerUnavailable: Lagerverschiebung ist im Mehrspieler vorübergehend deaktiviert, um Gegenstände zu schützen. Lass Samen und Kräuter neben dem Roboter fallen.
+	RobotDeployed: '''"{0}" eingesetzt. Bereichsmitte: {1}, {2}.'''
 	WorkAreaMoved: "{0}: Arbeitsbereich nach {1}, {2} verschoben."
 	WorkAreaResized: "{0}: Bereich auf horizontal +/-{1}, vertikal +/-{2} geändert."
-	ManagementClosed: "Verwaltung von {0} geschlossen. Arbeitsbereich ausgeblendet."
+	ManagementClosed: Verwaltung von {0} geschlossen. Arbeitsbereich ausgeblendet.
 }
