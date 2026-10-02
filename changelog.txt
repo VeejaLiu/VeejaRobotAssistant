@@ -1,0 +1,11 @@
+Veeja Robot Assistant v0.1.1
+
+- Added distinct pixel artwork for Garden Sentinel and Woodland Sentinel.
+- Added idle and movement animations, plus harvesting, replanting and chopping animations aligned with work effects.
+- Added matching folded-remote artwork and updated the in-game mod icon.
+
+中文更新说明
+
+- 为花园哨兵和林地哨兵新增独立像素外观。
+- 新增待机、移动、收割、播种和砍伐动画，并与工作音效和粒子表现对齐。
+- 新增配套折叠遥控器图片，更新游戏内模组图标。
