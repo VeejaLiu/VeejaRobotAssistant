@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
+using Terraria.GameContent;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -99,7 +101,112 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     protected virtual void OnPickupAnimationStarted(int itemIndex) { }
     protected virtual void OnJobFinishing(TJob job) { }
 
-    public override string Texture => $"Terraria/Images/NPC_{NPCID.Probe}";
+    // Standard NPC.ai fields synchronize presentation without changing ExtraAI or save data.
+    // ai[0]: work state, ai[1]: elapsed work tick, ai[2]: authoritative pause flag.
+    private int loopAnimationTick;
+    private bool wasMoving;
+    private RobotWorkAnimation lastPresentedWork;
+    private int lastPresentedTick = -1;
+    private int presentedCueMask;
+    private Point16? presentedJobPosition;
+    protected virtual bool IsWoodlandArt => false;
+    private protected RobotWorkAnimation WorkAnimation => (RobotWorkAnimation)(int)NPC.ai[0];
+    protected int WorkAnimationTick => (int)NPC.ai[1];
+
+    public override string Texture => $"{Mod.Name}/Content/NPCs/{Name}";
+
+    public override void SetStaticDefaults()
+    {
+        Main.npcFrameCount[Type] = IsWoodlandArt ? 32 : 36;
+    }
+
+    private protected bool BeginWorkAnimation(RobotWorkAnimation state)
+    {
+        if (WorkAnimation == state)
+            return false;
+        NPC.ai[0] = (int)state;
+        NPC.ai[1] = -1;
+        NPC.netUpdate = true;
+        return true;
+    }
+
+    protected int AdvanceWorkAnimation() => (int)++NPC.ai[1];
+
+    protected void ResetWorkAnimation()
+    {
+        if (WorkAnimation == RobotWorkAnimation.None)
+            return;
+        NPC.ai[0] = NPC.ai[1] = 0;
+        NPC.netUpdate = true;
+    }
+
+    private void UpdateAnimation()
+    {
+        bool paused = !enabled || interactionWasOpen || NPC.ai[2] != 0;
+        if (Main.netMode == NetmodeID.MultiplayerClient && !paused && WorkAnimation != RobotWorkAnimation.None)
+            NPC.ai[1] = Math.Min(NPC.ai[1] + 1, RobotAnimation.WorkDuration - 1);
+        bool moving = Math.Abs(NPC.velocity.X) > 0.1f;
+        if (moving != wasMoving)
+            loopAnimationTick = 0;
+        wasMoving = moving;
+        if (!paused)
+            loopAnimationTick++;
+
+        // Only presenting clients create cues. A late-joining client doesn't replay old strikes.
+        int tick = WorkAnimationTick;
+        Point16? position = ActiveJobPosition;
+        if (WorkAnimation != lastPresentedWork || presentedJobPosition != position)
+        {
+            presentedCueMask = 0;
+            lastPresentedTick = tick - 1;
+        }
+        else if (tick < lastPresentedTick)
+            lastPresentedTick = tick - 1;
+        if (!paused && Main.netMode != NetmodeID.Server && WorkAnimation != RobotWorkAnimation.None)
+        {
+            for (int cue = lastPresentedTick + 1; cue <= tick; cue++)
+            {
+                bool chop = WorkAnimation == RobotWorkAnimation.Chop && RobotAnimation.IsChopImpact(cue);
+                bool cut = WorkAnimation == RobotWorkAnimation.Harvest && cue == RobotAnimation.HarvestImpact;
+                bool seed = WorkAnimation == RobotWorkAnimation.Replant && cue == RobotAnimation.SeedRelease;
+                if (!chop && !cut && !seed)
+                    continue;
+                int cueBit = 1 << (chop ? cue / 24 : 0);
+                if ((presentedCueMask & cueBit) != 0)
+                    continue;
+                presentedCueMask |= cueBit;
+                SoundEngine.PlaySound(chop || cut ? SoundID.Item1 : SoundID.Grass, NPC.Center);
+                Vector2 target = currentJob is TJob job ? job.Position.ToWorldCoordinates() : NPC.Center;
+                if (chop || seed || (currentJob is TJob active && active.TypeByte == 1))
+                    target.Y -= 16;
+                for (int i = 0; i < (chop ? 5 : 3); i++)
+                    Dust.NewDust(target - new Vector2(8), 16, 16, chop ? DustID.WoodFurniture : DustID.Grass);
+            }
+        }
+        presentedJobPosition = position;
+        lastPresentedWork = WorkAnimation;
+        lastPresentedTick = tick;
+    }
+
+    public override void FindFrame(int frameHeight)
+    {
+        int frame = RobotAnimation.Frame(IsWoodlandArt, WorkAnimation,
+            WorkAnimation == RobotWorkAnimation.None ? loopAnimationTick : WorkAnimationTick, wasMoving);
+        NPC.frame = new Rectangle(0, frame * RobotAnimation.FrameHeight, RobotAnimation.FrameWidth, RobotAnimation.FrameHeight);
+    }
+
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        Texture2D texture = TextureAssets.Npc[Type].Value;
+        bool left = NPC.spriteDirection < 0;
+        // Keep the body anchor fixed through turns; the padded cell is never the hitbox.
+        Vector2 origin = new(left ? RobotAnimation.FrameWidth - 29 : 29, 30);
+        Vector2 position = NPC.Bottom - screenPos + new Vector2(0, -30 + NPC.gfxOffY);
+        position = new Vector2((float)Math.Floor(position.X), (float)Math.Floor(position.Y));
+        spriteBatch.Draw(texture, position, NPC.frame, drawColor, 0f, origin, NPC.scale,
+            left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+        return false;
+    }
 
     public override void OnSpawn(IEntitySource source)
     {
@@ -227,6 +334,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     {
         // Existing jobs were discovered against the old rectangle. Reusing any of them could
         // make a robot work outside its newly selected area, so discard them atomically.
+        ResetWorkAnimation();
         jobs.Clear();
         currentJob = null;
         activeJobTimer = 0;
@@ -265,6 +373,21 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     }
 
     public override void AI()
+    {
+        RunAutomationAI();
+        if (Main.netMode != NetmodeID.MultiplayerClient)
+        {
+            float pause = !enabled || interactionWasOpen ? 1 : 0;
+            if (NPC.ai[2] != pause)
+            {
+                NPC.ai[2] = pause;
+                NPC.netUpdate = true;
+            }
+        }
+        UpdateAnimation();
+    }
+
+    private void RunAutomationAI()
     {
         NPC.timeLeft = 750;
         ReleasePendingOverflowItems();
@@ -345,6 +468,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         }
 
         activeJobTimer = 0;
+        ResetWorkAnimation();
         IdlePatrol();
     }
 
@@ -444,6 +568,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     {
         // A target can be altered by the player, growth, or another mod while waiting in the queue.
         // Either result consumes the job, preventing duplicate execution and an infinite retry loop.
+        ResetWorkAnimation();
         OnJobFinishing(job);
         Log(JobFinishedMessage(job, completed));
         DebugChat(Text($"{LogKeyPrefix}.{(completed ? "Completed" : "Discarded")}", DescribeJob(job)));
@@ -495,6 +620,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     protected void MoveToward(float targetX)
     {
+        ResetWorkAnimation();
         float horizontalDistance = targetX - NPC.Center.X;
         if (Math.Abs(horizontalDistance) <= TaskReachHorizontalDistance)
         {

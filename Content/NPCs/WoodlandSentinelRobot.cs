@@ -3,11 +3,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -22,7 +20,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     private const int MinimumSaplingClearance = 9;
     private const int MaximumTreeTrunkSearchHeight = 60;
     private const float TaskReachVerticalDistance = 96f;
-    private const int ChopAnimationFrames = 72;
 
     public enum JobType : byte { ChopTree, ClearWeed, PlantAcorn, Pickup }
 
@@ -36,8 +33,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     // can clear an obstruction or reshape soil, which automatically makes the site eligible
     // for the next scan instead of being permanently blacklisted.
     private readonly Dictionary<Point16, int> rejectedPlantSiteSignatures = new();
-    private int chopAnimationTimer;
-    private Point16 chopAnimationRoot;
+    protected override bool IsWoodlandArt => true;
 
     protected override int DefaultWorkRadius => RobotConfig.WoodlandWorkRadius;
     protected override int DefaultWorkAreaHeight => 30;
@@ -347,29 +343,21 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             return;
         }
 
-        if (chopAnimationTimer == 0 || !chopAnimationRoot.Equals(job.Position))
+        if (BeginWorkAnimation(RobotWorkAnimation.Chop))
         {
-            chopAnimationRoot = job.Position;
-            chopAnimationTimer = ChopAnimationFrames;
             NPC.direction = NPC.spriteDirection = NPC.Center.X <= job.Position.ToWorldCoordinates().X ? 1 : -1;
             Log($"Reached tree at {job.Position.X},{job.Position.Y}; beginning axe animation.");
             DebugChat(Text("Logs.Woodland.Cutting", job.Position.X, job.Position.Y));
-            NPC.netUpdate = true;
         }
 
         NPC.velocity.X = 0f;
-        // Three audible strikes, spaced like a player repeatedly swinging an axe.
-        if (chopAnimationTimer is 54 or 30 or 6)
-        {
-            SoundEngine.PlaySound(SoundID.Item1, NPC.Center);
-            for (int i = 0; i < 5; i++)
-                Dust.NewDust(job.Position.ToWorldCoordinates(0, -16), 16, 24, DustID.WoodFurniture);
-        }
-
-        if (--chopAnimationTimer > 0)
+        int tick = AdvanceWorkAnimation();
+        // Let clients correct their presentation clock at each authored impact.
+        if (RobotAnimation.IsChopImpact(tick))
+            NPC.netUpdate = true;
+        if (tick < RobotAnimation.WorkDuration - 1)
             return;
 
-        chopAnimationRoot = default;
         bool completed = ChopTree(job.Position);
         FinishJob(job, completed);
     }
@@ -377,15 +365,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     protected override void OnPickupAnimationStarted(int itemIndex)
     {
         DebugChat(Text("Logs.Woodland.Collecting", Lang.GetItemNameValue(Main.item[itemIndex].type)));
-    }
-
-    protected override void OnJobFinishing(Job job)
-    {
-        if (job.Type == JobType.ChopTree)
-        {
-            chopAnimationTimer = 0;
-            chopAnimationRoot = default;
-        }
     }
 
     private bool ChopTree(Point16 root)
@@ -407,24 +386,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             Log($"Tree fell at {root.X},{root.Y}; waiting for its drops to settle before pickup.");
         }
         return felled;
-    }
-
-    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-    {
-        if (chopAnimationTimer <= 0)
-            return true;
-
-        // Overlay a vanilla axe on the probe sprite for each swing; no custom sprite sheet is
-        // needed while still making the work legible at the exact tree being cut.
-        float progress = 1f - chopAnimationTimer / (float)ChopAnimationFrames;
-        float swing = (float)Math.Sin(progress * MathHelper.Pi * 6f);
-        float rotation = NPC.direction * (0.35f + swing * 1.15f);
-        Texture2D axe = TextureAssets.Item[ItemID.CopperAxe].Value;
-        Vector2 position = NPC.Center - screenPos + new Vector2(NPC.direction * 10f, -4f);
-        Vector2 origin = new(axe.Width * 0.2f, axe.Height * 0.8f);
-        SpriteEffects effects = NPC.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
-        spriteBatch.Draw(axe, position, null, drawColor, rotation, origin, 0.8f, effects, 0f);
-        return true;
     }
 
     private bool PlantAcorn(Point16 point)

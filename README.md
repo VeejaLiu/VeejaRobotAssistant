@@ -8,6 +8,7 @@ Deploy configurable resident robots for potion-herb farms and managed woodlands.
 
 - **Garden Sentinel** harvests mature potion herbs, clears unwanted planter growth, plants supplied seeds, and collects nearby supplies.
 - **Woodland Sentinel** chops eligible trees, clears suitable ground cover, plants supplied acorns, and collects nearby supplies.
+- The robots have distinct pixel artwork and idle, movement and work animations: Garden uses copper/verdigris with a mint lens, while Woodland uses iron/wood with an amber lens. See [Robot animation](docs/robot-animation.md) for art provenance and timing.
 - Each robot has a persistent name and a 20-slot inventory. Recalling it preserves both in folded form.
 - The **Manage** panel lets you inspect inventory, move and resize the work area, rename the robot, and show the work-area overlay.
 - Mod Configuration controls scan frequency, default work radii, debug logging, and default work-area visibility.

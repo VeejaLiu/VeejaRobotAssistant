@@ -20,8 +20,8 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
     private List<Item> overflowInventory = [];
     private bool automationEnabled = true;
 
-    // The folded item uses the same robot sprite as its deployed form, not the old wrench placeholder.
-    public override string Texture => $"Terraria/Images/NPC_{NPCID.Probe}";
+    // Folded items keep the corresponding body art without using a padded animation atlas.
+    public override string Texture => $"{Mod.Name}/Content/Items/{Name}";
 
     protected abstract int ValueInSilver { get; }
 

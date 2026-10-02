@@ -17,6 +17,8 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
     // A robot stands beside a pot rather than inside its herb tile.  Keep this separate from
     // movement's horizontal stop distance so an adjacent row does not create a deadlock.
     private const float GardenWorkReachVerticalDistance = 48f;
+    private bool workApplied;
+    private bool workCompleted;
 
     public enum JobType : byte { Harvest, ClearWeed, Plant, Pickup }
 
@@ -263,14 +265,34 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             return;
         }
 
-        bool completed = job.Type switch
+        RobotWorkAnimation state = job.Type == JobType.Plant ? RobotWorkAnimation.Replant : RobotWorkAnimation.Harvest;
+        if (BeginWorkAnimation(state))
         {
-            JobType.Harvest => TryHarvest(job.Position),
-            JobType.ClearWeed => TryClearWeed(job.Position),
-            JobType.Plant => TryPlant(job.Position),
-            _ => false
-        };
-        FinishJob(job, completed);
+            workApplied = workCompleted = false;
+            NPC.direction = NPC.spriteDirection = NPC.Center.X <= target.X ? 1 : -1;
+        }
+        int tick = AdvanceWorkAnimation();
+        int actionTick = state == RobotWorkAnimation.Replant ? RobotAnimation.SeedRelease : RobotAnimation.HarvestImpact;
+        if (!workApplied && tick >= actionTick)
+        {
+            // Revalidate and mutate once at the tool pose, then let the recovery frames finish.
+            workApplied = true;
+            workCompleted = job.Type switch
+            {
+                JobType.Harvest => TryHarvest(job.Position),
+                JobType.ClearWeed => TryClearWeed(job.Position),
+                JobType.Plant => TryPlant(job.Position),
+                _ => false
+            };
+            NPC.netUpdate = true;
+        }
+        if (tick >= RobotAnimation.WorkDuration - 1)
+            FinishJob(job, workCompleted);
+    }
+
+    protected override void OnJobFinishing(FarmJob job)
+    {
+        workApplied = workCompleted = false;
     }
 
     private bool IsWithinGardenWorkReach(Vector2 target)
