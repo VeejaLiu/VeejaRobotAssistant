@@ -12,9 +12,12 @@ Single player only. Garden and Woodland Sentinels retain their existing behavior
 
 ## Test commands (single player)
 
-- `/vjcs`: one folded MK-I Combat Sentinel.
-- `/vjcs init` or `/vjgs combat`: MK-I, wooden bow, 200 wooden arrows, one stabilizer chip, three batteries, one charging station and ten wires. This is a testing shortcut, not needed for normal progression.
-- Deploy the chassis, right-click **Manage**, then put the bow in the weapon slot and arrows in an ammo slot. Leave seven regular inventory slots open for the kit (one for the chassis alone). Existing `/vjgs` and `/vjgs init` still grant the gardening/forestry items.
+All Robot Assistant commands use the `/vjgs` prefix. Use `/vjgs help` to see the available choices.
+
+- `/vjgs combat` (or `/vjgs combat kit`): folded MK-I, wooden bow, 200 wooden arrows, stabilizer chip, three batteries, one charging station and ten wires.
+- `/vjgs combat robot`: folded MK-I only. Use `weapon`, `ammo`, `power`, or `chip` after `combat` to claim the bow, arrows, charging and repair supplies, or chip separately.
+- `/vjgs` and `/vjgs garden` give the Garden Sentinel; `/vjgs woodland` gives the Woodland Sentinel; `/vjgs seeds` gives seeds; `/vjgs init` remains the garden/woodland test kit. Existing status, recall, and rename subcommands are unchanged.
+- Deploy the combat chassis, right-click **Manage**, then put the bow in the weapon slot and arrows into an ammo slot. Combat grants require free regular inventory slots (seven for the full kit, three for power, one for other grants). They never drop items on the ground.
 
 ## Progression and compatibility
 

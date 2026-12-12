@@ -278,10 +278,12 @@ Messages: {
 }
 
 Combat: {
+	SelectedItemsGranted: "已发放：{0}"
+	WoodlandGranted: "已发放折叠林地巡卫。"
 	CommandInventoryFull: "请先空出 {0} 个普通背包格；本次未发放任何物品。"
-	CommandDescription: "领取战斗哨兵或基础测试装备（仅限单人）。"
-	CommandUsage: "用法：/vjcs 领取机体；/vjcs init 领取整套基础装备。"
-	ChassisGranted: "已发放折叠战斗哨兵 MK-I。输入 /vjcs init 可领取整套基础装备。"
+	CommandDescription: "使用 /vjgs 领取机器人测试装备和农用物品，或执行机器人操作。"
+	CommandUsage: "用法：/vjgs garden、woodland、seeds 或 init；/vjgs combat [kit|robot|weapon|ammo|power|chip]；/vjgs s、r 或 name <名字>。"
+	ChassisGranted: "已发放折叠战斗哨兵 MK-I。输入 /vjgs combat 可领取整套基础装备。"
 	StarterKitGranted: "已发放 MK-I、木弓、200 支木箭、稳定器芯片、3 块电池、充电站和 10 根电线。部署后右键管理，装入武器和弹药。"
 	Tier: "战斗机体等级：MK-{0}"
 	Title: "战斗哨兵  /  MK-{0}"

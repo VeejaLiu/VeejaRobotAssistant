@@ -49,5 +49,5 @@ Do not redistribute third-party assets without permission. The Workshop logo may
 
 An outfit-ready companion with Guard, Escort and Patrol modes, weapon and ammo slots,
 three chassis tiers, four chip branches, batteries, charging stations and non-destructive
-shutdown/recall. See [Combat Sentinel](docs/combat-sentinel.md) for controls, compatibility,
+shutdown/recall. Use `/vjgs help` for the unified testing commands. See [Combat Sentinel](docs/combat-sentinel.md) for controls, compatibility,
 recipes and the in-game acceptance checklist.

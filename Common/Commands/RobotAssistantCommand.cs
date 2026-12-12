@@ -5,6 +5,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using VeejaRobotAssistant.Content.Items;
 using VeejaRobotAssistant.Content.NPCs;
+using SentinelText = VeejaRobotAssistant.Content.Combat.CombatText;
 
 namespace VeejaRobotAssistant.Common.Commands;
 
@@ -26,15 +27,36 @@ public sealed class RobotAssistantCommand : ModCommand
 
     public override string Command => "vjgs";
 
-    public override string Usage => "/vjgs [s|r|seeds|init|combat|name <name>]";
+    public override string Usage => "/vjgs [help|garden|woodland|seeds|init|combat [kit|robot|weapon|ammo|power|chip]|s|r|name <name>]";
 
-    public override string Description => "Gives the remote, seeds, a test kit (combat for the combat kit), status, packs up, or names a robot.";
+    public override string Description => SentinelText.Get("CommandDescription");
 
     public override void Action(CommandCaller caller, string input, string[] args)
     {
-        if (args.Length == 1 && args[0].Equals("combat", System.StringComparison.OrdinalIgnoreCase))
+        string action = args.Length == 0 ? "garden" : args[0].ToLowerInvariant();
+        if (action == "combat")
         {
-            CombatSentinelCommand.Grant(caller, starterKit: true);
+            if (args.Length > 2)
+            {
+                caller.Reply(SentinelText.Get("CommandUsage"));
+                return;
+            }
+
+            string choice = args.Length == 1 ? "kit" : args[1].ToLowerInvariant();
+            CombatGrantKind? selection = choice switch
+            {
+                "kit" => CombatGrantKind.Kit,
+                "robot" => CombatGrantKind.Robot,
+                "weapon" => CombatGrantKind.Weapon,
+                "ammo" => CombatGrantKind.Ammo,
+                "power" => CombatGrantKind.Power,
+                "chip" => CombatGrantKind.Chip,
+                _ => null
+            };
+            if (selection is CombatGrantKind grant)
+                CombatSentinelGrant.Grant(caller, grant);
+            else
+                caller.Reply(SentinelText.Get("CommandUsage"));
             return;
         }
 
@@ -105,8 +127,20 @@ public sealed class RobotAssistantCommand : ModCommand
             return;
         }
 
-        caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<GardenSentinelRemote>());
-        caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.RemoteGranted"));
+        if (action == "garden" && args.Length <= 1)
+        {
+            caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<GardenSentinelRemote>());
+            caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.RemoteGranted"));
+        }
+        else if (action == "woodland" && args.Length == 1)
+        {
+            caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<WoodlandSentinelRemote>());
+            caller.Reply(SentinelText.Get("WoodlandGranted"));
+        }
+        else
+        {
+            caller.Reply(SentinelText.Get("CommandUsage"));
+        }
     }
 
     private static GardenSentinelRobot? FindNearestRobot(Player player)

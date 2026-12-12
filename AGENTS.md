@@ -25,6 +25,7 @@ There is no standalone test suite or CI. Development is done in-game:
    - `/vjgs` — receive the remote (Journey Mode testing)
    - `/vjgs seeds` — 25 of each of the seven potion-herb seeds
    - `/vjgs init` — full test kit (remote, seeds, 50 clay pots, Dirt Rod)
+   - `/vjgs combat [kit|robot|weapon|ammo|power|chip]` — grant single-player combat test equipment; `/vjgs help` lists the shared command options.
    - `/vjgs s` — status dump (farm center, position, queued work, seed stock)
    - `/vjgs r` — recall shortcut (development only)
 3. Debug logging: client config **Veeja Robot Assistant → Enable debug logging** writes scan/task summaries to chat and a full per-planter snapshot to the tModLoader client log. It is disabled by default; automation errors are always logged.
