@@ -1,4 +1,124 @@
 Items: {
+	CombatFolded: {
+		// DisplayName: Folded Combat Sentinel
+		// Tooltip: Deploys one configurable combat robot. Single player only.
+	}
+
+	BlankBoard: {
+		// DisplayName: Blank Chip Board
+		// Tooltip: Component for tier-one chips.
+	}
+
+	LogicCircuit: {
+		// DisplayName: Advanced Logic Circuit
+		// Tooltip: Component for tier-two chips.
+	}
+
+	NanoMatrix: {
+		// DisplayName: Nano Core Matrix
+		// Tooltip: Component for tier-three chips.
+	}
+
+	CombatBattery: {
+		// DisplayName: Sentinel Battery
+		// Tooltip: Restores 35% charge using the management panel.
+	}
+
+	CombatCharger: {
+		// DisplayName: Sentinel Charging Station
+		// Tooltip: Place it to charge a Sentinel within 7 tiles.
+	}
+
+	UpgradeII: {
+		// DisplayName: MK-II Retrofit
+		// Tooltip: Fit to a deployed MK-I in its management panel. Keeps all equipment.
+	}
+
+	UpgradeIII: {
+		// DisplayName: MK-III Retrofit
+		// Tooltip: Fit to a deployed MK-II in its management panel. Keeps all equipment.
+	}
+
+	Stabilizer: {
+		// DisplayName: Stabilizer Chip
+		// Tooltip: Removes chassis spread; +5% damage.
+	}
+
+	Predictive: {
+		// DisplayName: Predictive Fire Control Chip
+		// Tooltip: Predictive aim; +10% damage and +10 crit chance.
+	}
+
+	Quantum: {
+		// DisplayName: Quantum Overclock Chip
+		// Tooltip: +25% projectile speed, +15% attack speed and damage, +10 armor penetration.
+	}
+
+	Sonar: {
+		// DisplayName: Sonar Scanner Chip
+		// Tooltip: +40% scan radius. Acquires blocked targets; only suitable attacks fire through cover.
+	}
+
+	Capacity: {
+		// DisplayName: High-Capacity Battery Chip
+		// Tooltip: +50% capacity; magic conversion costs 15% less.
+	}
+
+	Inverter: {
+		// DisplayName: Efficiency Inverter Chip
+		// Tooltip: +100% capacity; attacks cost 30% less (magic 40%).
+	}
+
+	Fusion: {
+		// DisplayName: Fusion Core Chip
+		// Tooltip: +200% capacity, half attack cost, fast charge after three seconds without fighting.
+	}
+
+	Solar: {
+		// DisplayName: Solar Charging Chip
+		// Tooltip: Slowly recharges above the surface in daylight with clear sky.
+	}
+
+	Recycler: {
+		// DisplayName: Ammo Recycling Chip
+		// Tooltip: 20% extra chance to save ammo.
+	}
+
+	PrecisionFeed: {
+		// DisplayName: Precision Feed Chip
+		// Tooltip: 35% extra chance to save ammo; automatically moves to the next compatible slot.
+	}
+
+	SpatialSupply: {
+		// DisplayName: Spatial Supply Chip
+		// Tooltip: 50% extra ammo saving; in Guard mode draws from an explicitly bound nearby chest.
+	}
+
+	MeleeModule: {
+		// DisplayName: Melee Specialist Chip
+		// Tooltip: Melee reach +20%; melee attacks cost 15% less.
+	}
+
+	MagicModule: {
+		// DisplayName: Spell Specialist Chip
+		// Tooltip: Magic attack damage +10%; magic attacks cost 15% less.
+	}
+
+	Alloy: {
+		// DisplayName: Alloy Armor Chip
+		// Tooltip: +40% durability, +12 defense, thermal protection.
+	}
+
+	Deflector: {
+		// DisplayName: Deflector Shield Chip
+		// Tooltip: +80% durability, +24 defense, no knockback; 0.5-second hit cooldown.
+	}
+
+	Nanorepair: {
+		// DisplayName: Nano Self-Repair Chip
+		// Tooltip: +120% durability, +35 defense, 2% repair per second in combat; 60% faster reboot.
+	}
+
 	GardenSentinelRemote: {
 		DisplayName: Gefalteter Gartensentinel
 		Tooltip: Setzt diesen Gartenroboter ein. Beim Einpacken bleiben Name und Inventar erhalten.
@@ -21,6 +141,7 @@ Items: {
 }
 
 NPCs: {
+	// CombatSentinel.DisplayName: Combat Sentinel
 	GardenSentinelRobot.DisplayName: Gartensentinel
 	WoodlandSentinelRobot.DisplayName: Waldsentinel-Roboter
 }
@@ -172,4 +293,66 @@ Messages: {
 	WorkAreaMoved: "{0}: Arbeitsbereich nach {1}, {2} verschoben."
 	WorkAreaResized: "{0}: Bereich auf horizontal +/-{1}, vertikal +/-{2} geändert."
 	ManagementClosed: Verwaltung von {0} geschlossen. Arbeitsbereich ausgeblendet.
+}
+
+Combat: {
+	// SelectedItemsGranted: Granted: {0}
+	// WoodlandGranted: Granted a Folded Woodland Sentinel.
+	// CommandInventoryFull: Free {0} regular inventory slots before claiming the kit. Nothing was granted.
+	// CommandDescription: Select robot test equipment, farming supplies, or robot actions under /vjgs.
+	// CommandUsage: Usage: /vjgs garden|woodland|seeds|init; /vjgs combat [kit|robot|weapon|ammo|power|chip]; /vjgs s|r|name <name>.
+	// ChassisGranted: Granted a folded MK-I Combat Sentinel. Use /vjgs combat for the full starter kit.
+	// StarterKitGranted: Granted MK-I, a wooden bow, 200 wooden arrows, a stabilizer chip, 3 batteries, a charging station and 10 wires. Deploy it and open Manage to fit the bow and ammo.
+	// Tier: Combat chassis tier: MK-{0}
+	// Title: Combat Sentinel  /  MK-{0}
+	// Talk: Fit a weapon, load matching ammo, or choose a patrol mode.
+	// SoloOnly: Combat Sentinels can only deploy and manage equipment in single player.
+	// Limit: Recall the active Combat Sentinel before deploying another.
+	// NeedInventory: Free one inventory slot to recall safely. No items were moved.
+	// Manage: Manage
+	// Recall: Recall
+	// Energy: Battery
+	// Durability: Durability
+	// Weapons: Weapons
+	// Ammo: Ammo
+	// Chips: Chips
+	// Mode: Mode: {0}
+	// Priority: Target: {0}
+	// Guard: Guard
+	// Escort: Escort
+	// Patrol: Patrol
+	// Nearest: Nearest
+	// Strongest: Highest HP
+	// Boss: Boss first
+	// Reanchor: Anchor here
+	// Range: Range: ±{0} tiles
+	// FallbackOn: Emergency laser: on
+	// FallbackOff: Emergency laser: off
+	// Bind: Bind ammo chest
+	// Unbind: Unbind ammo chest
+	// Charge: Use battery
+	// Repair: Repair
+	// Upgrade: Retrofit
+	// BindHint: Needs Spatial Supply and a chest named VJ Ammo within 20 tiles.
+	// BatteryHint: Needs a Sentinel Battery and room for more charge.
+	// RepairHint: Needs one Wire and missing durability.
+	// UpgradeHint: Needs the next-tier retrofit kit in your inventory.
+	// SlotRejected: Incompatible item or duplicate chip branch. Nothing was moved.
+	// Ready: Ready
+	// Fighting: Engaging target
+	// Empty: No compatible ammunition or weapon loaded
+	// Battery: Not enough battery to fire
+	// Unsupported: Weapon not supported
+	// Disabled: Disabled; gear remains installed
+	// Damaged: Chassis damaged
+	// BasicMetal: Any Copper/Tin Bar
+	// MechSoul: Any Mechanical Boss Soul
+	// MechGate: Defeat all three mechanical bosses
+	// MartianGate: Defeat Golem and complete Martian Madness
+}
+
+Projectiles: {
+	// CombatPhaseBolt.DisplayName: Combat Phase Bolt
+	// CombatReturnDisc.DisplayName: Combat Return Disc
+	// CombatSpark.DisplayName: Combat Spark
 }
