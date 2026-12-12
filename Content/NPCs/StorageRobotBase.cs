@@ -179,6 +179,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
                 Vector2 target = currentJob is TJob job ? job.Position.ToWorldCoordinates() : NPC.Center;
                 if (chop || seed || (currentJob is TJob active && active.TypeByte == 1))
                     target.Y -= 16;
+                if (chop)
+                    SoundEngine.PlaySound(SoundID.Dig, target);
                 for (int i = 0; i < (chop ? 5 : 3); i++)
                     Dust.NewDust(target - new Vector2(8), 16, 16, chop ? DustID.WoodFurniture : DustID.Grass);
             }

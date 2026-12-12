@@ -21,7 +21,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     private const int MaximumTreeTrunkSearchHeight = 60;
     private const float TaskReachVerticalDistance = 96f;
 
-    public enum JobType : byte { ChopTree, ClearWeed, PlantAcorn, Pickup }
+    public enum JobType : byte { ChopTree, PlantAcorn = 2, Pickup = 3 }
 
     public readonly record struct Job(JobType Type, Point16 Position, int ItemIndex = -1) : ISentinelJob
     {
@@ -99,21 +99,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             if (DebugLogging)
                 Log($"Queued pickup #{i}: {item.stack}x {Lang.GetItemNameValue(item.type)} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}.");
         }
-
-        int weeds = 0;
-        foreach (Point16 point in ForestTiles())
-        {
-            if (!IsClearableForestWeed(point) || HasJob(JobType.ClearWeed, point))
-                continue;
-
-            jobs.Add(new Job(JobType.ClearWeed, point));
-            weeds++;
-            added++;
-            if (DebugLogging)
-                Log($"Queued grass cleanup at {point.X},{point.Y}; tile above is {Framing.GetTileSafely(point.X, point.Y - 1).TileType}.");
-        }
-        if (weeds > 0 && DebugLogging)
-            Log($"Reforestation scan found {weeds} clearable grass/weed site(s).");
 
         if (HasAcorn())
         {
@@ -223,8 +208,13 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             if (!IsPlantableSoil(new Point16(x, point.Y)))
                 return false;
             for (int y = point.Y - 1; y >= point.Y - MinimumSaplingClearance; y--)
+            {
+                // Low grass beside a sapling can stay. Only its own tile needs clearing.
+                if (y == point.Y - 1 && IsClearableForestWeed(new Point16(x, point.Y)))
+                    continue;
                 if (Framing.GetTileSafely(x, y).HasTile)
                     return false;
+            }
         }
         return true;
     }
@@ -318,12 +308,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             return;
         }
 
-        bool completed = job.Type switch
-        {
-            JobType.ClearWeed => ClearWeed(job.Position),
-            JobType.PlantAcorn => PlantAcorn(job.Position),
-            _ => false
-        };
+        bool completed = job.Type == JobType.PlantAcorn && PlantAcorn(job.Position);
         FinishJob(job, completed);
     }
 
@@ -373,7 +358,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             return false;
         for (int i = 0; i < 10; i++)
             Dust.NewDust(root.ToWorldCoordinates(), 16, 16, DustID.WoodFurniture);
-        SoundEngine.PlaySound(SoundID.Dig, NPC.Center);
         // Break the lower trunk tile through vanilla tile logic. Vanilla propagates a normal tree
         // break and spawns its usual wood/acorn drops, which then enter the pickup queue.
         WorldGen.KillTile(root.X, root.Y - 1);
@@ -407,7 +391,19 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             return false;
         }
 
-        WorldGen.PlaceTile(point.X, point.Y - 1, TileID.Saplings, mute: true);
+        int plantY = point.Y - 1;
+        if (IsClearableForestWeed(point))
+        {
+            WorldGen.KillTile(point.X, plantY, noItem: true);
+            NetMessage.SendTileSquare(-1, point.X, plantY, 1);
+            if (Framing.GetTileSafely(point.X, plantY).HasTile)
+            {
+                rejectedPlantSiteSignatures[point] = GetSaplingTerrainSignature(point);
+                return false;
+            }
+        }
+
+        WorldGen.PlaceTile(point.X, plantY, TileID.Saplings, mute: true);
         Tile planted = Framing.GetTileSafely(point.X, point.Y - 1);
         if (!planted.HasTile || planted.TileType != TileID.Saplings)
         {
@@ -439,27 +435,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 
         NetMessage.SendTileSquare(-1, point.X, point.Y, 5);
         return Framing.GetTileSafely(point.X, point.Y).TileType == TileID.Grass;
-    }
-
-    private bool ClearWeed(Point16 point)
-    {
-        if (!IsClearableForestWeed(point))
-            return false;
-
-        int plantY = point.Y - 1;
-        WorldGen.KillTile(point.X, plantY, noItem: true);
-        NetMessage.SendTileSquare(-1, point.X, plantY, 1);
-        SoundEngine.PlaySound(SoundID.Grass, NPC.Center);
-        for (int i = 0; i < 4; i++)
-            Dust.NewDust(point.ToWorldCoordinates(0, -16), 16, 16, DustID.Grass);
-
-        Log($"Cleared decorative grass at {point.X},{plantY}.");
-        if (HasAcorn() && CanQueueSaplingAt(point) && !HasJob(JobType.PlantAcorn, point))
-        {
-            jobs.Add(new Job(JobType.PlantAcorn, point));
-            Log($"Queued acorn planting after grass cleanup at {point.X},{point.Y}.");
-        }
-        return true;
     }
 
     protected override bool TryStorePickup(int index)
@@ -536,7 +511,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         string key = value.Type switch
         {
             JobType.ChopTree => "Logs.Woodland.Job.ChopTree",
-            JobType.ClearWeed => "Logs.Woodland.Job.ClearWeed",
             JobType.PlantAcorn => "Logs.Woodland.Job.PlantAcorn",
             JobType.Pickup => "Logs.Woodland.Job.Pickup",
             _ => "Logs.Woodland.Job.None"
