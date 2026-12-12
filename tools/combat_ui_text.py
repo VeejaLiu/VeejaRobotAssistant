@@ -4,6 +4,11 @@ import re
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 STRINGS = {
+    'CommandInventoryFull': ("Free {0} regular inventory slots before claiming the kit. Nothing was granted.", "请先空出 {0} 个普通背包格；本次未发放任何物品。"),
+    'CommandDescription': ("Grants a Combat Sentinel or a basic test kit (single player only).", "领取战斗哨兵或基础测试装备（仅限单人）。"),
+    'CommandUsage': ("Usage: /vjcs for the chassis; /vjcs init for the complete starter kit.", "用法：/vjcs 领取机体；/vjcs init 领取整套基础装备。"),
+    'ChassisGranted': ("Granted a folded MK-I Combat Sentinel. Use /vjcs init for the full starter kit.", "已发放折叠战斗哨兵 MK-I。输入 /vjcs init 可领取整套基础装备。"),
+    'StarterKitGranted': ("Granted MK-I, a wooden bow, 200 wooden arrows, a stabilizer chip, 3 batteries, a charging station and 10 wires. Deploy it and open Manage to fit the bow and ammo.", "已发放 MK-I、木弓、200 支木箭、稳定器芯片、3 块电池、充电站和 10 根电线。部署后右键管理，装入武器和弹药。"),
     'Tier': ('Combat chassis tier: MK-{0}', '战斗机体等级：MK-{0}'),
     'Title': ('Combat Sentinel  /  MK-{0}', '战斗哨兵  /  MK-{0}'),
     'Talk': ('Fit a weapon, load matching ammo, or choose a patrol mode.', '装配武器、放入匹配弹药，或切换战斗模式。'),

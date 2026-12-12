@@ -278,6 +278,11 @@ Messages: {
 }
 
 Combat: {
+	CommandInventoryFull: "Free {0} regular inventory slots before claiming the kit. Nothing was granted."
+	CommandDescription: "Grants a Combat Sentinel or a basic test kit (single player only)."
+	CommandUsage: "Usage: /vjcs for the chassis; /vjcs init for the complete starter kit."
+	ChassisGranted: "Granted a folded MK-I Combat Sentinel. Use /vjcs init for the full starter kit."
+	StarterKitGranted: "Granted MK-I, a wooden bow, 200 wooden arrows, a stabilizer chip, 3 batteries, a charging station and 10 wires. Deploy it and open Manage to fit the bow and ammo."
 	Tier: "Combat chassis tier: MK-{0}"
 	Title: "Combat Sentinel  /  MK-{0}"
 	Talk: "Fit a weapon, load matching ammo, or choose a patrol mode."

@@ -26,12 +26,18 @@ public sealed class RobotAssistantCommand : ModCommand
 
     public override string Command => "vjgs";
 
-    public override string Usage => "/vjgs [s|r|seeds|init|name <name>]";
+    public override string Usage => "/vjgs [s|r|seeds|init|combat|name <name>]";
 
-    public override string Description => "Gives the remote, seeds, a test kit, status, packs up, or names a robot.";
+    public override string Description => "Gives the remote, seeds, a test kit (combat for the combat kit), status, packs up, or names a robot.";
 
     public override void Action(CommandCaller caller, string input, string[] args)
     {
+        if (args.Length == 1 && args[0].Equals("combat", System.StringComparison.OrdinalIgnoreCase))
+        {
+            CombatSentinelCommand.Grant(caller, starterKit: true);
+            return;
+        }
+
         if (args.Length >= 2 && args[0].Equals("name", System.StringComparison.OrdinalIgnoreCase))
         {
             GardenSentinelRobot? robot = FindNearestRobot(caller.Player);

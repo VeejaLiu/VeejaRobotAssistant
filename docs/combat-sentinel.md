@@ -10,6 +10,12 @@ Single player only. Garden and Woodland Sentinels retain their existing behavior
 4. No reserve ammo means no fire by default. The optional emergency shot does 4 base damage and costs 3 energy. Place a charging station within 7 tiles, or use a battery from the panel. A wire repairs 25% durability and can reboot a disabled Sentinel.
 5. Recall needs one free inventory slot. It does not drop the robot or its equipment into the world. A folded chassis stores exact ItemIO tags, charge, durability, tier, mode and targeting priority. Existing world-space chest bindings are cleared on deployment.
 
+## Test commands (single player)
+
+- `/vjcs`: one folded MK-I Combat Sentinel.
+- `/vjcs init` or `/vjgs combat`: MK-I, wooden bow, 200 wooden arrows, one stabilizer chip, three batteries, one charging station and ten wires. This is a testing shortcut, not needed for normal progression.
+- Deploy the chassis, right-click **Manage**, then put the bow in the weapon slot and arrows in an ammo slot. Leave seven regular inventory slots open for the kit (one for the chassis alone). Existing `/vjgs` and `/vjgs init` still grant the gardening/forestry items.
+
 ## Progression and compatibility
 
 - MK-I **1 / 2 / 1**, MK-II **1 / 4 / 2**, MK-III **2 / 4 / 3** weapon/ammo/chip slots. Craft a retrofit at the hardmode anvil: MK-II after all mechanical bosses, MK-III after Golem and Martian Madness. Apply it to the deployed robot through Manage; there is no recipe that consumes an arbitrary equipped chassis. Retrofitting does not refill energy or restore damage.

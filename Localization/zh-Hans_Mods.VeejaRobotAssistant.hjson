@@ -278,6 +278,11 @@ Messages: {
 }
 
 Combat: {
+	CommandInventoryFull: "请先空出 {0} 个普通背包格；本次未发放任何物品。"
+	CommandDescription: "领取战斗哨兵或基础测试装备（仅限单人）。"
+	CommandUsage: "用法：/vjcs 领取机体；/vjcs init 领取整套基础装备。"
+	ChassisGranted: "已发放折叠战斗哨兵 MK-I。输入 /vjcs init 可领取整套基础装备。"
+	StarterKitGranted: "已发放 MK-I、木弓、200 支木箭、稳定器芯片、3 块电池、充电站和 10 根电线。部署后右键管理，装入武器和弹药。"
 	Tier: "战斗机体等级：MK-{0}"
 	Title: "战斗哨兵  /  MK-{0}"
 	Talk: "装配武器、放入匹配弹药，或切换战斗模式。"
