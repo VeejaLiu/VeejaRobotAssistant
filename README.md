@@ -10,6 +10,8 @@ Deploy configurable resident robots for potion-herb farms and managed woodlands.
 - **Woodland Sentinel** chops eligible trees, plants supplied acorns, and collects nearby supplies. It clears grass only on the tile where it is about to plant a sapling.
 - The robots have distinct pixel artwork and idle, movement and work animations: Garden uses copper/verdigris with a mint lens, while Woodland uses iron/wood with an amber lens. See [Robot animation](docs/robot-animation.md) for art provenance and timing.
 - Each robot has a persistent name and a 20-slot inventory. Recalling it preserves both in folded form.
+- Both robots start repairing 10 seconds after taking damage and recover 1% of maximum HP per second. Below 20% HP they pause work until they recover to 20%.
+- Click the health bar in **Manage** to spend one unfavorited Iron or Lead Bar from your backpack and restore 25% HP (rounded up). Recall preserves HP. A destroyed robot drops its folded form with its name and inventory and redeploys at 1 HP.
 - The **Manage** panel lets you inspect inventory, move and resize the work area, rename the robot, and show the work-area overlay.
 - Mod Configuration controls scan frequency, default work radii, debug logging, and default work-area visibility.
 

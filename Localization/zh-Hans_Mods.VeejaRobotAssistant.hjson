@@ -107,6 +107,9 @@ Logs: {
 }
 
 UI: {
+	Repair: 维修
+	RepairHint: 消耗背包中 1 个未标为收藏的铁锭或铅锭，恢复 25% 生命值。
+	Recovering: 生命值低于 20%，暂停工作，恢复到 20% 后继续。
 	Storage: 管理
 	ManagementTitle: "{0}的管理"
 	StorageHint: 拖动标题栏移动窗口；Shift 点击可快速存入或取出

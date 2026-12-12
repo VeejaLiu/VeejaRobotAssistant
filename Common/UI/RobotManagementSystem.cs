@@ -330,6 +330,11 @@ public sealed class RobotManagementSystem : ModSystem
             renamePopup.Width.Set(0f, 1f);
             renamePopup.Height.Set(0f, 1f);
 
+            RepairButton repair = new(owner);
+            repair.Left.Set(12f, 0f);
+            repair.Top.Set(180f, 0f);
+            panel.Append(repair);
+
             RenameButton rename = new(renamePopup.Open);
             rename.Left.Set(12f, 0f);
             rename.Top.Set(214f, 0f);
@@ -627,6 +632,60 @@ public sealed class RobotManagementSystem : ModSystem
             finally
             {
                 Main.inventoryScale = originalInventoryScale;
+            }
+        }
+    }
+
+    private sealed class RepairButton : UIPanel
+    {
+        private readonly RobotManagementSystem owner;
+
+        public RepairButton(RobotManagementSystem owner)
+        {
+            this.owner = owner;
+            Width.Set(270f, 0f);
+            Height.Set(30f, 0f);
+            SetPadding(0f);
+        }
+
+        public override void LeftClick(UIMouseEvent evt)
+        {
+            base.LeftClick(evt);
+            if (owner.GetRobot() is not IStorageRobot robot || robot.NPC.life >= robot.NPC.lifeMax || RobotRepair.FindBar(Main.LocalPlayer) < 0)
+                return;
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                ModPacket packet = owner.Mod.GetPacket();
+                packet.Write((byte)VeejaRobotAssistant.PacketType.RepairRobot);
+                packet.Write(owner.robotIndex);
+                packet.Send();
+            }
+            else
+                robot.Repair(Main.LocalPlayer);
+        }
+
+        protected override void DrawSelf(SpriteBatch spriteBatch)
+        {
+            base.DrawSelf(spriteBatch);
+            if (owner.GetRobot() is not IStorageRobot robot)
+                return;
+            NPC npc = robot.NPC;
+            Vector2 origin = GetDimensions().Position();
+            Rectangle bar = new((int)origin.X + 6, (int)origin.Y + 6, 140, 18);
+            spriteBatch.Draw(TextureAssets.MagicPixel.Value, bar, Color.Black * 0.6f);
+            bar.Width = (int)(bar.Width * Math.Clamp(npc.life / (float)npc.lifeMax, 0f, 1f));
+            spriteBatch.Draw(TextureAssets.MagicPixel.Value, bar, robot.Recovering ? Color.IndianRed : Color.SeaGreen);
+            Utils.DrawBorderString(spriteBatch, $"{npc.life} / {npc.lifeMax}", origin + new Vector2(76, 7),
+                Color.White, 0.7f, 0.5f);
+            bool available = npc.life < npc.lifeMax && RobotRepair.FindBar(Main.LocalPlayer) >= 0;
+            Utils.DrawBorderString(spriteBatch, Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Repair"),
+                origin + new Vector2(208, 7), available ? Color.White : Color.Silver, 0.7f, 0.5f);
+            if (IsMouseHovering)
+            {
+                string hint = Language.GetTextValue("Mods.VeejaRobotAssistant.UI.RepairHint");
+                if (robot.Recovering)
+                    hint += "\n" + Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Recovering");
+                Main.instance.MouseText(hint);
             }
         }
     }

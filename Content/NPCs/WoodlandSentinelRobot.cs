@@ -522,9 +522,13 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 
     protected override void DropPackedRemote(IEntitySource source)
     {
-        int index = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<WoodlandSentinelRemote>());
-        if (index >= 0 && Main.item[index].ModItem is WoodlandSentinelRemote packed)
+        int index = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<WoodlandSentinelRemote>(), noBroadcast: true);
+        if (index >= 0 && index < Main.maxItems && Main.item[index].ModItem is WoodlandSentinelRemote packed)
+        {
             packed.StoreRobot(this);
+            if (Main.netMode == NetmodeID.Server)
+                NetMessage.SendData(MessageID.SyncItem, number: index);
+        }
     }
 
     protected override Job ReadJobExtraAI(BinaryReader reader)

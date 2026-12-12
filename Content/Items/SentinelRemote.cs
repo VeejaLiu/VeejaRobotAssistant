@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Terraria;
 using Terraria.ID;
@@ -9,15 +10,21 @@ using VeejaRobotAssistant.Content.NPCs;
 
 namespace VeejaRobotAssistant.Content.Items;
 
+internal interface IRobotRemote
+{
+    void Deploy(Player player);
+}
+
 // Shared folded-robot item: deploys TRobot at the player's position and preserves the robot's
 // name, automation state, and inventory when it is recalled into folded form.
 // Localization keys resolve from the concrete class name (Items.<ClassName>.<Key>).
-public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IStorageRobot
+public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobot : ModNPC, IStorageRobot
 {
     private string customName = string.Empty;
     private const int StorageSlots = 20;
     private Item[] storedInventory = Enumerable.Range(0, StorageSlots).Select(_ => new Item()).ToArray();
     private List<Item> overflowInventory = [];
+    private int storedLife; // Zero denotes a new item or a legacy save.
     private bool automationEnabled = true;
 
     // Folded items keep the corresponding body art without using a padded animation atlas.
@@ -46,16 +53,33 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
         if (player.whoAmI != Main.myPlayer)
             return true;
 
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            ModPacket packet = Mod.GetPacket();
+            packet.Write((byte)VeejaRobotAssistant.PacketType.DeployRobot);
+            packet.Write((byte)player.selectedItem);
+            packet.Send();
+        }
+        else
+            Deploy(player);
+        return true;
+    }
+
+    public void Deploy(Player player)
+    {
         int index = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)player.Center.X, (int)player.Bottom.Y,
             ModContent.NPCType<TRobot>());
-        if (index >= 0 && Main.npc[index].ModNPC is TRobot spawned)
+        if (index >= 0 && index < Main.maxNPCs && Main.npc[index].ModNPC is TRobot spawned)
         {
+            if (storedLife > 0)
+                spawned.NPC.life = System.Math.Min(storedLife, spawned.NPC.lifeMax);
             // Every deployment establishes a new work area around the player's current position.
             spawned.RestoreFromPackedItem(customName, storedInventory, automationEnabled, overflowInventory.ToArray());
             // The folded robot becomes the deployed robot; it cannot exist in both places.
             Item.TurnToAir();
+            if (Main.netMode == NetmodeID.Server)
+                NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: player.selectedItem);
         }
-        return true;
     }
 
     public override void UpdateInventory(Player player) => UpdateDisplayName();
@@ -75,6 +99,8 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
 
     public void StoreRobot(TRobot robot)
     {
+        storedLife = System.Math.Max(1, robot.NPC.life);
+        overflowInventory = robot.OverflowItems.Select(item => item.Clone()).ToList();
         customName = robot.CustomName;
         automationEnabled = robot.AutomationEnabled;
         for (int i = 0; i < storedInventory.Length; i++)
@@ -84,6 +110,7 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
 
     public override void SaveData(TagCompound tag)
     {
+        tag["robotLife"] = storedLife;
         tag["customName"] = customName;
         tag["automationEnabled"] = automationEnabled;
         tag["inventory"] = storedInventory.Select(ItemIO.Save).ToList();
@@ -93,6 +120,7 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
 
     public override void LoadData(TagCompound tag)
     {
+        storedLife = tag.GetInt("robotLife");
         customName = tag.ContainsKey("customName") ? tag.GetString("customName") : string.Empty;
         automationEnabled = !tag.ContainsKey("automationEnabled") || tag.GetBool("automationEnabled");
         if (tag.ContainsKey("inventory"))
@@ -105,6 +133,32 @@ public abstract class SentinelRemote<TRobot> : ModItem where TRobot : ModNPC, IS
         }
         if (tag.ContainsKey("overflowInventory"))
             overflowInventory.AddRange(tag.GetList<TagCompound>("overflowInventory").Select(ItemIO.Load));
+        UpdateDisplayName();
+    }
+
+    public override void NetSend(BinaryWriter writer)
+    {
+        writer.Write(storedLife);
+        writer.Write(customName);
+        writer.Write(automationEnabled);
+        foreach (Item item in storedInventory)
+            ItemIO.Send(item, writer, true, true);
+        writer.Write(overflowInventory.Count);
+        foreach (Item item in overflowInventory)
+            ItemIO.Send(item, writer, true, true);
+    }
+
+    public override void NetReceive(BinaryReader reader)
+    {
+        storedLife = reader.ReadInt32();
+        customName = reader.ReadString();
+        automationEnabled = reader.ReadBoolean();
+        for (int i = 0; i < storedInventory.Length; i++)
+            storedInventory[i] = ItemIO.Receive(reader, true, true);
+        overflowInventory.Clear();
+        int count = reader.ReadInt32();
+        for (int i = 0; i < count; i++)
+            overflowInventory.Add(ItemIO.Receive(reader, true, true));
         UpdateDisplayName();
     }
 

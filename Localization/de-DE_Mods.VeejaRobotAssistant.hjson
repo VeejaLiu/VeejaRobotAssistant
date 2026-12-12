@@ -101,6 +101,9 @@ Logs: {
 }
 
 UI: {
+	// Repair: Repair
+	// RepairHint: Use one unfavorited Iron or Lead Bar from your inventory to restore 25% HP.
+	// Recovering: Work paused until HP reaches 20%.
 	Storage: Verwalten
 	ManagementTitle: "{0} verwalten"
 	StorageHint: Titelleiste ziehen; Umschalt-Klick für schnelles Ein- oder Auslagern

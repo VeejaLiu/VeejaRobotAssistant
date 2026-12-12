@@ -481,17 +481,15 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
 
     protected override string GetInventoryStatusText() => Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.SeedInventory", SeedCount());
 
-    public override void OnKill()
-    {
-        if (Main.netMode != NetmodeID.MultiplayerClient)
-            DropPackedRemote(NPC.GetSource_Death());
-    }
-
     protected override void DropPackedRemote(IEntitySource source)
     {
-        int itemIndex = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<GardenSentinelRemote>());
-        if (itemIndex >= 0 && Main.item[itemIndex].ModItem is GardenSentinelRemote packedRobot)
-            packedRobot.StoreRobot(this);
+        int index = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<GardenSentinelRemote>(), noBroadcast: true);
+        if (index >= 0 && index < Main.maxItems && Main.item[index].ModItem is GardenSentinelRemote packed)
+        {
+            packed.StoreRobot(this);
+            if (Main.netMode == NetmodeID.Server)
+                NetMessage.SendData(MessageID.SyncItem, number: index);
+        }
     }
 
     protected override FarmJob ReadJobExtraAI(BinaryReader reader)

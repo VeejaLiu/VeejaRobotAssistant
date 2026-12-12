@@ -142,7 +142,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     private void UpdateAnimation()
     {
-        bool paused = !enabled || interactionWasOpen || NPC.ai[2] != 0;
+        bool paused = !enabled || Recovering || interactionWasOpen || NPC.ai[2] != 0;
         if (Main.netMode == NetmodeID.MultiplayerClient && !paused && WorkAnimation != RobotWorkAnimation.None)
             NPC.ai[1] = Math.Min(NPC.ai[1] + 1, RobotAnimation.WorkDuration - 1);
         bool moving = Math.Abs(NPC.velocity.X) > 0.1f;
@@ -212,6 +212,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public override void OnSpawn(IEntitySource source)
     {
+        previousLife = NPC.life;
         workAreaRadius = Math.Clamp(DefaultWorkRadius, MinimumWorkAreaRadius, MaximumWorkAreaRadius);
         workAreaHeight = Math.Clamp(DefaultWorkAreaHeight, MinimumWorkAreaHeight, MaximumWorkAreaHeight);
         workCenter = NPC.Center.ToTileCoordinates16();
@@ -374,12 +375,82 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         LogDeployed();
     }
 
+    public IReadOnlyList<Item> OverflowItems => pendingOverflowItems;
+    public bool Recovering => NPC.life * 5 < NPC.lifeMax;
+    private int previousLife;
+    private int repairDelay;
+    private int repairProgress;
+
+    private void TrackDamage()
+    {
+        if (NPC.life < previousLife)
+        {
+            repairDelay = 600;
+            repairProgress = 0;
+        }
+        previousLife = NPC.life;
+    }
+
+    private void UpdateRepairs()
+    {
+        // Replace the friendly NPC heal with fractional HP accumulated at 60 ticks/sec.
+        NPC.friendlyRegen = 0;
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+            return;
+        TrackDamage();
+        if (NPC.life >= NPC.lifeMax || NPC.life <= 0)
+        {
+            repairProgress = 0;
+            return;
+        }
+        if (repairDelay > 0)
+        {
+            repairDelay--;
+            return;
+        }
+        repairProgress += NPC.lifeMax;
+        if (repairProgress >= 6000)
+        {
+            NPC.life = Math.Min(NPC.lifeMax, NPC.life + repairProgress / 6000);
+            repairProgress %= 6000;
+            previousLife = NPC.life;
+            NPC.netUpdate = true;
+        }
+    }
+
+    public void Repair(Player player)
+    {
+        if (Main.netMode == NetmodeID.MultiplayerClient || player.dead || !NPC.active ||
+            NPC.life <= 0 || NPC.life >= NPC.lifeMax || player.Distance(NPC.Center) > 400f)
+            return;
+
+        int slot = RobotRepair.FindBar(player);
+        if (slot < 0)
+            return;
+        Item bar = player.inventory[slot];
+        if (--bar.stack == 0)
+            bar.TurnToAir();
+        TrackDamage();
+        NPC.life = Math.Min(NPC.lifeMax, NPC.life + (NPC.lifeMax + 3) / 4);
+        previousLife = NPC.life;
+        NPC.netUpdate = true;
+        if (Main.netMode == NetmodeID.Server)
+            NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: slot);
+    }
+
+    public override void OnKill()
+    {
+        if (Main.netMode != NetmodeID.MultiplayerClient)
+            DropPackedRemote(NPC.GetSource_Death());
+    }
+
     public override void AI()
     {
+        UpdateRepairs();
         RunAutomationAI();
         if (Main.netMode != NetmodeID.MultiplayerClient)
         {
-            float pause = !enabled || interactionWasOpen ? 1 : 0;
+            float pause = !enabled || Recovering || interactionWasOpen ? 1 : 0;
             if (NPC.ai[2] != pause)
             {
                 NPC.ai[2] = pause;
@@ -396,6 +467,11 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         // Keep the robot still while its dialogue or storage is open so players can interact reliably.
         bool dialogueOpen = Main.netMode != NetmodeID.Server && Main.LocalPlayer.talkNPC == NPC.whoAmI;
         bool storageOpen = Main.netMode != NetmodeID.Server && Common.UI.RobotManagementSystem.IsOpenFor(NPC.whoAmI);
+        if (Recovering)
+        {
+            NPC.velocity.X = 0f;
+            return;
+        }
         if (dialogueOpen || storageOpen)
         {
             NPC.velocity.X = 0f;
@@ -812,6 +888,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public override void SaveData(TagCompound tag)
     {
+        tag["robotLife"] = NPC.life;
+        tag["repairDelay"] = repairDelay;
         tag[CenterTagKey] = workCenter;
         tag["workAreaRadius"] = workAreaRadius;
         tag["workAreaHeight"] = workAreaHeight;
@@ -828,6 +906,10 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public override void LoadData(TagCompound tag)
     {
+        if (tag.ContainsKey("robotLife"))
+            NPC.life = Math.Clamp(tag.GetInt("robotLife"), 1, NPC.lifeMax);
+        previousLife = NPC.life;
+        repairDelay = tag.GetInt("repairDelay");
         workCenter = tag.Get<Point16>(CenterTagKey);
         workAreaRadius = tag.ContainsKey("workAreaRadius") ? tag.GetInt("workAreaRadius") : Math.Clamp(DefaultWorkRadius, MinimumWorkAreaRadius, MaximumWorkAreaRadius);
         workAreaHeight = tag.ContainsKey("workAreaHeight") ? tag.GetInt("workAreaHeight") : Math.Clamp(DefaultWorkAreaHeight, MinimumWorkAreaHeight, MaximumWorkAreaHeight);

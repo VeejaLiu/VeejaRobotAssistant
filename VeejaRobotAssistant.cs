@@ -14,7 +14,9 @@ public sealed class VeejaRobotAssistant : Mod
 		RecallRobot,
 		RenameRobot,
 		MoveWorkArea,
-		AdjustWorkAreaSize
+		AdjustWorkAreaSize,
+		RepairRobot,
+		DeployRobot
 	}
 
 	// Recall/rename are dialogue interactions; anything beyond normal NPC chat range is rejected.
@@ -22,21 +24,34 @@ public sealed class VeejaRobotAssistant : Mod
 
 	public override void HandlePacket(BinaryReader reader, int whoAmI)
 	{
-		if (Main.netMode != NetmodeID.Server)
+		if (Main.netMode != NetmodeID.Server || whoAmI < 0 || whoAmI >= Main.maxPlayers)
 			return;
 
 		PacketType type = (PacketType)reader.ReadByte();
+		Player sender = Main.player[whoAmI];
+		if (type == PacketType.DeployRobot)
+		{
+			int slot = reader.ReadByte();
+			if (sender.active && !sender.dead && slot < sender.inventory.Length && sender.selectedItem == slot
+				&& sender.inventory[slot].ModItem is Content.Items.IRobotRemote remote)
+				remote.Deploy(sender);
+			return;
+		}
+
 		int npcIndex = reader.ReadInt32();
 		if (npcIndex < 0 || npcIndex >= Main.maxNPCs)
 			return;
 
 		NPC npc = Main.npc[npcIndex];
-		Player sender = Main.player[whoAmI];
 		if (!npc.active || !sender.active || Vector2.Distance(sender.Center, npc.Center) > InteractionRange)
 			return;
 
 		switch (type)
 		{
+			case PacketType.RepairRobot:
+				if (npc.ModNPC is IStorageRobot damaged)
+					damaged.Repair(sender);
+				break;
 			case PacketType.RecallRobot:
 				if (npc.ModNPC is GardenSentinelRobot garden)
 					garden.PackUp(sender.GetSource_GiftOrReward());
