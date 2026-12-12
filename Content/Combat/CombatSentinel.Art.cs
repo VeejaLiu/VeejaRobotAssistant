@@ -36,8 +36,10 @@ public sealed partial class CombatSentinel
 
         if (Kit.Tier >= 2)
         {
+            int frame = NPC.frame.Y / ArtHeight;
+            int offsetY = frame >= 12 ? 4 : (frame % 4 is 1 or 2 ? -2 : 0);
             Color rank = Kit.Tier == 3 ? new Color(255, 210, 117) : new Color(131, 227, 190);
-            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle((int)p.X - 10, (int)p.Y - 17, 4, 2), rank);
+            spriteBatch.Draw(TextureAssets.MagicPixel.Value, new Rectangle((int)p.X - 2 - facing * 4, (int)p.Y - 10 + offsetY, 4, 2), rank);
         }
 
         Texture2D bars = ModContent.Request<Texture2D>($"{Mod.Name}/Content/Combat/CombatMeters").Value;
@@ -51,7 +53,7 @@ public sealed partial class CombatSentinel
             Texture2D bubbles = ModContent.Request<Texture2D>($"{Mod.Name}/Content/Combat/CombatBubbles").Value;
             int row = (int)Status - (int)CombatStatus.Empty;
             int bob = tick / 20 % 2 == 0 ? 0 : -2;
-            spriteBatch.Draw(bubbles, p + new Vector2(facing * 18 - 12, -56 + bob), new Rectangle(0, row * 24, 24, 24), Color.White);
+            spriteBatch.Draw(bubbles, p + new Vector2(facing * 14 - 12, -46 + bob), new Rectangle(0, row * 24, 24, 24), Color.White);
         }
         return false;
     }

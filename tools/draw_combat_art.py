@@ -36,41 +36,44 @@ def body(frame, tier=0):
     y+=2 if state==3 else 0
     def p(coords,c): d.polygon([(x,v+y) for x,v in coords],fill=c)
     def r(box,c): d.rectangle((box[0],box[1]+y,box[2],box[3]+y),fill=c)
-    # Exposed suspension and a hard-edged underside exhaust.
-    if state != 3:
-        n=(2,4,3,2)[f] + (2 if state==1 else 0)
-        p([(15,25),(23,25),(23,28),(21,30),(20,27+n),(17,30),(16,28)],COPPER)
-        p([(17,26),(21,26),(20,29+n//2),(18,29+n//2)],SUN)
-        r((18,26,20,27),LIGHT)
+    # One character per 2x2 block. Keep the side pivot at (26,19).
+    if state == 3:
+        r((16-f,9-f,18-f,10-f),DARK)
+        r((17-f,9-f,17-f,9-f),SHADE)
+        r((19-f,7-f,19-f,7-f),STEEL)
     else:
-        n=(0,1,2,3)[f]
-        p([(12-n,9-n//2),(13-n,7-n//2),(16-n,7-n//2),(18-n,9-n//2),(17-n,11-n//2),(13-n,11-n//2)], DARK)
-        r((14-n,8-n//2,15-n,9-n//2), SHADE)
-        r((9-n,4-n//2,10-n,5-n//2), STEEL)
-    p([(13,7),(24,7),(25,9),(28,10),(28,12),(31,13),(31,20),(28,21),(28,24),(24,24),(23,27),(15,27),(13,25),(10,24),(10,21),(8,20),(8,13),(10,11),(10,9),(13,9)], INK)
-    p([(13,9),(23,9),(25,11),(27,11),(27,13),(29,14),(29,18),(26,21),(26,23),(22,23),(21,25),(16,25),(15,23),(12,23),(12,19),(10,19),(10,14),(12,12),(12,10)], SHADE)
-    p([(13,10),(23,10),(25,12),(25,14),(24,17),(22,17),(21,20),(15,21),(13,18),(11,18),(11,14)],COPPER)
-    p([(14,10),(22,10),(24,12),(23,14),(14,14),(12,16),(12,14)],GOLD)
-    r((15,10,20,10),SUN)
-    r((13,11,14,12),SUN)
-    p([(11,15),(15,14),(21,14),(24,15),(26,17),(25,21),(22,22),(15,22),(12,20)],INK)
-    p([(12,16),(21,16),(23,17),(22,20),(15,21),(13,19)],TEAL)
-    eye=[CYAN,SUN,PALE,RUST][state]
-    r((17,17,22,18),eye)
-    r((19,17,21,17), LIGHT if state<3 else SHADE)
-    r((14,18,15,19),STEEL)
-    # Armor plate and a single mechanical pivot (weapon texture drawn separately).
-    r((9,13,11,21),INK); r((10,14,11,19),STEEL)
-    p([(24,16),(28,15),(30,16),(30,19),(27,21),(24,21),(23,19)],INK)
-    p([(25,17),(29,17),(29,19),(26,20),(24,19),(24,18)],STEEL)
-    r((26,17,28,17),LIT)
-    r((15,24,21,25),DARK)
+        tip=28+(0,2,1,0)[f]+(2 if state==1 else 0)
+        p([(17,24),(22,24),(21,27),(19,tip),(18,27)],COPPER)
+        p([(18,25),(21,25),(19,tip-1)],SUN)
+        r((19,25,20,26),LIGHT)
+    shell=(
+        ".....########.....",
+        "....#sscccccs#....",
+        "...#cgggggggcs#...",
+        "..#cglllllgggc#...",
+        ".##cgggggggggc##..",
+        "#s#c###########s#.",
+        "#m##ttttttttt####.",
+        "#m#mtteeeehtt#mm##",
+        "#m#stteeeeee#mllm#",
+        "#d##stttttt#mlsdm#",
+        ".##s########mmsdm#",
+        "...#cgggggcs#mmm#.",
+        "....##dddddd####..",
+        "......######......",
+    )
+    colors={'#':INK,'s':SHADE,'c':COPPER,'g':GOLD,'l':SUN,'m':STEEL,
+            'd':DARK,'t':TEAL,'e':(CYAN,SUN,PALE,RUST)[state],
+            'h':LIGHT if state!=3 else SHADE}
+    for v,row in enumerate(shell,12):
+        for x,key in enumerate(row,11):
+            if key!='.':
+                r((x,v,x,v),colors[key])
     if state==2:
-        p([(12,7),(9,6),(10,5),(14,7)],SUN)
-    if tier:
-        r((13,15,13,15), [GOLD,CYAN,LIGHT][tier-1])
-        if tier>1: r((14,15,14,15),CYAN)
-        if tier>2: r((15,15,15,15),LIGHT)
+        r((13,11,14,11),SUN)
+        r((12,10,12,10),LIGHT)
+    for i in range(tier):
+        r((16+2*i,14,16+2*i,14),(SUN,CYAN,LIGHT)[tier-1])
     return a
 
 def chip_icon(branch, level, key):
@@ -144,7 +147,7 @@ def main():
     save(atlas,'CombatSentinel')
     for i in range(1,4):
         im=body(0,i)
-        save(im.crop((7,6,33,32)), 'CombatFolded' if i==1 else f'CombatFoldedTier{i}')
+        save(im.crop((10,11,30,30)), 'CombatFolded' if i==1 else f'CombatFoldedTier{i}')
     states=Image.new('RGBA',(12,60))
     for n in range(5): states.paste(bubble(n),(0,12*n))
     save(states,'CombatBubbles')
