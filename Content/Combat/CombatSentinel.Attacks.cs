@@ -108,7 +108,9 @@ public sealed partial class CombatSentinel
             if (kind == WeaponKind.Thrown)
                 Spend(weapon);
             Kit.Charge -= energy;
-            int minimum = kind == WeaponKind.Boomerang ? 56 : Kit.Tier == 3 ? 16 : 12;
+            // Preserve the normal single-weapon floor after upgrading. Only two usable
+            // ranged weapons share the tighter rate cap; a dry offhand does not slow fire.
+            int minimum = kind == WeaponKind.Boomerang ? 56 : kind == WeaponKind.Ranged && HasDualRangedLoadout() ? 16 : 12;
             float effectiveTime = Math.Max(weapon.useTime, weapon.useAnimation) * Kit.Cadence / (fire == 3 ? 1.15f : 1f);
             cooldown[hand] = Math.Max(minimum, (int)Math.Ceiling(effectiveTime));
             if (!storm) aim = direction;
@@ -136,6 +138,15 @@ public sealed partial class CombatSentinel
             Status = CombatStatus.Unsupported;
         else if (!charged)
             Status = CombatStatus.Battery;
+    }
+
+    private bool HasDualRangedLoadout()
+    {
+        if (Kit.WeaponCount < 2)
+            return false;
+        Item first = Kit.Items[0], second = Kit.Items[1];
+        return CombatWeapon.For(first) == WeaponKind.Ranged && CombatWeapon.For(second) == WeaponKind.Ranged &&
+            CombatWeapon.AmmoSlot(Kit, first) >= 0 && CombatWeapon.AmmoSlot(Kit, second) >= 0;
     }
 
     private Vector2 Muzzle(int hand) => NPC.Center + new Vector2(13 * facing, hand == 0 ? 0 : 10);

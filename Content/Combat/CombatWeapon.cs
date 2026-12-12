@@ -80,7 +80,8 @@ internal static class CombatWeapon
             return false;
         float native = weapon.type switch
         {
-            ItemID.Minishark or ItemID.Megashark => .50f,
+            ItemID.Minishark => 1f / 3f,
+            ItemID.Megashark => .50f,
             ItemID.Gatligator => .50f,
             ItemID.Uzi => 0f,
             _ => 0f
