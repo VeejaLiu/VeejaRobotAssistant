@@ -2,7 +2,9 @@
 
 Garden uses copper, verdigris panels and a mint lens. Woodland uses iron, wood panels and an amber lens. Each has its own body, tools and exhaust, including matching folded-item art.
 
-The current art is the approved simplified V2 style. Its source package is Library `libfile_04f516ccdf7c8191829b60fd30658b59` (`veeja-robot-animation-assets-v2.zip`). Shipped atlases, folded-item PNGs and the 80x80 icon are copied byte-for-byte from its replacement directory. Garden uses at most 12 opaque colors, Woodland 11, and the icon 9. Each idle first frame preserves the approved 48x48 image at offset (12,8); source pixels render at the existing scale. Keep the package's approved source images, manifest and assembly scripts when revising the art.
+The V3 NPC atlases are hand-authored as discrete 40x36 logical-pixel frames in [draw_robot_atlases.py](../tools/draw_robot_atlases.py). Regenerate both with Python and Pillow: `python tools/draw_robot_atlases.py`. Each frame is expanded 2x by nearest-neighbor into the existing 80x72 cell; no filtered rotation, gradients, or partial opacity. The outline is one logical pixel with a warm tint. Garden has copper armor and a green pincer/seed chute; Woodland uses iron and warm wooden plating, a brighter amber lens and broad axe poses. The anchor, frame order, frame timing and hitboxes are unchanged. Physical screen pixels depend on game zoom and resolution.
+
+The folded-item PNGs and icon are unchanged from V2. Historical V2 source package: `veeja-robot-animation-assets-v2.zip` in Library. It is not the regeneration source for V3 NPC sprites.
 
 ## Layout and timing
 
@@ -30,6 +32,7 @@ The job queue, world mutation and inventory remain server-authoritative. `SaveDa
 
 ## Verification
 
-Run `python3 tools/check_robot_art.py` to validate all five replacement images, dimensions, binary PNG alpha and palette limits. Compile normally using the development guide. V2 retains V1's C# behavior unchanged. V1 integration verification used a separate tModLoader save directory and disposable world, never the player's existing saves. Those earlier engine tests cover plant/harvest timing and single execution, changed-planter protection, pause/resume, chopping timing/poses, 20-slot storage, names, save/load, folded-item contents and ExtraAI readback; they are historical behavior evidence, not V2 visual validation. Client-presentation branch checks are not a live multiplayer session. V2 resource checks, timing checks, compilation and render probes have separate logs.
+Run `python3 tools/check_robot_art.py` to validate all five replacement images, dimensions, binary PNG alpha palette limits, and the NPC 2x2 grid, nonempty frames and transparent cell edges. Compile normally using the development guide. V2 retains V1's C# behavior unchanged. V1 integration verification used a separate tModLoader save directory and disposable world, never the player's existing saves. Those earlier engine tests cover plant/harvest timing and single execution, changed-planter protection, pause/resume, chopping timing/poses, 20-slot storage, names, save/load, folded-item contents and ExtraAI readback; they are historical behavior evidence, not V2 visual validation. Client-presentation branch checks are not a live multiplayer session. V2 resource checks, timing checks, compilation and render probes have separate logs.
 
-Before release, visually check both directions, turning, tools near different-height work targets, lighting/backgrounds and inventory icons. Listen to all three axe strikes, and test pause/dialogue, low frame rates, recall/redeploy and a live multiplayer session. Engine render probes and cloud GIFs should be labeled separately from playable-world captures.
+V3 has offline atlas and preview checks, but still needs a playable-world pass. Before release, visually check both directions, turning, tools near different-height work targets, lighting/backgrounds and inventory icons. Listen to all three axe strikes, and test pause/dialogue, low frame rates, recall/redeploy and a live multiplayer session. Engine render probes and cloud GIFs should be labeled separately from playable-world captures.
+

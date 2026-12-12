@@ -69,4 +69,24 @@ if __name__ == "__main__":
         assert alphas <= {0, 255}, (name, "Nonbinary alpha", alphas)
         colors = {pixels[i:i+3] for i in range(0, len(pixels), 4) if pixels[i+3]}
         assert len(colors) <= max_colors, (name, "Palette exceeded", len(colors))
-        print(f"PASS {name}: {actual[0]}x{actual[1]}, binary alpha, {len(colors)} colors")
+        if name.startswith("Content/NPCs/"):
+            width, height = actual
+            for y in range(0, height, 2):
+                for x in range(0, width, 2):
+                    i = 4 * (y * width + x)
+                    j = i + 4 * width
+                    assert pixels[i:i+4] == pixels[i+4:i+8] == pixels[j:j+4] == pixels[j+4:j+8], (
+                        name, "Mixed pixel grid", x, y
+                    )
+            for start in range(0, height, 72):
+                row = pixels[4*width*start:4*width*(start+72)]
+                assert any(row[3::4]), (name, "Empty frame", start // 72)
+                assert not any(row[3:4*width:4]) and not any(row[-4*width+3::4]), (
+                    name, "Frame clips vertically", start // 72
+                )
+                assert not any(row[3::4*width]) and not any(row[4*width-1::4*width]), (
+                    name, "Frame clips horizontally", start // 72
+                )
+        grid = ", 2x2 grid" if name.startswith("Content/NPCs/") else ""
+        print(f"PASS {name}: {actual[0]}x{actual[1]}, binary alpha, {len(colors)} colors{grid}")
+
