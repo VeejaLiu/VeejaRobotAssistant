@@ -9,6 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 using VeejaRobotAssistant.Content.Combat;
+using SentinelText = VeejaRobotAssistant.Content.Combat.CombatText;
 
 namespace VeejaRobotAssistant.Common.UI;
 
@@ -108,29 +109,29 @@ public sealed class CombatManagementSystem : ModSystem
         Fill(sb, new Rectangle(x + 2, y + 2, width - 4, height - 4), new Color(24, 28, 41, 254));
 
         CombatLoadout kit = robot.Kit;
-        Label(sb, CombatText.Get("Title", kit.Tier), x + 14, y + 11, 1f, new Color(247, 206, 128));
+        Label(sb, SentinelText.Get("Title", kit.Tier), x + 14, y + 11, 1f, new Color(247, 206, 128));
         Button(sb, x + 452, y + 8, 28, 26, "×", () => current = null);
-        Gauge(sb, x + 14, y + 43, 218, CombatText.Get("Energy"), kit.Charge, robot.MaxCharge, new Color(105, 207, 162));
-        Gauge(sb, x + 253, y + 43, 220, CombatText.Get("Durability"), kit.Durability, robot.MaxDurability, new Color(226, 151, 106));
+        Gauge(sb, x + 14, y + 43, 218, SentinelText.Get("Energy"), kit.Charge, robot.MaxCharge, new Color(105, 207, 162));
+        Gauge(sb, x + 253, y + 43, 220, SentinelText.Get("Durability"), kit.Durability, robot.MaxDurability, new Color(226, 151, 106));
 
-        Label(sb, CombatText.Get("Weapons"), x + 16, y + 71);
-        Label(sb, CombatText.Get("Ammo"), x + 123, y + 71);
-        Label(sb, CombatText.Get("Chips"), x + 318, y + 71);
+        Label(sb, SentinelText.Get("Weapons"), x + 16, y + 71);
+        Label(sb, SentinelText.Get("Ammo"), x + 123, y + 71);
+        Label(sb, SentinelText.Get("Chips"), x + 318, y + 71);
         for (int i = 0; i < 2; i++) Slot(sb, robot, i, x + 12 + 46 * i, y + 96);
         for (int i = 0; i < 4; i++) Slot(sb, robot, CombatLoadout.AmmoStart + i, x + 120 + 46 * i, y + 96);
         for (int i = 0; i < 3; i++) Slot(sb, robot, CombatLoadout.ChipStart + i, x + 315 + 46 * i, y + 96);
 
-        Button(sb, x+12, y+153, 225, 27, CombatText.Get("Mode", CombatText.Get(kit.Mode.ToString())),
+        Button(sb, x+12, y+153, 225, 27, SentinelText.Get("Mode", SentinelText.Get(kit.Mode.ToString())),
             () => kit.Mode = (CombatMode)(((int)kit.Mode + 1) % 3));
-        Button(sb, x+251, y+153, 225, 27, CombatText.Get("Priority", CombatText.Get(kit.Priority.ToString())),
+        Button(sb, x+251, y+153, 225, 27, SentinelText.Get("Priority", SentinelText.Get(kit.Priority.ToString())),
             () => kit.Priority = (TargetPriority)(((int)kit.Priority + 1) % 3));
-        Button(sb, x+12, y+187, 225, 27, CombatText.Get("Reanchor"), robot.Reanchor);
+        Button(sb, x+12, y+187, 225, 27, SentinelText.Get("Reanchor"), robot.Reanchor);
         Button(sb, x+251, y+187, 45, 27, "−", () => kit.PatrolTiles = Math.Max(6, kit.PatrolTiles - 2));
         Button(sb, x+430, y+187, 46, 27, "+", () => kit.PatrolTiles = Math.Min(40, kit.PatrolTiles + 2));
-        Label(sb, CombatText.Get("Range", kit.PatrolTiles), x+304, y+194, .70f);
-        Button(sb, x+12, y+221, 225, 27, CombatText.Get(kit.Emergency ? "FallbackOn" : "FallbackOff"),
+        Label(sb, SentinelText.Get("Range", kit.PatrolTiles), x+304, y+194, .70f);
+        Button(sb, x+12, y+221, 225, 27, SentinelText.Get(kit.Emergency ? "FallbackOn" : "FallbackOff"),
             () => kit.Emergency = !kit.Emergency);
-        Button(sb, x+251, y+221, 225, 27, CombatText.Get(kit.ChestX < 0 ? "Bind" : "Unbind"), () =>
+        Button(sb, x+251, y+221, 225, 27, SentinelText.Get(kit.ChestX < 0 ? "Bind" : "Unbind"), () =>
         {
             if (kit.ChestX >= 0)
                 kit.ChestX = kit.ChestY = -1;
@@ -138,15 +139,15 @@ public sealed class CombatManagementSystem : ModSystem
                 Notify("BindHint");
         });
 
-        Button(sb, x+12, y+257, 107, 28, CombatText.Get("Charge"), () => { if (!robot.Battery(Main.LocalPlayer)) Notify("BatteryHint"); });
-        Button(sb, x+127, y+257, 107, 28, CombatText.Get("Repair"), () => { if (!robot.Repair(Main.LocalPlayer)) Notify("RepairHint"); });
-        Button(sb, x+242, y+257, 107, 28, CombatText.Get("Upgrade"), () => { if (!robot.Upgrade(Main.LocalPlayer)) Notify("UpgradeHint"); });
-        Button(sb, x+357, y+257, 119, 28, CombatText.Get("Recall"), () => RequestRecall(robot));
-        Label(sb, noticeTicks > 0 ? notice : CombatText.Get(robot.Status.ToString()), x+13, y+304, .72f,
+        Button(sb, x+12, y+257, 107, 28, SentinelText.Get("Charge"), () => { if (!robot.Battery(Main.LocalPlayer)) Notify("BatteryHint"); });
+        Button(sb, x+127, y+257, 107, 28, SentinelText.Get("Repair"), () => { if (!robot.Repair(Main.LocalPlayer)) Notify("RepairHint"); });
+        Button(sb, x+242, y+257, 107, 28, SentinelText.Get("Upgrade"), () => { if (!robot.Upgrade(Main.LocalPlayer)) Notify("UpgradeHint"); });
+        Button(sb, x+357, y+257, 119, 28, SentinelText.Get("Recall"), () => RequestRecall(robot));
+        Label(sb, noticeTicks > 0 ? notice : SentinelText.Get(robot.Status.ToString()), x+13, y+304, .72f,
             noticeTicks > 0 ? new Color(255, 188, 126) : Color.White);
     }
 
-    private void Notify(string key) { notice = CombatText.Get(key); noticeTicks = 235; }
+    private void Notify(string key) { notice = SentinelText.Get(key); noticeTicks = 235; }
 
     private void Slot(SpriteBatch sb, CombatSentinel robot, int index, int x, int y)
     {
