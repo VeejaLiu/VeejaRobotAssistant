@@ -20,3 +20,12 @@
 ## UI safety
 
 The management panel must block world interaction while open, close with `Esc`, and hide the work-area overlay when closed. Rendering code must own its SpriteBatch `Begin`/`End` pair and keep an error boundary around optional overlays, because an invalid world-draw call can crash the game.
+
+## Combat Sentinel (single player)
+
+The combat chassis is separate from `StorageRobotBase`: it does not scan farms, handle
+worker inventory packets, or reuse worker drop-on-death behavior. `CombatLoadout`
+owns all nine persisted slots; `CombatSentinel` owns the deployed state machine;
+`CombatWeapon` constrains the item/ammo adapters. Shutdown is a durability transition,
+not NPC death. The retrofit consumes a kit rather than a chassis to avoid ambiguous
+recipe ingredient selection. The management panel does not use the worker inventory.

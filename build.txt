@@ -1,4 +1,4 @@
 displayName = Veeja Robot Assistant
 author = Veeja
-version = 0.1.4
-description = Deploy configurable robots to tend potion-herb farms and managed woodlands. Supports English, Chinese, German, Spanish, French, Italian, Polish, Portuguese, and Russian.
+version = 0.2.0
+description = Deploy configurable robots to tend potion-herb farms, manage woodlands, and outfit a single-player combat sentinel. Supports English, Chinese, German, Spanish, French, Italian, Polish, Portuguese, and Russian.

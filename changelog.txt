@@ -1,3 +1,6 @@
+0.2.0 (development)
+- Add the single-player Combat Sentinel with three chassis tiers, equippable weapons and ammunition, upgrade chips and dedicated pixel art.
+
 Veeja Robot Assistant v0.1.1
 
 - Added distinct pixel artwork for Garden Sentinel and Woodland Sentinel.

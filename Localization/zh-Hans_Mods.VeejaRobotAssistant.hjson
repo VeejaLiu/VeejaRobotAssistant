@@ -1,4 +1,100 @@
 Items: {
+	CombatFolded: {
+		DisplayName: "折叠战斗哨兵"
+		Tooltip: "部署一台可配置的战斗机器人。仅限单人。"
+	}
+	BlankBoard: {
+		DisplayName: "空白芯片基板"
+		Tooltip: "一级芯片通用底材。"
+	}
+	LogicCircuit: {
+		DisplayName: "高级逻辑电路"
+		Tooltip: "二级芯片通用底材。"
+	}
+	NanoMatrix: {
+		DisplayName: "纳米核心矩阵"
+		Tooltip: "三级芯片通用底材。"
+	}
+	CombatBattery: {
+		DisplayName: "哨兵电池"
+		Tooltip: "在管理面板中使用，恢复 35% 电量。"
+	}
+	CombatCharger: {
+		DisplayName: "哨兵充电站"
+		Tooltip: "放置后为 7 格内的战斗哨兵充电。"
+	}
+	UpgradeII: {
+		DisplayName: "MK-II 改装套件"
+		Tooltip: "在管理面板升级已部署的 MK-I，保留全部装备。"
+	}
+	UpgradeIII: {
+		DisplayName: "MK-III 改装套件"
+		Tooltip: "在管理面板升级已部署的 MK-II，保留全部装备。"
+	}
+	Stabilizer: {
+		DisplayName: "稳定器芯片"
+		Tooltip: "消除机体散布；伤害 +5%。"
+	}
+	Predictive: {
+		DisplayName: "预判火控芯片"
+		Tooltip: "预判瞄准；伤害 +10%，暴击率 +10 个百分点。"
+	}
+	Quantum: {
+		DisplayName: "量子超频芯片"
+		Tooltip: "射弹速度 +25%，攻速和伤害 +15%，护甲穿透 +10。"
+	}
+	Sonar: {
+		DisplayName: "声呐扫描芯片"
+		Tooltip: "扫描距离 +40%。可锁定被遮挡目标，但只有适用的攻击能穿墙。"
+	}
+	Capacity: {
+		DisplayName: "高容电池芯片"
+		Tooltip: "最大电量 +50%；魔法折算耗电降低 15%。"
+	}
+	Inverter: {
+		DisplayName: "节能变频芯片"
+		Tooltip: "最大电量 +100%；攻击耗电降低 30%（魔法 40%）。"
+	}
+	Fusion: {
+		DisplayName: "聚变核心芯片"
+		Tooltip: "最大电量 +200%，攻击耗电减半，脱战 3 秒后快速回电。"
+	}
+	Solar: {
+		DisplayName: "太阳能充电芯片"
+		Tooltip: "白天地表无遮挡时缓慢回电。"
+	}
+	Recycler: {
+		DisplayName: "弹药回收芯片"
+		Tooltip: "额外 20% 概率不消耗弹药。"
+	}
+	PrecisionFeed: {
+		DisplayName: "精密供弹芯片"
+		Tooltip: "额外 35% 概率省弹；当前槽耗尽后自动使用下一格匹配弹药。"
+	}
+	SpatialSupply: {
+		DisplayName: "空间补给芯片"
+		Tooltip: "额外 50% 概率省弹；驻守时从明确绑定的附近箱子补弹。"
+	}
+	MeleeModule: {
+		DisplayName: "近战特化芯片"
+		Tooltip: "近战攻击距离 +20%，耗电降低 15%。"
+	}
+	MagicModule: {
+		DisplayName: "法术特化芯片"
+		Tooltip: "魔法攻击伤害 +10%，耗电降低 15%。"
+	}
+	Alloy: {
+		DisplayName: "合金装甲芯片"
+		Tooltip: "耐久上限 +40%，防御 +12，获得热防护。"
+	}
+	Deflector: {
+		DisplayName: "偏导护盾芯片"
+		Tooltip: "耐久上限 +80%，防御 +24，免疫击退；受击冷却 0.5 秒。"
+	}
+	Nanorepair: {
+		DisplayName: "纳米自修芯片"
+		Tooltip: "耐久上限 +120%，防御 +35%；作战每秒修复 2%，停机修复用时缩短 60%。"
+	}
 	GardenSentinelRemote: {
 		DisplayName: 折叠花圃巡卫
 		Tooltip: 在当前位置部署这台驻守型种植机器人。部署后会收起为世界中的机器人；收回后将保留名称和库存。
@@ -21,6 +117,7 @@ Items: {
 }
 
 NPCs: {
+	CombatSentinel.DisplayName: "战斗哨兵"
 	GardenSentinelRobot.DisplayName: 花圃巡卫
 	WoodlandSentinelRobot.DisplayName: 林地巡卫机器人
 }
@@ -178,4 +275,53 @@ Messages: {
 	WorkAreaMoved: "{0}：工作区已移动到 {1}, {2}。"
 	WorkAreaResized: "{0}：工作区已调整为左右 +/-{1}、上下 +/-{2}。"
 	ManagementClosed: 已关闭 {0} 的管理页面，工作区已隐藏。
+}
+
+Combat: {
+	Tier: "战斗机体等级：MK-{0}"
+	Title: "战斗哨兵  /  MK-{0}"
+	Talk: "装配武器、放入匹配弹药，或切换战斗模式。"
+	SoloOnly: "战斗哨兵目前只在单人模式下部署与装配。"
+	Limit: "请先收回已部署的战斗哨兵。"
+	NeedInventory: "请空出一格背包再收回；本次未移动任何物品。"
+	Manage: "管理"
+	Recall: "收回"
+	Energy: "电量"
+	Durability: "耐久"
+	Weapons: "武器"
+	Ammo: "弹药"
+	Chips: "芯片"
+	Mode: "模式：{0}"
+	Priority: "索敌：{0}"
+	Guard: "驻守"
+	Escort: "护卫"
+	Patrol: "巡逻"
+	Nearest: "最近目标"
+	Strongest: "血量最高"
+	Boss: "Boss 优先"
+	Reanchor: "锚点设为当前位置"
+	Range: "范围：左右 {0} 格"
+	FallbackOn: "应急激光：开启"
+	FallbackOff: "应急激光：关闭"
+	Bind: "绑定补弹箱"
+	Unbind: "解绑补弹箱"
+	Charge: "使用电池"
+	Repair: "维修"
+	Upgrade: "升级机体"
+	BindHint: "需装备空间补给，且锚点 20 格内有名为 VJ Ammo 的箱子。"
+	BatteryHint: "需要背包里有哨兵电池，且电量未满。"
+	RepairHint: "需要背包里有电线，且耐久未满。"
+	UpgradeHint: "需要背包里有下一阶的机体改装套件。"
+	SlotRejected: "物品不兼容，或同分支芯片已存在；未移动物品。"
+	Ready: "已就绪"
+	Fighting: "交战中"
+	Empty: "未装武器或缺少匹配弹药"
+	Battery: "电量不足，无法攻击"
+	Unsupported: "不支持该武器"
+	Disabled: "停机中，装备仍保留"
+	Damaged: "机身受损"
+	BasicMetal: "任意铜锭／锡锭"
+	MechSoul: "任意机械 Boss 魂"
+	MechGate: "击败全部三位机械 Boss"
+	MartianGate: "击败石巨人并完成火星暴乱"
 }

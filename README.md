@@ -44,3 +44,10 @@ This is an early public release. Please report reproducible issues with your tMo
 ## License and assets
 
 Do not redistribute third-party assets without permission. The Workshop logo may be used only under the terms of the image-generation service and account that produced it.
+
+### Combat Sentinel (single player)
+
+An outfit-ready companion with Guard, Escort and Patrol modes, weapon and ammo slots,
+three chassis tiers, four chip branches, batteries, charging stations and non-destructive
+shutdown/recall. See [Combat Sentinel](docs/combat-sentinel.md) for controls, compatibility,
+recipes and the in-game acceptance checklist.
