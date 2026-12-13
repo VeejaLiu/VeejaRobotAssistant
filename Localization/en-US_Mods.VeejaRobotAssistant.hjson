@@ -151,6 +151,13 @@ Mining: {
 	PartLevel2: Level 2
 	PartLevel3: Level 3
 	PartLevel4: Level 4
+	DrillUnlock: Fast → Faster · Unlocks mining and vein tracking for Demonite and Crimtane
+	DrillFaster: Faster → Fastest · Demonite and Crimtane mining and vein tracking unlocked
+	DrillMax: Fastest · Demonite and Crimtane mining and vein tracking unlocked
+	MovementGain: Faster walking and climbing shorten transfers and return trips.
+	MovementMax: All miners walk and climb at top speed.
+	CargoGain: Cargo per miner {0} → {1} slots · Carry more between trips
+	CargoMax: Each miner can carry {0} slots of items.
 	DrillUpgradeHint: Level 2 drills faster and unlocks mining and tracking Demonite and Crimtane. Level 3 drills even faster.
 	MovementUpgradeHint: Upgrades let all miners walk and climb faster.
 	CargoUpgradeHint: Each miner starts with 20 slots and gains 20 per level, up to 80.

@@ -286,20 +286,22 @@ internal sealed class MinePanel(Action close) : UIState
             bool max = level == MaxLevel(part);
             string caption = Text("PartLevel" + level);
             if (!max) caption += " → " + Text("PartLevel" + (level + 1));
-            panel.Append(new MineLabel(110, 8, 454, () => caption, hint));
+            panel.Append(new MineLabel(110, 5, 454, () => caption, hint));
+            string benefit = UpgradeBenefit(part, level);
+            panel.Append(new MineLabel(8, 30, 560, () => benefit, hint, new Color(161, 237, 198)));
             if (max)
             {
-                panel.Append(new MineLabel(10, 51, 556, () => Text("MaxPart"), color: Color.Gold));
+                panel.Append(new MineLabel(10, 63, 556, () => Text("MaxPart"), color: Color.Gold));
                 continue;
             }
-            panel.Append(new MineLabel(6, 53, 248, () => Text("BarsAvailable", mine.AvailableBars(level), UpgradeCost(level))));
-            Button(panel, 262, 43, 304, () => UpgradeLabel(level), () =>
+            panel.Append(new MineLabel(6, 63, 248, () => Text("BarsAvailable", mine.AvailableBars(level), UpgradeCost(level))));
+            Button(panel, 262, 56, 304, () => UpgradeLabel(level), () =>
             {
                 if (!mine.Upgrade(part)) return;
                 content.RemoveAllChildren();
                 ShowUpgrades();
                 content.Recalculate();
-            }, 42).BackgroundColor = new Color(54, 93, 147);
+            }, 36).BackgroundColor = new Color(54, 93, 147);
         }
     }
 

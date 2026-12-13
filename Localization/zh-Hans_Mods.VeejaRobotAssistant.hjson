@@ -151,6 +151,13 @@ Mining: {
 	PartLevel2: 等级二
 	PartLevel3: 等级三
 	PartLevel4: 等级四
+	DrillUnlock: 挖掘速度 快 → 更快 · 升级解锁魔矿、猩红矿的开采与连锁追踪
+	DrillFaster: 挖掘速度 更快 → 最快 · 已解锁魔矿、猩红矿的开采与连锁追踪
+	DrillMax: 挖掘速度 最快 · 已解锁魔矿、猩红矿的开采与连锁追踪
+	MovementGain: 升级后全队行走和攀爬更快，缩短转场和返航时间
+	MovementMax: 全队行走和攀爬速度已达到最高等级
+	CargoGain: 每台机器人背包 {0} 格 → {1} 格 · 可携带更多物品再返航
+	CargoMax: 每台机器人可携带 {0} 格物品
 	DrillUpgradeHint: 二级加快挖掘，解锁魔矿和猩红矿的开采与追踪。三级进一步加快挖掘。
 	MovementUpgradeHint: 升级后全队行走和攀爬更快。
 	CargoUpgradeHint: 每台机器人初始有 20 格背包，每升一级增加 20 格，最多 80 格。

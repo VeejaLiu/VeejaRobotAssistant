@@ -20,6 +20,17 @@ public sealed partial class MiningStation
 
     internal int Level(Part part) => part switch { Part.Drill => drive, Part.Movement => movement, _ => cargoLevel };
     internal static int MaxLevel(Part part) => part == Part.Cargo ? 4 : 3;
+    internal static string UpgradeBenefit(Part part, int level)
+    {
+        bool max = level == MaxLevel(part);
+        if (part == Part.Movement) return Text(max ? "MovementMax" : "MovementGain");
+        if (part == Part.Cargo)
+            return max ? Text("CargoMax", level * SlotsPerLevel)
+                : Text("CargoGain", level * SlotsPerLevel, (level + 1) * SlotsPerLevel);
+
+        return Text(level switch { 1 => "DrillUnlock", 2 => "DrillFaster", _ => "DrillMax" });
+    }
+
     internal static int UpgradeCost(int level) => level == 1 ? 8 : 10;
     internal static string UpgradeLabel(int level) =>
         Text(level switch { 1 => "UpgradeIron", 2 => "UpgradeGold", _ => "UpgradeHell" }, UpgradeCost(level));
