@@ -12,7 +12,7 @@ public sealed partial class CombatSentinel
     private void Attack(NPC? enemy, Player player)
     {
         if (!player.active || player.dead) return;
-        bool charged = true, compatible = false, anyWeapon = false, anyAmmo = false, fired = false;
+        bool compatible = false, anyWeapon = false, anyAmmo = false, fired = false;
         for (int hand = 0; hand < Kit.WeaponCount; hand++)
         {
             Item weapon = Kit.Items[hand];
@@ -32,32 +32,19 @@ public sealed partial class CombatSentinel
             Item? ammo = ammoSlot < 0 ? null : Kit.Items[ammoSlot];
             bool line = Visible(enemy);
             bool storm = weapon.type == ItemID.DaedalusStormbow;
-            bool handStrike = kind is WeaponKind.Melee or WeaponKind.Spear or WeaponKind.Whip;
+            bool handStrike = kind.IsCloseRange();
             bool piercing = kind == WeaponKind.Magic && weapon.type == ItemID.Vilethorn && Kit.Has<Sonar>() && !line;
             if (!line && !piercing && !(storm && Kit.Has<Sonar>()))
                 continue;
             int fire = Kit.Level(ChipBranch.Fire);
-            int power = Kit.Level(ChipBranch.Power);
-            float flat = handStrike ? 1.6f : 1.1f;
-            float energy = kind == WeaponKind.Magic ? 2.5f * weapon.mana : flat + Math.Clamp(weapon.damage, 1, 350) * .032f;
-            energy *= kind == WeaponKind.Magic
-                ? power switch { 1 => .85f, 2 => .60f, 3 => .50f, _ => 1 }
-                : power switch { 2 => .70f, 3 => .50f, _ => 1 };
             bool meleeSpec = handStrike && Kit.Has<MeleeModule>();
             bool magicSpec = kind == WeaponKind.Magic && Kit.Has<MagicModule>();
-            if (meleeSpec || magicSpec) energy *= .85f;
             float distance = Vector2.Distance(NPC.Center, new Vector2(Math.Clamp(NPC.Center.X, enemy.Left.X, enemy.Right.X), Math.Clamp(NPC.Center.Y, enemy.Top.Y, enemy.Bottom.Y)));
-            float reach = kind == WeaponKind.Spear ? 82f : kind == WeaponKind.Whip ? 98f : 56f;
+            float reach = kind == WeaponKind.Flail ? 120f : kind == WeaponKind.Spear ? 82f : kind == WeaponKind.Whip ? 98f : 56f;
             if (handStrike && distance > reach * (meleeSpec ? 1.2f : 1f))
                 continue;
             if (piercing && distance > 150)
                 continue;
-            if (Kit.Charge < energy)
-            {
-                charged = false;
-                continue;
-            }
-
             float boost = 1f + .05f * fire + (magicSpec ? .10f : 0f);
             int damage = Math.Max(1, (int)Math.Round((weapon.damage + (ammo?.damage ?? 0)) * Kit.DamageScale * boost));
             int crit = Math.Clamp(weapon.crit + (fire >= 2 ? 10 : 0), 0, 100);
@@ -107,7 +94,6 @@ public sealed partial class CombatSentinel
                 Spend(ammo);
             if (kind == WeaponKind.Thrown)
                 Spend(weapon);
-            Kit.Charge -= energy;
             // Preserve the normal single-weapon floor after upgrading. Only two usable
             // ranged weapons share the tighter rate cap; a dry offhand does not slow fire.
             int minimum = kind == WeaponKind.Boomerang ? 56 : kind == WeaponKind.Ranged && HasDualRangedLoadout() ? 16 : 12;
@@ -124,11 +110,12 @@ public sealed partial class CombatSentinel
         if (!anyWeapon || (compatible && !anyAmmo))
         {
             Status = CombatStatus.Empty;
-            if (Kit.Emergency && enemy is not null && Visible(enemy) && cooldown[0] == 0 && Kit.Charge >= 3f &&
+            if (enemy is not null && Visible(enemy) && cooldown[0] == 0 &&
                 Vector2.DistanceSquared(NPC.Center, enemy.Center) < 200 * 200 &&
-                Spawn(player, Muzzle(0), aim * 9f, ModContent.ProjectileType<CombatSpark>(), 4, 0, 0, 0))
+                Spawn(player, Muzzle(0), (enemy.Center - Muzzle(0)).SafeNormalize(aim) * 5f,
+                    ModContent.ProjectileType<CombatSpark>(), 4, 0, 0, 0, pulse: true))
             {
-                Kit.Charge -= 3;
+                SoundEngine.PlaySound(SoundID.Item12 with { Volume = .45f, Pitch = .35f }, NPC.Center);
                 cooldown[0] = 70;
                 firing = 8;
                 lastCombat = 180;
@@ -136,8 +123,6 @@ public sealed partial class CombatSentinel
         }
         else if (!compatible)
             Status = CombatStatus.Unsupported;
-        else if (!charged)
-            Status = CombatStatus.Battery;
     }
 
     private bool HasDualRangedLoadout()
@@ -151,7 +136,7 @@ public sealed partial class CombatSentinel
 
     private Vector2 Muzzle(int hand) => NPC.Center + new Vector2(13 * facing, hand == 0 ? 0 : 10);
 
-    private bool Spawn(Player player, Vector2 origin, Vector2 velocity, int type, int damage, float knockback, int armor, int crit)
+    private bool Spawn(Player player, Vector2 origin, Vector2 velocity, int type, int damage, float knockback, int armor, int crit, bool pulse = false)
     {
         if (type <= 0 || !player.active || player.dead)
             return false;
@@ -162,6 +147,8 @@ public sealed partial class CombatSentinel
         shot.DamageType = DamageClass.Default;
         shot.ArmorPenetration = armor;
         shot.CritChance = crit;
+        if (pulse && shot.ModProjectile is CombatSpark spark)
+            spark.InitializePulse(this);
         if (shot.ModProjectile is CombatReturnDisc disc)
             disc.Initialize(NPC.whoAmI);
         shot.friendly = true;

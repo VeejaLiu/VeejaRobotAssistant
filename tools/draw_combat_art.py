@@ -78,7 +78,7 @@ def body(frame, tier=0):
 
 def chip_icon(branch, level, key):
     a,d=canvas(18,18)
-    base,upper,glow={'Fire':(RUST,COPPER,SUN),'Power':(TEAL,STEEL,CYAN),'Supply':('#4f5382',BLUE,'#c2cdff'),
+    base,upper,glow={'Fire':(RUST,COPPER,SUN),'Supply':('#4f5382',BLUE,'#c2cdff'),
         'Armor':('#625333','#9d7b4e',PALE),'Function':('#604276','#9765a0','#e5b6f0'),'':(DARK,COPPER,SUN)}[branch]
     def r(box,col): d.rectangle(box,fill=col)
     if key.startswith('Upgrade'):
@@ -96,13 +96,9 @@ def chip_icon(branch, level, key):
     if key in ('BlankBoard','LogicCircuit','NanoMatrix'):
         r((6,6,11,11),INK if level==1 else upper); r((7,7,10,10),base if level==1 else glow)
         if level==3: r((8,8,9,9),LIGHT)
-    elif key=='CombatBattery':
-        r((6,5,11,12),INK); r((7,6,10,11),TEAL); r((8,7,9,10),CYAN); r((8,4,9,5),SUN)
     elif branch=='Armor':
         d.polygon([(5,6),(12,6),(12,9),(9,12),(8,12),(5,9)],fill=glow)
         d.line([(7,8),(8,9),(10,7)],fill=INK)
-    elif branch=='Power' or key=='Solar':
-        d.polygon([(9,5),(6,9),(8,9),(8,12),(11,8),(9,8)],fill=glow)
     elif branch=='Fire':
         d.line([(9,5),(9,12)],fill=glow); d.line([(5,8),(12,8)],fill=glow); r((8,7,10,9),INK); r((9,8,9,8),LIGHT)
     elif branch=='Supply':
@@ -117,14 +113,6 @@ def chip_icon(branch, level, key):
         for i in range(level): r((6+i*2,13,6+i*2,13),LIGHT)
     return a
 
-def charger():
-    a,d=canvas(16,16)
-    d.polygon([(2,13),(2,10),(4,10),(4,7),(6,5),(9,5),(11,7),(11,10),(13,10),(13,13),(15,13),(15,15),(0,15),(0,13)],fill=INK)
-    d.polygon([(3,13),(3,11),(5,11),(5,8),(7,6),(8,6),(10,8),(10,11),(12,11),(12,13),(14,13),(14,14),(1,14),(1,13)],fill=TEAL)
-    d.rectangle((6,9,9,11),fill=CYAN); d.rectangle((6,12,9,13),fill=GOLD)
-    d.rectangle((7,1,8,2),fill=CYAN); d.rectangle((7,4,8,4),fill=CYAN)
-    return a
-
 def bubble(row):
     a,d=canvas(12,12)
     d.polygon([(2,0),(9,0),(11,2),(11,8),(9,10),(7,10),(5,11),(5,10),(2,10),(0,8),(0,2)],fill=INK)
@@ -132,10 +120,8 @@ def bubble(row):
     if row==0:
         d.rectangle((5,3,6,7),fill=RUST); d.line([(4,5),(7,5)],fill=GOLD); d.line([(3,7),(7,3)],fill=COPPER)
     elif row==1:
-        d.rectangle((3,3,8,7),outline=DARK); d.rectangle((9,4,9,6),fill=DARK); d.rectangle((4,4,5,6),fill=COPPER)
-    elif row==2:
         d.line([(3,3),(7,7)],fill=RUST,width=2); d.line([(7,3),(3,7)],fill=RUST,width=2)
-    elif row==3:
+    elif row==2:
         d.line([(2,7),(4,7),(5,5),(7,5),(8,2)],fill=SHADE,width=2)
     else:
         d.line([(3,7),(7,3),(8,4)],fill=RUST,width=2); d.rectangle((3,6,4,7),fill=GOLD)
@@ -148,15 +134,9 @@ def main():
     for i in range(1,4):
         im=body(0,i)
         save(im.crop((10,11,30,30)), 'CombatFolded' if i==1 else f'CombatFoldedTier{i}')
-    states=Image.new('RGBA',(12,60))
-    for n in range(5): states.paste(bubble(n),(0,12*n))
+    states=Image.new('RGBA',(12,48))
+    for n in range(4): states.paste(bubble(n),(0,12*n))
     save(states,'CombatBubbles')
-    a,d=canvas(18,7)
-    d.rectangle((0,0,17,3),fill=INK)
-    d.rectangle((1,1,16,2),fill=DARK)
-    d.rectangle((1,5,16,6),fill=TEAL)
-    d.rectangle((1,5,16,5),fill=CYAN)
-    save(a,'CombatMeters')
     a,d=canvas(6,5)
     d.polygon([(0,2),(2,0),(4,0),(5,2),(4,4),(2,4)],fill=TEAL)
     d.rectangle((1,1,4,3),fill=CYAN); d.rectangle((2,2,4,2),fill=LIGHT)
@@ -165,16 +145,9 @@ def main():
     d.polygon([(0,1),(5,0),(7,2),(7,4),(4,7),(2,7),(3,5),(4,3),(1,4)],fill=INK)
     d.line([(1,2),(5,1),(6,3),(3,6)],fill=GOLD,width=2)
     save(a,'CombatReturnDisc')
-    save(charger(),'CombatCharger')
-    base=charger().resize((32,32),Image.Resampling.NEAREST)
-    a=Image.new('RGBA',(36,36))
-    for y in range(2):
-        for x in range(2): a.paste(base.crop((16*x,16*y,16*x+16,16*y+16)),(18*x,18*y))
-    a.save(OUT/'CombatChargerTile.png',optimize=True)
-
     from combat_components import rows
     for key,en,zh,b,level,*_ in rows:
-        if key!='CombatCharger': save(chip_icon(b,level,key),key)
+        save(chip_icon(b,level,key),key)
 
     if len(sys.argv)>1:
         dest=Path(sys.argv[1]); dest.mkdir(parents=True, exist_ok=True)
@@ -209,7 +182,7 @@ def main():
             d.text((x+43,y+10),first,font=small,fill='white')
             if tail: d.text((x+43,y+27),tail,font=small,fill='#ccbedb')
         d.text((28,590),'STATUS',font=small,fill=LIGHT)
-        for i in range(5):
+        for i in range(4):
             im=bubble(i).resize((24,24),Image.Resampling.NEAREST)
             sheet.paste(im,(99+34*i,585),im)
         d.text((340,590),'2× logical pixel grid • animation sheets from source art',font=small,fill='#c9bdd8')

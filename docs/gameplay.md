@@ -30,6 +30,6 @@ Robots attract suitable nearby drops when they have line of sight, then store th
 
 ## Testing
 
-Journey Mode is convenient for testing because crafted folded robots can be researched and duplicated. The mod also provides development chat commands beginning with `/vjgs`; treat these as development aids, not the normal gameplay path.
+Journey Mode is convenient for testing because crafted folded robots can be researched and duplicated. The mod also provides development chat commands beginning with `/vjra`; treat these as development aids, not the normal gameplay path.
 
 Enable **Debug logging** in Mod Configuration when diagnosing a robot. Key summaries appear in chat and detailed information is written to tModLoader's `client.log`.

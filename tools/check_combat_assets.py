@@ -14,7 +14,7 @@ from combat_components import rows
 from combat_ui_text import STRINGS
 
 items = {row[0] for row in rows} | {'CombatFolded'}
-expected = items | {'CombatSentinel','CombatBubbles','CombatMeters','CombatChargerTile',
+expected = items | {'CombatSentinel','CombatBubbles',
                     'CombatSpark','CombatReturnDisc','CombatFoldedTier2','CombatFoldedTier3'}
 actual = {p.stem for p in art.glob('*.png')}
 assert actual == expected, sorted(expected ^ actual)
@@ -29,9 +29,7 @@ for p in art.glob('*.png'):
             assert len(set(im.crop((x,y,x+2,y+2)).getdata())) == 1, (p,x,y)
     measure[p.stem] = im.size
 assert measure['CombatSentinel'] == (80,72*16)
-assert measure['CombatBubbles'] == (24,24*5)
-assert measure['CombatMeters'] == (36,14)
-assert measure['CombatChargerTile'] == (36,36)
+assert measure['CombatBubbles'] == (24,24*4)
 atlas = Image.open(art/'CombatSentinel.png').convert('RGBA')
 for i in range(16):
     f=atlas.crop((0,72*i,80,72*(i+1)))

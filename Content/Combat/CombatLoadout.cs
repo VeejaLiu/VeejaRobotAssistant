@@ -2,30 +2,34 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Terraria;
+using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using VeejaRobotAssistant.Content.Items;
 
 namespace VeejaRobotAssistant.Content.Combat;
 
 internal enum CombatMode { Guard, Escort, Patrol }
 internal enum TargetPriority { Nearest, Strongest, Boss }
-internal enum CombatStatus { Ready, Fighting, Empty, Battery, Unsupported, Disabled, Damaged }
-internal enum ChipBranch { Fire, Power, Supply, Armor, Function }
+internal enum CombatStatus { Ready, Fighting, Empty, Unsupported, Disabled, Damaged }
+internal enum ChipBranch { Fire, Supply, Armor, Function }
 
 internal sealed class CombatLoadout
 {
     public const int AmmoStart = 2;
     public const int ChipStart = 6;
-    public const int Slots = 9;
+    // Keep the original nine indices stable for existing saves and equipped-item checks.
+    public const int BackpackStart = 9;
+    public const int BackpackSize = 20;
+    public const int Slots = BackpackStart + BackpackSize;
     public Item[] Items = Enumerable.Range(0, Slots).Select(_ => new Item()).ToArray();
     public int Tier = 1;
-    public float Charge = -1;
     public int Durability = -1;
     public int PatrolTiles = 18;
     public CombatMode Mode;
     public TargetPriority Priority;
-    public bool Emergency;
-    public bool Disabled;
-    public int ChestX = -1, ChestY = -1;
+    public int RepairDuration => Tier switch { 1 => 3600, 2 => 1800, _ => 600 };
+    public int RepairTicks;
+    public bool Disabled => RepairTicks > 0;
 
     public int WeaponCount => Tier == 3 ? 2 : 1;
     public int AmmoCount => Tier == 1 ? 2 : 4;
@@ -33,8 +37,14 @@ internal sealed class CombatLoadout
     public float DamageScale => Tier == 1 ? .65f : Tier == 2 ? .80f : .90f;
     public float Cadence => Tier == 1 ? 1.25f : Tier == 2 ? 1.1f : 1f;
 
-    public bool IsUnlocked(int slot) => slot >= 0 && slot < Slots &&
-        (slot < AmmoStart ? slot < WeaponCount : slot < ChipStart ? slot < AmmoStart + AmmoCount : slot < ChipStart + ChipCount);
+    public bool IsUnlocked(int slot) => slot switch
+    {
+        < 0 or >= Slots => false,
+        < AmmoStart => slot < WeaponCount,
+        < ChipStart => slot < AmmoStart + AmmoCount,
+        < BackpackStart => slot < ChipStart + ChipCount,
+        _ => true
+    };
 
     public bool Accepts(int slot, Item item)
     {
@@ -42,6 +52,8 @@ internal sealed class CombatLoadout
             return false;
         if (item.IsAir)
             return true;
+        if (slot >= BackpackStart)
+            return item.ModItem is not (CombatFolded or IRobotRemote);
         if (slot < AmmoStart)
             return CombatWeapon.For(item) != WeaponKind.Unsupported;
         if (slot < ChipStart)
@@ -53,6 +65,34 @@ internal sealed class CombatLoadout
                 (other.GetType() == chip.GetType() || (chip.Branch != ChipBranch.Function && chip.Branch == other.Branch)))
                 return false;
         return true;
+    }
+
+    internal bool Deposit(ref Item item)
+    {
+        if (item.IsAir || item.favorited || !Accepts(BackpackStart, item))
+            return false;
+
+        int before = item.stack;
+        int empty = -1;
+        for (int i = BackpackStart; i < Slots && item.stack > 0; i++)
+        {
+            Item stored = Items[i];
+            if (stored.IsAir)
+            {
+                if (empty < 0) empty = i;
+                continue;
+            }
+            if (stored.type == item.type && stored.prefix == item.prefix && stored.stack < stored.maxStack)
+                ItemLoader.TryStackItems(stored, item, out _);
+        }
+        if (empty >= 0 && item.stack > 0)
+        {
+            Items[empty] = item;
+            item = new Item();
+            return true;
+        }
+        if (item.stack <= 0) item.TurnToAir();
+        return before != item.stack;
     }
 
     public int Level(ChipBranch branch)
@@ -76,15 +116,12 @@ internal sealed class CombatLoadout
     public void Save(TagCompound tag)
     {
         tag["tier"] = Tier;
-        tag["charge"] = Charge;
         tag["durability"] = Durability;
+        tag["durabilityVersion"] = 1;
         tag["mode"] = (int)Mode;
         tag["priority"] = (int)Priority;
         tag["patrol"] = PatrolTiles;
-        tag["emergency"] = Emergency;
-        tag["disabled"] = Disabled;
-        tag["chestX"] = ChestX;
-        tag["chestY"] = ChestY;
+        tag["repairTicks"] = RepairTicks;
         tag["items"] = Items.Select(ItemIO.Save).ToList();
     }
 
@@ -92,29 +129,35 @@ internal sealed class CombatLoadout
     {
         CombatLoadout result = new();
         result.Tier = Math.Clamp(tag.GetInt("tier"), 1, 3);
-        if (tag.ContainsKey("charge"))
-        {
-            float stored = tag.GetFloat("charge");
-            result.Charge = float.IsFinite(stored) ? Math.Max(0f, stored) : 0f;
-        }
         if (tag.ContainsKey("durability"))
-            result.Durability = Math.Max(0, tag.GetInt("durability"));
+        {
+            // -1 means a new folded chassis that has never been deployed.
+            int stored = tag.GetInt("durability");
+            if (stored >= 0)
+            {
+                long scale = tag.ContainsKey("durabilityVersion") ? 1L : 4L;
+                result.Durability = (int)Math.Min(int.MaxValue, stored * scale);
+            }
+        }
         result.Mode = (CombatMode)Math.Clamp(tag.GetInt("mode"), 0, 2);
         result.Priority = (TargetPriority)Math.Clamp(tag.GetInt("priority"), 0, 2);
         if (tag.ContainsKey("patrol"))
             result.PatrolTiles = Math.Clamp(tag.GetInt("patrol"), 6, 40);
-        result.Emergency = tag.GetBool("emergency");
-        result.Disabled = tag.GetBool("disabled");
-        if (tag.ContainsKey("chestX"))
-        {
-            result.ChestX = tag.GetInt("chestX");
-            result.ChestY = tag.GetInt("chestY");
-        }
+        // Older saves only recorded whether the chassis was disabled.
+        result.RepairTicks = Math.Clamp(tag.GetInt("repairTicks"), 0, result.RepairDuration);
+        if (!result.Disabled && (result.Durability == 0 || tag.GetBool("disabled")))
+            result.RepairTicks = result.RepairDuration;
         if (tag.ContainsKey("items"))
         {
             IList<TagCompound> saved = tag.GetList<TagCompound>("items");
             for (int i = 0; i < Math.Min(saved.Count, Slots); i++)
+            {
+                // Retired chips must leave their original slot empty without shifting other equipment.
+                if (i >= ChipStart && i < BackpackStart && saved[i].GetString("mod") == "VeejaRobotAssistant" &&
+                    saved[i].GetString("name") is "Capacity" or "Inverter" or "Fusion" or "Solar")
+                    continue;
                 result.Items[i] = ItemIO.Load(saved[i]);
+            }
         }
         return result;
     }

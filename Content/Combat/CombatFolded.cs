@@ -21,7 +21,7 @@ public abstract class CombatComponent : ModItem
     }
 
     internal static Recipe Station(Recipe recipe, int tier) =>
-        recipe.AddTile(tier <= 1 ? TileID.Anvils : TileID.MythrilAnvil);
+        recipe.AddTile(tier <= 2 ? TileID.Anvils : TileID.MythrilAnvil);
 }
 
 public abstract class CombatChip : CombatComponent
@@ -84,18 +84,17 @@ public sealed class CombatFolded : ModItem
                 Main.NewText(CombatText.Get("SoloOnly"));
             return false;
         }
-        foreach (NPC active in Main.ActiveNPCs)
-            if (active.ModNPC is CombatSentinel)
-            {
-                Main.NewText(CombatText.Get("Limit"));
-                return false;
-            }
+        if (!CombatSentinel.FindDeployment(player, out Vector2 position))
+        {
+            Main.NewText(CombatText.Get("Limit"));
+            return false;
+        }
 
         int index = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)player.Center.X,
             (int)player.Bottom.Y, ModContent.NPCType<CombatSentinel>());
         if (index >= Main.maxNPCs || Main.npc[index].ModNPC is not CombatSentinel robot)
             return false;
-        robot.Deploy(Kit, player);
+        robot.Deploy(Kit, position);
         Item.TurnToAir();
         return true;
     }

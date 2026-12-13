@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 
 namespace VeejaRobotAssistant.Content.Combat;
 
-internal enum WeaponKind { Unsupported, Melee, Spear, Boomerang, Whip, Ranged, Magic, Thrown }
+internal enum WeaponKind { Unsupported, Melee, Thrust, Flail, Spear, Boomerang, Whip, Ranged, Magic, Thrown }
 
 // NPCs cannot safely replay Player.ItemCheck: many shoots depend on mouse state, owner animation,
 // buffs or hooks. Accept uncomplicated attacks only; never fire an unreviewed projectile AI.
@@ -13,8 +13,33 @@ internal static class CombatWeapon
 {
     public static WeaponKind For(Item item)
     {
-        if (item.IsAir || item.damage <= 0 || item.channel || item.useTime <= 0 || item.sentry ||
+        if (item.IsAir || item.damage <= 0 || item.useTime <= 0 || item.sentry ||
             Excluded(item))
+            return WeaponKind.Unsupported;
+        if (item.type is ItemID.Umbrella or ItemID.TragicUmbrella)
+            return WeaponKind.Thrust;
+
+        bool melee = item.DamageType.CountsAsClass(DamageClass.Melee) &&
+            item.pick == 0 && item.axe == 0 && item.hammer == 0 && item.fishingPole == 0;
+        if (!item.consumable && item.shoot > ProjectileID.None &&
+            ContentSamples.ProjectilesByType.TryGetValue(item.shoot, out Projectile? sample) && sample is not null)
+        {
+            // Match standard styles, but only execute the sentinel's own adapters.
+            if (melee && sample.aiStyle == ProjAIStyleID.Flail)
+                return WeaponKind.Flail;
+            if (!item.channel)
+            {
+                if (ProjectileID.Sets.IsAWhip[item.shoot])
+                    return WeaponKind.Whip;
+                if (melee && sample.aiStyle == ProjAIStyleID.ShortSword)
+                    return WeaponKind.Thrust;
+                if (melee && sample.aiStyle == ProjAIStyleID.Spear)
+                    return WeaponKind.Spear;
+                if (melee && sample.aiStyle == ProjAIStyleID.Boomerang)
+                    return WeaponKind.Boomerang;
+            }
+        }
+        if (item.channel)
             return WeaponKind.Unsupported;
         if (item.consumable)
             return item.type is ItemID.Shuriken or ItemID.ThrowingKnife or ItemID.Grenade ? WeaponKind.Thrown : WeaponKind.Unsupported;
@@ -24,10 +49,10 @@ internal static class CombatWeapon
             return WeaponKind.Boomerang;
         if (item.type is ItemID.BlandWhip or ItemID.ThornWhip or ItemID.BoneWhip or ItemID.FireWhip)
             return WeaponKind.Whip;
-        if (item.DamageType.CountsAsClass(DamageClass.Melee) &&
-            !item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing &&
-            item.pick == 0 && item.axe == 0 && item.hammer == 0 &&
-            (item.shoot <= 0 || SafeMagic(item.shoot)))
+        if (melee && item.useStyle == ItemUseStyleID.Thrust)
+            return WeaponKind.Thrust;
+        if (melee && !item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing &&
+            (item.shoot <= ProjectileID.None || SafeMagic(item.shoot)))
             return WeaponKind.Melee;
         if (item.DamageType.CountsAsClass(DamageClass.Ranged) &&
             ((item.useAmmo == AmmoID.Arrow && (item.shoot == ProjectileID.WoodenArrowFriendly || item.type == ItemID.DaedalusStormbow)) ||
@@ -39,6 +64,9 @@ internal static class CombatWeapon
             return WeaponKind.Magic;
         return WeaponKind.Unsupported;
     }
+
+    internal static bool IsCloseRange(this WeaponKind kind) =>
+        kind is WeaponKind.Melee or WeaponKind.Thrust or WeaponKind.Flail or WeaponKind.Spear or WeaponKind.Whip;
 
     private static bool Excluded(Item item) =>
         item.type == ItemID.OnyxBlaster ||

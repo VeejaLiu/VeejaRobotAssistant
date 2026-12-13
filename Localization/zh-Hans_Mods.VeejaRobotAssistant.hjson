@@ -1,7 +1,200 @@
+Mining: {
+	MapMiner: 采矿机器人 {0} 号 · {1}
+	ShaftRepair: 正在修复主井第 {0} 格附近的积水段。
+	WaterProtected: （{0}，{1}）在保护区域或世界边界内。
+	WaterWiring: 为保护电线，已跳过（{0}，{1}）所在矿道。
+	WaterActuator: （{0}，{1}）的方块由开关控制，已跳过这条矿道。
+	NeedRope: "{0} 条等绳子"
+	NeedTorch: "{0} 条矿道缺火把"
+	NeedWaterTorch: "{0} 条矿道缺防水火把"
+	NeedManualLight: "{0} 条矿道未照明，请放火把或开启自动照明"
+	NeedDrillII: （{0}，{1}）的魔矿或猩红矿需要 II 级钻头。
+	NoLightSite: （{0}，{1}）附近无法固定火把，请补光后重试。
+	NeedStone: "{0} 条等石材"
+	NeedSupport: "{0} 条等石材或木材"
+	AuxLeft: 左侧 {0} 格辅助井，深 {1} 格
+	AuxRight: 右侧 {0} 格辅助井，深 {1} 格
+	MainDepth: 主井深 {0} 格
+	BranchLeft: 第 {0} 层左侧
+	BranchRight: 第 {0} 层右侧
+	WaterLiquid: （{0}，{1}）附近有危险液体。
+	WaterFurniture: （{0}，{1}）有受保护的物件或机关。
+	AltarProtected: 已保留（{0}，{1}）的祭坛，尝试从其他绳井施工。
+	WaterStone: （{0}，{1}）封水缺少石材，补充后重试。
+	WaterOccupied: （{0}，{1}）有人或机器人，移开后重试。
+	WaterRope: （{0}，{1}）请开启主井与辅助绳井后重试。
+	WaterObject: （{0}，{1}）挡水位置被占用，无法安全拆除。
+	WaterInflow: （{0}，{1}）持续涌入液体，已暂停封堵。
+	ChestFound: 在（{0}，{1}）发现宝箱，正在回收物品和箱体。
+	NeedGoldKey: （{0}，{1}）的宝箱需要金钥匙，请放入共享仓。
+	NeedShadowKey: （{0}，{1}）的宝箱需要暗影钥匙，请放入共享仓。
+	ChestLocked: （{0}，{1}）的箱子已上锁，解锁后可重试。
+	ChestBusy: （{0}，{1}）的箱子正在使用，关闭后可重试。
+	ChestMissing: （{0}，{1}）的箱子缺少库存数据，已保留原物。
+	ChestIncomplete: （{0}，{1}）的箱体结构不完整，已停止拆除。
+	ChestRemovalDenied: （{0}，{1}）的箱子已清空，但无法拆除。
+	UnstableSand: （{0}，{1}）沙层不稳，请检查支撑和石料。
+	ForceRetry: 强制重试（{0}）
+	Skipped: 跳过了 {0} 条障碍未变的矿道。4 秒内再点一次可强制重试。
+	SideShaft: 辅助绳井
+	Switching: 井下转场
+	WaterBarrier: （{0}，{1}）无法安全封堵液体，请检查石料和施工位置。
+	WaterBehind: （{0}，{1}）返程通道有液体，请先隔离，避免封死退路。
+	UpgradeIron: 升级 · 铁锭或铅锭 × {0}
+	UpgradeGold: 升级 · 金锭或铂金锭 × {0}
+	UpgradeHell: 升级 · 狱石锭 × {0}
+	NeedBars: 控制室箱子里的材料不足。{0}
+	Upgraded: 全队升级完成 · {0} 已升至 {1} 级
+	Stalled: 通路受阻，等待重试
+	ClearingFall: 清理落沙
+	Command: /vjra mine — 采矿控制电脑、三台采矿机器人及补给（仅限单人）
+	Solo: 采矿系统仅限单人模式。
+	Exists: 这个世界已经有一台采矿控制电脑。
+	RoomRequired: 采矿电脑需要放在采矿控制室内。请检查以下条件：
+	Enclose: 空间未封闭或超过 8192 格的检查范围。请检查地板、屋顶和两侧是否有缺口。
+	Walls: 背景墙不完整，请铺满室内，包括电脑和箱子后方。
+	Exit: 缺少出入口，请在房间边界安装门、活板门、大门或平台。
+	Chest: 控制室内至少需要一个未上锁的箱子，用于补给和存放矿物。
+	Reconnect: 请在合格的控制室内摆放电脑并右键连接采矿队。
+	Repair: 请先补齐控制室条件，再部署机器人。
+	SetMouth: 确认脚下位置
+	ConfirmMouth: 确认井口位置
+	FollowFeet: 跟随脚下
+	Following: 跟随脚下（{0}，{1}）
+	Candidate: 预览井口（{0}，{1}）
+	MouthPosition: 已确认井口（{0}，{1}）
+	ResetMouth: 控制室下方
+	Pick: 请先确认一个可达的井口。
+	Edge: 井口离世界边缘太近，请向内移动。
+	TooHigh: 井口须低于室内地板，还需下移 {0} 格。
+	Ground: 井口左侧没有实心地面，请调整位置。
+	Headroom: 井口上方需要 2×2 格无障碍空间。
+	NoAccess: 井口不可达，请检查门锁、门扇空间和 2×2 通路。
+	AccessLimit: 通路搜索超出范围，请靠近控制室。
+	SiteReady: 可达。确认新位置将暂停并重置进度。
+	ConfirmFirst: 请先确认预览中的井口位置，再开工。
+	Nearby: 请在采矿控制电脑 15 格内部署。
+	Limit: 已部署 8 台机器人，达到上限。
+	Computer: 采矿控制电脑已就绪。可设置主井深度和每侧分支的长度。
+	Robot: 此终端与采矿控制电脑共用矿井设置、耗材仓和房间箱子。
+	Manage: 矿井管理
+	Title: 矿井控制室   ·   {0} 台机器人   ·   已挖深度 {1}   ·   总宽 {2}
+	Depth: 深度 {0}
+	Reach: 单侧长度 {0}
+	Preview: 矿井预览
+	Legend: 挖 3 留 3 · 蓝色待挖 · 红色受阻 · 建筑和箱子将被回收
+	On: 开
+	Off: 关
+	Rope: 主井与辅助绳井
+	Lights: 自动照明
+	Bridge: 填坑搭桥
+	Track: 追踪附近矿脉
+	Ignore: 不收集石块和泥土
+	SupplyReturn: 缺料返航
+	FullReturn: 满载返航
+	Retry: 重试受阻矿道（{0}）
+	Stock: 仓库和箱子合计   火把 {3}   绳子 {2}   石材 {1}   木材 {0}
+	PlanSection: 矿道规划
+	ShaftSection: 井口定位
+	FleetSection: 机器人调度
+	SupplyTitle: 共享耗材仓
+	SupplyTransfer: Shift 点击存取 · 行内为仓内数量
+	SupplyPriority: 优先使用随身耗材和仓内库存，缺料时从房间箱子补给。
+	SupplyTorches: 火把
+	SupplyRopes: 绳子
+	SupplyStone: 石材
+	SupplyWood: 木材
+	SupplyKeys: 钥匙
+	SupplyKeysHint: 仅手动存入。开锁成功消耗一把金钥匙，暗影钥匙可重复使用。
+	SupplyTorchesHint: 可直接放置的火把。水下仅使用能在水中燃烧的火把。
+	SupplyRopesHint:
+		'''
+		普通绳、藤蔓绳、丝绸绳、蛛网绳及兼容的模组绳。
+		不接收投掷用的绳圈。
+		'''
+	SupplyStoneHint:
+		'''
+		石块、灰砖、石板、花岗岩、大理石及其光滑变体，
+		砂岩、光滑砂岩、砂岩砖和砂岩板。
+		隔岩浆、临时封堵、边界封堵和灯座只用石材。
+		'''
+	SupplyWoodHint:
+		'''
+		普通木材、北地木、红木、棕榈木、乌木、暗影木、
+		珍珠木、白蜡木、王朝木、阴森木。
+		可用于铺路、加固和水道侧壁。
+		'''
+	SupplyHint: 悬停类别查看可用材料。箱子「全部取出」不影响耗材仓。
+	ImportSupplies: 从房间箱子转入耗材
+	SuppliesMoved: 已从箱子转入 {0} 件耗材，放不下的留在原处。
+	NoSuppliesMoved: 箱子中没有可转入的耗材，或对应仓位已满。
+	SupplyRejected: 该物品不能用作耗材。悬停左侧类别查看可用材料。
+	SupplyRowOnly: 这一行只能放入{0}。
+	SupplyFull: 这一行已满，剩余耗材留在背包里。
+	Chests: 已连接 {0} 个箱子   ·   空位 {1}/{2}   ·   自动补给和卸货
+	Migrating: 旧仓库还有 {0} 组物品等待转移，请腾出箱子空位。
+	Blocked: 矿道受阻，方块坐标（{0}，{1}）。请检查后重试。
+	TabSettings: 挖矿设置
+	TabWarehouse: 仓库
+	TabUpgrades: 升级
+	TabStatus: 当前状态
+	PlanSize: 总宽 {0} 格   ·   最大深度 {1} 格   ·   底部预留 {2} 格
+	BottomTooClose: 井口太低，预留底部 {0} 格后不足以开井，请将井口上移。
+	BottomProtected: 已到世界底部安全层，无法在（{0}，{1}）施工。
+	FixedSpacing: 主井宽 2 格   ·   矿道挖 3 格，留 3 格
+	Nudge: 方向键每次移动 1 格
+	ConfirmedSite: 井口已确认，可以调整位置后重新确认。
+	DrillSection: 钻头
+	MovementSection: 行走与攀爬
+	CargoSection: 背包
+	PartLevel1: 等级一
+	PartLevel2: 等级二
+	PartLevel3: 等级三
+	PartLevel4: 等级四
+	DrillUpgradeHint: 二级加快挖掘，解锁魔矿和猩红矿的开采与追踪。三级进一步加快挖掘。
+	MovementUpgradeHint: 升级后全队行走和攀爬更快。
+	CargoUpgradeHint: 每台机器人初始有 20 格背包，每升一级增加 20 格，最多 80 格。
+	MaxPart: 已满级
+	TestUpgradeSource: 快速调试已开启，钻头和移动等级暂不影响速度。升级材料从箱内扣除。
+	UpgradeSource: 升级材料从控制室连接的箱子中扣除，升级后全队生效。
+	BarsAvailable: 箱内可用锭 {0}   ·   本次需要 {1}
+	RouteSection: 矿道受阻
+	RoutesClear: 当前没有受阻的矿道。
+	WorkingNow: 施工中
+	StoppedNow: 未开工或已暂停
+	Hint: 修改深度或单侧长度会暂停施工并重新检查矿道。
+	Complete: 计划中的矿道已全部完工。
+	Pause: 暂停并全员返航
+	Start: 开工 / 继续
+	Pack: 收起控制电脑
+	Recall: 收起最后一台机器人
+	Wait: 请先暂停，等待全员返航。
+	NoRobots: 请在电脑附近部署折叠采矿机器人。
+	Status: 机器人 {0}    {1}    当前矿道进度 {2}    背包 {3}/{4}
+	Returning: 返航中
+	Idle: 待命
+	DepotFull: 等待箱子空位
+	Supply: 等待补料
+	Full: 背包已满
+	Shaft: 主井
+	Left: 左侧分支
+	Right: 右侧分支
+}
+
 Items: {
+	MiningComputer: {
+		DisplayName: 采矿控制电脑
+		Tooltip: 3 格宽、5 格高的落地终端。右键检查控制室是否封闭，有无背景墙、出入口和箱子。仅限单人。
+	}
+
+	MiningRemote: {
+		DisplayName: 折叠采矿哨兵
+		Tooltip: 在采矿控制电脑附近使用，加入采矿队。仅限单人。
+	}
+
 	CombatFolded: {
 		DisplayName: 折叠战斗哨兵
-		Tooltip: 部署一台可配置的战斗机器人。仅限单人。
+		Tooltip: 可同时部署多台，护卫模式下自动分散编队。仅限单人。
 	}
 
 	BlankBoard: {
@@ -17,16 +210,6 @@ Items: {
 	NanoMatrix: {
 		DisplayName: 纳米核心矩阵
 		Tooltip: 三级芯片通用底材。
-	}
-
-	CombatBattery: {
-		DisplayName: 哨兵电池
-		Tooltip: 在管理面板中使用，恢复 35% 电量。
-	}
-
-	CombatCharger: {
-		DisplayName: 哨兵充电站
-		Tooltip: 放置后为 7 格内的战斗哨兵充电。
 	}
 
 	UpgradeII: {
@@ -59,26 +242,6 @@ Items: {
 		Tooltip: 扫描距离 +40%。可锁定被遮挡目标，但只有适用的攻击能穿墙。
 	}
 
-	Capacity: {
-		DisplayName: 高容电池芯片
-		Tooltip: 最大电量 +50%；魔法折算耗电降低 15%。
-	}
-
-	Inverter: {
-		DisplayName: 节能变频芯片
-		Tooltip: 最大电量 +100%；攻击耗电降低 30%（魔法 40%）。
-	}
-
-	Fusion: {
-		DisplayName: 聚变核心芯片
-		Tooltip: 最大电量 +200%，攻击耗电减半，脱战 3 秒后快速回电。
-	}
-
-	Solar: {
-		DisplayName: 太阳能充电芯片
-		Tooltip: 白天地表无遮挡时缓慢回电。
-	}
-
 	Recycler: {
 		DisplayName: 弹药回收芯片
 		Tooltip: 额外 20% 概率不消耗弹药。
@@ -91,17 +254,17 @@ Items: {
 
 	SpatialSupply: {
 		DisplayName: 空间补给芯片
-		Tooltip: 额外 50% 概率省弹；驻守时从明确绑定的附近箱子补弹。
+		Tooltip: 额外 50% 概率省弹。
 	}
 
 	MeleeModule: {
 		DisplayName: 近战特化芯片
-		Tooltip: 近战攻击距离 +20%，耗电降低 15%。
+		Tooltip: 近战攻击距离 +20%。
 	}
 
 	MagicModule: {
 		DisplayName: 法术特化芯片
-		Tooltip: 魔法攻击伤害 +10%，耗电降低 15%。
+		Tooltip: 魔法攻击伤害 +10%。
 	}
 
 	Alloy: {
@@ -116,7 +279,7 @@ Items: {
 
 	Nanorepair: {
 		DisplayName: 纳米自修芯片
-		Tooltip: 耐久上限 +120%，防御 +35%；作战每秒修复 2%，停机修复用时缩短 60%。
+		Tooltip: 耐久上限 +120%，防御 +35，作战每秒修复 2%。
 	}
 
 	GardenSentinelRemote: {
@@ -141,6 +304,7 @@ Items: {
 }
 
 NPCs: {
+	MiningTerminal.DisplayName: 采矿哨兵
 	CombatSentinel.DisplayName: 战斗哨兵
 	GardenSentinelRobot.DisplayName: 花圃巡卫
 	WoodlandSentinelRobot.DisplayName: 林地巡卫机器人
@@ -257,6 +421,60 @@ UI: {
 }
 
 Configs: {
+	MiningAutomationConfig: {
+		FastMiningTest: {
+			Label: 快速采矿测试
+			Tooltip: 每刻最多钻进 2 块，隔水施工间隔 3 刻，行走和攀爬速度提高到 8 倍，并记录采矿调试日志。每次读档后暂停采矿，需在终端手动开工。测试结束后请关闭。
+		}
+
+		PreventFlooding: {
+			Label: 自动隔离积水和岩浆
+			Tooltip: 逐格填石、封边、挖通。隔离岩浆必须使用石材。自动修复进液的主井，启用铺绳时回收并补回绳子。
+		}
+
+		DisplayName: 采矿哨兵自动化
+
+		Rope: {
+			Label: 主井与辅助绳井
+			Tooltip: 主井和每侧每 100 格的辅助井优先用普通绳子，也可用藤蔓绳、丝绸绳和蛛网绳。绳圈不计入库存。
+		}
+
+		Lights: {
+			Label: 自动照明
+			Tooltip: 每段矿道必须照明，光源间隔最多 24 格。缺火把时等待补给。关闭后需要手动照明。
+		}
+
+		Bridge: {
+			Label: 自动填坑搭桥
+			Tooltip: 优先使用石材，其次使用木材补齐矿道地面。
+		}
+
+		Track: {
+			Label: 追踪矿脉
+			Tooltip: 沿裸露矿脉向八个方向连锁开采，限挖掘范围内的安全矿石。
+		}
+
+		CollectTerrain: {
+			Label: 收集泥土和石块
+			Tooltip: 关闭后将泥土和石块留在地面。
+		}
+
+		SupplyReturn: {
+			Label: 缺料返航
+			Tooltip: 缺料时先改挖其他矿道。无其他任务时返回控制室，关闭则原地等候。补料后自动继续。
+		}
+
+		FullReturn: {
+			Label: 满载返航
+			Tooltip: 装不下新物品时返航卸货，再返回工作面尝试拾取剩余掉落。
+		}
+
+		Preview: {
+			Label: 显示矿井预览
+			Tooltip: 打开管理界面时显示前三层矿道。
+		}
+	}
+
 	RobotAssistantClientConfig: {
 		DisplayName: Veeja 的机器人助手
 
@@ -293,7 +511,7 @@ Messages: {
 	RobotPacked: 花圃巡卫已收回为折叠形态，名称和仓库物品均已保留。
 	RobotRenamed: 已将机器人命名为“{0}”。
 	SeedsGranted: 已获得 7 类药草种子各 25 个。
-	TestKitGranted: 已获得花圃巡卫测试套件：折叠机器人、7 类种子、50 个黏土盆和一根土块魔杖。
+	TestKitGranted: 已获得花圃巡卫、林地巡卫、7 类种子、50 个橡实、50 个黏土盆和一根土块魔杖。
 	StorageMultiplayerUnavailable: 为保护物品，多人模式暂时禁用仓库转移。请将种子和药草丢在机器人旁边投入。
 	RobotDeployed: "{0} 已部署。工作区中心：{1}, {2}。"
 	WorkAreaMoved: "{0}：工作区已移动到 {1}, {2}。"
@@ -305,22 +523,26 @@ Combat: {
 	SelectedItemsGranted: 已发放：{0}
 	WoodlandGranted: 已发放折叠林地巡卫。
 	CommandInventoryFull: 请先空出 {0} 个普通背包格；本次未发放任何物品。
-	CommandDescription: 使用 /vjgs 领取机器人测试装备和农用物品，或执行机器人操作。
-	CommandUsage: 用法：/vjgs garden、woodland、seeds 或 init；/vjgs combat [kit|robot|weapon|ammo|power|chip]；/vjgs s、r 或 name <名字>。
-	ChassisGranted: 已发放折叠战斗哨兵 MK-I。输入 /vjgs combat 可领取整套基础装备。
-	StarterKitGranted: 已发放 MK-I、木弓、200 支木箭、稳定器芯片、3 块电池、充电站和 10 根电线。部署后右键管理，装入武器和弹药。
+	CommandDescription: 使用 /vjra 领取机器人测试装备和农用物品，或执行机器人操作。
+	CommandUsage: /vjra garden 园艺机器人（默认） | woodland 伐木机器人 | seeds 种子 | init 农林套装
+	CommandGarden: /vjra status (s) 查看第一台园艺机器人 | recall (r) 收回第一台 | name <名字> 重命名 12 格内最近的一台
+	CommandCombat: /vjra combat kit 完整套装（默认，仅单人） | robot 仅领取 MK-I 机体
+	CommandSupplies: /vjra combat weapon 木弓 | ammo 木箭 | chip 稳定器芯片
+	ChassisGranted: 已发放折叠战斗哨兵 MK-I。输入 /vjra combat 可领取整套基础装备。
+	StarterKitGranted: 已发放 MK-I、木弓、200 支木箭、稳定器芯片。部署后右键管理，装入武器和弹药。
 	Tier: 战斗机体等级：MK-{0}
 	Title: 战斗哨兵  /  MK-{0}
 	Talk: 装配武器、放入匹配弹药，或切换战斗模式。
 	SoloOnly: 战斗哨兵目前只在单人模式下部署与装配。
-	Limit: 请先收回已部署的战斗哨兵。
+	Limit: 附近没有足够的部署空间，请移至开阔处。
 	NeedInventory: 请空出一格背包再收回；本次未移动任何物品。
 	Manage: 管理
 	Recall: 收回
-	Energy: 电量
 	Durability: 耐久
 	Weapons: 武器
 	Ammo: 弹药
+	Backpack: 背包  ·  Shift 点击快速存取，移至上方装备栏后生效
+	BackpackRejected: 背包已满或无法存放折叠机器人。
 	Chips: 芯片
 	Mode: 模式：{0}
 	Priority: 索敌：{0}
@@ -332,29 +554,17 @@ Combat: {
 	Boss: Boss 优先
 	Reanchor: 锚点设为当前位置
 	Range: 范围：左右 {0} 格
-	FallbackOn: 应急激光：开启
-	FallbackOff: 应急激光：关闭
-	Bind: 绑定补弹箱
-	Unbind: 解绑补弹箱
-	Charge: 使用电池
-	Repair: 维修
 	Upgrade: 升级机体
-	BindHint: 需装备空间补给，且锚点 20 格内有名为 VJ Ammo 的箱子。
-	BatteryHint: 需要背包里有哨兵电池，且电量未满。
-	RepairHint: 需要背包里有电线，且耐久未满。
 	UpgradeHint: 需要背包里有下一阶的机体改装套件。
 	SlotRejected: 物品不兼容，或同分支芯片已存在；未移动物品。
 	Ready: 已就绪
 	Fighting: 交战中
-	Empty: 未装武器或缺少匹配弹药
-	Battery: 电量不足，无法攻击
+	Empty: 未装武器或缺少匹配弹药，自动使用应急激光
 	Unsupported: 不支持该武器
-	Disabled: 停机中，装备仍保留
+	Disabled: 自动维修中，剩余 {0} 秒
 	Damaged: 机身受损
 	BasicMetal: 任意铜锭／锡锭
 	MechSoul: 任意机械 Boss 魂
-	MechGate: 击败全部三位机械 Boss
-	MartianGate: 击败石巨人并完成火星暴乱
 }
 
 Projectiles: {

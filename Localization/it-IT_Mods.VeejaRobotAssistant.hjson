@@ -1,7 +1,197 @@
+Mining: {
+	// MapMiner: Mining Sentinel #{0} · {1}
+	// ShaftRepair: Repairing the flooded shaft near depth {0}.
+	// WaterProtected: Protected area or world edge at ({0}, {1}).
+	// WaterWiring: Route skipped to protect wire at ({0}, {1}).
+	// WaterActuator: Route skipped to protect a switch-controlled block at ({0}, {1}).
+	// NeedRope: "{0} awaiting rope"
+	// NeedTorch: "{0} routes need torches"
+	// NeedWaterTorch: "{0} routes need waterproof torches"
+	// NeedManualLight: Light {0} routes manually or enable automatic lighting
+	// NeedDrillII: Demonite or Crimtane at ({0}, {1}) requires Drill II.
+	// NoLightSite: No torch support near ({0}, {1}). Add a light and retry.
+	// NeedStone: "{0} awaiting stone"
+	// NeedSupport: "{0} awaiting stone or wood"
+	// AuxLeft: Left shaft {0} tiles out, depth {1}
+	// AuxRight: Right shaft {0} tiles out, depth {1}
+	// MainDepth: Main shaft, depth {0}
+	// BranchLeft: Level {0} left
+	// BranchRight: Level {0} right
+	// WaterLiquid: Unsafe liquid near ({0}, {1}).
+	// WaterFurniture: Protected object or mechanism at ({0}, {1}).
+	// AltarProtected: Altar protected at ({0}, {1}). Checking alternate shafts.
+	// WaterStone: Supply stone to seal ({0}, {1}) and retry.
+	// WaterOccupied: Move clear of ({0}, {1}) and retry.
+	// WaterRope: Enable shaft ropes to repair ({0}, {1}) and retry.
+	// WaterObject: Cannot clear the seal site at ({0}, {1}) safely.
+	// WaterInflow: Persistent inflow at ({0}, {1}). Work stopped.
+	// ChestFound: Chest found at ({0}, {1}). Collecting contents and chest.
+	// NeedGoldKey: Chest ({0}, {1}) needs a Golden Key in the reserve.
+	// NeedShadowKey: Chest ({0}, {1}) needs a Shadow Key in the reserve.
+	// ChestLocked: Unlock the chest at ({0}, {1}) and retry.
+	// ChestBusy: Close the chest at ({0}, {1}) and retry.
+	// ChestMissing: Missing inventory data at ({0}, {1}). Chest left intact.
+	// ChestIncomplete: Incomplete chest at ({0}, {1}). Removal stopped.
+	// ChestRemovalDenied: The chest at ({0}, {1}) is empty but cannot be removed.
+	// UnstableSand: Unstable sand at ({0}, {1}). Check supports and materials.
+	// ForceRetry: Force retry ({0})
+	// Skipped: Skipped {0} unchanged routes. Click again within 4 seconds to force a retry.
+	// SideShaft: Rope shaft
+	// Switching: Changing tunnels
+	// WaterBarrier: Cannot seal ({0}, {1}). Check stone supplies and the work area.
+	// WaterBehind: Liquid behind ({0}, {1}). Isolate it to keep the return path open.
+	// UpgradeIron: Upgrade · {0} Iron/Lead Bars
+	// UpgradeGold: Upgrade · {0} Gold/Platinum Bars
+	// UpgradeHell: Upgrade · {0} Hellstone Bars
+	// NeedBars: Not enough bars in room chests. {0}
+	// Upgraded: Fleet upgrade · {0} level {1}
+	// Stalled: Passage blocked, retrying
+	// ClearingFall: Clearing fallen blocks
+	// Command: /vjra mine — mining computer, three miners and supplies (single player)
+	// Solo: Mining is available in single player only.
+	// Exists: A control computer is already installed in this world.
+	// RoomRequired: Place this computer in a mining control room. Check the following requirements.
+	// Enclose: Enclose the room with walls, a floor and a roof. The scan stops at 8,192 interior tiles.
+	// Walls: Cover the entire interior with background walls.
+	// Exit: Add a door, trapdoor, gate or platform along the room boundary.
+	// Chest: Place at least one unlocked chest in this room for supplies and mined materials.
+	// Reconnect: Place a computer in a valid room and right-click it to reconnect the fleet.
+	// Repair: Complete the control room before deploying miners.
+	// SetMouth: Confirm underfoot
+	// ConfirmMouth: Confirm shaft position
+	// FollowFeet: Follow feet
+	// Following: Following feet ({0}, {1})
+	// Candidate: Preview ({0}, {1})
+	// MouthPosition: Confirmed shaft ({0}, {1})
+	// ResetMouth: Below room
+	// Pick: Confirm a reachable shaft before starting.
+	// Edge: Too close to the world edge.
+	// TooHigh: Move down at least {0} more tiles below the floor.
+	// Ground: Stand on solid ground at the shaft.
+	// Headroom: Clear a 2×2 space above the shaft.
+	// NoAccess: No 2×2 route. Check for locked or obstructed doors.
+	// AccessLimit: Route search limit reached. Try a closer site.
+	// SiteReady: Reachable. Confirm to set or replan.
+	// ConfirmFirst: Confirm this shaft before starting.
+	// Nearby: Deploy within 15 tiles of the mining computer.
+	// Limit: All eight miners are deployed.
+	// Computer: Mining control computer online. Set the shaft depth and the length of each side tunnel here.
+	// Robot: This terminal shares the control computer's settings, supply reserve and room chests.
+	// Manage: Mine controls
+	// Title: Mining   ·   {0} robots   ·   Depth reached {1}   ·   Total width {2}
+	// Depth: Depth {0}
+	// Reach: Per side {0}
+	// Preview: Mine preview
+	// Legend: 3 high, 3 apart · Blue to dig · Red blocked · Buildings and chests salvaged
+	// On: On
+	// Off: Off
+	// Rope: Main and side ropes
+	// Lights: Place torches
+	// Bridge: Fill floor gaps
+	// Track: Follow nearby ore
+	// Ignore: Leave stone and dirt
+	// SupplyReturn: Return for supplies
+	// FullReturn: Return when full
+	// Retry: Retry blocked routes ({0})
+	// Stock: Reserve + chests   Torches {3}   Rope {2}   Stone {1}   Wood {0}
+	// PlanSection: Mine plan
+	// ShaftSection: Entrance
+	// FleetSection: Miners
+	// SupplyTitle: Supplies
+	// SupplyTransfer: Shift-click to transfer · Reserved per row
+	// SupplyPriority: Miners use carried supplies first, then this reserve, then room chests.
+	// SupplyTorches: Torches
+	// SupplyRopes: Rope
+	// SupplyStone: Stone
+	// SupplyWood: Wood
+	// SupplyKeys: Keys
+	// SupplyKeysHint: Deposit manually. Golden Keys are consumed on success. Shadow Keys are reusable.
+	// SupplyTorchesHint: Directly placeable torches. Underwater sites require waterproof torches.
+	/* SupplyRopesHint:
+		'''
+		Rope, Vine Rope, Silk Rope, Web Rope and compatible mod ropes.
+		Throwable coils are excluded.
+		''' */
+	/* SupplyStoneHint:
+		'''
+		Stone, Gray Brick, Stone Slab, Granite, Marble, their smooth variants,
+		Sandstone, Smooth Sandstone, Sandstone Brick and Sandstone Slab.
+		Required for lava, temporary seals, boundary seals and torch supports.
+		''' */
+	/* SupplyWoodHint:
+		'''
+		Wood, Boreal Wood, Rich Mahogany, Palm Wood, Ebonwood,
+		Shadewood, Pearlwood, Ash Wood, Dynasty Wood and Spooky Wood.
+		Used for floors, roof supports and water barriers along the sides.
+		''' */
+	// SupplyHint: Hover a category for details. Loot All leaves shared supplies intact.
+	// ImportSupplies: Move supplies from room chests
+	// SuppliesMoved: Moved {0} supplies. Any overflow stayed in the chests.
+	// NoSuppliesMoved: No eligible supplies in room chests, or their rows are full.
+	// SupplyRejected: Incompatible supply. Hover a category to see accepted materials.
+	// SupplyRowOnly: This row only accepts {0}.
+	// SupplyFull: Row full. Remaining supplies stayed in your inventory.
+	// Chests: "{0} linked chests   ·   {1}/{2} slots free   ·   Automatic supply and unloading"
+	// Migrating: Make room in the chests for {0} remaining stacks from the old depot.
+	// Blocked: Obstruction at tile ({0}, {1}). Inspect before retrying.
+	// TabSettings: Mining setup
+	// TabWarehouse: Warehouse
+	// TabUpgrades: Upgrades
+	// TabStatus: Live status
+	// PlanSize: Width {0}   ·   Max depth {1}   ·   Bottom buffer {2} tiles
+	// BottomTooClose: Move the entrance up to leave {0} tiles above the bottom and enough space for a shaft.
+	// BottomProtected: The bottom safety buffer prevents work at ({0}, {1}).
+	// FixedSpacing: Shaft width 2 tiles   ·   3 tiles dug, 3 left between levels
+	// Nudge: Move 1 tile per click
+	// ConfirmedSite: Entrance confirmed. Adjust and confirm again to move it.
+	// DrillSection: Drill
+	// MovementSection: Mobility
+	// CargoSection: Cargo
+	// DrillEffect: "{0} ticks/tile"
+	// MoveEffect: "{0}%"
+	// CargoEffect: "{0} slots"
+	// PartLevel: Level {0}   ·   {1}
+	// MaxPart: Max level
+	// TestUpgradeSource: Test mode overrides speed (8×, 1 tick). Bars come from room chests.
+	// UpgradeSource: Upgrades use bars from linked chests and apply to all miners.
+	// BarsAvailable: Bars in linked chests {0}   ·   Required {1}
+	// RouteSection: Obstacles
+	// RoutesClear: No blocked routes.
+	// WorkingNow: Mining in progress
+	// StoppedNow: Mining stopped
+	// Hint: Changing depth or reach pauses work and rechecks routes.
+	// Complete: All planned routes complete.
+	// Pause: Pause and return
+	// Start: Start / resume
+	// Pack: Pack computer
+	// Recall: Pack last robot
+	// Wait: Pause and wait for all robots to return first.
+	// NoRobots: Deploy a folded miner near the computer.
+	// Status: Robot {0}    {1}    Route progress {2}    Cargo {3}/{4}
+	// Returning: Returning
+	// Idle: Idle
+	// DepotFull: Waiting for chest space
+	// Supply: Waiting for supplies
+	// Full: Cargo full
+	// Shaft: Shaft
+	// Left: Left branch
+	// Right: Right branch
+}
+
 Items: {
+	MiningComputer: {
+		// DisplayName: Mining Control Computer
+		// Tooltip: 3×5 floor terminal. Right-click to check the room enclosure, background walls, entrance and chest. Single player only.
+	}
+
+	MiningRemote: {
+		// DisplayName: Folded Mining Sentinel
+		// Tooltip: Use near the mining computer to join its fleet. Single player only.
+	}
+
 	CombatFolded: {
 		// DisplayName: Folded Combat Sentinel
-		// Tooltip: Deploys one configurable combat robot. Single player only.
+		// Tooltip: Deploy multiple sentinels. Escorts automatically spread out. Single player only.
 	}
 
 	BlankBoard: {
@@ -17,16 +207,6 @@ Items: {
 	NanoMatrix: {
 		// DisplayName: Nano Core Matrix
 		// Tooltip: Component for tier-three chips.
-	}
-
-	CombatBattery: {
-		// DisplayName: Sentinel Battery
-		// Tooltip: Restores 35% charge using the management panel.
-	}
-
-	CombatCharger: {
-		// DisplayName: Sentinel Charging Station
-		// Tooltip: Place it to charge a Sentinel within 7 tiles.
 	}
 
 	UpgradeII: {
@@ -59,26 +239,6 @@ Items: {
 		// Tooltip: +40% scan radius. Acquires blocked targets; only suitable attacks fire through cover.
 	}
 
-	Capacity: {
-		// DisplayName: High-Capacity Battery Chip
-		// Tooltip: +50% capacity; magic conversion costs 15% less.
-	}
-
-	Inverter: {
-		// DisplayName: Efficiency Inverter Chip
-		// Tooltip: +100% capacity; attacks cost 30% less (magic 40%).
-	}
-
-	Fusion: {
-		// DisplayName: Fusion Core Chip
-		// Tooltip: +200% capacity, half attack cost, fast charge after three seconds without fighting.
-	}
-
-	Solar: {
-		// DisplayName: Solar Charging Chip
-		// Tooltip: Slowly recharges above the surface in daylight with clear sky.
-	}
-
 	Recycler: {
 		// DisplayName: Ammo Recycling Chip
 		// Tooltip: 20% extra chance to save ammo.
@@ -91,17 +251,17 @@ Items: {
 
 	SpatialSupply: {
 		// DisplayName: Spatial Supply Chip
-		// Tooltip: 50% extra ammo saving; in Guard mode draws from an explicitly bound nearby chest.
+		// Tooltip: 50% extra ammo saving.
 	}
 
 	MeleeModule: {
 		// DisplayName: Melee Specialist Chip
-		// Tooltip: Melee reach +20%; melee attacks cost 15% less.
+		// Tooltip: Melee reach +20%.
 	}
 
 	MagicModule: {
 		// DisplayName: Spell Specialist Chip
-		// Tooltip: Magic attack damage +10%; magic attacks cost 15% less.
+		// Tooltip: Magic attack damage +10%.
 	}
 
 	Alloy: {
@@ -116,7 +276,7 @@ Items: {
 
 	Nanorepair: {
 		// DisplayName: Nano Self-Repair Chip
-		// Tooltip: +120% durability, +35 defense, 2% repair per second in combat; 60% faster reboot.
+		// Tooltip: +120% durability, +35 defense, 2% repair per second in combat.
 	}
 
 	GardenSentinelRemote: {
@@ -141,6 +301,7 @@ Items: {
 }
 
 NPCs: {
+	// MiningTerminal.DisplayName: Mining Sentinel
 	// CombatSentinel.DisplayName: Combat Sentinel
 	GardenSentinelRobot.DisplayName: Sentinella del giardino
 	WoodlandSentinelRobot.DisplayName: Robot sentinella del bosco
@@ -257,6 +418,60 @@ UI: {
 }
 
 Configs: {
+	MiningAutomationConfig: {
+		FastMiningTest: {
+			// Label: Fast mining test
+			// Tooltip: Drill up to two blocks per tick, seal water every three ticks, walk and climb at eight times normal speed, and log mining diagnostics. Mining pauses on each world load until you start it at the terminal. Turn off after testing.
+		}
+
+		PreventFlooding: {
+			// Label: Seal water and lava
+			// Tooltip: Seal and reopen passages one block at a time. Lava requires stone. Repair flooded main shaft rows and replace ropes when rope placement is enabled.
+		}
+
+		// DisplayName: Mining Sentinel Automation
+
+		Rope: {
+			// Label: Main and side ropes
+			// Tooltip: Line the main shaft and side shafts every 100 tiles. Prefer regular Rope, then use Vine, Silk or Web Rope. Coils are excluded.
+		}
+
+		Lights: {
+			// Label: Place torches
+			// Tooltip: Require lights at most 24 tiles apart. Wait for supplies if out of torches. When disabled, provide lighting manually.
+		}
+
+		Bridge: {
+			// Label: Bridge gaps
+			// Tooltip: Use stone or wood to build missing floors.
+		}
+
+		Track: {
+			// Label: Follow ore veins
+			// Tooltip: Follow exposed ore in eight directions within the mining bounds. Skip unsafe tiles.
+		}
+
+		CollectTerrain: {
+			// Label: Collect dirt and stone
+			// Tooltip: When disabled, leave these drops on the ground.
+		}
+
+		SupplyReturn: {
+			// Label: Return for supplies
+			// Tooltip: Try other routes first. If none are available, return home or wait on site when disabled. Restocking resumes work automatically.
+		}
+
+		FullReturn: {
+			// Label: Return when full
+			// Tooltip: When an item will not fit, unload and return to the work site to retry remaining drops.
+		}
+
+		Preview: {
+			// Label: Show mine preview
+			// Tooltip: Overlay the first three levels while managing the mine.
+		}
+	}
+
 	RobotAssistantClientConfig: {
 		DisplayName: Veeja Robot Assistente
 
@@ -305,22 +520,26 @@ Combat: {
 	// SelectedItemsGranted: Granted: {0}
 	// WoodlandGranted: Granted a Folded Woodland Sentinel.
 	// CommandInventoryFull: Free {0} regular inventory slots before claiming the kit. Nothing was granted.
-	// CommandDescription: Select robot test equipment, farming supplies, or robot actions under /vjgs.
-	// CommandUsage: Usage: /vjgs garden|woodland|seeds|init; /vjgs combat [kit|robot|weapon|ammo|power|chip]; /vjgs s|r|name <name>.
-	// ChassisGranted: Granted a folded MK-I Combat Sentinel. Use /vjgs combat for the full starter kit.
-	// StarterKitGranted: Granted MK-I, a wooden bow, 200 wooden arrows, a stabilizer chip, 3 batteries, a charging station and 10 wires. Deploy it and open Manage to fit the bow and ammo.
+	// CommandDescription: Select robot test equipment, farming supplies, or robot actions under /vjra.
+	// CommandUsage: /vjra garden (default) | woodland | seeds | init (both robots and farming supplies)
+	// CommandGarden: /vjra status (s) or recall (r) for the first Garden Sentinel | name <name> for the nearest within 12 tiles
+	// CommandCombat: /vjra combat kit (default, single player only) | robot for MK-I only
+	// CommandSupplies: /vjra combat weapon (bow) | ammo (arrows) | chip (stabilizer)
+	// ChassisGranted: Granted a folded MK-I Combat Sentinel. Use /vjra combat for the full starter kit.
+	// StarterKitGranted: Granted MK-I, a wooden bow, 200 wooden arrows and a stabilizer chip. Deploy it and open Manage to fit the bow and ammo.
 	// Tier: Combat chassis tier: MK-{0}
 	// Title: Combat Sentinel  /  MK-{0}
 	// Talk: Fit a weapon, load matching ammo, or choose a patrol mode.
 	// SoloOnly: Combat Sentinels can only deploy and manage equipment in single player.
-	// Limit: Recall the active Combat Sentinel before deploying another.
+	// Limit: No clear space nearby. Move to an open area to deploy this sentinel.
 	// NeedInventory: Free one inventory slot to recall safely. No items were moved.
 	// Manage: Manage
 	// Recall: Recall
-	// Energy: Battery
 	// Durability: Durability
 	// Weapons: Weapons
 	// Ammo: Ammo
+	// Backpack: Backpack  •  Shift-click to transfer. Equip items above to use them.
+	// BackpackRejected: Backpack full or folded robot cannot be stored.
 	// Chips: Chips
 	// Mode: Mode: {0}
 	// Priority: Target: {0}
@@ -332,29 +551,17 @@ Combat: {
 	// Boss: Boss first
 	// Reanchor: Anchor here
 	// Range: Range: ±{0} tiles
-	// FallbackOn: Emergency laser: on
-	// FallbackOff: Emergency laser: off
-	// Bind: Bind ammo chest
-	// Unbind: Unbind ammo chest
-	// Charge: Use battery
-	// Repair: Repair
 	// Upgrade: Retrofit
-	// BindHint: Needs Spatial Supply and a chest named VJ Ammo within 20 tiles.
-	// BatteryHint: Needs a Sentinel Battery and room for more charge.
-	// RepairHint: Needs one Wire and missing durability.
 	// UpgradeHint: Needs the next-tier retrofit kit in your inventory.
 	// SlotRejected: Incompatible item or duplicate chip branch. Nothing was moved.
 	// Ready: Ready
 	// Fighting: Engaging target
-	// Empty: No compatible ammunition or weapon loaded
-	// Battery: Not enough battery to fire
+	// Empty: No weapon or matching ammo — automatic laser ready
 	// Unsupported: Weapon not supported
-	// Disabled: Disabled; gear remains installed
+	// Disabled: Auto-repair in progress — {0}s remaining
 	// Damaged: Chassis damaged
 	// BasicMetal: Any Copper/Tin Bar
 	// MechSoul: Any Mechanical Boss Soul
-	// MechGate: Defeat all three mechanical bosses
-	// MartianGate: Defeat Golem and complete Martian Madness
 }
 
 Projectiles: {

@@ -241,24 +241,13 @@ public sealed class RobotManagementSystem : ModSystem
         int width = (robot.WorkAreaRadius * 2 + 1) * 16;
         int height = (robot.WorkAreaHeight * 2 + 1) * 16;
         Rectangle area = new((int)topLeft.X, (int)topLeft.Y, width, height);
-        Rectangle viewport = new(-32, -32, Main.screenWidth + 64, Main.screenHeight + 64);
-        if (!area.Intersects(viewport))
+        if (!WorkAreaOverlay.DrawArea(Main.spriteBatch, area))
             return;
 
-        Texture2D pixel = TextureAssets.MagicPixel.Value;
-        Color border = new(94, 226, 255, 220);
-        Color fill = new(64, 180, 230, 28);
-        Main.spriteBatch.Draw(pixel, area, fill);
-        Main.spriteBatch.Draw(pixel, new Rectangle(area.X, area.Y, area.Width, 2), border);
-        Main.spriteBatch.Draw(pixel, new Rectangle(area.X, area.Bottom - 2, area.Width, 2), border);
-        Main.spriteBatch.Draw(pixel, new Rectangle(area.X, area.Y, 2, area.Height), border);
-        Main.spriteBatch.Draw(pixel, new Rectangle(area.Right - 2, area.Y, 2, area.Height), border);
-
-        Vector2 center = robot.WorkCenter.ToWorldCoordinates() - Main.screenPosition;
-        Main.spriteBatch.Draw(pixel, new Rectangle((int)center.X - 7, (int)center.Y, 15, 2), Color.Gold);
-        Main.spriteBatch.Draw(pixel, new Rectangle((int)center.X, (int)center.Y - 7, 2, 15), Color.Gold);
+        WorkAreaOverlay.DrawCenter(Main.spriteBatch, robot.WorkCenter.ToWorldCoordinates() - Main.screenPosition);
         if (robot.ActiveJobPosition is Point16 target)
         {
+            Texture2D pixel = TextureAssets.MagicPixel.Value;
             Vector2 targetPosition = target.ToWorldCoordinates() - Main.screenPosition;
             Main.spriteBatch.Draw(pixel, new Rectangle((int)targetPosition.X - 8, (int)targetPosition.Y - 8, 16, 2), Color.OrangeRed);
             Main.spriteBatch.Draw(pixel, new Rectangle((int)targetPosition.X - 8, (int)targetPosition.Y + 6, 16, 2), Color.OrangeRed);
@@ -295,19 +284,7 @@ public sealed class RobotManagementSystem : ModSystem
             shield.Height.Set(0f, 1f);
             Append(shield);
 
-            StoragePanel panel = new();
-            // 10 native inventory slots are 56 pixels apart.  Keep the window only slightly
-            // wider than that grid so it has no large inactive right-hand area.
-            panel.Width.Set(600f, 0f);
-            panel.Height.Set(268f, 0f);
-            panel.HAlign = 0.5f;
-            // Default to the bottom centre so it stays out of the way of dialogue and most UI.
-            // Dragging the title bar still lets each player choose another position.
-            panel.VAlign = 1f;
-            // VAlign already places the panel's bottom on the parent bottom. Only apply the
-            // desired 16px inset; subtracting the panel height here would move it far upward.
-            panel.Top.Set(-16f, 0f);
-            panel.SetPadding(12f);
+            RobotWindow panel = new(268f, owner.CloseFromButton);
             Append(panel);
 
             RobotTitle title = new(owner);
@@ -395,12 +372,6 @@ public sealed class RobotManagementSystem : ModSystem
             taller.Top.Set(214f, 0f);
             panel.Append(taller);
 
-            CloseButton close = new(owner.CloseFromButton);
-            close.HAlign = 1f;
-            close.Left.Set(-12f, 0f);
-            close.Top.Set(7f, 0f);
-            panel.Append(close);
-
             InventoryGrid grid = new(owner);
             grid.Left.Set(12f, 0f);
             grid.Top.Set(58f, 0f);
@@ -469,61 +440,6 @@ public sealed class RobotManagementSystem : ModSystem
                 lastText = next;
             }
             base.Update(gameTime);
-        }
-    }
-
-    private sealed class StoragePanel : UIPanel
-    {
-        private Vector2 dragOffset;
-        private bool dragging;
-
-        public StoragePanel()
-        {
-            BackgroundColor = new Color(54, 74, 125) * 0.97f;
-            BorderColor = new Color(112, 144, 210);
-        }
-
-        public override void LeftMouseDown(UIMouseEvent evt)
-        {
-            base.LeftMouseDown(evt);
-            // Only the top bar drags. Controls in the body must keep their own clicks.
-            if (evt.MousePosition.Y <= GetDimensions().Y + 42f)
-            {
-                dragOffset = evt.MousePosition - GetDimensions().Position();
-                dragging = true;
-            }
-        }
-
-        public override void LeftMouseUp(UIMouseEvent evt)
-        {
-            base.LeftMouseUp(evt);
-            dragging = false;
-        }
-
-        public override void Update(GameTime gameTime)
-        {
-            base.Update(gameTime);
-            if (IsMouseHovering)
-                Main.LocalPlayer.mouseInterface = true;
-
-            if (!dragging)
-                return;
-            if (!Main.mouseLeft)
-            {
-                dragging = false;
-                return;
-            }
-
-            CalculatedStyle dimensions = GetDimensions();
-            Vector2 next = Main.MouseScreen - dragOffset;
-            float maxX = Math.Max(8f, Main.screenWidth - dimensions.Width - 8f);
-            float maxY = Math.Max(8f, Main.screenHeight - dimensions.Height - 8f);
-            Left.Set(MathHelper.Clamp(next.X, 8f, maxX), 0f);
-            Top.Set(MathHelper.Clamp(next.Y, 8f, maxY), 0f);
-            HAlign = 0f;
-            VAlign = 0f;
-            Recalculate();
-            Main.LocalPlayer.mouseInterface = true;
         }
     }
 
@@ -672,11 +588,7 @@ public sealed class RobotManagementSystem : ModSystem
             NPC npc = robot.NPC;
             Vector2 origin = GetDimensions().Position();
             Rectangle bar = new((int)origin.X + 6, (int)origin.Y + 6, 140, 18);
-            spriteBatch.Draw(TextureAssets.MagicPixel.Value, bar, Color.Black * 0.6f);
-            bar.Width = (int)(bar.Width * Math.Clamp(npc.life / (float)npc.lifeMax, 0f, 1f));
-            spriteBatch.Draw(TextureAssets.MagicPixel.Value, bar, robot.Recovering ? Color.IndianRed : Color.SeaGreen);
-            Utils.DrawBorderString(spriteBatch, $"{npc.life} / {npc.lifeMax}", origin + new Vector2(76, 7),
-                Color.White, 0.7f, 0.5f);
+            RobotWindow.DrawMeter(spriteBatch, bar, npc.life, npc.lifeMax, robot.Recovering);
             bool available = npc.life < npc.lifeMax && RobotRepair.FindBar(Main.LocalPlayer) >= 0;
             Utils.DrawBorderString(spriteBatch, Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Repair"),
                 origin + new Vector2(208, 7), available ? Color.White : Color.Silver, 0.7f, 0.5f);
@@ -715,32 +627,6 @@ public sealed class RobotManagementSystem : ModSystem
             // Resolve at draw time because UIState is constructed before localization is finalized.
             Utils.DrawBorderString(spriteBatch, Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Rename"),
                 dimensions.Position() + new Vector2(10f, 8f), Color.White, 0.7f);
-        }
-    }
-
-    private sealed class CloseButton : UIPanel
-    {
-        private readonly Action close;
-
-        public CloseButton(Action close)
-        {
-            this.close = close;
-            Width.Set(66f, 0f);
-            Height.Set(28f, 0f);
-            SetPadding(5f);
-        }
-
-        public override void LeftClick(UIMouseEvent evt)
-        {
-            base.LeftClick(evt);
-            close();
-        }
-
-        protected override void DrawSelf(SpriteBatch spriteBatch)
-        {
-            base.DrawSelf(spriteBatch);
-            Utils.DrawBorderString(spriteBatch, Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Close"),
-                GetDimensions().Position() + new Vector2(9f, 7f), Color.White, 0.65f);
         }
     }
 

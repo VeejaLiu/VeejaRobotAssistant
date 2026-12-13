@@ -7,7 +7,7 @@ using SentinelText = VeejaRobotAssistant.Content.Combat.CombatText;
 
 namespace VeejaRobotAssistant.Common.Commands;
 
-internal enum CombatGrantKind { Kit, Robot, Weapon, Ammo, Power, Chip }
+internal enum CombatGrantKind { Kit, Robot, Weapon, Ammo, Chip }
 
 internal static class CombatSentinelGrant
 {
@@ -25,15 +25,11 @@ internal static class CombatSentinelGrant
             CombatGrantKind.Kit => [
                 (ModContent.ItemType<CombatFolded>(), 1),
                 (ItemID.WoodenBow, 1), (ItemID.WoodenArrow, 200),
-                (ModContent.ItemType<Stabilizer>(), 1), (ModContent.ItemType<CombatBattery>(), 3),
-                (ModContent.ItemType<CombatCharger>(), 1), (ItemID.Wire, 10)
+                (ModContent.ItemType<Stabilizer>(), 1)
             ],
             CombatGrantKind.Robot => [(ModContent.ItemType<CombatFolded>(), 1)],
             CombatGrantKind.Weapon => [(ItemID.WoodenBow, 1)],
             CombatGrantKind.Ammo => [(ItemID.WoodenArrow, 200)],
-            CombatGrantKind.Power => [
-                (ModContent.ItemType<CombatBattery>(), 3), (ModContent.ItemType<CombatCharger>(), 1), (ItemID.Wire, 10)
-            ],
             CombatGrantKind.Chip => [(ModContent.ItemType<Stabilizer>(), 1)],
             _ => []
         };

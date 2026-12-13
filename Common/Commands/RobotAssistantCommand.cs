@@ -4,6 +4,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using VeejaRobotAssistant.Content.Items;
+using VeejaRobotAssistant.Content.Mining;
 using VeejaRobotAssistant.Content.NPCs;
 using SentinelText = VeejaRobotAssistant.Content.Combat.CombatText;
 
@@ -25,20 +26,43 @@ public sealed class RobotAssistantCommand : ModCommand
 
     public override CommandType Type => CommandType.Chat;
 
-    public override string Command => "vjgs";
+    public override string Command => "vjra";
 
-    public override string Usage => "/vjgs [help|garden|woodland|seeds|init|combat [kit|robot|weapon|ammo|power|chip]|s|r|name <name>]";
+    public override string Usage => "/vjra [help|garden|woodland|seeds|init|mine|combat [kit|robot|weapon|ammo|chip]|status|s|recall|r|name <name>]";
 
     public override string Description => SentinelText.Get("CommandDescription");
 
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         string action = args.Length == 0 ? "garden" : args[0].ToLowerInvariant();
+        if (action == "help")
+        {
+            ShowHelp(caller);
+            return;
+        }
+
+        if (action == "mine" && args.Length == 1)
+        {
+            if (Main.netMode != NetmodeID.SinglePlayer)
+            {
+                caller.Reply(MiningStation.Text("Solo"));
+                return;
+            }
+            var source = caller.Player.GetSource_Misc("MiningTest");
+            caller.Player.QuickSpawnItem(source, ModContent.ItemType<MiningComputer>());
+            for (int i = 0; i < 3; i++)
+                caller.Player.QuickSpawnItem(source, ModContent.ItemType<MiningRemote>());
+            caller.Player.QuickSpawnItem(source, ItemID.Wood, 200);
+            caller.Player.QuickSpawnItem(source, ItemID.Rope, 200);
+            caller.Player.QuickSpawnItem(source, ItemID.Torch, 80);
+            return;
+        }
+
         if (action == "combat")
         {
             if (args.Length > 2)
             {
-                caller.Reply(SentinelText.Get("CommandUsage"));
+                ShowHelp(caller);
                 return;
             }
 
@@ -49,18 +73,17 @@ public sealed class RobotAssistantCommand : ModCommand
                 "robot" => CombatGrantKind.Robot,
                 "weapon" => CombatGrantKind.Weapon,
                 "ammo" => CombatGrantKind.Ammo,
-                "power" => CombatGrantKind.Power,
                 "chip" => CombatGrantKind.Chip,
                 _ => null
             };
             if (selection is CombatGrantKind grant)
                 CombatSentinelGrant.Grant(caller, grant);
             else
-                caller.Reply(SentinelText.Get("CommandUsage"));
+                ShowHelp(caller);
             return;
         }
 
-        if (args.Length >= 2 && args[0].Equals("name", System.StringComparison.OrdinalIgnoreCase))
+        if (args.Length >= 2 && action == "name")
         {
             GardenSentinelRobot? robot = FindNearestRobot(caller.Player);
             if (robot is null)
@@ -78,7 +101,7 @@ public sealed class RobotAssistantCommand : ModCommand
             return;
         }
 
-        if (args.Length == 1 && args[0].Equals("s", System.StringComparison.OrdinalIgnoreCase))
+        if (args.Length == 1 && (action is "status" or "s"))
         {
             int index = NPC.FindFirstNPC(ModContent.NPCType<GardenSentinelRobot>());
             if (index < 0)
@@ -91,7 +114,7 @@ public sealed class RobotAssistantCommand : ModCommand
             return;
         }
 
-        if (args.Length == 1 && args[0].Equals("r", System.StringComparison.OrdinalIgnoreCase))
+        if (args.Length == 1 && (action is "recall" or "r"))
         {
             int index = NPC.FindFirstNPC(ModContent.NPCType<GardenSentinelRobot>());
             if (index < 0)
@@ -105,7 +128,7 @@ public sealed class RobotAssistantCommand : ModCommand
             return;
         }
 
-        if (args.Length == 1 && args[0].Equals("seeds", System.StringComparison.OrdinalIgnoreCase))
+        if (args.Length == 1 && action == "seeds")
         {
             foreach (int seedType in HerbSeeds)
                 caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), seedType, 25);
@@ -114,7 +137,7 @@ public sealed class RobotAssistantCommand : ModCommand
             return;
         }
 
-        if (args.Length == 1 && args[0].Equals("init", System.StringComparison.OrdinalIgnoreCase))
+        if (args.Length == 1 && action == "init")
         {
             caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<GardenSentinelRemote>());
             caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<WoodlandSentinelRemote>());
@@ -139,8 +162,17 @@ public sealed class RobotAssistantCommand : ModCommand
         }
         else
         {
-            caller.Reply(SentinelText.Get("CommandUsage"));
+            ShowHelp(caller);
         }
+    }
+
+    private static void ShowHelp(CommandCaller caller)
+    {
+        caller.Reply(SentinelText.Get("CommandUsage"));
+        caller.Reply(SentinelText.Get("CommandGarden"));
+        caller.Reply(SentinelText.Get("CommandCombat"));
+        caller.Reply(MiningStation.Text("Command"));
+        caller.Reply(SentinelText.Get("CommandSupplies"));
     }
 
     private static GardenSentinelRobot? FindNearestRobot(Player player)

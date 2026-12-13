@@ -2,7 +2,7 @@
 
 Each frame is exported exactly 2x (nearest neighbor) into the existing atlas.
 Run from any directory: python tools/draw_robot_atlases.py
-Only the two NPC atlases are written. Requires Pillow.
+Use --miner to build only the mining robot. Requires Pillow.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -12,6 +12,9 @@ CELL = (40, 36)
 NN = Image.Resampling.NEAREST
 # One tinted outline; three hard steps per material. Shared eye/exhaust colors.
 PALETTES = {
+    "Mining": dict(k="#262033", met0="#91492c", met1="#ed902f", met2="#ffdc78",
+                   pan0="#263344", pan1="#476377", pan2="#95abac", joint="#ac7042",
+                   glow0="#179cbb", glow1="#62eced", shine="#e3ffff"),
     "Garden": dict(k="#2c2328", met0="#763b33", met1="#bd6239", met2="#f0a356",
                    pan0="#235747", pan1="#378865", pan2="#72bd78", joint="#9d542f",
                    glow0="#4dac76", glow1="#9cf28a", shine="#eaffb0"),
@@ -66,9 +69,10 @@ def make_frame(kind, pose, bob=0, lean=0, flame=0, blink=False, recoil=0):
     def R(box,c): rect(box,c,dx=dx,dy=dy)
 
     # Exhaust, tank and body are separately drawn so their silhouettes stay legible.
-    P([(13,20),(17,20),(17,22),(16,22),(16,23+flame),(15,24+flame),(14,23+flame),(14,22),(13,22)],"k")
-    P([(14,21),(16,21),(16,22),(15,23+flame),(14,22)],"glow0")
-    R((15,21,15,22+flame),"glow1")
+    if kind != "Mining":
+        P([(13,20),(17,20),(17,22),(16,22),(16,23+flame),(15,24+flame),(14,23+flame),(14,22),(13,22)],"k")
+        P([(14,21),(16,21),(16,22),(15,23+flame),(14,22)],"glow0")
+        R((15,21,15,22+flame),"glow1")
     P([(7,12),(10,12),(11,13),(11,18),(10,19),(7,19),(6,18),(6,13)],"k")
     R((7,13,9,18),"pan0"); R((7,14,8,16),"pan1")
     R((7,13,9,13),"met2"); R((7,18,9,18),"met1")
@@ -103,7 +107,31 @@ def make_frame(kind, pose, bob=0, lean=0, flame=0, blink=False, recoil=0):
     tx,ty=wx+dx,wy+dy
     def T(pts,c): poly(pts,c,dx=tx,dy=ty)
     def Q(box,c): rect(box,c,dx=tx,dy=ty)
-    if wood:
+    if kind == "Mining":
+        # Hard hat, headlamp and two articulated steel boots.
+        R((10,8,20,10),"k"); R((11,8,19,9),"met1"); R((12,8,16,8),"met2")
+        R((9,10,22,10),"k"); R((10,10,21,10),"met2")
+        R((18,7,21,10),"k"); R((19,8,20,9),"shine")
+        for side in (-1,1):
+            step = ((flame + (4 if side < 0 else 0)) % 8)
+            stride = (2,2,1,0,-2,-2,-1,0)[step] if tool == "walk" else 0
+            lift = (0,0,0,0,0,1,2,1)[step] if tool in ("walk","climb") else 0
+            foot=15+side*3+stride
+            base=25-lift*(2 if tool=="climb" else 1)
+            segmented_outlined([(15+side*2+dx,20+dy),(foot+1,base-2),(foot,base)],"pan2")
+            rect((foot-2,base-1,foot+3,base+1),"k")
+            rect((foot-1,base-1,foot+2,base),"pan1")
+            rect((foot,base-1,foot+2,base-1),"met1")
+        def drill(x0,y0,x1,y1,c):
+            if tool=="down": Q((-y1,x0,-y0,x1),c)
+            else: Q((x0,y0,x1,y1),c)
+        drill(-2,-3,3,3,"k"); drill(-1,-2,2,2,"pan1")
+        drill(0,-2,1,2,"met1"); drill(-1,-2,2,-2,"met2")
+        for k in range(7):
+            a=(6-k)//3
+            drill(4+k,-a-1,4+k,a+1,"k")
+            drill(4+k,-a,4+k,a,"pan2" if (k+flame)%3 else "pan1")
+    elif wood:
         # Broad axe head: deliberately hand drawn in each orientation.
         axes = {
             "rest": ([(0,-1),(2,-1),(2,-2),(4,-2),(4,-1),(5,-1),(5,3),(4,4),(2,4),(2,2),(0,1)],
@@ -170,5 +198,21 @@ def main():
         print(file.relative_to(ROOT), atlas.size)
 
 
+def mining():
+    atlas=Image.new("RGBA",(80,72*40))
+    for group,tool in enumerate(("idle","walk","climb","bore","down")):
+        for i in range(8):
+            thrust=(0,1,2,2,3,2,1,0)[i]
+            pose={"down":(21,19,21,21+thrust,tool),"bore":(21,18,24+thrust,16,tool)}.get(tool,(21,18,22,19,tool))
+            frame=make_frame("Mining",pose,bob=-int(group in (1,2) and i%4==2),
+                             flame=i if group else 0,blink=group==0 and i==6)
+            assert frame.getbbox()[3] < CELL[1]
+            atlas.paste(frame.resize((80,72),NN),(0,72*(group*8+i)))
+            if group==i==0:
+                frame.crop(frame.getbbox()).resize((48,36),NN).save(ROOT/"Content/Mining/MiningRemote.png")
+    atlas.save(ROOT/"Content/Mining/MiningTerminal.png",optimize=True)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    mining() if "--miner" in sys.argv else main()

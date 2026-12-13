@@ -4,8 +4,10 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
-using Terraria.GameContent;
+using Terraria.Audio;
 using Terraria.ID;
+using Terraria.GameContent;
+using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.UI;
 using VeejaRobotAssistant.Content.Combat;
@@ -16,6 +18,7 @@ namespace VeejaRobotAssistant.Common.UI;
 [Autoload(Side = ModSide.Client)]
 public sealed class CombatManagementSystem : ModSystem
 {
+    private UserInterface? userInterface;
     private CombatSentinel? current;
     private CombatSentinel? pendingRecall;
     private bool clearChat;
@@ -24,6 +27,18 @@ public sealed class CombatManagementSystem : ModSystem
     private int noticeTicks;
 
     internal bool IsOpenFor(CombatSentinel robot) => ReferenceEquals(current, robot);
+    internal bool HandleShiftDeposit(ref Item item)
+    {
+        if (current is not CombatSentinel robot || !Main.playerInventory || !robot.CanManage(Main.LocalPlayer))
+            return false;
+        if (robot.Kit.Deposit(ref item))
+            SoundEngine.PlaySound(SoundID.Grab);
+        else if (!item.favorited && !item.IsAir)
+            Notify("BackpackRejected");
+        // Consume the click even when full so it cannot fall through to quick trash.
+        return true;
+    }
+
     internal void RequestRecall(CombatSentinel robot) => pendingRecall = robot;
 
     internal void Open(CombatSentinel robot)
@@ -31,9 +46,17 @@ public sealed class CombatManagementSystem : ModSystem
         if (!robot.CanManage(Main.LocalPlayer))
             return;
         current = robot;
+        userInterface ??= new UserInterface();
+        userInterface.SetState(new CombatState(this, robot));
         Main.playerInventory = true;
         clearChat = true;
         noticeTicks = 0;
+    }
+
+    private void Close()
+    {
+        current = null;
+        userInterface?.SetState(null);
     }
 
     private static void CloseChat()
@@ -45,7 +68,8 @@ public sealed class CombatManagementSystem : ModSystem
 
     public override void OnWorldUnload()
     {
-        current = pendingRecall = null;
+        Close();
+        pendingRecall = null;
         clearChat = false;
     }
 
@@ -66,7 +90,14 @@ public sealed class CombatManagementSystem : ModSystem
         }
         if (!Main.playerInventory || !robot.CanManage(Main.LocalPlayer) ||
             (Main.keyState.IsKeyDown(Keys.Escape) && !Main.oldKeyState.IsKeyDown(Keys.Escape)))
-            current = null;
+        {
+            Close();
+            return;
+        }
+        // Allow inventory transfers while suppressing item use in the world.
+        Main.LocalPlayer.mouseInterface = true;
+        try { userInterface?.Update(gameTime); }
+        catch (Exception error) { HandleError(error); }
         if (noticeTicks > 0)
             noticeTicks--;
     }
@@ -84,138 +115,161 @@ public sealed class CombatManagementSystem : ModSystem
     {
         if (current is not CombatSentinel robot || !robot.CanManage(Main.LocalPlayer))
             return true;
-        try { DrawPanel(Main.spriteBatch, robot); }
-        catch (Exception error)
-        {
-            if (!faultLogged)
-                Mod.Logger.Error("Combat management UI was closed after an error.", error);
-            faultLogged = true;
-            current = null;
-        }
+        try { userInterface?.Draw(Main.spriteBatch, new GameTime()); }
+        catch (Exception error) { HandleError(error); }
         return true;
     }
 
-    private void DrawPanel(SpriteBatch sb, CombatSentinel robot)
+    private void HandleError(Exception error)
     {
-        int width = 490, height = 344;
-        float uiScale = Main.UIScale;
-        int x = Math.Max(6, Math.Min((int)(Main.screenWidth / uiScale) - width - 10,
-            ((int)(Main.screenWidth / uiScale) - width) / 2 + 100));
-        int y = Math.Max(10, ((int)(Main.screenHeight / uiScale) - height) / 2);
-        Rectangle panel = new(x, y, width, height);
-        if (panel.Contains(Main.mouseX, Main.mouseY))
-            Main.LocalPlayer.mouseInterface = true;
-        Fill(sb, panel, new Color(59, 55, 72));
-        Fill(sb, new Rectangle(x + 2, y + 2, width - 4, height - 4), new Color(24, 28, 41, 254));
-
-        CombatLoadout kit = robot.Kit;
-        Label(sb, SentinelText.Get("Title", kit.Tier), x + 14, y + 11, 1f, new Color(247, 206, 128));
-        Button(sb, x + 452, y + 8, 28, 26, "×", () => current = null);
-        Gauge(sb, x + 14, y + 43, 218, SentinelText.Get("Energy"), kit.Charge, robot.MaxCharge, new Color(105, 207, 162));
-        Gauge(sb, x + 253, y + 43, 220, SentinelText.Get("Durability"), kit.Durability, robot.MaxDurability, new Color(226, 151, 106));
-
-        Label(sb, SentinelText.Get("Weapons"), x + 16, y + 71);
-        Label(sb, SentinelText.Get("Ammo"), x + 123, y + 71);
-        Label(sb, SentinelText.Get("Chips"), x + 318, y + 71);
-        for (int i = 0; i < 2; i++) Slot(sb, robot, i, x + 12 + 46 * i, y + 96);
-        for (int i = 0; i < 4; i++) Slot(sb, robot, CombatLoadout.AmmoStart + i, x + 120 + 46 * i, y + 96);
-        for (int i = 0; i < 3; i++) Slot(sb, robot, CombatLoadout.ChipStart + i, x + 315 + 46 * i, y + 96);
-
-        Button(sb, x+12, y+153, 225, 27, SentinelText.Get("Mode", SentinelText.Get(kit.Mode.ToString())),
-            () => kit.Mode = (CombatMode)(((int)kit.Mode + 1) % 3));
-        Button(sb, x+251, y+153, 225, 27, SentinelText.Get("Priority", SentinelText.Get(kit.Priority.ToString())),
-            () => kit.Priority = (TargetPriority)(((int)kit.Priority + 1) % 3));
-        Button(sb, x+12, y+187, 225, 27, SentinelText.Get("Reanchor"), robot.Reanchor);
-        Button(sb, x+251, y+187, 45, 27, "−", () => kit.PatrolTiles = Math.Max(6, kit.PatrolTiles - 2));
-        Button(sb, x+430, y+187, 46, 27, "+", () => kit.PatrolTiles = Math.Min(40, kit.PatrolTiles + 2));
-        Label(sb, SentinelText.Get("Range", kit.PatrolTiles), x+304, y+194, .70f);
-        Button(sb, x+12, y+221, 225, 27, SentinelText.Get(kit.Emergency ? "FallbackOn" : "FallbackOff"),
-            () => kit.Emergency = !kit.Emergency);
-        Button(sb, x+251, y+221, 225, 27, SentinelText.Get(kit.ChestX < 0 ? "Bind" : "Unbind"), () =>
-        {
-            if (kit.ChestX >= 0)
-                kit.ChestX = kit.ChestY = -1;
-            else if (!robot.BindChest())
-                Notify("BindHint");
-        });
-
-        Button(sb, x+12, y+257, 107, 28, SentinelText.Get("Charge"), () => { if (!robot.Battery(Main.LocalPlayer)) Notify("BatteryHint"); });
-        Button(sb, x+127, y+257, 107, 28, SentinelText.Get("Repair"), () => { if (!robot.Repair(Main.LocalPlayer)) Notify("RepairHint"); });
-        Button(sb, x+242, y+257, 107, 28, SentinelText.Get("Upgrade"), () => { if (!robot.Upgrade(Main.LocalPlayer)) Notify("UpgradeHint"); });
-        Button(sb, x+357, y+257, 119, 28, SentinelText.Get("Recall"), () => RequestRecall(robot));
-        Label(sb, noticeTicks > 0 ? notice : SentinelText.Get(robot.Status.ToString()), x+13, y+304, .72f,
-            noticeTicks > 0 ? new Color(255, 188, 126) : Color.White);
+        if (!faultLogged)
+            Mod.Logger.Error("Combat management UI was closed after an error.", error);
+        faultLogged = true;
+        Close();
     }
 
-    private void Notify(string key) { notice = SentinelText.Get(key); noticeTicks = 235; }
-
-    private void Slot(SpriteBatch sb, CombatSentinel robot, int index, int x, int y)
+    private void Notify(string key)
     {
-        if (!robot.Kit.IsUnlocked(index))
+        notice = SentinelText.Get(key);
+        noticeTicks = 235;
+    }
+
+    private sealed class CombatState(CombatManagementSystem owner, CombatSentinel robot) : UIState
+    {
+        public override void OnInitialize()
         {
-            Fill(sb, new Rectangle(x, y, 39, 39), new Color(47, 48, 60));
-            Label(sb, "×", x+13, y+9, 1f, Color.Gray);
-            return;
-        }
-        ref Item item = ref robot.Kit.Items[index];
-        float originalScale = Main.inventoryScale;
-        Main.inventoryScale = .74f;
-        try
-        {
-            if (new Rectangle(x, y, 39, 39).Contains(Main.mouseX, Main.mouseY))
+            CombatLoadout kit = robot.Kit;
+            RobotWindow window = new(442f, owner.Close);
+            Append(window);
+
+            void Add(UIElement element, int x, int y, int width, int height = 30)
             {
-                if (TakeClick())
-                {
-                    Item held = Main.mouseItem;
-                    if (robot.Kit.Accepts(index, held))
-                    {
-                        // Do not swap full/mismatched stacks via implicit shift or bank shortcuts.
-                        // Preserve the exact Item instances, including prefixes and mod-owned data.
-                        if (!item.IsAir && !held.IsAir && item.type == held.type &&
-                            ItemLoader.TryStackItems(item, held, out _))
-                        {
-                            if (held.stack <= 0) held.TurnToAir();
-                        }
-                        else
-                            (item, Main.mouseItem) = (held, item);
-                        robot.ClampVitals();
-                    }
-                    else
-                        Notify("SlotRejected");
-                }
-                ItemSlot.MouseHover(ref item, ItemSlot.Context.BankItem);
+                element.Left.Set(x, 0);
+                element.Top.Set(y, 0);
+                element.Width.Set(width, 0);
+                element.Height.Set(height, 0);
+                window.Append(element);
             }
-            ItemSlot.Draw(sb, ref item, ItemSlot.Context.BankItem, new Vector2(x, y));
+
+            void Button(int x, int y, int width, Func<string> text, Action action) =>
+                Add(new RobotButton(text, action), x, y, width);
+
+            void Group(string key, int start, int count, int left)
+            {
+                Add(new Caption(() => SentinelText.Get(key)), left, 44, count * 56, 22);
+                for (int i = 0; i < count; i++)
+                    Add(new EquipmentSlot(owner, robot, start + i), left + i * 56, 68, 52, 52);
+            }
+
+            Add(new Caption(() => SentinelText.Get("Title", kit.Tier), .9f), 12, 5, 240);
+            Add(new DurabilityMeter(robot), 260, 6, 220);
+            Group("Weapons", 0, 2, 12);
+            Group("Ammo", CombatLoadout.AmmoStart, 4, 150);
+            Group("Chips", CombatLoadout.ChipStart, 3, 400);
+
+            Add(new Caption(() => SentinelText.Get("Backpack")), 12, 126, 552, 22);
+            for (int i = 0; i < CombatLoadout.BackpackSize; i++)
+                Add(new EquipmentSlot(owner, robot, CombatLoadout.BackpackStart + i),
+                    12 + i % 10 * 56, 152 + i / 10 * 56, 52, 52);
+
+            Button(12, 272, 270, () => SentinelText.Get("Mode", SentinelText.Get(kit.Mode.ToString())),
+                () => kit.Mode = (CombatMode)(((int)kit.Mode + 1) % 3));
+            Button(294, 272, 270, () => SentinelText.Get("Priority", SentinelText.Get(kit.Priority.ToString())),
+                () => kit.Priority = (TargetPriority)(((int)kit.Priority + 1) % 3));
+            Button(12, 309, 270, () => SentinelText.Get("Reanchor"), robot.Reanchor);
+            Button(294, 309, 36, () => "−", () => kit.PatrolTiles = Math.Max(6, kit.PatrolTiles - 2));
+            Add(new Caption(() => SentinelText.Get("Range", kit.PatrolTiles), centered: true), 330, 309, 198);
+            Button(528, 309, 36, () => "+", () => kit.PatrolTiles = Math.Min(40, kit.PatrolTiles + 2));
+            Button(12, 346, 270, () => SentinelText.Get("Upgrade"), () =>
+            {
+                if (!robot.Upgrade(Main.LocalPlayer)) owner.Notify("UpgradeHint");
+            });
+            Button(294, 346, 270, () => SentinelText.Get("Recall"), () => owner.RequestRecall(robot));
+            Add(new Caption(() => owner.noticeTicks > 0 ? owner.notice :
+                kit.Disabled ? robot.RepairStatus : SentinelText.Get(robot.Status.ToString()),
+                highlight: () => owner.noticeTicks > 0), 12, 383, 552);
         }
-        finally { Main.inventoryScale = originalScale; }
     }
 
-    private static bool TakeClick()
+    private sealed class Caption(Func<string> text, float scale = .7f, bool centered = false,
+        Func<bool>? highlight = null) : UIElement
     {
-        if (!Main.mouseLeft || !Main.mouseLeftRelease)
-            return false;
-        Main.mouseLeftRelease = false;
-        return true;
+        protected override void DrawSelf(SpriteBatch batch)
+        {
+            CalculatedStyle box = GetDimensions();
+            string label = text();
+            float fit = Math.Min(scale, box.Width / Math.Max(1f, FontAssets.MouseText.Value.MeasureString(label).X));
+            Vector2 position = box.Center();
+            if (!centered) position.X = box.X;
+            Utils.DrawBorderString(batch, label, position, highlight?.Invoke() == true ? Color.Gold : Color.White,
+                fit, centered ? .5f : 0f, .45f);
+        }
     }
 
-    private static void Button(SpriteBatch sb, int x, int y, int w, int h, string text, Action run)
+    private sealed class DurabilityMeter(CombatSentinel robot) : UIPanel
     {
-        Rectangle rect = new(x, y, w, h);
-        bool hover = rect.Contains(Main.mouseX, Main.mouseY);
-        Fill(sb, rect, hover ? new Color(83, 102, 119) : new Color(46, 57, 76));
-        Utils.DrawBorderString(sb, text, new Vector2(x + w / 2f, y + h / 2f), Color.White, .72f, .5f, .45f);
-        if (hover && TakeClick()) run();
+        protected override void DrawSelf(SpriteBatch batch)
+        {
+            base.DrawSelf(batch);
+            Vector2 pos = GetDimensions().Position();
+            Utils.DrawBorderString(batch, SentinelText.Get("Durability"), pos + new Vector2(10, 7), Color.White, .65f);
+            RobotWindow.DrawMeter(batch, new Rectangle((int)pos.X + 80, (int)pos.Y + 6, 134, 18),
+                robot.Kit.Durability, robot.MaxDurability, robot.Kit.Disabled);
+        }
     }
 
-    private static void Gauge(SpriteBatch sb, int x, int y, int w, string name, float amount, float max, Color color)
+    private sealed class EquipmentSlot(CombatManagementSystem owner, CombatSentinel robot, int index) : UIElement
     {
-        Rectangle r = new(x, y, w, 21);
-        Fill(sb, r, new Color(52, 50, 63));
-        Fill(sb, new Rectangle(x, y, (int)(w * Math.Clamp(amount / max, 0, 1)), 21), color * .72f);
-        Label(sb, $"{name}  {(int)Math.Ceiling(amount)} / {(int)max}", x + 5, y + 2, .68f);
-    }
+        public override void LeftMouseDown(UIMouseEvent evt)
+        {
+            base.LeftMouseDown(evt);
+            if (!robot.Kit.IsUnlocked(index))
+                return;
+            ref Item item = ref robot.Kit.Items[index];
+            if (index >= CombatLoadout.BackpackStart && ItemSlot.ShiftInUse && Main.mouseItem.IsAir && !item.IsAir)
+            {
+                item = Main.LocalPlayer.GetItem(Main.myPlayer, item.Clone(),
+                    GetItemSettings.InventoryEntityToPlayerInventorySettings);
+                Main.mouseLeftRelease = false;
+                SoundEngine.PlaySound(SoundID.Grab);
+                return;
+            }
+            Item held = Main.mouseItem;
+            if (!robot.Kit.Accepts(index, held))
+            {
+                owner.Notify(index >= CombatLoadout.BackpackStart ? "BackpackRejected" : "SlotRejected");
+                return;
+            }
 
-    private static void Label(SpriteBatch sb, string label, int x, int y, float size = .76f, Color? color = null) =>
-        Utils.DrawBorderString(sb, label, new Vector2(x, y), color ?? Color.White, size);
-    private static void Fill(SpriteBatch sb, Rectangle rect, Color color) => sb.Draw(TextureAssets.MagicPixel.Value, rect, color);
+            if (!item.IsAir && !held.IsAir && item.type == held.type && ItemLoader.TryStackItems(item, held, out _))
+            {
+                if (held.stack <= 0) held.TurnToAir();
+            }
+            else
+                (item, Main.mouseItem) = (held, item);
+            robot.ClampVitals();
+        }
+
+        protected override void DrawSelf(SpriteBatch batch)
+        {
+            CalculatedStyle box = GetDimensions();
+            if (!robot.Kit.IsUnlocked(index))
+            {
+                Utils.DrawInvBG(batch, box.ToRectangle(), new Color(44, 61, 110));
+                Utils.DrawBorderString(batch, "×", box.Center(), Color.LightSteelBlue, 1f, .5f, .45f);
+                return;
+            }
+
+            ref Item item = ref robot.Kit.Items[index];
+            float originalScale = Main.inventoryScale;
+            try
+            {
+                Main.inventoryScale = 1f;
+                if (IsMouseHovering)
+                    ItemSlot.MouseHover(ref item, ItemSlot.Context.BankItem);
+                ItemSlot.Draw(batch, ref item, ItemSlot.Context.BankItem, box.Position());
+            }
+            finally { Main.inventoryScale = originalScale; }
+        }
+    }
 }

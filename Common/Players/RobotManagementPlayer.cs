@@ -5,6 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 using VeejaRobotAssistant.Common.UI;
+using VeejaRobotAssistant.Content.Mining;
 
 namespace VeejaRobotAssistant.Common.Players;
 
@@ -13,12 +14,15 @@ public sealed class RobotManagementPlayer : ModPlayer
 {
     public override bool ShiftClickSlot(Item[] inventory, int context, int slot)
     {
-        if (context is not (ItemSlot.Context.InventoryItem or ItemSlot.Context.InventoryCoin or ItemSlot.Context.InventoryAmmo)
-            || !RobotManagementSystem.IsOpen())
+        if (context is not (ItemSlot.Context.InventoryItem or ItemSlot.Context.InventoryCoin or ItemSlot.Context.InventoryAmmo))
             return false;
 
         ref Item item = ref inventory[slot];
-        if (item.IsAir || item.favorited)
+        if (Main.netMode == NetmodeID.SinglePlayer && ModContent.GetInstance<MiningUI>().HandleShiftDeposit(item))
+            return true;
+        if (Main.netMode == NetmodeID.SinglePlayer && ModContent.GetInstance<CombatManagementSystem>().HandleShiftDeposit(ref item))
+            return true;
+        if (!RobotManagementSystem.IsOpen() || item.IsAir || item.favorited)
             return false;
 
         if (!ModContent.GetInstance<RobotManagementSystem>().TryDeposit(ref item))

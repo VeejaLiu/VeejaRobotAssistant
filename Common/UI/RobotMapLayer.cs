@@ -1,0 +1,61 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
+using Terraria;
+using Terraria.DataStructures;
+using Terraria.ID;
+using Terraria.Map;
+using Terraria.ModLoader;
+using Terraria.UI;
+using VeejaRobotAssistant.Content.Combat;
+using VeejaRobotAssistant.Content.Mining;
+using VeejaRobotAssistant.Content.NPCs;
+
+namespace VeejaRobotAssistant.Common.UI;
+
+[Autoload(Side = ModSide.Client)]
+public sealed class RobotMapLayer : ModMapLayer
+{
+    private enum Portrait : byte { Garden, Woodland, Mining, Combat }
+    private Asset<Texture2D> heads = null!;
+
+    public override void Load() =>
+        heads = ModContent.Request<Texture2D>($"{Mod.Name}/Content/RobotMapHeads", AssetRequestMode.ImmediateLoad);
+
+    private bool DrawHead(ref MapOverlayDrawContext context, Portrait portrait, Vector2 center)
+    {
+        SpriteFrame frame = new(4, 1, (byte)portrait, 0) { PaddingX = 0, PaddingY = 0 };
+        return context.Draw(heads.Value, center / 16f, Color.White, frame, 1f, 1.2f, Alignment.Center).IsMouseOver;
+    }
+
+    public override void Draw(ref MapOverlayDrawContext context, ref string text)
+    {
+        string? hover = null;
+        void Include(string label) => hover = hover == null ? label : hover + "\n" + label;
+
+        foreach (NPC npc in Main.ActiveNPCs)
+        {
+            Portrait? portrait = npc.ModNPC switch
+            {
+                GardenSentinelRobot => Portrait.Garden,
+                WoodlandSentinelRobot => Portrait.Woodland,
+                CombatSentinel => Portrait.Combat,
+                _ => null
+            };
+            if (portrait.HasValue && DrawHead(ref context, portrait.Value, npc.Center))
+                Include(npc.ModNPC is IStorageRobot robot ? robot.CustomDisplayName : npc.TypeName);
+        }
+
+        // The fleet is authoritative even before the moving NPC sprites spawn.
+        if (Main.netMode == NetmodeID.SinglePlayer && MiningStation.Current is { Installed: true } station)
+        {
+            for (int i = 0; i < station.Fleet.Count; i++)
+            {
+                Miner miner = station.Fleet[i];
+                if (DrawHead(ref context, Portrait.Mining, miner.Position))
+                    Include(MiningStation.Text("MapMiner", i + 1, miner.StatusText));
+            }
+        }
+        if (hover != null) text = hover;
+    }
+}
