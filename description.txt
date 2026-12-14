@@ -1,0 +1,1 @@
+See town NPC price modifiers, housing distances and missing happiness bonuses below the dialogue window. Green checks show active bonuses. Orange crosses show what could improve.

@@ -1,0 +1,20 @@
+HappinessPrices: Happiness  ·  Buy {0}%  ·  Sell {1}%
+
+HappinessDetails: {
+	Potential: Available {0}
+	Absent: Absent
+	Housing: Needs housing
+	Distance: "{0} tiles {1} 25"
+	AnyNeighbor: Any neighbor
+	Counts: Neighbors  <25 tiles: {0}  ·  25–120: {1}
+	Love: Loves {0}
+	Like: Likes {0}
+	Dislike: Dislikes {0}
+	Hate: Hates {0}
+	Space: Space (near ≤2, outer ≤3)
+	Crowded: Crowded
+	NoHome: No home · maximum price
+	FarFromHome: Far from home · maximum price
+	HateLonely: Lonely · maximum price
+	HateBiome: Dangerous biome · maximum price
+}

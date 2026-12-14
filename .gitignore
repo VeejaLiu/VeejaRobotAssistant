@@ -1,0 +1,12 @@
+*
+!/.gitignore
+!/README.md
+!/TownAssistant.csproj
+!/TownAssistant.cs
+!/Common/
+!/Common/UI/
+!/Common/UI/TownHappinessSystem.cs
+!/build.txt
+!/description.txt
+!/Localization/
+!/Localization/*_Mods.TownAssistant.hjson

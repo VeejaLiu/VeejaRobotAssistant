@@ -1,0 +1,20 @@
+HappinessPrices: Felicidade  ·  Compra {0}%  ·  Venda {1}%
+
+HappinessDetails: {
+	Potential: Possível {0}
+	Absent: Ausente
+	Housing: Sem casa
+	Distance: "{0} blocos {1} 25"
+	AnyNeighbor: Qualquer vizinho
+	Counts: Vizinhos <25: {0} · 25–120: {1}
+	Love: Adora {0}
+	Like: Gosta de {0}
+	Dislike: Não gosta de {0}
+	Hate: Odeia {0}
+	Space: Espaço (perto ≤2, longe ≤3)
+	Crowded: Superlotação
+	NoHome: Sem casa · preço máximo
+	FarFromHome: Longe de casa · preço máximo
+	HateLonely: Solidão · preço máximo
+	HateBiome: Bioma perigoso · preço máximo
+}
