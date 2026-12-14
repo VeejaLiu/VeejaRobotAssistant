@@ -38,13 +38,11 @@ Keep the Mechanic 15 tiles from the Goblin Tinkerer. Move the Dye Trader from **
 
 ## Install from source
 
-The internal mod ID remains `TownAssistant` so existing installations keep working. Use tModLoader for Terraria 1.4.4.9 and .NET 8. The mod is client-side and has no other mod dependencies.
+Use tModLoader for Terraria 1.4.4.9 and .NET 8.
 
 - Open **Workshop → Develop Mods → Open Sources** in tModLoader.
 - Clone this repository into a directory named `TownAssistant` directly inside `ModSources`. The project imports the parent directory’s `tModLoader.targets`.
 - Select **Build + Reload** and enable **NPC Happiness Display by Veeja** in the Mods menu. You can also run `dotnet build` from the project directory.
-
-If you used a development build with a bundled happiness panel, update [Robot Assistant](https://github.com/VeejaLiu/VeejaRobotAssistant) first to avoid two panels.
 
 ## Project layout
 
@@ -58,4 +56,6 @@ If you used a development build with a bundled happiness panel, update [Robot As
 
 与城镇 NPC 对话时，面板会显示买入、卖出倍率以及影响价格的条件。绿色对号表示已享受的折扣，橙色叉号表示尚未生效的优惠，红色表示涨价原因。搬家后重新对话即可刷新。邻居的住房坐标间距须小于 25 格，达到 75% 的快乐度最低买入倍率后，无需追求全部打勾。
 
-此客户端模组只显示 NPC 幸福度和价格明细，不改变交易价格或住房规则。为兼容已有安装，内部标识仍为 `TownAssistant`。将仓库放到 tModLoader 的 `ModSources/TownAssistant`，在「创意工坊 → 开发模组」中生成并重新加载，然后启用模组。升级旧版整合包时，请先更新包含旧面板的模组，以免重复显示。
+此客户端模组只显示 NPC 幸福度和价格明细，不改变交易价格或住房规则。无需安装其他模组。
+
+从源码安装时，将仓库放到 `ModSources/TownAssistant`，在 tModLoader 的「创意工坊 → 开发模组」中生成并重新加载，然后启用模组。
