@@ -1,17 +1,40 @@
-# NPC Happiness Display by Veeja
+<p align="center">
+  <img src="docs/workshop/happiness.gif" width="192" alt="NPC Happiness Display animated logo">
+</p>
 
-![NPC Happiness Display icon](icon.png)
+<h1 align="center">NPC Happiness Display by Veeja</h1>
 
-See why a Terraria town NPC charges a particular price and which housing changes could lower it. The checklist appears beneath the normal dialogue buttons. It reads the game’s price calculation and leaves shopping, housing and dialogue controls unchanged.
+<p align="center">See what affects NPC prices and which neighbors to move closer.</p>
 
-## Using the panel
+<p align="center">
+  <a href="#read-the-panel">Read the panel</a> · <a href="#install-from-source">Installation</a> · <a href="#npc-幸福度显示">简体中文</a>
+</p>
 
-1. Talk to a housed NPC and check the buy and sell percentages. A buy value of 79% means you pay 79 coins for an item normally priced at 100, before other discounts.
-2. Green checks mark active bonuses. Orange crosses show potential discounts. Red entries explain penalties. The percentages multiply before the game rounds and limits prices.
-3. Check the distance to a preferred neighbor. Housed residents must be **less than 25 tiles apart** by housing coordinates. Move a housing flag, then close and reopen dialogue to refresh.
-4. Stop optimizing once you reach the 75% happiness price floor. Some preferences compete, so a good layout can still show crosses.
+**Client-side · Terraria 1.4.4.9 · No mod dependencies**
 
-For example, if the Goblin Tinkerer lives 34 tiles from the Dye Trader, move their homes within 25 tiles while keeping the Mechanic nearby. Look for the new green check before moving more residents.
+Talk to a housed NPC. A checklist below the dialogue buttons explains the game's buy and sell prices without changing how trading or housing works.
+
+## A better price in one move
+
+<p align="center">
+  <img src="docs/workshop/neighbors.gif" width="640" alt="The Dye Trader moves from 34 to 16 tiles from the Goblin Tinkerer. The buy price drops from 79% to 75%.">
+</p>
+
+Keep the Mechanic 15 tiles from the Goblin Tinkerer. Move the Dye Trader from **34 tiles to 16 tiles** away. In this example, the Goblin keeps his underground and spacious housing bonuses, gains a second preferred neighbor and reaches the **75%** price floor.
+
+*Illustration based on housing coordinates. The animation is not a screenshot of the panel.*
+
+## Read the panel
+
+| Indicator | What it means |
+| --- | --- |
+| Green check | A discount is active. |
+| Orange cross | A preference is unmet. Check the biome or housing distance. |
+| Red entry | A penalty is raising the price. |
+
+- **Buy** is what you pay. At 79%, an item worth 100 coins costs 79 before other discounts. **Sell** is what the NPC pays you.
+- **Distance** uses housing coordinates. Neighbors must be **less than 25 tiles apart**. After moving a housing flag, close and reopen dialogue.
+- **Discounts multiply** before rounding and price limits. Once Buy reaches 75%, you can leave the remaining orange crosses alone.
 
 ## Install from source
 
@@ -21,7 +44,7 @@ The internal mod ID remains `TownAssistant` so existing installations keep worki
 - Clone this repository into a directory named `TownAssistant` directly inside `ModSources`. The project imports the parent directory’s `tModLoader.targets`.
 - Select **Build + Reload** and enable **NPC Happiness Display by Veeja** in the Mods menu. You can also run `dotnet build` from the project directory.
 
-If you used a development build with a bundled happiness panel, update that mod first to avoid two panels.
+If you used a development build with a bundled happiness panel, update [Robot Assistant](https://github.com/VeejaLiu/VeejaRobotAssistant) first to avoid two panels.
 
 ## Project layout
 
@@ -30,6 +53,8 @@ If you used a development build with a bundled happiness panel, update that mod 
 - `Localization/` contains English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese and Russian translations. Keep keys and numbered placeholders aligned when adding text.
 
 ## NPC 幸福度显示
+
+上图中，机械师与哥布林工匠保持 15 格间距。把染料商从 34 格外搬到 16 格处，哥布林工匠的买入倍率就从 79% 降到了 75%。
 
 与城镇 NPC 对话时，面板会显示买入、卖出倍率以及影响价格的条件。绿色对号表示已享受的折扣，橙色叉号表示尚未生效的优惠，红色表示涨价原因。搬家后重新对话即可刷新。邻居的住房坐标间距须小于 25 格，达到 75% 的快乐度最低买入倍率后，无需追求全部打勾。
 
