@@ -1,12 +1,41 @@
-# Robot Assistant by Veeja
+<p align="center">
+  <img src="docs/workshop/robot-assistant.gif" width="192" alt="Robot Assistant animated logo">
+</p>
 
-Deploy configurable robots for potion-herb farms, managed woodlands, mining and combat.
+<h1 align="center">Robot Assistant by Veeja</h1>
 
-The town NPC price checklist is available separately as [NPC Happiness Display by Veeja](https://github.com/VeejaLiu/NPCHappinessDisplay). Both mods work independently. To keep the panel when upgrading from a bundled development build, enable NPC Happiness Display alongside this mod.
+<p align="center">Automate herb gardens, manage woodlands, dig tunnels and bring a companion into combat.</p>
 
-![Robot Assistant by Veeja icon](icon.png)
+<p align="center">
+  <a href="#getting-started">Getting started</a> · <a href="#mining">Mining</a> · <a href="#combat">Combat</a> · <a href="#crafting-guide">Recipes</a> · <a href="#development">Development</a>
+</p>
 
-## What it does
+## Meet the sentinels
+
+| Garden Sentinel | Woodland Sentinel |
+| :---: | :---: |
+| ![Harvesting herbs and replanting seeds](docs/workshop/garden.gif) | ![Chopping trees and planting acorns](docs/workshop/woodland.gif) |
+| Supply seeds to harvest and replant potion herbs. | Supply acorns to replace harvested trees. |
+| **Mining Sentinel** · Single player | **Combat Sentinel** · Single player |
+| ![Drilling through ore](docs/workshop/mining.gif) | ![Using the fallback laser](docs/workshop/combat.gif) |
+| Plan tunnels and collect ore with a fleet of miners. | Choose Guard, Escort or Patrol and customize equipment. |
+
+*Animated illustrations. Growth and movement are accelerated.*
+
+## Getting started
+
+For your first garden or woodland, start with one folded robot.
+
+1. Craft a folded Garden Sentinel or Woodland Sentinel at an anvil.
+2. Use it where the robot should work. That deployment position becomes its work-area center.
+3. Talk to the robot and choose **Manage** to adjust its area and inventory.
+4. Give the Garden Sentinel herb seeds, or give the Woodland Sentinel acorns. Dropping suitable items near the robot also lets it collect them.
+5. Use **Recall** in the robot dialogue when you want to move it. The folded item retains its name and stored inventory.
+
+See [Gameplay guide](docs/gameplay.md) for recipes, controls, and testing notes.
+
+<details>
+<summary>Robot behavior, storage and repairs</summary>
 
 - Deployed robots appear on the minimap, overlay map and full-screen map. In single player, all four robot types survey visible tiles within an eight-tile radius as they travel. The local player map records the first solid surface along each line of sight and keeps brighter discoveries. Old routes are revealed only when revisited. Hover over a portrait to see the robot's name or a miner's number and current status. Overlapping portraits list all robots under the pointer. The four portraits in `Content/RobotMapHeads.png` can be rebuilt with `node tools/draw_map_heads.cjs`.
 - **Garden Sentinel** harvests mature potion herbs, clears unwanted planter growth, plants supplied seeds, and collects nearby supplies.
@@ -18,17 +47,16 @@ The town NPC price checklist is available separately as [NPC Happiness Display b
 - The **Manage** panel lets you inspect inventory, move and resize the work area, rename the robot, and show the work-area overlay.
 - Mod Configuration controls scan frequency, default work radii, debug logging, and default work-area visibility.
 
-## Getting started
+</details>
 
-1. Craft a folded Garden Sentinel or Woodland Sentinel at an anvil.
-2. Use it where the robot should work. That deployment position becomes its work-area center.
-3. Talk to the robot and choose **Manage** to adjust its area and inventory.
-4. Give the Garden Sentinel herb seeds, or give the Woodland Sentinel acorns. Dropping suitable items near the robot also lets it collect them.
-5. Use **Recall** in the robot dialogue when you want to move it. The folded item retains its name and stored inventory.
+## Mining
 
-See [Gameplay guide](docs/gameplay.md) for recipes, controls, and testing notes.
+**Single player** · Craft a Mining Control Computer and a Folded Mining Sentinel. Place the computer on three flat blocks, connect it and deploy a miner nearby. Open **Mine controls** to preview the shaft before you start.
 
-## Mining control room (single player)
+[Mining diagnostics](docs/mining-diagnostics.md)
+
+<details>
+<summary>Set up the terminal, supply the fleet and troubleshoot excavation</summary>
 
 For debugging, **Fast mining test** in Mining Sentinel Automation allows two validated drill steps per tick at every tier, increases walking and climbing speed eightfold, and enables mining diagnostics. While enabled, loading a world pauses mining until you press Start / Resume at the terminal. Progress is preserved. Turn it off after the test to restore normal speed and normal resume behavior.
 
@@ -73,7 +101,50 @@ Miners walk to the shaft, climb down it, work from the last cleared cell and ret
 
 Enable debug logging and filter the client log for **[Mining]** to inspect assignments, timing, returns and obstacles. See [Mining diagnostics (Chinese)](docs/mining-diagnostics.md). Supported ores are Copper, Tin, Iron, Lead, Silver, Tungsten, Gold and Platinum. Vein tracking also follows natural Amethyst, Topaz, Sapphire, Emerald, Ruby, Diamond and Amber Stone blocks. Miners dismantle ordinary wood, beams, tombstones, statues and furnishings in the path, including player-built structures. They announce unlocked chests, transfer one live stack at a time and break the empty chest for collection. Full cargo triggers unloading when enabled. Remaining stacks stay in the original chest. Miners dismantle vanilla mechanisms, pressure plates, explosives and boulders encountered during excavation. They remove wires and actuators from passage cells, including player wiring, and collect actual drops. This can break circuits. A touching 2×2 boulder may extend beyond the side boundary. The control room, locks without matching keys, busy storage and unsupported tile entities remain protected. Retry skips unchanged structural obstacles. Click it again within four seconds for a forced retry. The terminal cycles through blocked sites every four seconds. Unsupported blocks, lava and other obstructions can stop individual routes. Inspect the reported tile and retry after clearing it. Ordinary placed soil, stone and ore can be mined too. Settings, inventories and route progress persist in the world. After loading, miners start at home and reassign unfinished jobs.
 
+</details>
+
+## Combat
+
+**Single player** · Deploy a folded chassis and open **Manage** to equip your companion. If it has no usable weapon, it can still fire a short laser burst.
+
+[Combat guide](docs/combat-sentinel.md)
+
+<details>
+<summary>Equipment, modes, durability and test commands</summary>
+
+Deploy one folded chassis per sentinel. Multiple units can coexist, each with independent equipment, durability, settings and recall. Repeated deployments use nearby open positions. If no spot fits, move to a more open area and try again. The chassis stays in your inventory. Groups of escorts reserve distinct positions around the player, with three tiles between adjacent slots in open space. They switch to a vertical line in narrow shafts and hold back when slots run out. Guard and Patrol units keep their individual anchors and steer apart when close.
+
+Base durability is 600 / 1,040 / 1,600 for MK-I / II / III. Equip one armor chip to increase maximum durability and reduce incoming damage. Alloy, Deflector and Nanorepair add 40%, 80% and 120% durability and subtract 12, 24 and 35 damage per hit respectively, with a minimum of 1 damage. Chassis upgrades alone do not increase damage reduction.
+
+Select **Escort** in **Manage** to follow the player. Guard remains the default. The robot hovers near shoulder height at rest, eases into turns and falls, and looks for space in narrow tunnels. It changes sides only after sustained movement in the opposite direction. If blocked for about 0.3 seconds it can briefly cross terrain without attacking. Beyond 30 tiles it teleports to a clear spot near the player when one is available.
+
+When no enemy is targeted, Patrol matches the farming robots' walking pace. Right-clicking the Sentinel holds it in place throughout dialogue and management. It resumes when you close the interaction.
+
+The blue **Manage** window uses the same draggable title bar as the Garden and Woodland windows. Drag it to keep your inventory visible. The top bar shows durability. Equipment slots are grouped by weapon, ammo and chip. Slots marked × unlock with chassis upgrades. Use **Close** or Esc to leave the panel.
+
+All tiers carry a 20-slot backpack beneath the equipment row. Shift-click to transfer items between your inventory and the backpack. Move spare equipment into the top row to activate it. Contents survive recall and redeployment. Folded robots cannot be nested. Umbrella, Tragic Umbrella and standard shortswords use a thrust animation. Standard spear, whip, boomerang and spinning flail styles also use simplified Sentinel attacks.
+
+At zero durability the Sentinel stops attacking and automatically repairs to full. A wrench taps the chassis and a countdown appears above the Sentinel and in Manage. MK-I takes 60 seconds, MK-II takes 30 seconds and MK-III takes 10 seconds. No materials are required. Folding pauses the timer and redeploying resumes it. The Sentinel only uses ammunition in its own slots.
+
+The Combat Sentinel runs indefinitely without charging. Durability and ammunition still apply. When unarmed or out of usable ammunition with no other usable weapon, the Sentinel automatically fires a brief blue-white laser pulse at nearby visible enemies. Like the Garden and Woodland Sentinels, the Combat Sentinel does not participate in town NPC happiness.
+
+An outfit-ready companion with Guard, Escort and Patrol modes, weapon and ammo slots,
+three chassis tiers, three chip upgrade branches, function chips and non-destructive
+shutdown/recall. Use `/vjra help` to list commands in chat.
+
+- Farming supplies: `/vjra garden` (default), `/vjra woodland`, `/vjra seeds` or `/vjra init` for both robots and supplies.
+- Garden management: `/vjra status` (alias `s`) and `/vjra recall` (alias `r`) target the first Garden Sentinel. `/vjra name <name>` targets the nearest within 12 tiles.
+- Single-player combat: `/vjra combat` grants the full kit. Append `robot`, `weapon`, `ammo` or `chip` to receive just that selection.
+
+See [Combat Sentinel](docs/combat-sentinel.md) for controls, compatibility,
+recipes and the in-game acceptance checklist.
+
+</details>
+
 ## Crafting guide
+
+<details>
+<summary>Show recipes by crafting station</summary>
 
 Each recipe makes one item. A slash separates interchangeable ingredients. The pickaxe and bars for a miner can be different metals.
 
@@ -111,9 +182,15 @@ Each recipe makes one item. A slash separates interchangeable ingredients. The p
 
 Apply each retrofit through **Manage** on a deployed Combat Sentinel, in order. Only materials and crafting stations gate the recipes.
 
+</details>
+
+## Related mod
+
+The town NPC price checklist is available separately as [NPC Happiness Display by Veeja](https://github.com/VeejaLiu/NPCHappinessDisplay). Both mods work independently. To keep the panel when upgrading from a bundled development build, enable NPC Happiness Display alongside this mod.
+
 ## Languages
 
-The project includes English and Simplified Chinese. Additional official Terraria interface languages are planned after native-speaker review. See [Localization](docs/localization.md) before changing player-facing text.
+Translation files cover English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese and Russian. See [Localization](docs/localization.md) before changing player-facing text.
 
 ## Development
 
@@ -130,32 +207,3 @@ This is an early public release. Please report reproducible issues with your tMo
 ## License and assets
 
 Do not redistribute third-party assets without permission. The Workshop logo may be used only under the terms of the image-generation service and account that produced it.
-
-### Combat Sentinel (single player)
-
-Deploy one folded chassis per sentinel. Multiple units can coexist, each with independent equipment, durability, settings and recall. Repeated deployments use nearby open positions. If no spot fits, move to a more open area and try again. The chassis stays in your inventory. Groups of escorts reserve distinct positions around the player, with three tiles between adjacent slots in open space. They switch to a vertical line in narrow shafts and hold back when slots run out. Guard and Patrol units keep their individual anchors and steer apart when close.
-
-Base durability is 600 / 1,040 / 1,600 for MK-I / II / III. Equip one armor chip to increase maximum durability and reduce incoming damage. Alloy, Deflector and Nanorepair add 40%, 80% and 120% durability and subtract 12, 24 and 35 damage per hit respectively, with a minimum of 1 damage. Chassis upgrades alone do not increase damage reduction.
-
-Select **Escort** in **Manage** to follow the player. Guard remains the default. The robot hovers near shoulder height at rest, eases into turns and falls, and looks for space in narrow tunnels. It changes sides only after sustained movement in the opposite direction. If blocked for about 0.3 seconds it can briefly cross terrain without attacking. Beyond 30 tiles it teleports to a clear spot near the player when one is available.
-
-When no enemy is targeted, Patrol matches the farming robots' walking pace. Right-clicking the Sentinel holds it in place throughout dialogue and management. It resumes when you close the interaction.
-
-The blue **Manage** window uses the same draggable title bar as the Garden and Woodland windows. Drag it to keep your inventory visible. The top bar shows durability. Equipment slots are grouped by weapon, ammo and chip. Slots marked × unlock with chassis upgrades. Use **Close** or Esc to leave the panel.
-
-All tiers carry a 20-slot backpack beneath the equipment row. Shift-click to transfer items between your inventory and the backpack. Move spare equipment into the top row to activate it. Contents survive recall and redeployment. Folded robots cannot be nested. Umbrella, Tragic Umbrella and standard shortswords use a thrust animation. Standard spear, whip, boomerang and spinning flail styles also use simplified Sentinel attacks.
-
-At zero durability the Sentinel stops attacking and automatically repairs to full. A wrench taps the chassis and a countdown appears above the Sentinel and in Manage. MK-I takes 60 seconds, MK-II takes 30 seconds and MK-III takes 10 seconds. No materials are required. Folding pauses the timer and redeploying resumes it. The Sentinel only uses ammunition in its own slots.
-
-The Combat Sentinel runs indefinitely without charging. Durability and ammunition still apply. When unarmed or out of usable ammunition with no other usable weapon, the Sentinel automatically fires a brief blue-white laser pulse at nearby visible enemies. Like the Garden and Woodland Sentinels, the Combat Sentinel does not participate in town NPC happiness.
-
-An outfit-ready companion with Guard, Escort and Patrol modes, weapon and ammo slots,
-three chassis tiers, three chip upgrade branches, function chips and non-destructive
-shutdown/recall. Use `/vjra help` to list commands in chat.
-
-- Farming supplies: `/vjra garden` (default), `/vjra woodland`, `/vjra seeds` or `/vjra init` for both robots and supplies.
-- Garden management: `/vjra status` (alias `s`) and `/vjra recall` (alias `r`) target the first Garden Sentinel. `/vjra name <name>` targets the nearest within 12 tiles.
-- Single-player combat: `/vjra combat` grants the full kit. Append `robot`, `weapon`, `ammo` or `chip` to receive just that selection.
-
-See [Combat Sentinel](docs/combat-sentinel.md) for controls, compatibility,
-recipes and the in-game acceptance checklist.
