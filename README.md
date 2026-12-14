@@ -1,5 +1,7 @@
 # NPC Happiness Display by Veeja
 
+![NPC Happiness Display icon](icon.png)
+
 See why a Terraria town NPC charges a particular price and which housing changes could lower it. The checklist appears beneath the normal dialogue buttons. It reads the game’s price calculation and leaves shopping, housing and dialogue controls unchanged.
 
 ## Using the panel

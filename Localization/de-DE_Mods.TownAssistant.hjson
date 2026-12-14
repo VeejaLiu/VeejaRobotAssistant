@@ -1,17 +1,17 @@
 HappinessPrices: Zufriedenheit  ·  Kauf {0}%  ·  Verkauf {1}%
 
 HappinessDetails: {
-	Potential: Möglich {0}
-	Absent: Abwesend
+	Potential: "Möglich {0}"
+	Absent: "Nicht im Ort"
 	Housing: Haus fehlt
-	Distance: "{0} Blöcke {1} 25"
+	Distance: "{0} {1} 25 Blöcke"
 	AnyNeighbor: Beliebiger Nachbar
-	Counts: Nachbarn <25: {0} · 25–120: {1}
+	Counts: "Nachbarn  ·  <25 Blöcke: {0}  ·  25 ≤ d < 120: {1}"
 	Love: Liebt {0}
 	Like: Mag {0}
 	Dislike: Mag {0} nicht
 	Hate: Hasst {0}
-	Space: Platz (nah ≤2, außen ≤3)
+	Space: "Genug Platz (nah ≤2, weiter weg ≤3)"
 	Crowded: Überfüllt
 	NoHome: Obdachlos · Höchstpreis
 	FarFromHome: Zu weit von zu Hause · Höchstpreis

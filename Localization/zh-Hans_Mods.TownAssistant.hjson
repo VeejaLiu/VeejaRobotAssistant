@@ -1,17 +1,17 @@
-HappinessPrices: 快乐度影响  ·  买入 {0}%  ·  卖出 {1}%
+HappinessPrices: 幸福度影响  ·  买入 {0}%  ·  卖出 {1}%
 
 HappinessDetails: {
-	Potential: 可享 {0}
-	Absent: 尚未入住
+	Potential: "可享 {0}"
+	Absent: "尚未入住"
 	Housing: 需分配住房
-	Distance: "{0} 格 {1} 25 格"
+	Distance: "{0} {1} 25 格"
 	AnyNeighbor: 任意邻居
-	Counts: 邻居数  ·  不足 25 格：{0}  ·  25 至不足 120 格：{1}
+	Counts: "邻居数  ·  不足 25 格：{0}  ·  25 至不足 120 格：{1}"
 	Love: 最爱 {0}
 	Like: 喜欢 {0}
 	Dislike: 不喜欢 {0}
 	Hate: 讨厌 {0}
-	Space: 居住宽敞（近邻 ≤2，外围 ≤3）
+	Space: "居住宽敞（近邻 ≤2，外围 ≤3）"
 	Crowded: 过于拥挤
 	NoHome: 无住房 · 最高价
 	FarFromHome: 离家太远 · 最高价

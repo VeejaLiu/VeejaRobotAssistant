@@ -1,1 +1,3 @@
-See town NPC price modifiers, housing distances and missing happiness bonuses below the dialogue window. Green checks show active bonuses. Orange crosses show what could improve.
+Talk to a town NPC to see how happiness affects prices. Green checks show active discounts, orange crosses show missed bonuses, and red text explains penalties. Reopen dialogue after moving residents.
+
+与城镇 NPC 对话即可查看幸福度对价格的影响。绿色对号表示已生效的折扣，橙色叉号表示尚未满足的优惠条件，红字说明涨价原因。搬家后重新对话即可刷新。
