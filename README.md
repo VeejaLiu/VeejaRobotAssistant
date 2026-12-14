@@ -2,7 +2,7 @@
 
 Deploy configurable robots for potion-herb farms, managed woodlands, mining and combat.
 
-The town NPC price checklist is available separately as [Town Assistant by Veeja](https://github.com/VeejaLiu/TownAssistant). Both mods work independently. To keep the panel when upgrading from a bundled development build, enable Town Assistant alongside this mod.
+The town NPC price checklist is available separately as [NPC Happiness Display by Veeja](https://github.com/VeejaLiu/NPCHappinessDisplay). Both mods work independently. To keep the panel when upgrading from a bundled development build, enable NPC Happiness Display alongside this mod.
 
 ![Robot Assistant by Veeja icon](icon.png)
 
