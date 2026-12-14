@@ -24,6 +24,8 @@
 
 ## Getting started
 
+Robot Assistant runs on tModLoader without any additional mods.
+
 For your first garden or woodland, start with one folded robot.
 
 1. Craft a folded Garden Sentinel or Woodland Sentinel at an anvil.
@@ -183,10 +185,6 @@ Each recipe makes one item. A slash separates interchangeable ingredients. The p
 Apply each retrofit through **Manage** on a deployed Combat Sentinel, in order. Only materials and crafting stations gate the recipes.
 
 </details>
-
-## Related mod
-
-The town NPC price checklist is available separately as [NPC Happiness Display by Veeja](https://github.com/VeejaLiu/NPCHappinessDisplay). Both mods work independently. To keep the panel when upgrading from a bundled development build, enable NPC Happiness Display alongside this mod.
 
 ## Languages
 
