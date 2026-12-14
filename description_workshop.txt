@@ -1,4 +1,4 @@
-[h1]Veeja Robot Assistant[/h1]
+[h1]Robot Assistant by Veeja[/h1]
 
 Deploy resident robot assistants that take care of the routine work, so you can spend more time exploring, building, and fighting.
 

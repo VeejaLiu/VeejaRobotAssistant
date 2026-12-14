@@ -1,8 +1,10 @@
-# Veeja Robot Assistant
+# Robot Assistant by Veeja
 
 Deploy configurable robots for potion-herb farms, managed woodlands, mining and combat.
 
-![Veeja Robot Assistant icon](icon.png)
+The town NPC price checklist is available separately as [Town Assistant by Veeja](https://github.com/VeejaLiu/TownAssistant). Both mods work independently. To keep the panel when upgrading from a bundled development build, enable Town Assistant alongside this mod.
+
+![Robot Assistant by Veeja icon](icon.png)
 
 ## What it does
 
