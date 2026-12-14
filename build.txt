@@ -1,4 +1,4 @@
-displayName = Town Assistant by Veeja
+displayName = NPC Happiness Display by Veeja
 author = Veeja
 version = 0.1.0
 side = Client
