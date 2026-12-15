@@ -18,7 +18,7 @@ Craft a Bug Net and any gem together by hand or beside a work bench. Carry the r
 [b]Bait only[/b] is the default. Switch to all eligible critters, or choose creatures and catch items in Mod Configuration. Exclusions always win. The net skips statue spawns, lava bait and the Mystic Frog.
 
 [h2]Other mods[/h2]
-Look up the Automatic Bug Net in Recipe Browser or in Magic Storage crafting with all recipes shown. Bait comes only from your inventory, ammo slots and compatible carried bags such as the Fishing Belt in Vacuum Bags. Stored nets and bait in Magic Storage stay untouched.
+Look up the Automatic Bug Net in Recipe Browser or in Magic Storage crafting with all recipes shown. Bait comes only from your inventory, ammo slots and compatible carried bags such as the Fishing Belt in Vacuum Bags. Stored nets and bait in Magic Storage stay untouched. In multiplayer, keep the net in your regular inventory unless the server can read your bag contents.
 
 [h2]Choose what you see[/h2]
 Catch and bait icons are visible only to you by default. In [b]Mod Configuration → Auto Fishing by Veeja[/b], switch to names, show snapped lines, hide common catches or opt into multiplayer chat. Filtering changes notifications only. You still collect the catch.
@@ -45,7 +45,7 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 默认[b]仅捕捉鱼饵[/b]。在模组配置中可改成全部可捕捉生物，或按生物和捕获物品自选。排除名单优先。虫网会跳过雕像生成的生物、熔岩鱼饵和神秘青蛙。
 
 [h2]模组兼容[/h2]
-在合成表或魔法存储的合成界面显示全部配方，搜索「自动虫网」即可查看配方。只使用物品栏、弹药栏和兼容随身背包（包括 Vacuum Bags 的钓鱼腰带）中的鱼饵。放进魔法存储的网不会工作，也不会从中取饵。
+在合成表或魔法存储的合成界面显示全部配方，搜索「自动虫网」即可查看配方。只使用物品栏、弹药栏和兼容随身背包（包括 Vacuum Bags 的钓鱼腰带）中的鱼饵。放进魔法存储的网不会工作，也不会从中取饵。联机时建议将虫网放在普通物品栏里，只有服务端能读取的随身包才支持自动捕捉。
 
 [h2]按需设置通知[/h2]
 默认用图标显示渔获和鱼饵，只有自己能看到。在 [b]模组配置 → Auto Fishing by Veeja[/b] 中，可换成文字、开启断线跑鱼提示、过滤普通渔获通知或分享至多人聊天。过滤只影响消息，鱼照常收取。
