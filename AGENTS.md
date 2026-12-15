@@ -21,6 +21,10 @@
 - 每个模组都要提供 [图标规范](branding/README.md) 中的三种 PNG。复用 [金框与铭牌](branding/gold-frame.png) 和 [小图框](branding/mini-frame.png)。修改公共模板后，检查每个受影响的成品及动图。
 - 游戏素材留在各模组目录内，开发工具和宣传材料用 `buildIgnore` 排除。每个项目在自己的 `build.txt` 中维护版本、运行端和主页。
 
+## 版本管理
+
+遵循[统一版本规则](VERSIONING.md)。日常开发和测试用 Git 提交号标识，不逐次递增 `build.txt`。准备上架时，以各模组上一次已核实的创意工坊发布为基准统一评估本批改动。
+
 ## 提交前
 
 1. 执行 `pwsh -File scripts/check.ps1`，然后用 `pwsh -File scripts/build.ps1 -Mod <内部ID>` 验证受影响模组的实际安装包。
