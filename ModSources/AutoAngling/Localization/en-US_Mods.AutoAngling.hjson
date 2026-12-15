@@ -3,6 +3,7 @@ Configs: {
 		DisplayName: Auto Fishing by Veeja
 
 		Headers: {
+			AutomaticNet: Automatic Bug Net
 			Behavior: Behavior
 			Messages: Messages
 		}
@@ -14,12 +15,12 @@ Configs: {
 
 		FastMode: {
 			Label: Fast mode
-			Tooltip: Off by default. Prefer casts at least six tiles away and wait about 0.13 s after each bite and return. Enable to skip these waits and aim for the fastest water entry.
+			Tooltip: Off by default. Look ahead first, prefer casts at least six tiles away and wait about 0.13 s after each bite and return. Enable to skip these waits and choose the fastest entry on either side.
 		}
 
 		BaitOrder: {
 			Label: Bait priority
-			Tooltip: Rank bait in ammo slots, inventory and an accessible fishing belt during automatic fishing. Highest power first by default. Ranked modes skip Truffle Worms.
+			Tooltip: Rank bait in ammo slots, inventory and compatible carried bags during automatic fishing. Highest power first by default. Ranked modes skip Truffle Worms.
 		}
 
 		ShowMessages: {
@@ -46,6 +47,60 @@ Configs: {
 			Label: Filter small catches
 			Tooltip: Only announce items above common rarity. You still collect common fish and junk.
 		}
+
+		NetEnabled: {
+			Label: Enable automatic bug net
+			Tooltip: Catch nearby critters within 12 tiles while carrying the net. Fishing and holding the net are optional.
+		}
+
+		CatchMode: {
+			Label: Catch filter
+			Tooltip: Bait checks the captured item's bait power. Selected matches either list below. Empty lists catch nothing in Selected mode.
+		}
+
+		Creatures: {
+			Label: Selected creatures
+			Tooltip: In Selected mode, match these NPC types, such as a Bunny.
+		}
+
+		CatchItems: {
+			Label: Selected catch items
+			Tooltip: Match the item obtained by catching a critter, such as a Worm. Does not collect loose items.
+		}
+
+		ExcludedCreatures: {
+			Label: Excluded creatures
+			Tooltip: Never catch these creatures, in any mode.
+		}
+
+		ExcludedItems: {
+			Label: Excluded catch items
+			Tooltip: Never catch critters that yield these items, in any mode.
+		}
+
+		NetMessages: {
+			Label: Show catch notices
+			Tooltip: Show the captured item icon and name in local chat. Only you see the notice.
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: Bait only
+			Tooltip: ""
+		}
+
+		All: {
+			Label: All catchable critters
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: Selected creatures or items
+			Tooltip: ""
+		}
+
+		Tooltip: ""
 	}
 
 	BaitPriority: {
@@ -81,3 +136,19 @@ Busy: Put down any dragged item, close dialogue and the full-screen map, and fin
 Disabled: Enable automatic fishing in the Auto Fishing by Veeja config first.
 NoWater: No reachable fishing spot. Move closer to the water or clear the casting path.
 NoCast: Cast or retrieval failed. Automatic fishing has stopped.
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: Automatic Bug Net
+		Tooltip:
+			'''
+			Works from your inventory without being held
+			Catches visible critters within 12 tiles. Defaults to bait only
+			Choose creatures, catch items and exclusions in Mod Configuration
+			A flash of violet, a flutter in your pocket.
+			'''
+	}
+}
+
+AnyGem: Any Gem
+NetCaught: Automatic Bug Net caught {0} {1}!

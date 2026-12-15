@@ -10,6 +10,7 @@ The [Steam listing draft](../../description_workshop.txt) contains the English a
 | --- | --- | --- |
 | [Workshop cover](../../icon_workshop.png) | 512 × 512 | Static preview |
 | [Mod icon](../../icon.png) | 80 × 80 | Mod list |
+| [Automatic Bug Net](../../AutomaticBugNet.png) | 64 × 64 | In-game item and catch effect |
 | [Miniature](../../icon_small.png) | 30 × 30 | Configuration |
 | [Animated logo](bobber.gif) | 240 × 240 | Gallery |
 | [Banner](auto-fishing.gif) | 792 × 240 | README |
@@ -25,6 +26,8 @@ pnpm --dir tools install --frozen-lockfile --ignore-scripts
 pnpm --dir tools render
 ```
 
+The same command runs `tools/net.mjs` to draw the transparent purple net sprite.
+
 ## Before publishing
 
-Build a clean copy under `ModSources/AutoAngling`. Check the K binding, cast direction with the cursor behind you, bait selection, catch messages and the eight configuration defaults, both timing modes and all three bait priorities. Verify the English and Chinese listing previews, static cover and source link. Use the title **Auto Fishing by Veeja** and keep the internal ID `AutoAngling`.
+Build a clean copy under `ModSources/AutoAngling`. Check the K binding, cast direction with the cursor behind you, bait selection, catch messages, both timing modes and all three bait priorities. Starting with 0.3.0, install the mod on the server and clients. Check the net recipe, default bait filter, both selection lists, exclusions and private feedback. Test with and without an optional bag. Confirm two players targeting one critter receive only one drop between them. Verify the English and Chinese listing previews, static cover and source link. Use the title **Auto Fishing by Veeja** and keep the internal ID `AutoAngling`.

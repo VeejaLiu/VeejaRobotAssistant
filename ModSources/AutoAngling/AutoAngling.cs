@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.IO;
 using System.ComponentModel;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -12,8 +14,11 @@ public sealed class AutoAngling : Mod
 {
     internal static ModKeybind Toggle { get; private set; } = null!;
     public override void Load() => Toggle = KeybindLoader.RegisterKeybind(this, "ToggleAngling", "K");
+    public override void HandlePacket(BinaryReader reader, int whoAmI) => NetPlayer.Receive(reader, whoAmI);
     public override void Unload() => Toggle = null!;
 }
+
+public enum CatchFilter { BaitOnly, All, Selected }
 
 public enum BaitPriority { Highest, Lowest, GameOrder }
 
@@ -46,6 +51,21 @@ public sealed class AnglingConfig : ModConfig
 
     [DefaultValue(false)]
     public bool FilterSmallCatch { get; set; }
+
+    [Header("AutomaticNet")]
+    [DefaultValue(true)]
+    public bool NetEnabled { get; set; } = true;
+
+    [DefaultValue(CatchFilter.BaitOnly)]
+    public CatchFilter CatchMode { get; set; } = CatchFilter.BaitOnly;
+
+    public List<NPCDefinition> Creatures { get; set; } = new();
+    public List<ItemDefinition> CatchItems { get; set; } = new();
+    public List<NPCDefinition> ExcludedCreatures { get; set; } = new();
+    public List<ItemDefinition> ExcludedItems { get; set; } = new();
+
+    [DefaultValue(true)]
+    public bool NetMessages { get; set; } = true;
 }
 
 public sealed class AnglingStatus : ModSystem

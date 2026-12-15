@@ -13,7 +13,7 @@
 <td align="center"><b>机器人助手</b><br>种植、伐木、钓鱼、采矿和战斗</td>
 <td align="center"><b>NPC 幸福度</b><br>查看价格倍率和邻居影响</td>
 <td align="center"><b>后台运行</b><br>切换窗口时单人世界继续运行</td>
-<td align="center"><b>自动钓鱼</b><br>按 K 自动选点、提竿和重抛</td>
+<td align="center"><b>自动钓鱼</b><br>按 K 自动钓鱼，随身虫网自动抓饵</td>
 </tr>
 </table>
 
@@ -22,7 +22,7 @@
 | [Robot Assistant by Veeja](ModSources/VeejaRobotAssistant/) | `VeejaRobotAssistant` | 单人或多人，联机时服务端与客户端均需安装 |
 | [NPC Happiness Display by Veeja](ModSources/TownAssistant/) | `TownAssistant` | 客户端 |
 | [Keep Running – No Pause on Focus Loss by Veeja](ModSources/KeepRunning/) | `KeepRunning` | 客户端，仅影响单人世界 |
-| [Auto Fishing by Veeja](ModSources/AutoAngling/) · [中文说明](ModSources/AutoAngling/README.zh-CN.md) | `AutoAngling` | 客户端 |
+| [Auto Fishing by Veeja](ModSources/AutoAngling/) · [中文说明](ModSources/AutoAngling/README.zh-CN.md) | `AutoAngling` | 单人或多人，联机时服务端与客户端均需安装 |
 
 ## 只安装一个模组
 

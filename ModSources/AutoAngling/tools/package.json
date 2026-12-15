@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "render": "node render.mjs"
+    "render": "node render.mjs && node net.mjs"
   },
   "dependencies": {
     "gifenc": "1.0.3",

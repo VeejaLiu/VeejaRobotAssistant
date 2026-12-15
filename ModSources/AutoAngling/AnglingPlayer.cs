@@ -15,7 +15,7 @@ public sealed class AnglingPlayer : ModPlayer
     private Item? rod;
     private Vector2 aim;
     private int reelBait;
-    private bool pressing;
+    private bool pressing, inventoryInput;
     // At 60 updates per second, eight ticks leave the dip and recovery visible.
     private const int PauseTicks = 8;
     private int biteTicks, recoveredTicks;
@@ -27,6 +27,7 @@ public sealed class AnglingPlayer : ModPlayer
     private void Stop(string? reason = null)
     {
         phase = Phase.Idle;
+        inventoryInput = false;
         rod = null;
         reelBait = 0;
         biteTicks = recoveredTicks = 0;
@@ -96,7 +97,30 @@ public sealed class AnglingPlayer : ModPlayer
         if (!Running || Player.whoAmI != Main.myPlayer)
             return true;
 
-        if (!Config.Enabled || Player.dead || Player.HeldItem != rod || !IsPole(Player.HeldItem) ||
+        if (!Config.Enabled || Player.dead || rod == null || !IsPole(rod))
+        {
+            Stop();
+            return true;
+        }
+
+        // Terraria temporarily selects slot 58 while the cursor carries an item.
+        // Let inventory input finish before interpreting a rod change or a reel.
+        bool dragging = !Main.mouseItem.IsAir || Player.selectedItem == 58;
+        bool uiClick = Player.mouseInterface && (Main.mouseLeft || Player.controlUseItem);
+        if (dragging || uiClick)
+            inventoryInput = true;
+        bool resuming = inventoryInput;
+        if (inventoryInput)
+        {
+            if (dragging || Main.mouseLeft || Player.controlUseItem)
+            {
+                if (Player.HeldItem == rod) Player.controlUseItem = false;
+                return true;
+            }
+            inventoryInput = false;
+        }
+
+        if (Player.HeldItem != rod || !IsPole(Player.HeldItem) ||
             (Player.controlUseItem && Player.releaseUseItem))
         {
             Stop();
@@ -118,6 +142,13 @@ public sealed class AnglingPlayer : ModPlayer
                 biting = p.identity;
         }
 
+        // The game can retract the bobber while a different item is on the cursor.
+        if (resuming && !deployed && (phase == Phase.Waiting || phase == Phase.Casting))
+        {
+            phase = Phase.Returning;
+            recoveredTicks = ticks = 0;
+        }
+
         if (phase == Phase.Casting)
         {
             if (deployed) { phase = Phase.Waiting; ticks = 0; }
@@ -137,7 +168,7 @@ public sealed class AnglingPlayer : ModPlayer
 
         if (Player.controlUseItem || Player.itemAnimation > 0 || Player.itemTime > 0 ||
             Player.noItems || Player.CCed || Player.talkNPC >= 0 || Main.drawingPlayerChat ||
-            Main.mapFullscreen || !Main.mouseItem.IsAir)
+            Main.mapFullscreen)
             return true;
 
         if (phase == Phase.Waiting)
@@ -177,7 +208,7 @@ public sealed class AnglingPlayer : ModPlayer
             Item pole = Player.HeldItem;
             bool lava = Player.accLavaFishing || ItemID.Sets.CanFishInLava[pole.type] ||
                 ItemID.Sets.IsLavaBait[bait.type];
-            if (!CastPlanner.TryAim(Player.MountedCenter, pole.shootSpeed, lava, Config.FastMode, out aim))
+            if (!CastPlanner.TryAim(Player.MountedCenter, pole.shootSpeed, lava, Config.FastMode, Player.direction, out aim))
             {
                 Stop("NoWater");
                 return true;

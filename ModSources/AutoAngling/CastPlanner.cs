@@ -12,20 +12,30 @@ internal static class CastPlanner
 
     // Sample from straight down out to either side. Compare time to first water
     // contact, not straight-line distance. A fast nearby shot bounds later trials.
-    internal static bool TryAim(Vector2 origin, float speed, bool lava, bool fast, out Vector2 aim)
+    internal static bool TryAim(Vector2 origin, float speed, bool lava, bool fast, int facing, out Vector2 aim)
     {
         aim = Vector2.Zero;
         if (!float.IsFinite(speed) || speed <= 0f || speed > 100f)
             return false;
 
+        int side = facing < 0 ? -1 : 1;
+        if (fast) return Search(origin, speed, lava, side, true, out aim);
+        return Search(origin, speed, lava, side, false, out aim) ||
+            Search(origin, speed, lava, -side, false, out aim);
+    }
+
+    private static bool Search(Vector2 origin, float speed, bool lava, int side, bool fast, out Vector2 aim)
+    {
+        aim = Vector2.Zero;
         const float preferredReach = 6 * 16f;
         float bestTime = MaxTicks, nearTime = MaxTicks;
         Vector2 fallback = Vector2.Zero;
-        for (int i = 0; i < 240; i++)
+        for (int i = 0; i < (fast ? 240 : 121); i++)
         {
-            int step = (i + 1) / 2 * (i % 2 == 0 ? -1 : 1);
+            int step = fast ? (i + 1) / 2 * (i % 2 == 0 ? -1 : 1) : i;
             float angle = step * MathHelper.TwoPi / 240f;
-            Vector2 shot = speed * new Vector2(MathF.Sin(angle), MathF.Cos(angle));
+            float horizontal = step == 120 ? 0f : side * MathF.Sin(angle);
+            Vector2 shot = speed * new Vector2(horizontal, MathF.Cos(angle));
             float time = FlightTime(origin, shot, lava, bestTime, out float reach);
             if (time >= bestTime)
                 continue;

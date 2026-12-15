@@ -3,6 +3,7 @@ Configs: {
 		DisplayName: Auto Fishing by Veeja
 
 		Headers: {
+			AutomaticNet: 自动虫网
 			Behavior: 行为
 			Messages: 消息
 		}
@@ -14,12 +15,12 @@ Configs: {
 
 		FastMode: {
 			Label: 极速模式
-			Tooltip: 默认关闭。自然模式优先抛到至少 6 格外，咬钩和收回后各等约 0.13 秒。开启后选择最快入水点，取消额外等待。
+			Tooltip: 默认关闭。自然模式先找面朝方向的钓点，优先抛到至少 6 格外，咬钩和收回后各等约 0.13 秒。开启后比较两侧的入水时间，选择最快钓点，取消额外等待。
 		}
 
 		BaitOrder: {
 			Label: 鱼饵优先级
-			Tooltip: 按饵力比较弹药栏、背包和可用钓鱼腰带中的鱼饵。默认最高优先，自动排序跳过松露虫。仅影响自动钓鱼。
+			Tooltip: 按饵力比较弹药栏、背包和兼容随身背包中的鱼饵。默认最高优先，自动排序跳过松露虫。仅影响自动钓鱼。
 		}
 
 		ShowMessages: {
@@ -46,6 +47,60 @@ Configs: {
 			Label: 过滤小渔获
 			Tooltip: 仅提示稀有度高于普通的物品。普通鱼和垃圾仍会正常收取。
 		}
+
+		NetEnabled: {
+			Label: 启用自动虫网
+			Tooltip: 随身携带自动虫网时捕捉周围 12 格内的生物。无需手持，不依赖自动钓鱼。
+		}
+
+		CatchMode: {
+			Label: 捕捉类型
+			Tooltip: 仅鱼饵按捕获物品的饵力判断。自选模式匹配下方任一生物或物品，空名单不捕捉。
+		}
+
+		Creatures: {
+			Label: 自选生物
+			Tooltip: 自选模式下按生物种类匹配，例如兔兔。
+		}
+
+		CatchItems: {
+			Label: 自选捕获物品
+			Tooltip: 自选模式下按捕获后得到的物品匹配，例如蠕虫。不会拾取地上的散落物品。
+		}
+
+		ExcludedCreatures: {
+			Label: 排除生物
+			Tooltip: 所有模式下均跳过这些生物。
+		}
+
+		ExcludedItems: {
+			Label: 排除捕获物品
+			Tooltip: 所有模式下均跳过会产出这些物品的生物。
+		}
+
+		NetMessages: {
+			Label: 显示捕捉提示
+			Tooltip: 在左下角显示捕获物品的图标和名称。仅自己可见。
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: 仅捕捉鱼饵
+			// Tooltip: ""
+		}
+
+		All: {
+			Label: 全部可捕捉生物
+			// Tooltip: ""
+		}
+
+		Selected: {
+			Label: 自选生物或物品
+			// Tooltip: ""
+		}
+
+		// Tooltip: ""
 	}
 
 	BaitPriority: {
@@ -81,3 +136,19 @@ Busy: 请先放下鼠标上拖着的物品，关闭对话和全屏地图，等�
 Disabled: 请先在 Auto Fishing by Veeja 模组配置中开启自动钓鱼。
 NoWater: 附近没有找到能抛到的钓点，请靠近水边或避开障碍。
 NoCast: 抛竿或收线未完成，自动钓鱼已停止。
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: 自动虫网
+		Tooltip:
+			'''
+			放在随身物品栏即可生效，无需手持
+			自动捕捉 12 格内视线可达的小生物，默认仅捕捉鱼饵
+			可在模组配置中指定生物、捕获物品和排除名单
+			紫光一闪，小家伙就进了口袋。
+			'''
+	}
+}
+
+AnyGem: 任意宝石
+NetCaught: 自动虫网捕捉到了 {0} {1}！

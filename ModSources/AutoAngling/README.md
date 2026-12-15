@@ -8,7 +8,7 @@
 
 Stand by a pond and press <kbd>K</kbd>. The rod aims for reachable water, reels in each bite and casts again. Move the cursor wherever you like.
 
-**Client-side** · **No required mods** · **English and Simplified Chinese**
+**Multiplayer requires the same version on the server and clients** · **No required mods** · **English and Simplified Chinese**
 
 ## Your first cast
 
@@ -16,12 +16,34 @@ Stand by a pond and press <kbd>K</kbd>. The rod aims for reachable water, reels 
 2. Bring bait. Hold your preferred fishing pole, or leave a pole on the hotbar. If your hands are empty or you are holding something else, the strongest pole on the hotbar wins.
 3. You can keep your inventory open while the world is running. Close the full-screen map or dialogue and put down any item on your cursor. Press <kbd>K</kbd> near the water. **Auto-fishing** appears below your character while the mod is active.
 
+Inventory clicks and dragging keep the session active. Put the item down and release the mouse with the original rod selected to resume.
+
 Press <kbd>K</kbd> again to take control. A float already in the water stays there until you reel it in. Reeling manually or switching items also ends automatic fishing.
 
 | To change | Where to look |
 | --- | --- |
 | Start and stop key | Settings → Controls → Mod Controls → Toggle automatic fishing |
 | Automation and catch notifications | Mod Configuration → Auto Fishing by Veeja |
+
+## Automatic Bug Net
+
+![Automatic Bug Net](AutomaticBugNet.png)
+
+Craft **one Bug Net and one gem** by hand, including beside a work bench. Amethyst, Topaz, Sapphire, Emerald, Ruby, Diamond and Amber all work. Just carry the net in your inventory. You can leave your hands free and fishing turned off.
+
+Open **Mod Configuration → Auto Fishing by Veeja → Automatic Bug Net → Catch filter**. Your choices apply on the next scan after saving and are personal to you.
+
+| Filter | Targets |
+| --- | --- |
+| Bait only (default) | Critters whose catch item has positive bait power. A worm qualifies, a bunny stays put. |
+| All catchable critters | Critters safe to catch with a regular net. |
+| Selected creatures or items | Match either the creature or its catch item. Two empty lists catch nothing. |
+
+Exclusions take priority for every filter. For example, keep **Bait only** and exclude Truffle Worms to leave them alone. The item filter checks what a critter yields. Loose items on the ground are unaffected.
+
+The net catches up to one visible critter within 12 tiles every 0.2 seconds. It skips statue spawns, lava bait and the Mystic Frog. A violet trail draws the catch toward you and a net flashes overhead. The private message in the lower left shows the icon and name. You can turn off messages or disable the net independently.
+
+Compatible androLib bags must accept the net and be in your inventory. Chests, personal banks and the Void Vault do not count. In multiplayer, the server must be able to check the bag contents. Keep the net directly in your inventory if the bag does not sync.
 
 ## Behavior and notifications
 
@@ -38,13 +60,19 @@ Press <kbd>K</kbd> again to take control. A float already in the water stays the
 
 The status below your character stays visible while automatic fishing is active, even with messages off.
 
+## Mod compatibility
+
+- **Magic Storage** can find the Automatic Bug Net in its crafting interface. Show all recipes if ingredients are missing. Stored nets stay inactive and automated fishing never draws bait from the storage network.
+- **Recipe Browser** lists the Automatic Bug Net by output and as a use for the Bug Net. The recipe accepts any of the seven gems.
+- **Vacuum Bags** can store the net in the Fishing Belt unless you exclude it. Carry the belt or a compatible bag in your inventory to use its bait.
+
 ## Bait priority
 
-Automatic fishing ranks bait by power across ammo slots, inventory and an accessible fishing belt. Ranked modes skip Truffle Worms and prefer the game's choice on a tie. Select **Game order** to retain the usual slot and favorite rules. Changes apply on the next bait selection. No stacks are moved. Manual fishing is unaffected.
+Automatic fishing ranks bait by power across ammo slots, inventory and compatible carried bags. Ranked modes skip Truffle Worms and prefer the game's choice on a tie. Select **Game order** to retain the usual slot and favorite rules. Changes apply on the next bait selection. No stacks are moved. Manual fishing is unaffected.
 
 ## How it picks a spot
 
-Before each cast, the mod compares flight times at your pole’s casting speed. By default it prefers the quickest cast at least six tiles away horizontally, with shorter casts available for small ponds. It checks for solid blocks and enough liquid, skips Shimmer and only considers lava if your gear or bait supports it. A pond on your right can win even when your cursor is on the left.
+Before each cast, the mod compares flight times at your pole’s casting speed. By default it searches the side you face first, preferring a cast at least six tiles away horizontally. It accepts shorter casts in small ponds and turns around only if it finds no spot ahead. Fast mode compares both sides and prefers your facing direction on ties. It checks for solid blocks and enough liquid, skips Shimmer and only considers lava if your gear or bait supports it. A pond on your right can win even when your cursor is on the left.
 
 Terraria handles bait consumption and catches. The normal cast, bobber flight and reel animations play at game speed. Fishing power, bite chances and loot tables are unchanged. Inventory Auto Pause still pauses the world in single player. It stops if bait runs out or the game selects a Truffle Worm.
 
