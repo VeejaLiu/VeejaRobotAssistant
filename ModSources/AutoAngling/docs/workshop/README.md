@@ -1,0 +1,30 @@
+# Auto Angling by Veeja
+
+<p align="center">
+  <img src="bobber.gif" width="240" alt="A bite pulls the float down at sunset">
+</p>
+
+The [Steam listing draft](../../description_workshop.txt) contains the English and Simplified Chinese text in BBCode. The [short description](../../description.txt) appears in tModLoader.
+
+| Artwork | Size | Use |
+| --- | --- | --- |
+| [Workshop cover](../../icon_workshop.png) | 512 × 512 | Static preview |
+| [Mod icon](../../icon.png) | 80 × 80 | Mod list |
+| [Miniature](../../icon_small.png) | 30 × 30 | Configuration |
+| [Animated logo](bobber.gif) | 240 × 240 | Gallery |
+| [Banner](auto-angling.gif) | 792 × 240 | README |
+
+The animations illustrate the bite. They are drawn in pixel art and use an independent clock.
+
+## Regenerate the art
+
+Run from the repository root with Node.js 22+ and pnpm 10. The renderer draws the lake, float, lettering and water animation and adds the bundled gold frame and by Veeja badge.
+
+```sh
+pnpm --dir tools install --frozen-lockfile --ignore-scripts
+pnpm --dir tools render
+```
+
+## Before publishing
+
+Build a clean copy under `ModSources/AutoAngling`. Check the K binding, cast direction with the cursor behind you, bait selection, catch messages and the six configuration defaults. Verify the English and Chinese listing previews, static cover and source link. Use the title **Auto Angling by Veeja** and keep the internal ID `AutoAngling`.
