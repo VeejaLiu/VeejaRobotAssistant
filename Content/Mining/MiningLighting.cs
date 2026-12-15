@@ -245,7 +245,7 @@ public sealed partial class MiningStation
             SegmentAt(offset - (offset & 1), p.Y - Mouth.Y) != null ||
             (direction == 0 && (p.Y - Mouth.Y) % Interval >= Interval - TunnelHeight))) return false;
         Rectangle box = new(p.X * 16, p.Y * 16, 16, 16);
-        return !Main.LocalPlayer.Hitbox.Intersects(box) &&
+        return !PlayerInBox(box) &&
             !Fleet.Any(other => new Rectangle((int)other.Position.X - 16, (int)other.Position.Y - 16, 32, 32).Intersects(box));
     }
 }

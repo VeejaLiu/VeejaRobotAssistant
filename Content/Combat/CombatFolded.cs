@@ -99,9 +99,23 @@ public sealed class CombatFolded : ModItem
         if (Main.netMode != NetmodeID.SinglePlayer)
         {
             if (Main.netMode == NetmodeID.MultiplayerClient && player.whoAmI == Main.myPlayer)
-                Main.NewText(CombatText.Get("SoloOnly"));
-            return false;
+                Network.RequestDeploy(player);
+            return true;
         }
+        return Deploy(player);
+    }
+
+    public override void NetSend(System.IO.BinaryWriter writer)
+    {
+        TagCompound tag = new();
+        Kit.Save(tag);
+        TagIO.Write(tag, writer);
+    }
+
+    public override void NetReceive(System.IO.BinaryReader reader) => Kit = CombatLoadout.Load(TagIO.Read(reader));
+
+    internal bool Deploy(Player player)
+    {
         if (!CombatSentinel.FindDeployment(player, out Vector2 position))
         {
             Main.NewText(CombatText.Get("Limit"));
@@ -113,6 +127,8 @@ public sealed class CombatFolded : ModItem
         if (index >= Main.maxNPCs || Main.npc[index].ModNPC is not CombatSentinel robot)
             return false;
         robot.Deploy(Kit, position);
+        robot.FollowName = player.name;
+        robot.NPC.netUpdate = true;
         Item.TurnToAir();
         return true;
     }

@@ -679,7 +679,7 @@ Messages: {
 	RobotRenamed: 已将机器人命名为“{0}”。
 	SeedsGranted: 已获得 7 类药草种子各 25 个。
 	TestKitGranted: 已获得花圃巡卫、林地巡卫、7 类种子、50 个橡实、50 个黏土盆和一根土块魔杖。
-	StorageMultiplayerUnavailable: 为保护物品，多人模式暂时禁用仓库转移。请将种子和药草丢在机器人旁边投入。
+	MultiplayerHelp: 输入 /robot {0} put 存入手持物品，使用 take 1 取出第一格，使用 status 查看仓库。
 	RobotDeployed: "{0} 已部署。工作区中心：{1}, {2}。"
 	WorkAreaMoved: "{0}：工作区已移动到 {1}, {2}。"
 	WorkAreaResized: "{0}：工作区已调整为左右 +/-{1}、上下 +/-{2}。"
@@ -715,7 +715,7 @@ Combat: {
 	Tier: 战斗机体等级：MK-{0}
 	Title: 战斗哨兵  /  MK-{0}
 	Talk: 装配武器、放入匹配弹药，或切换战斗模式。
-	SoloOnly: 战斗哨兵目前只在单人模式下部署与装配。
+	MultiplayerHelp: 输入 /robot {0} put 装备手持物品，使用 take 1 取出第一格，使用 mode escort 切换跟随。
 	Limit: 附近没有足够的部署空间，请移至开阔处。
 	NeedInventory: 请空出一格背包再收回；本次未移动任何物品。
 	Manage: 管理

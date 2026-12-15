@@ -317,7 +317,7 @@ public sealed partial class MiningStation
         string fluid = liquid switch { LiquidID.Honey => "honey", LiquidID.Lava => "lava", _ => "water" };
         if (ProtectionAt(p, out _, sealingLiquid: hazardous) != null)
             return WaterStop(m, target, p, "protected-seal");
-        if (Main.LocalPlayer.Hitbox.Intersects(box)) return WaterStop(m, target, p, "player-at-seal");
+        if (PlayerInBox(box)) return WaterStop(m, target, p, "player-at-seal");
         if (Fleet.Any(other => new Rectangle((int)other.Position.X - 16, (int)other.Position.Y - 16, 32, 32)
             .Intersects(box))) return WaterStop(m, target, p, "miner-at-seal");
         bool rope = t.HasTile && RopeTile(t.TileType) && m.Job!.Side == 0 &&

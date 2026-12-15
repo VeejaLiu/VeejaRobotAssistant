@@ -517,11 +517,9 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             return false;
 
         Item item = Main.item[itemIndex];
-        int stackBefore = item.stack;
         string name = Lang.GetItemNameValue(item.type);
-        InventoryTransfer.Store(inventory, item);
-        item.TurnToAir();
-        item.active = false;
+        int stackBefore = StoreWorldItem(itemIndex);
+        if (stackBefore == 0) return false;
         Log($"Picked up {stackBefore}x {name} from item #{itemIndex}.");
         DebugChat(Text("Logs.Garden.PickedUp", stackBefore, name));
         return true;

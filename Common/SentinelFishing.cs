@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 
 namespace VeejaRobotAssistant.Common;
 
-// Single-player only. FishingCheck reads Main.player[owner] even for a detached bobber.
+// Run only on the authority. FishingCheck reads Main.player[owner] even for a detached bobber.
 // Give each sentinel its own tackle, biome flags and ModPlayer instances.
 internal sealed class SentinelFishing
 {
@@ -164,7 +164,7 @@ internal sealed class SentinelFishing
     {
         powerInfo = null;
         consume = false;
-        if (Main.netMode != NetmodeID.SinglePlayer || bait.type == ItemID.TruffleWorm) return null;
+        if (Main.netMode == NetmodeID.MultiplayerClient || bait.type == ItemID.TruffleWorm) return null;
         int slot = FreeSlot();
         if (slot < 0) return null;
 
@@ -174,7 +174,7 @@ internal sealed class SentinelFishing
         fisher.inventory[54] = bait.Clone();
         // ProbeForQuestFish checks the angler, today's completion state and HasItem.
         int quest = Main.anglerQuestItemNetIDs[Main.anglerQuest];
-        bool held = Main.LocalPlayer.HasItem(quest) || Array.Exists(storage, i => !i.IsAir && i.type == quest);
+        bool held = (!Main.dedServ && Main.LocalPlayer.HasItem(quest)) || Array.Exists(storage, i => !i.IsAir && i.type == quest);
         fisher.inventory[1] = held ? new Item(quest) : new Item();
         Scan(spot);
 

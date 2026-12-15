@@ -108,7 +108,7 @@ public sealed partial class MiningStation
 
     internal int DepositSupply(Item item)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || !Connected || item.favorited) return 0;
+        if (Main.netMode == NetmodeID.MultiplayerClient || !Connected || item.favorited) return 0;
         int row = SupplyRow(item);
         if (row < 0) return 0;
         int before = item.stack;
@@ -118,7 +118,7 @@ public sealed partial class MiningStation
 
     internal int ImportSupplies()
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || !Connected || !CheckRoom(true)) return 0;
+        if (Main.netMode == NetmodeID.MultiplayerClient || !Connected || !CheckRoom(true)) return 0;
         int moved = 0;
         foreach (var chest in Storage())
         foreach (var item in chest)

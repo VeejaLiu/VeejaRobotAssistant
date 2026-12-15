@@ -75,7 +75,9 @@ public sealed partial class CombatSentinel
             {
                 var hit = enemy.GetIncomingStrikeModifiers(DamageClass.Melee, direction.X < 0 ? -1 : 1);
                 hit.ArmorPenetration += armor;
-                enemy.StrikeNPC(hit.ToHitInfo(damage, Main.rand.Next(100) < crit, knockback));
+                var info = hit.ToHitInfo(damage, Main.rand.Next(100) < crit, knockback);
+                enemy.StrikeNPC(info);
+                if (Main.dedServ) NetMessage.SendStrikeNPC(enemy, info);
                 if (kind == WeaponKind.Melee && shotType > 0)
                     Spawn(player, muzzle, direction * speed, shotType, Math.Max(1, damage / 2), knockback, armor, crit);
             }
@@ -153,7 +155,7 @@ public sealed partial class CombatSentinel
     {
         if (type <= 0 || !player.active || player.dead)
             return false;
-        int index = Projectile.NewProjectile(NPC.GetSource_FromAI(), origin, velocity, type, damage, knockback, player.whoAmI);
+        int index = Projectile.NewProjectile(NPC.GetSource_FromAI(), origin, velocity, type, damage, knockback, Main.dedServ ? Main.myPlayer : player.whoAmI);
         if ((uint)index >= (uint)Main.maxProjectiles)
             return false;
         Projectile shot = Main.projectile[index];

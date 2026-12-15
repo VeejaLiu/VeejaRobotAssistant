@@ -54,7 +54,7 @@ public sealed partial class CombatSentinel
 
     public override void PostAI()
     {
-        if (Main.netMode != Terraria.ID.NetmodeID.SinglePlayer) return;
+        if (Main.dedServ) return;
         float speed = NPC.velocity.LengthSquared();
         cruising = !Kit.Disabled && speed > (cruising ? .36f : .85f);
         hoverPhase = (hoverPhase + (cruising ? .16f : .085f)) % MathHelper.TwoPi;

@@ -35,14 +35,17 @@ public abstract class MiningKit : ModItem
     public override bool CanUseItem(Player player)
     {
         installed = false;
-        if (Main.netMode == NetmodeID.SinglePlayer) return true;
-        if (player.whoAmI == Main.myPlayer) Main.NewText(Text("Solo"));
-        return false;
+        return true;
     }
 
     public override bool? UseItem(Player player)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer) return false;
+        if (Main.netMode != NetmodeID.SinglePlayer)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient && player.whoAmI == Main.myPlayer)
+                Network.RequestDeploy(player);
+            return true;
+        }
         string? error = Install(Current, player);
         installed = error == null;
         if (error != null) Main.NewText(Text(error));
@@ -89,16 +92,17 @@ public abstract class MiningControlTile : ModTile
 
     public override bool RightClick(int i, int j)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer) { Main.NewText(Text("Solo")); return true; }
+
         Tile part = Main.tile[i, j];
         Point desk = new(i - part.TileFrameX / 18, j - part.TileFrameY / 18);
+        if (Main.netMode == NetmodeID.MultiplayerClient) { Network.Console(desk); return true; }
         if (Current.Connect(desk)) ModContent.GetInstance<MiningUI>().Open();
         return true;
     }
 
     public override void KillMultiTile(int i, int j, int frameX, int frameY)
     {
-        if (Main.netMode == NetmodeID.SinglePlayer && Current.Desk == new Point(i, j))
+        if (Main.netMode != NetmodeID.MultiplayerClient && Current.Desk == new Point(i, j))
             Current.Running = false;
     }
 }
@@ -166,7 +170,7 @@ public sealed class MiningDeskPriority : GlobalNPC
 
     private static bool AimingAtDesk()
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || Main.gameMenu || Main.mapFullscreen ||
+        if (Main.gameMenu || Main.mapFullscreen ||
             Terraria.GameInput.PlayerInput.UsingGamepad || Main.LocalPlayer.mouseInterface) return false;
         Point p = Main.MouseWorld.ToTileCoordinates();
         if (!WorldGen.InWorld(p.X, p.Y)) return false;
@@ -295,26 +299,35 @@ public sealed class MiningTerminal : ModNPC
 
     public override void AI()
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || !Current.Installed ||
+        if (Main.netMode == NetmodeID.MultiplayerClient) return;
+        if (!Current.Installed ||
             (Unit == null || !Current.Fleet.Contains(Unit)))
         {
             NPC.active = false;
+            if (Main.dedServ) NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
             return;
         }
         NPC.Center = Unit.Position;
+        if (Main.dedServ && Main.GameUpdateCount % 10 == 0)
+        {
+            NPC.ai[0] = Unit.Motion;
+            NPC.ai[1] = Unit.FrameTick;
+            NPC.ai[2] = Unit.Facing;
+            NPC.netUpdate = true;
+        }
         NPC.spriteDirection = Unit.Facing;
         Lighting.AddLight(NPC.Center, .18f, .30f, .34f);
     }
 
     public override bool PreDraw(SpriteBatch batch, Vector2 screenPos, Color drawColor)
     {
-        if (Unit == null) return false;
-        int period = Unit.Motion switch { 0 => 12, 1 => 4, 2 => 5, _ => 3 };
-        int index = Unit.Motion * 8 + Unit.FrameTick / period % 8;
+        int motion = Unit?.Motion ?? (int)NPC.ai[0];
+        int period = motion switch { 0 => 12, 1 => 4, 2 => 5, _ => 3 };
+        int index = motion * 8 + (Unit?.FrameTick ?? (int)NPC.ai[1]) / period % 8;
         Rectangle frame = new(0, index * RobotAnimation.FrameHeight, RobotAnimation.FrameWidth, RobotAnimation.FrameHeight);
-        Vector2 feet = Unit.Position + new Vector2(0, 16) - screenPos;
-        batch.Draw(TextureAssets.Npc[Type].Value, feet, frame, drawColor, 0, new Vector2(Unit.Facing == 1 ? 30 : 50, 54), .75f,
-            Unit.Facing == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
+        Vector2 feet = NPC.Center + new Vector2(0, 16) - screenPos;
+        batch.Draw(TextureAssets.Npc[Type].Value, feet, frame, drawColor, 0, new Vector2((Unit?.Facing ?? (int)NPC.ai[2]) == 1 ? 30 : 50, 54), .75f,
+            (Unit?.Facing ?? (int)NPC.ai[2]) == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
         return false;
     }
 

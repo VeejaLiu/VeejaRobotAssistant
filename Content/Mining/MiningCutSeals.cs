@@ -61,7 +61,7 @@ public sealed partial class MiningStation
         if (!optional && WaitForLava(m, p)) return;
         Tile tile = Main.tile[p.X, p.Y];
         Rectangle box = new(p.X * 16, p.Y * 16, 16, 16);
-        bool occupied = Main.LocalPlayer.Hitbox.Intersects(box) || Fleet.Any(other =>
+        bool occupied = PlayerInBox(box) || Fleet.Any(other =>
             new Rectangle((int)other.Position.X - 16, (int)other.Position.Y - 16, 32, 32).Intersects(box));
         if (++m.CutActions > 12 || !Wet(p) || occupied || OpenLane(p) ||
             (!InBounds(p) && !CanSealMargin(p)) || ProtectionAt(p, out _, sealingLiquid: true) != null ||

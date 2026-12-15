@@ -33,6 +33,7 @@ public sealed partial class MiningStation
             int top = y - tile.TileFrameY % 54 / 18;
             if (!(CanSwing(x, y, direction) && WorldGen.OpenDoor(x, y, direction)) &&
                 !(CanSwing(x, y, -direction) && WorldGen.OpenDoor(x, y, -direction))) return false;
+            SyncTerrain(new Point(x, top));
             openedDoors.Add((new Point(x, top), Main.tile[x, top].TileFrameX, tick));
         }
         return true;
@@ -54,7 +55,7 @@ public sealed partial class MiningStation
             if (Fleet.Exists(m => Vector2.DistanceSquared(m.Position, center) < 48 * 48 &&
                 (m.AccessPath != null || Math.Abs(m.Position.X - center.X) < 22))) continue;
             // Vanilla checks for players and other entities in the doorway.
-            if (WorldGen.CloseDoor(hinge.X, hinge.Y, false)) openedDoors.RemoveAt(i);
+            if (WorldGen.CloseDoor(hinge.X, hinge.Y, false)) { SyncTerrain(hinge); openedDoors.RemoveAt(i); }
         }
     }
 

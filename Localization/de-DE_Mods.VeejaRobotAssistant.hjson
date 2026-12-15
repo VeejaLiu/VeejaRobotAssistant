@@ -183,6 +183,8 @@ Mining: {
 	// BarsAvailable: Available {0} · Need {1}
 	// RouteSection: Obstacles
 	// RoutesClear: No blocked routes.
+	// WorkBlocked: Temporarily blocked. Retrying automatically.
+	// ProtectedOnly: Only protected areas remain.
 	// WorkingNow: Mining in progress
 	// StoppedNow: Mining stopped
 	// Complete: All planned routes complete.
@@ -671,7 +673,7 @@ Messages: {
 	RobotRenamed: Roboter in "{0}" umbenannt.
 	SeedsGranted: Je 25 Samen aller Trankkräuter erhalten.
 	TestKitGranted: Garten-Testset erhalten: gefalteter Roboter, sieben Samenarten, 50 Tontöpfe und ein Erd-Stab.
-	StorageMultiplayerUnavailable: Lagerverschiebung ist im Mehrspieler vorübergehend deaktiviert, um Gegenstände zu schützen. Lass Samen und Kräuter neben dem Roboter fallen.
+	// MultiplayerHelp: Use /robot {0} put to store your held item, take 1 to withdraw slot 1, or status to list slots.
 	RobotDeployed: '''"{0}" eingesetzt. Bereichsmitte: {1}, {2}.'''
 	WorkAreaMoved: "{0}: Arbeitsbereich nach {1}, {2} verschoben."
 	WorkAreaResized: "{0}: Bereich auf horizontal +/-{1}, vertikal +/-{2} geändert."
@@ -707,7 +709,7 @@ Combat: {
 	// Tier: Combat chassis tier: MK-{0}
 	// Title: Combat Sentinel  /  MK-{0}
 	// Talk: Fit a weapon, load matching ammo, or choose a patrol mode.
-	// SoloOnly: Combat Sentinels can only deploy and manage equipment in single player.
+	// MultiplayerHelp: Use /robot {0} put to equip your held item, take 1 to remove slot 1, or mode escort to follow you.
 	// Limit: No clear space nearby. Move to an open area to deploy this sentinel.
 	// NeedInventory: Free one inventory slot to recall safely. No items were moved.
 	// Manage: Manage

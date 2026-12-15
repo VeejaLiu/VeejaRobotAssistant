@@ -85,10 +85,11 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
         return items;
     }
 
-    internal bool UpgradeCargo()
+    internal bool UpgradeCargo() => UpgradeCargo(Main.LocalPlayer);
+
+    internal bool UpgradeCargo(Player player)
     {
-        Player player = Main.LocalPlayer;
-        if (Main.netMode != NetmodeID.SinglePlayer || !NPC.active || !player.active || player.dead ||
+        if (Main.netMode == NetmodeID.MultiplayerClient || !NPC.active || !player.active || player.dead ||
             player.Distance(NPC.Center) > 400f || CargoLevel >= MaxCargoLevel ||
             !SpendUpgradeBars(player, CargoLevel)) return false;
         inventory = ResizeCargo(inventory, inventory.Length + InventorySlots);
@@ -229,9 +230,36 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
             case 49: SoundEngine.PlaySound(SoundID.Grab, NPC.Center); break;
         }
     }
+    public override void SendExtraAI(BinaryWriter writer)
+    {
+        base.SendExtraAI(writer);
+        ItemIO.Send(Tackle.Slots[0], writer, true, true);
+        ItemIO.Send(Bait ?? new Item(), writer, true, true);
+        writer.Write(castTicks);
+        writer.Write(Reeling ? catchType : 0);
+        writer.Write(reelSpot.X);
+        writer.Write(reelSpot.Y);
+    }
+
+    public override void ReceiveExtraAI(BinaryReader reader)
+    {
+        base.ReceiveExtraAI(reader);
+        Tackle.Slots[0] = ItemIO.Receive(reader, true, true);
+        Tackle.Slots[1] = ItemIO.Receive(reader, true, true);
+        castTicks = reader.ReadInt32();
+        int caught = reader.ReadInt32();
+        reelSpot = new Point16(reader.ReadInt16(), reader.ReadInt16());
+        if (caught > 0 && (!Reeling || caught != catchType))
+        {
+            hookedAt = Main.GameUpdateCount;
+            reelRod = Rod?.Clone();
+        }
+        catchType = caught;
+    }
+
     protected override void DiscoverJobs()
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || Rod == null || Bait == null || !HasRoom) return;
+        if (Main.netMode == NetmodeID.MultiplayerClient || Rod == null || Bait == null || !HasRoom) return;
         Locate(true);
         if (water is Point16 p) jobs.Add(new Cast(p));
     }
@@ -254,6 +282,7 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
         }
         NPC.direction = NPC.spriteDirection = job.Position.X < NPC.Center.X / 16f ? -1 : 1;
         castTicks++;
+        if (castTicks <= 36 && castTicks % 6 == 0) NPC.netUpdate = true;
         if (castTicks == 10)
             SoundEngine.PlaySound(pole.UseSound ?? SoundID.Item1, NPC.Center);
         if (castTicks == 35)
@@ -302,6 +331,7 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
         if (!caught.IsAir && caught.stack > 0) inventory[empty] = caught;
         lastCatch = name;
         catchType = caughtType;
+        NPC.netUpdate = true;
         reelSpot = p;
         reelRod = pole.Clone();
         hookedAt = Main.GameUpdateCount;

@@ -39,7 +39,7 @@ public sealed partial class MiningStation
         Text(level switch { 1 => "UpgradeIron", 2 => "UpgradeGold", _ => "UpgradeHell" }, UpgradeCost(level));
 
     private System.Collections.Generic.IEnumerable<Item> UpgradeStacks(int level) =>
-        Main.LocalPlayer.inventory.Take(50).Concat(Storage().SelectMany(slots => slots))
+        (Main.dedServ ? Enumerable.Empty<Item>() : Main.LocalPlayer.inventory.Take(50)).Concat(Storage().SelectMany(slots => slots))
         .Where(item => !item.IsAir && !item.favorited && (level switch
         {
             1 => item.type is ItemID.IronBar or ItemID.LeadBar,
@@ -52,7 +52,7 @@ public sealed partial class MiningStation
     internal bool Upgrade(Part part)
     {
         int level = Level(part);
-        if (Main.netMode != NetmodeID.SinglePlayer || level >= MaxLevel || !CheckRoom(true)) return false;
+        if (Main.netMode == NetmodeID.MultiplayerClient || level >= MaxLevel || !CheckRoom(true)) return false;
         var stacks = UpgradeStacks(level).ToArray();
         int remaining = UpgradeCost(level);
         if (stacks.Sum(item => item.stack) < remaining)

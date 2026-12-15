@@ -40,7 +40,7 @@ public sealed partial class MiningStation
     private static bool CanMineTerrain(Point p, int type) => Main.tileMoss[type] || StoneTile(type) || WoodTile(type) ||
         type is TileID.WoodenBeam or TileID.BorealBeam or TileID.RichMahoganyBeam or
             TileID.MushroomBeam or TileID.Sand or TileID.Silt or TileID.Slush or TileID.HardenedSand ||
-        Main.LocalPlayer.HasEnoughPickPowerToHurtTile(p.X, p.Y);
+        (!Main.dedServ && Main.LocalPlayer.HasEnoughPickPowerToHurtTile(p.X, p.Y));
 
     private bool StabilizeSand(Miner m, Point face)
     {
@@ -162,7 +162,7 @@ public sealed partial class MiningStation
                 if (!part.HasTile || part.TileType != type || !TileObjectData.TopLeft(x, y).Equals(top))
                 { StopChest("chest-incomplete"); return; }
             }
-            if (Main.LocalPlayer.chest == index || Chest.UsingChest(index) >= 0)
+            if ((!Main.dedServ && Main.LocalPlayer.chest == index) || Chest.UsingChest(index) >= 0)
             { StopChest("chest-busy"); return; }
             if (Chest.IsLocked(top.X, top.Y))
             {

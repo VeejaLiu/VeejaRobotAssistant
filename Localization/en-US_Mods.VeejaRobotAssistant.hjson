@@ -679,7 +679,7 @@ Messages: {
 	RobotRenamed: Robot renamed to "{0}".
 	SeedsGranted: Received 25 of each potion-herb seed.
 	TestKitGranted: Received both Garden and Woodland Sentinels, seven seed types, 50 acorns, 50 clay pots, and a Dirt Rod.
-	StorageMultiplayerUnavailable: Storage transfer is temporarily disabled in multiplayer to protect items. Drop seeds and herbs beside the robot to deposit them.
+	MultiplayerHelp: Use /robot {0} put to store your held item, take 1 to withdraw slot 1, or status to list slots.
 	RobotDeployed: "{0} deployed. Work area center: {1}, {2}."
 	WorkAreaMoved: "{0}: work area moved to {1}, {2}."
 	WorkAreaResized: "{0}: work area resized to horizontal +/-{1}, vertical +/-{2}."
@@ -715,7 +715,7 @@ Combat: {
 	Tier: Combat chassis tier: MK-{0}
 	Title: Combat Sentinel  /  MK-{0}
 	Talk: Fit a weapon, load matching ammo, or choose a patrol mode.
-	SoloOnly: Combat Sentinels can only deploy and manage equipment in single player.
+	MultiplayerHelp: Use /robot {0} put to equip your held item, take 1 to remove slot 1, or mode escort to follow you.
 	Limit: No clear space nearby. Move to an open area to deploy this sentinel.
 	NeedInventory: Free one inventory slot to recall safely. No items were moved.
 	Manage: Manage

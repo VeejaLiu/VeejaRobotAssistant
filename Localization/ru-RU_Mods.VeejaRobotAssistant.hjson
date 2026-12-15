@@ -183,6 +183,8 @@ Mining: {
 	// BarsAvailable: Available {0} · Need {1}
 	// RouteSection: Obstacles
 	// RoutesClear: No blocked routes.
+	// WorkBlocked: Temporarily blocked. Retrying automatically.
+	// ProtectedOnly: Only protected areas remain.
 	// WorkingNow: Mining in progress
 	// StoppedNow: Mining stopped
 	// Complete: All planned routes complete.
@@ -677,7 +679,7 @@ Messages: {
 	RobotRenamed: Робот переименован в «{0}».
 	SeedsGranted: Получено по 25 семян каждого зелья-травы.
 	TestKitGranted: В комплект поставки Garden Sentinel вошли: складной робот, семь типов семян, 50 глиняных горшков и грязевой стержень.
-	StorageMultiplayerUnavailable: Передача хранилища временно отключена в сетевой игре для защиты предметов. Бросайте семена и травы рядом с роботом, чтобы положить их.
+	// MultiplayerHelp: Use /robot {0} put to store your held item, take 1 to withdraw slot 1, or status to list slots.
 	RobotDeployed: "{0} развернут. Центр рабочей области: {1}, {2}."
 	WorkAreaMoved: "{0}: рабочая область перемещена в {1}, {2}."
 	WorkAreaResized: "{0}: размер рабочей области изменен на горизонтальный +/- {1}, вертикальный +/- {2}."
@@ -713,7 +715,7 @@ Combat: {
 	// Tier: Combat chassis tier: MK-{0}
 	// Title: Combat Sentinel  /  MK-{0}
 	// Talk: Fit a weapon, load matching ammo, or choose a patrol mode.
-	// SoloOnly: Combat Sentinels can only deploy and manage equipment in single player.
+	// MultiplayerHelp: Use /robot {0} put to equip your held item, take 1 to remove slot 1, or mode escort to follow you.
 	// Limit: No clear space nearby. Move to an open area to deploy this sentinel.
 	// NeedInventory: Free one inventory slot to recall safely. No items were moved.
 	// Manage: Manage

@@ -350,7 +350,12 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         // Break the lower trunk tile through vanilla tile logic. Vanilla propagates a normal tree
         // break and spawns its usual wood/acorn drops, which then enter the pickup queue.
         WorldGen.KillTile(root.X, root.Y - 1);
-        NetMessage.SendTileSquare(-1, root.X, root.Y - 1, Math.Min(height + 2, WorkHeight));
+        if (Main.netMode == NetmodeID.Server)
+        {
+            int left = Math.Max(1, root.X - 4);
+            int top = Math.Max(1, root.Y - height - 3);
+            NetMessage.SendTileSquare(-1, left, top, Math.Min(9, Main.maxTilesX - left - 1), root.Y - top + 1);
+        }
         bool felled = !Framing.GetTileSafely(root.X, root.Y - 1).HasTile;
         if (felled)
         {
@@ -402,7 +407,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         }
         RemoveOne(ItemID.Acorn);
         SoundEngine.PlaySound(SoundID.Grass, NPC.Center);
-        NetMessage.SendTileSquare(-1, point.X, point.Y - 1, 1);
+        NetMessage.SendTileSquare(-1, point.X, point.Y - 1, 3);
         Log($"Planted an acorn at {point.X},{point.Y - 1}; remaining acorns={CountItem(ItemID.Acorn)}.");
         DebugChat(Text("Logs.Woodland.Planted", point.X, point.Y - 1));
         return true;
@@ -431,11 +436,9 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         if (!IsValidPickupIndex(index) || !CanStore(Main.item[index]))
             return false;
         Item item = Main.item[index];
-        int stack = item.stack;
         string name = Lang.GetItemNameValue(item.type);
-        InventoryTransfer.Store(inventory, item);
-        item.TurnToAir();
-        item.active = false;
+        int stack = StoreWorldItem(index);
+        if (stack == 0) return false;
         Log($"Picked up {stack}x {name}.");
         DebugChat(Text("Logs.Woodland.PickedUp", stack, name));
         return true;

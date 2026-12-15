@@ -132,6 +132,7 @@ public sealed partial class MiningStation
         bool track = !m.Returning && m.Job != null && m.PendingLoot.Count == 0;
         if (track) BreakForLoot(m, p, "passage");
         else WorldGen.KillTile(p.X, p.Y);
+        SyncTerrain(p);
         bool cleared = !Main.tile[p.X, p.Y].HasTile;
         bool braced = cleared && support != null && !support.IsAir &&
             TryPlaceBlock(p, support.createTile, support, support.placeStyle);

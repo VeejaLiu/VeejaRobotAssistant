@@ -15,7 +15,7 @@ internal static class CombatSentinelGrant
     {
         if (Main.netMode != NetmodeID.SinglePlayer)
         {
-            caller.Reply(SentinelText.Get("SoloOnly"));
+            caller.Reply(SentinelText.Get("MultiplayerHelp", ""));
             return;
         }
 

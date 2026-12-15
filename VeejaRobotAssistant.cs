@@ -18,7 +18,10 @@ public sealed class VeejaRobotAssistant : Mod
 		RepairRobot,
 		DeployRobot,
 		SetPlantingStrategy,
-		UpgradeMovement
+		UpgradeMovement,
+		Slot,
+		Control,
+		Console
 	}
 
 	// Recall/rename are dialogue interactions; anything beyond normal NPC chat range is rejected.
@@ -26,17 +29,28 @@ public sealed class VeejaRobotAssistant : Mod
 
 	public override void HandlePacket(BinaryReader reader, int whoAmI)
 	{
+		PacketType type = (PacketType)reader.ReadByte();
+		if (Main.netMode == NetmodeID.MultiplayerClient && type == PacketType.Slot)
+		{
+			Network.ReceiveSlot(reader);
+			return;
+		}
 		if (Main.netMode != NetmodeID.Server || whoAmI < 0 || whoAmI >= Main.maxPlayers)
 			return;
 
-		PacketType type = (PacketType)reader.ReadByte();
 		Player sender = Main.player[whoAmI];
+		if (!sender.active || sender.dead) return;
+		if (type is PacketType.Control or PacketType.Console)
+		{
+			Network.Control(sender, reader, type);
+			return;
+		}
 		if (type == PacketType.DeployRobot)
 		{
 			int slot = reader.ReadByte();
-			if (sender.active && !sender.dead && slot < sender.inventory.Length && sender.selectedItem == slot
-				&& sender.inventory[slot].ModItem is Content.Items.IRobotRemote remote)
-				remote.Deploy(sender);
+			int expected = reader.ReadInt32();
+			if (slot < 58 && sender.selectedItem == slot && sender.inventory[slot].type == expected)
+				Network.Deploy(sender, slot);
 			return;
 		}
 

@@ -139,6 +139,19 @@ internal sealed class Miner
 
 public sealed partial class MiningStation : ModSystem
 {
+    private static bool PlayerInBox(Rectangle box)
+    {
+        foreach (Player player in Main.ActivePlayers)
+            if (player.Hitbox.Intersects(box)) return true;
+        return false;
+    }
+
+    private static void SyncTerrain(Point p)
+    {
+        if (Main.netMode == NetmodeID.Server)
+            NetMessage.SendTileSquare(-1, p.X, p.Y, 7);
+    }
+
     internal static MiningStation Current => ModContent.GetInstance<MiningStation>();
     internal static string Text(string key, params object[] args) =>
         Language.GetTextValue("Mods.VeejaRobotAssistant.Mining." + key, args);
@@ -197,7 +210,7 @@ public sealed partial class MiningStation : ModSystem
 
     internal bool ConfirmMouth(Layout layout)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || !CheckRoom(true) || !ValidateMouth(layout.Site)) return false;
+        if (Main.netMode == NetmodeID.MultiplayerClient || !CheckRoom(true) || !ValidateMouth(layout.Site)) return false;
         layout = layout with { Depth = Math.Clamp(layout.Depth, 10, MaxDepth(layout.Site)), Reach = Math.Clamp(layout.Reach, 5, 500) };
         AwaitingMiner = false;
         pendingLayout = layout == new Layout(Mouth, Depth, Reach) ? null : layout;
@@ -208,7 +221,7 @@ public sealed partial class MiningStation : ModSystem
 
     internal void ResizeSelected(Layout layout)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || layout.Site != Selected.Site) return;
+        if (Main.netMode == NetmodeID.MultiplayerClient || layout.Site != Selected.Site) return;
         Running = false;
         AwaitingMiner = false;
         if (layout.Site != Mouth)
@@ -231,7 +244,7 @@ public sealed partial class MiningStation : ModSystem
 
     internal void ToggleWork(Layout layout)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer) return;
+        if (Main.netMode == NetmodeID.MultiplayerClient) return;
         if (AwaitingMiner)
         {
             AwaitingMiner = false;
@@ -725,7 +738,7 @@ public sealed partial class MiningStation : ModSystem
 
     internal bool Recall(Player player, Miner miner)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || !Fleet.Contains(miner)) return false;
+        if (Main.netMode == NetmodeID.MultiplayerClient || !Fleet.Contains(miner)) return false;
         int slot = Array.FindIndex(player.inventory, 0, 50, item => item.IsAir);
         if (slot < 0) { Main.NewText(Text("RecallNeedsSlot")); return false; }
         Item packed = new(ModContent.ItemType<MiningRemote>());
@@ -740,13 +753,14 @@ public sealed partial class MiningStation : ModSystem
         Fleet.Remove(miner);
         if (Fleet.Count == 0) Running = holdForStart = false;
         player.inventory[slot] = packed;
+        Network.SyncSlot(player, slot);
         if (remaining > 0) Main.NewText(Text("PackedCargo", remaining));
         return true;
     }
 
     internal void PackComputer(Player player)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer || !Connected || Fleet.Count != 0 || Running) return;
+        if (Main.netMode == NetmodeID.MultiplayerClient || !Connected || Fleet.Count != 0 || Running) return;
         var source = player.GetSource_Misc("MiningRecall");
         WorldGen.KillTile(Desk.X, Desk.Y);
         if (Connected) return;
@@ -838,7 +852,7 @@ public sealed partial class MiningStation : ModSystem
 
     public override void PostUpdateWorld()
     {
-        if (Main.netMode != NetmodeID.SinglePlayer) return;
+        if (Main.netMode == NetmodeID.MultiplayerClient) return;
         returnNodes = 1024;
         ClosePassedDoors();
         if (!Installed) return;

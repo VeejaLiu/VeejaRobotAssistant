@@ -10,13 +10,17 @@
   <a href="#getting-started">Getting started</a> · <a href="#fishing">Fishing</a> · <a href="#mining">Mining</a> · <a href="#combat">Combat</a> · <a href="#crafting-guide">Recipes</a> · <a href="#development">Development</a>
 </p>
 
+## Multiplayer test build · 0.2.1
+
+All five robots use server-side actions in multiplayer. See the [multiplayer command guide / 联机操作说明](docs/multiplayer.md) for shared storage, equipment and mining. The window instructions below describe single-player controls.
+
 ## Meet the sentinels
 
 | Garden Sentinel | Woodland Sentinel |
 | :---: | :---: |
 | ![Harvesting herbs and replanting seeds](docs/workshop/garden.gif) | ![Chopping trees and planting acorns](docs/workshop/woodland.gif) |
 | Supply seeds to harvest and replant potion herbs. | Supply acorns to replace harvested trees. |
-| **Mining Sentinel** · Single player | **Combat Sentinel** · Single player |
+| **Mining Sentinel** | **Combat Sentinel** |
 | ![Drilling through ore](docs/workshop/mining.gif) | ![Using the fallback laser](docs/workshop/combat.gif) |
 | Plan tunnels and collect ore with a fleet of miners. | Choose Guard, Escort or Patrol and customize equipment. |
 

@@ -44,6 +44,7 @@ public sealed partial class CombatSentinel
         if (slot < 0)
             return false;
         Spend(player.inventory[slot]);
+        Network.SyncSlot(player, slot);
         return true;
     }
 

@@ -1,0 +1,226 @@
+using System;
+using System.IO;
+using System.Linq;
+using Microsoft.Xna.Framework;
+using Terraria;
+using Terraria.Chat;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using VeejaRobotAssistant.Common;
+using VeejaRobotAssistant.Content.Combat;
+using VeejaRobotAssistant.Content.Items;
+using VeejaRobotAssistant.Content.Mining;
+using VeejaRobotAssistant.Content.NPCs;
+using Op = VeejaRobotAssistant.VeejaRobotAssistant.PacketType;
+
+namespace VeejaRobotAssistant;
+
+public sealed class RobotCommand : ModCommand
+{
+    public override CommandType Type => CommandType.Chat;
+    public override string Command => "robot";
+    public override string Usage => "/robot [NPC] status|put|take|gear|mode|recall|upgrade|repair|name|move|size|plant; /robot mine start|stop|recall";
+    public override void Action(CommandCaller caller, string input, string[] args)
+    {
+        if (Main.netMode != NetmodeID.MultiplayerClient || args.Length == 0)
+        {
+            caller.Reply(Usage);
+            return;
+        }
+        Network.Request(string.Join(' ', args));
+    }
+}
+
+internal static class Network
+{
+    private static ModPacket Packet(Op op)
+    {
+        var packet = ModContent.GetInstance<VeejaRobotAssistant>().GetPacket();
+        packet.Write((byte)op);
+        return packet;
+    }
+
+    internal static void RequestDeploy(Player player)
+    {
+        var packet = Packet(Op.DeployRobot);
+        packet.Write((byte)player.selectedItem);
+        packet.Write(player.HeldItem.type);
+        packet.Send();
+    }
+
+    internal static void Request(string command)
+    {
+        var packet = Packet(Op.Control);
+        packet.Write(command);
+        packet.Send();
+    }
+
+    internal static void Console(Point desk)
+    {
+        var packet = Packet(Op.Console);
+        packet.Write(desk.X);
+        packet.Write(desk.Y);
+        packet.Send();
+    }
+
+    // Vanilla ignores equipment echoes for the local character on non-SSC worlds.
+    internal static void SyncSlot(Player p, int slot)
+    {
+        if (Main.netMode != NetmodeID.Server) return;
+        var packet = Packet(Op.Slot);
+        packet.Write((byte)slot);
+        ItemIO.Send(p.inventory[slot], packet, true, true);
+        packet.Send(p.whoAmI);
+        NetMessage.SendData(MessageID.SyncEquipment, -1, p.whoAmI, number: p.whoAmI, number2: slot);
+    }
+
+    internal static void ReceiveSlot(BinaryReader reader)
+    {
+        int slot = reader.ReadByte();
+        if (slot < 58) Main.LocalPlayer.inventory[slot] = ItemIO.Receive(reader, true, true);
+    }
+
+    private static void Reply(Player p, string text) =>
+        ChatHelper.SendChatMessageToClient(NetworkText.FromLiteral(text), Color.LightGreen, p.whoAmI);
+
+    internal static void Deploy(Player p, int slot)
+    {
+        Item item = p.inventory[slot];
+        switch (item.ModItem)
+        {
+            case IRobotRemote remote:
+                remote.Deploy(p);
+                return;
+            case CombatFolded combat:
+                if (combat.Deploy(p)) SyncSlot(p, slot);
+                break;
+            case MiningRemote miner:
+                string? error = miner.Install(MiningStation.Current, p);
+                if (error == null) item.TurnToAir();
+                else Reply(p, MiningStation.Text(error));
+                SyncSlot(p, slot);
+                break;
+        }
+    }
+
+    internal static void Control(Player p, BinaryReader reader, Op op)
+    {
+        var station = MiningStation.Current;
+        if (op == Op.Console)
+        {
+            Point desk = new(reader.ReadInt32(), reader.ReadInt32());
+            if (!WorldGen.InWorld(desk.X, desk.Y, 10) || !p.WithinRange(desk.ToWorldCoordinates(), 240)) return;
+            Tile t = Main.tile[desk.X, desk.Y];
+            if (!MiningControlTile.IsComputer(t) || t.TileFrameX != 0 || t.TileFrameY != 0) return;
+            Reply(p, station.Connect(desk) ? "/robot mine start | stop | recall" : MiningStation.Text("Repair"));
+            return;
+        }
+
+        string command = reader.ReadString();
+        if (command.Length > 96) return;
+        string[] args = command.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (args.Length == 0) return;
+        if (args[0] == "mine")
+        {
+            if (!station.Installed || !p.WithinRange(station.Home, 240)) return;
+            string action = args.ElementAtOrDefault(1) ?? "";
+            if (action == "start" && !station.Running && !station.AwaitingMiner && station.CheckRoom(false))
+            {
+                int depth = args.Length > 2 && int.TryParse(args[2], out int d) ? Math.Clamp(d,10,500) : 30;
+                int reach = args.Length > 3 && int.TryParse(args[3], out int r) ? Math.Clamp(r,5,500) : 20;
+                Point mouth = station.Mouth == Point.Zero ? station.DefaultMouth : station.Mouth;
+                if (args.Length >= 6 && int.TryParse(args[4], out int dx) && int.TryParse(args[5], out int dy))
+                    mouth = station.Desk + new Point(Math.Clamp(dx, -80, 80), Math.Clamp(dy, -80, 80));
+                if (station.MouthProblem(mouth) is string reason) { Reply(p, reason); return; }
+                station.ToggleWork(new(mouth, depth, reach));
+            }
+            if (action == "upgrade" && args.Length == 3 &&
+                Enum.TryParse<MiningStation.Part>(args[2], true, out var part) && Enum.IsDefined(part))
+                station.Upgrade(part);
+            if (action == "supply" && p.selectedItem is >= 0 and < 50 && station.CheckRoom(false))
+            {
+                station.DepositSupply(p.HeldItem);
+                SyncSlot(p, p.selectedItem);
+            }
+            if (action == "stop" && (station.Running || station.AwaitingMiner)) station.ToggleWork(station.Selected);
+            if (action == "recall" && station.Fleet.Count > 0) station.Recall(p, station.Fleet[^1]);
+            Reply(p, $"Mining × {station.Fleet.Count} · {station.Running} · {station.Selected}");
+            return;
+        }
+
+        int i = int.TryParse(args[0], out int id) ? 1 : 0;
+        var npc = Main.npc.Where(n => n.active && n.ModNPC is IStorageRobot or CombatSentinel &&
+            (i == 0 || n.whoAmI == id) && p.WithinRange(n.Center, 320))
+            .OrderBy(n => p.DistanceSQ(n.Center)).FirstOrDefault();
+        if (npc == null) { Reply(p, "No robot within 20 tiles."); return; }
+        string verb = args.ElementAtOrDefault(i) ?? "status";
+        string value = args.ElementAtOrDefault(i + 1) ?? "";
+        int number = int.TryParse(value, out int v) ? v : 0;
+        int other = int.TryParse(args.ElementAtOrDefault(i + 2), out int y) ? y : 0;
+        var worker = npc.ModNPC as IStorageRobot;
+        var combat = npc.ModNPC as CombatSentinel;
+        var fish = worker as FishingSentinelRobot;
+        Item[] slots = worker?.InventoryItems ?? combat!.Kit.Items;
+        int slot = p.selectedItem;
+        if (slot < 0 || slot >= 50) return;
+        Item held = p.inventory[slot];
+        switch (verb)
+        {
+            case "recall":
+                if (combat != null) combat.Recall(p);
+                else if (worker is GardenSentinelRobot g) g.PackUp(p.GetSource_GiftOrReward());
+                else if (worker is WoodlandSentinelRobot w) w.PackUp(p.GetSource_GiftOrReward());
+                else fish?.PackUp(p.GetSource_GiftOrReward());
+                return;
+            case "put" when !held.IsAir && !held.favorited && held.ModItem is not (IRobotRemote or CombatFolded or MiningRemote):
+                if (fish != null && (held.fishingPole > 0 || held.bait > 0)) fish.Tackle.Deposit(held);
+                else if (combat != null)
+                {
+                    int target = -1;
+                    for (int j = 0; j < CombatLoadout.BackpackStart; j++)
+                        if (slots[j].IsAir && combat.Kit.Accepts(j, held)) { target = j; break; }
+                    if (target >= 0) { slots[target] = held; p.inventory[slot] = new(); }
+                    else combat.Kit.Deposit(ref p.inventory[slot]);
+                }
+                else InventoryTransfer.Store(slots, held);
+                if (held.stack <= 0) held.TurnToAir();
+                SyncSlot(p, slot);
+                break;
+            case "gear" when fish != null:
+            case "take":
+                if (verb == "gear") slots = fish!.Tackle.Slots;
+                int free = Array.FindIndex(p.inventory, 0, 50, item => item.IsAir);
+                if (free >= 0 && number > 0 && number <= slots.Length && !slots[number - 1].IsAir)
+                {
+                    p.inventory[free] = slots[number - 1];
+                    slots[number - 1] = new();
+                    SyncSlot(p, free);
+                }
+                break;
+            case "mode" when combat != null && value is "escort" or "guard" or "patrol":
+                combat.Kit.Mode = Enum.Parse<CombatMode>(value, true);
+                combat.FollowName = p.name;
+                combat.Reanchor();
+                break;
+            case "cargo" when fish != null: fish.UpgradeCargo(p); break;
+            case "priority" when combat != null && value is "nearest" or "strongest" or "boss":
+                combat.Kit.Priority = Enum.Parse<TargetPriority>(value, true);
+                break;
+            case "name" when value.Length is > 0 and <= 24: worker?.Rename(value); break;
+            case "move": worker?.MoveWorkArea(Math.Clamp(number, -1, 1), Math.Clamp(other, -1, 1)); break;
+            case "size": worker?.AdjustWorkAreaSize(Math.Clamp(number, -1, 1), Math.Clamp(other, -1, 1)); break;
+            case "plant" when worker is GardenSentinelRobot garden: garden.SetReplantInPlace(value == "same"); break;
+            case "repair": worker?.Repair(p); break;
+            case "upgrade":
+                if (worker != null) worker.UpgradeMovement(p, worker.MovementLevel);
+                else combat?.Upgrade(p);
+                break;
+        }
+        npc.netUpdate = true;
+        static string List(Item[] bag) => string.Join(", ", bag.Select((item,k) => item.IsAir ? "" : $"{k+1}:{item.Name}×{item.stack}").Where(s => s != ""));
+        Reply(p, $"#{npc.whoAmI} {npc.FullName} {combat?.Kit.Mode} {List(slots)}" +
+            (fish == null ? "" : $" | gear {List(fish.Tackle.Slots)}"));
+    }
+}

@@ -1,5 +1,6 @@
 using System;
 using Terraria;
+using Terraria.ModLoader;
 
 namespace VeejaRobotAssistant.Common;
 
@@ -12,11 +13,9 @@ internal static class InventoryTransfer
         for (int i = 0; i < slots.Length && item.stack > 0; i++)
         {
             Item stored = slots[i];
-            if (stored.IsAir || stored.type != item.type || stored.stack >= stored.maxStack)
+            if (stored.IsAir || stored.type != item.type || stored.prefix != item.prefix || stored.stack >= stored.maxStack)
                 continue;
-            int moved = Math.Min(item.stack, stored.maxStack - stored.stack);
-            stored.stack += moved;
-            item.stack -= moved;
+            ItemLoader.TryStackItems(stored, item, out _);
         }
         for (int i = 0; i < slots.Length && item.stack > 0; i++)
         {

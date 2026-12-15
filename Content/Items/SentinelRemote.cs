@@ -55,22 +55,11 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
 
     public override bool? UseItem(Player player)
     {
-        if (typeof(TRobot) == typeof(FishingSentinelRobot) && Main.netMode != NetmodeID.SinglePlayer)
-        {
-            if (player.whoAmI == Main.myPlayer)
-                Main.NewText(Language.GetTextValue("Mods.VeejaRobotAssistant.Fishing.Solo"));
-            return false;
-        }
         if (player.whoAmI != Main.myPlayer)
             return true;
 
         if (Main.netMode == NetmodeID.MultiplayerClient)
-        {
-            ModPacket packet = Mod.GetPacket();
-            packet.Write((byte)VeejaRobotAssistant.PacketType.DeployRobot);
-            packet.Write((byte)player.selectedItem);
-            packet.Send();
-        }
+            Network.RequestDeploy(player);
         else
             Deploy(player);
         return true;
@@ -78,8 +67,6 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
 
     public void Deploy(Player player)
     {
-        if (typeof(TRobot) == typeof(FishingSentinelRobot) && Main.netMode != NetmodeID.SinglePlayer)
-            return;
         int index = NPC.NewNPC(player.GetSource_ItemUse(Item), (int)player.Center.X, (int)player.Bottom.Y,
             ModContent.NPCType<TRobot>());
         if (index >= 0 && index < Main.maxNPCs && Main.npc[index].ModNPC is TRobot spawned)
@@ -95,7 +82,7 @@ public abstract class SentinelRemote<TRobot> : ModItem, IRobotRemote where TRobo
             // The folded robot becomes the deployed robot; it cannot exist in both places.
             Item.TurnToAir();
             if (Main.netMode == NetmodeID.Server)
-                NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: player.selectedItem);
+                Network.SyncSlot(player, player.selectedItem);
         }
     }
 

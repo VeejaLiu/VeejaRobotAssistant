@@ -85,12 +85,14 @@ public sealed partial class CombatSentinel : ModNPC
         if (!initialized)
             return;
         Kit.Save(tag);
+        tag["followName"] = FollowName;
         tag["anchorX"] = Anchor.X;
         tag["anchorY"] = Anchor.Y;
     }
 
     public override void LoadData(TagCompound tag)
     {
+        FollowName = tag.GetString("followName");
         Kit = CombatLoadout.Load(tag);
         Anchor = tag.ContainsKey("anchorX") ? new Vector2(tag.GetFloat("anchorX"), tag.GetFloat("anchorY")) : NPC.Center;
         Anchor = Bound(Anchor);
@@ -121,28 +123,33 @@ public sealed partial class CombatSentinel : ModNPC
             return;
         folded.Kit = Kit.Clone();
         player.inventory[slot] = packed;
+        Network.SyncSlot(player, slot);
         NPC.active = false;
+        if (Main.dedServ) NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
         SoundEngine.PlaySound(SoundID.Item4, player.Center);
     }
 
     internal bool CanManage(Player player) =>
-        Main.netMode == NetmodeID.SinglePlayer && player.active && !player.dead && NPC.active &&
+        Main.netMode != NetmodeID.MultiplayerClient && player.active && !player.dead && NPC.active &&
         Vector2.DistanceSquared(player.Center, NPC.Center) <= 320 * 320;
 
     public override bool CanChat() => true;
-    public override string GetChat() => Main.netMode == NetmodeID.SinglePlayer
-        ? CombatText.Get("Talk") : CombatText.Get("SoloOnly");
+    public override string GetChat() => CombatText.Get("Talk");
 
     public override void SetChatButtons(ref string button, ref string button2)
     {
-        if (Main.netMode != NetmodeID.SinglePlayer)
-            return;
         button = CombatText.Get("Manage");
         button2 = CombatText.Get("Recall");
     }
 
     public override void OnChatButtonClicked(bool firstButton, ref string shop)
     {
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            Network.Request($"{NPC.whoAmI} {(firstButton ? "status" : "recall")}");
+            if (firstButton) Main.npcChatText = CombatText.Get("MultiplayerHelp", NPC.whoAmI);
+            return;
+        }
         if (!CanManage(Main.LocalPlayer))
             return;
         if (firstButton)
@@ -153,23 +160,27 @@ public sealed partial class CombatSentinel : ModNPC
 
     public override void AI()
     {
-        // Never leave the robot inside terrain when interrupted by dialogue or shutdown.
-        if (phaseTicks > 0 && (!Escorting(Main.LocalPlayer) || Kit.Disabled ||
-            Main.LocalPlayer.talkNPC == NPC.whoAmI || ModContent.GetInstance<CombatManagementSystem>().IsOpenFor(this)))
-            EndPhase();
-        NPC.friendlyRegen = 0;
-        if (Main.netMode != NetmodeID.SinglePlayer)
+        if (Main.netMode == NetmodeID.MultiplayerClient) return;
+        Player player = Main.LocalPlayer;
+        if (Main.netMode == NetmodeID.Server)
         {
-            NPC.velocity = Vector2.Zero;
-            return;
+            if (++syncTicks >= 30) { syncTicks = 0; NPC.netUpdate = true; }
+            int nearest = Player.FindClosest(NPC.position, NPC.width, NPC.height);
+            player = Main.player[nearest];
+            foreach (Player candidate in Main.ActivePlayers)
+                if (candidate.name == FollowName) { player = candidate; break; }
+            if (!player.active || player.dead) { NPC.velocity = Vector2.Zero; return; }
         }
+        bool managing = player.talkNPC == NPC.whoAmI ||
+            (!Main.dedServ && ModContent.GetInstance<CombatManagementSystem>().IsOpenFor(this));
+        if (phaseTicks > 0 && (!Escorting(player) || Kit.Disabled || managing)) EndPhase();
+        NPC.friendlyRegen = 0;
         if (!initialized)
         {
             Anchor = Bound(NPC.Center);
             Prepare();
         }
 
-        Player player = Main.LocalPlayer;
         tick = tick == int.MaxValue ? 0 : tick + 1;
         if (pulseTicks > 0) pulseTicks--;
         if (lastCombat > 0) lastCombat--;
@@ -192,7 +203,7 @@ public sealed partial class CombatSentinel : ModNPC
         }
 
         // Hold position from the first right-click through the handoff to Manage.
-        if (player.talkNPC == NPC.whoAmI || ModContent.GetInstance<CombatManagementSystem>().IsOpenFor(this))
+        if (managing)
         {
             NPC.velocity = Vector2.Zero;
             return;
@@ -236,7 +247,7 @@ public sealed partial class CombatSentinel : ModNPC
         index >= 0 && index < Main.maxNPCs && Main.npc[index].active && Main.npc[index].CanBeChasedBy(NPC) && !Main.npc[index].friendly;
 
     private bool Escorting(Player player) =>
-        Main.netMode == NetmodeID.SinglePlayer && Kit.Mode == CombatMode.Escort && player.active && !player.dead;
+        Kit.Mode == CombatMode.Escort && (Main.netMode == NetmodeID.SinglePlayer || player.name == FollowName) && player.active && !player.dead;
 
     private bool ClearAt(Vector2 point) =>
         !Collision.SolidCollision(point - NPC.Size * .5f, NPC.width, NPC.height);

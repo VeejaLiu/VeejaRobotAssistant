@@ -533,7 +533,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             if (item.stack == 0)
                 item.TurnToAir();
             if (Main.netMode == NetmodeID.Server)
-                NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: slot);
+                Network.SyncSlot(player, slot);
         }
         return true;
     }
@@ -561,7 +561,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         RepairLog($"manual-repair player={player.whoAmI}");
         NPC.netUpdate = true;
         if (Main.netMode == NetmodeID.Server)
-            NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: slot);
+            Network.SyncSlot(player, slot);
     }
 
     protected virtual bool Flies => false;
@@ -910,11 +910,30 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     protected int CountItem(int type) => inventory.Where(item => !item.IsAir && item.type == type).Sum(item => item.stack);
 
+    // Keep any remainder in the world. A stale client-side drop can be picked up twice.
+    protected int StoreWorldItem(int index)
+    {
+        if (Main.netMode == NetmodeID.MultiplayerClient) return 0;
+        Item item = Main.item[index];
+        int before = item.stack;
+        Common.InventoryTransfer.Store(inventory, item);
+        int moved = before - item.stack;
+        if (moved <= 0) return 0;
+        if (item.stack == 0)
+        {
+            item.TurnToAir();
+            item.active = false;
+        }
+        if (Main.netMode == NetmodeID.Server)
+            NetMessage.SendData(MessageID.SyncItem, number: index);
+        return moved;
+    }
+
     protected bool CanStore(Item item)
     {
         int remaining = item.stack;
         foreach (Item slot in inventory)
-            if (!slot.IsAir && slot.type == item.type)
+            if (!slot.IsAir && slot.type == item.type && slot.prefix == item.prefix && ItemLoader.CanStack(slot, item))
                 remaining -= Math.Max(0, slot.maxStack - slot.stack);
         remaining -= inventory.Count(slot => slot.IsAir) * item.maxStack;
         return remaining <= 0;
@@ -962,7 +981,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             }
             else
             {
-                Main.npcChatText = Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.StorageMultiplayerUnavailable");
+                Network.Request($"{NPC.whoAmI} status");
+                Main.npcChatText = Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.MultiplayerHelp", NPC.whoAmI);
             }
             return;
         }

@@ -29,6 +29,8 @@ public sealed partial class MiningStation
             int type = item.type, before = item.stack;
             Stow(m, item);
             int left = item.IsAir ? 0 : item.stack;
+            if (left == 0) item.TurnToAir();
+            if (left != before && Main.dedServ) NetMessage.SendData(MessageID.SyncItem, number: i);
             if (left != before && (left > 0 || Sample("ground-loot")))
                 Trace(m, $"ground-loot tile={tile} type={type} stored={before - left} remaining={left}");
             if (left > 0 && !m.Returning && m.Job != null && Automation.FullReturn)
@@ -54,6 +56,7 @@ public sealed partial class MiningStation
         if (t.GreenWire) WorldGen.KillWire3(p.X, p.Y);
         if (t.YellowWire) WorldGen.KillWire4(p.X, p.Y);
         if (t.HasActuator) WorldGen.KillActuator(p.X, p.Y);
+        SyncTerrain(p);
         bool cleared = !Wired(t) && !t.HasActuator;
         Trace(m, $"attachments-cleared tile={p} success={cleared}");
         TrackDrops(m, p, "attachments", occupied, 0);
@@ -68,6 +71,7 @@ public sealed partial class MiningStation
         Span<bool> occupied = stackalloc bool[Main.maxItems];
         for (int i = 0; i < occupied.Length; i++) occupied[i] = Main.item[i].active;
         WorldGen.KillTile(p.X, p.Y, noItem: noItem);
+        SyncTerrain(p);
         TrackDrops(m, p, source, occupied, ignore);
     }
 
@@ -113,6 +117,8 @@ public sealed partial class MiningStation
             int before = item.stack;
             Stow(m, item);
             int left = item.IsAir ? 0 : item.stack;
+            if (left == 0) item.TurnToAir();
+            if (left != before && Main.dedServ) NetMessage.SendData(MessageID.SyncItem, number: drop.Slot);
             if ((before != left || m.Status != "Full") && (left > 0 || Sample("loot")))
                 Trace(m, $"{drop.Source}-loot tile={drop.Tile} type={drop.Type} stored={before - left} remaining={left}");
             if (left != 0) continue;

@@ -22,7 +22,7 @@ internal sealed class ControlRoom
         foreach (var (index, box) in boxes)
         {
             // A destroyed chest's index can be reused elsewhere before the next room scan.
-            if (!ReferenceEquals(Main.chest[index], box)) continue;
+            if (!ReferenceEquals(Main.chest[index], box) || (Main.dedServ && Terraria.Chest.UsingChest(index) >= 0)) continue;
             Tile t = Main.tile[box.x, box.y];
             if (t.HasTile && !t.IsActuated && TileID.Sets.BasicChest[t.TileType] &&
                 !Terraria.Chest.IsLocked(box.x, box.y))

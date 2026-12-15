@@ -196,6 +196,7 @@ public sealed partial class MiningStation
     private bool TryPlaceBlock(Point p, int type, Item stack, int style = 0)
     {
         WorldGen.PlaceTile(p.X, p.Y, type, mute: false, forced: true, style: style);
+        SyncTerrain(p);
         Tile placed = Main.tile[p.X, p.Y];
         if (!placed.HasTile || placed.TileType != type) return false;
         if (!IsTestSupply(stack) && --stack.stack == 0) stack.TurnToAir();
@@ -221,6 +222,7 @@ public sealed partial class MiningStation
             CollectPending(m);
         }
         else WorldGen.KillTile(p.X, p.Y, noItem: true);
+        SyncTerrain(p);
         if (Main.tile[p.X, p.Y].HasTile && Main.tile[p.X, p.Y].TileType == type)
         {
             Block(m, p, "tile-unchanged");
@@ -327,6 +329,7 @@ public sealed partial class MiningStation
             IsTorch(above) || IsTorch(Main.tile[p.X - 1, p.Y]) || IsTorch(Main.tile[p.X + 1, p.Y]))
             BreakForLoot(m, p, "support", noItem: !leave, ignore: leave ? drop : 0);
         else WorldGen.KillTile(p.X, p.Y, noItem: !leave);
+        SyncTerrain(p);
         if (Sample("drill-end")) Trace(m, $"drill-end tile={p} ticks={m.DrillTime} cleared={!Main.tile[p.X,p.Y].HasTile} drop={drop}");
         if (Main.tile[p.X,p.Y].HasTile && Main.tile[p.X,p.Y].TileType == original)
         {
