@@ -1,0 +1,54 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: Auto Angling by Veeja
+
+		Headers: {
+			Behavior: 行为
+			Messages: 消息
+		}
+
+		Enabled: {
+			Label: 启用自动钓鱼
+			Tooltip: 按快捷键选点并抛竿。再次按键、手动收线或切换物品即可停止。
+		}
+
+		ShowMessages: {
+			Label: 显示消息
+			Tooltip: 显示渔获和停止原因。关闭后也会停止分享消息，角色脚下的状态仍会显示。
+		}
+
+		SharedMessages: {
+			Label: 聊天消息
+			Tooltip: 将渔获和已开启的跑鱼提示发送到多人聊天。关闭时仅自己可见。停止原因始终仅自己可见。
+		}
+
+		ShowItemIcons: {
+			Label: 显示物品图标
+			Tooltip: 用物品图标代替渔获和鱼饵的名称。
+		}
+
+		ShowEscaped: {
+			Label: 提示跑掉的鱼
+			Tooltip: 自动提竿时如果断线跑鱼，显示一条提示。
+		}
+
+		FilterSmallCatch: {
+			Label: 过滤小渔获
+			Tooltip: 仅提示稀有度高于普通的物品。普通鱼和垃圾仍会正常收取。
+		}
+	}
+}
+
+Caught: 用{1}钓到了{0}。
+Hooked: 用{1}钓上了{0}！
+Escaped: 鱼线断了，咬住{0}的鱼跑了。
+NoBait: 钓鱼已暂停，没有可用鱼饵。补充鱼饵后请再按一次快捷键。
+SpecialBait: 已选中松露虫，自动钓鱼暂停。请手动操作。
+Conflict: Auto Angling by Veeja 已暂停，请先停用 Auto Fishing 并重载模组。
+Keybinds.ToggleAngling.DisplayName: 开始或停止自动钓鱼
+Running: 正在自动钓鱼中
+NoRod: 请手持鱼竿，或将鱼竿放进快捷栏。
+Busy: 请先放下鼠标上拖着的物品，关闭对话和全屏地图，等当前动作结束后再试。
+Disabled: 请先在 Auto Angling by Veeja 模组配置中开启自动钓鱼。
+NoWater: 附近没有找到能抛到的钓点，请靠近水边或避开障碍。
+NoCast: 抛竿或收线未完成，自动钓鱼已停止。

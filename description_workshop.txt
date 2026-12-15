@@ -1,0 +1,39 @@
+[h1]Auto Angling by Veeja[/h1]
+Stand on the bank and press [b]K[/b]. Your rod aims for water, reels in bites and casts again. The cursor is free to move.
+
+[b]Client-side • No required mods • English and Simplified Chinese[/b]
+
+[h2]Your first cast[/h2]
+[list]
+[*]Bring bait. Hold the rod you want, or let the mod pick the strongest pole on your hotbar.
+[*]You can keep your inventory open while the world is running. Close the full-screen map or dialogue and put down any item on your cursor. Press [b]K[/b]. Look for [b]Auto-fishing[/b] below your character.
+[*]Press [b]K[/b] again, reel manually or switch items to stop. A float left in the water can be reeled in by hand.
+[/list]
+
+The mod compares estimated time to water for each cast, accounting for obstacles and the size of the pool. It skips Shimmer and checks your gear before targeting lava. The game handles the animations, bait, fishing power and rewards. Inventory Auto Pause still applies. If bait runs out or a Truffle Worm is selected, automation stops.
+
+[h2]Choose what you see[/h2]
+Catch and bait icons are visible only to you by default. In [b]Mod Configuration → Auto Angling by Veeja[/b], switch to names, show snapped lines, hide common catches or opt into multiplayer chat. Filtering changes notifications only. You still collect the catch.
+
+Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any other automatic reeling before you start.
+
+[h1]中文说明[/h1]
+站到岸边，按一下 [b]K[/b]。鱼竿会自动找水面、抛竿、提竿再重抛。鼠标移到哪里都不影响抛竿方向。
+
+[b]客户端模组 • 无需前置模组 • 支持简体中文和英文[/b]
+
+[h2]怎么开始[/h2]
+[list]
+[*]准备好鱼饵。手持指定鱼竿，或让模组选用快捷栏里渔力最高的鱼竿。
+[*]背包可以开着。关闭全屏地图和对话框，放下鼠标上拖着的物品，按 [b]K[/b]。角色脚下会显示「正在自动钓鱼中」。
+[*]再按一次 [b]K[/b]、手动收线或切换物品即可停止。留在水里的浮漂可以手动收回。
+[/list]
+
+每次抛竿前都会检查障碍和水量，优先选择预计入水时间最短的方向。会跳过微光，只有装备或鱼饵支持熔岩垂钓时才会考虑熔岩。挥竿和收线动画、选饵、渔力和收获都由游戏处理。原版背包自动暂停仍然有效。鱼饵耗尽或选中松露虫时会自动停止。
+
+[h2]按需设置通知[/h2]
+默认用图标显示渔获和鱼饵，只有自己能看到。在 [b]模组配置 → Auto Angling by Veeja[/b] 中，可换成文字、开启断线跑鱼提示、过滤普通渔获通知或分享至多人聊天。过滤只影响消息，鱼照常收取。
+
+可在 [b]设置 → 控制 → 模组控制[/b] 中修改快捷键。开始前请关闭其他自动提竿功能。
+
+[url=https://github.com/VeejaLiu/AutoAngling]Source code / 源码[/url]  •  [url=https://github.com/VeejaLiu/AutoAngling/issues]Report a problem / 问题反馈[/url]
