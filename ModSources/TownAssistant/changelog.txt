@@ -1,0 +1,4 @@
+0.1.0 (Unreleased / 未发布)
+
+- Show NPC purchase and sale price estimates, nearby neighbors and housing tips in dialogue. Client-side only.
+- 在对话中显示 NPC 买卖价格估算、附近邻居和住房建议。仅需客户端安装。
