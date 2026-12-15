@@ -327,7 +327,8 @@ public sealed class CombatManagementSystem : ModSystem
             Item held = Main.mouseItem;
             if (!robot.Kit.Accepts(index, held))
             {
-                owner.Notify(index >= CombatLoadout.BackpackStart ? "BackpackRejected" : "SlotRejected");
+                owner.Notify(index < CombatLoadout.AmmoStart ? "WeaponRejected" :
+                    index >= CombatLoadout.BackpackStart ? "BackpackRejected" : "SlotRejected");
                 return;
             }
 

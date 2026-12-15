@@ -24,7 +24,6 @@ public sealed partial class CombatSentinel
             writer.Write(targets[i]);
             writer.Write(swings[i]);
             writer.Write(mountSides[i]);
-            writer.Write(swingLength[i]);
         }
     }
 
@@ -43,7 +42,6 @@ public sealed partial class CombatSentinel
             targets[i] = reader.ReadInt32();
             swings[i] = reader.ReadInt32();
             mountSides[i] = reader.ReadInt32();
-            swingLength[i] = reader.ReadSingle();
         }
     }
 }

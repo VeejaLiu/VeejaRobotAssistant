@@ -105,10 +105,6 @@ public sealed class MeleeModule : CombatChip
 {
     internal override ChipBranch Branch => ChipBranch.Function;
     internal override int Level => 2;
-    public override void AddRecipes()
-    {
-        CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.Chain, 3).AddTile(TileID.Anvils).Register();
-    }
 }
 
 public sealed class MagicModule : CombatChip

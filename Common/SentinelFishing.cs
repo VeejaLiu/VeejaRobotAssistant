@@ -176,6 +176,7 @@ internal sealed class SentinelFishing
         int quest = Main.anglerQuestItemNetIDs[Main.anglerQuest];
         bool held = (!Main.dedServ && Main.LocalPlayer.HasItem(quest)) || Array.Exists(storage, i => !i.IsAir && i.type == quest);
         fisher.inventory[1] = held ? new Item(quest) : new Item();
+        RobotPotions.ApplyFishing(fisher, spot.ToWorldCoordinates());
         Scan(spot);
 
         Player previous = Main.player[slot];

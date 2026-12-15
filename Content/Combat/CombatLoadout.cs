@@ -58,7 +58,7 @@ internal sealed class CombatLoadout
             return CombatWeapon.For(item) != WeaponKind.Unsupported;
         if (slot < ChipStart)
             return CombatWeapon.SupportsAmmo(item);
-        if (item.ModItem is not CombatChip chip)
+        if (item.ModItem is not CombatChip chip || chip is MeleeModule)
             return false;
         for (int i = ChipStart; i < ChipStart + ChipCount; i++)
             if (i != slot && Items[i].ModItem is CombatChip other &&

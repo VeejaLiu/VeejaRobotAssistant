@@ -64,7 +64,7 @@ public sealed partial class CombatSentinel
             ModContent.GetInstance<CombatManagementSystem>().IsOpenFor(this);
         for (int hand = 0; hand < extension.Length; hand++)
         {
-            bool active = hand < Kit.WeaponCount && !Kit.Items[hand].IsAir && !Kit.Disabled;
+            bool active = hand < Kit.WeaponCount && CombatWeapon.For(Kit.Items[hand]) != WeaponKind.Unsupported && !Kit.Disabled;
             bool engaged = active && !paused && (swings[hand] > 0 || TargetFor(hand) != null);
             UpdateWeaponPose(hand, active, engaged, paused);
         }
@@ -94,7 +94,7 @@ public sealed partial class CombatSentinel
         int frame = Kit.Disabled ? 12 + tick / 8 % 4
             : yaw == 0 ? 16 + tick / 9 % 4
             : yaw < SidePose ? 20 + Math.Min(3, (yaw - 1) / 2)
-            : firing > 0 ? 8 + (9 - (firing - 1) % 10) * 4 / 10
+            : firing > 0 ? 8 + (10 - firing) * 4 / 10
             : cruising ? 4 + tick / 6 % 4
             : tick / 9 % 4;
         NPC.frame = new Rectangle(0, frame * ArtHeight, ArtWidth, ArtHeight);
@@ -220,27 +220,8 @@ public sealed partial class CombatSentinel
         Vector2 source = center + offset * (.35f + .65f * open)
             + new Vector2(0f, lift * (5f * folded + 4f * arc));
         float rotation = aim.ToRotation() + lift * side * folded * 1.05f;
-        WeaponKind kind = CombatWeapon.For(item);
-        if (kind.IsCloseRange() && firing > 0 && swingLength[hand] > 0)
-        {
-            DrawSwing(sb, center, hand, kind, weapon, frame, color, open);
-            return;
-        }
-        if (kind == WeaponKind.Magic && firing > 0)
-        {
-            float cast = MathF.Sin(firing * MathHelper.Pi / 10);
-            source += aim * (6 * cast);
-            rotation -= side * .35f * cast;
-            DrawCast(sb, source + aim * 30, cast, side);
-        }
-        if (kind.IsCloseRange() || kind == WeaponKind.Magic)
-            rotation += MathHelper.PiOver4 * side;
-        if ((kind is WeaponKind.Thrust or WeaponKind.Spear) && firing > 0)
-            source += aim * (14f * open * MathF.Sin(MathHelper.Pi * firing / 10f));
-        else if (kind.IsCloseRange() && firing > 0)
-            rotation += (.8f - firing * .15f) * side * open;
-        else if (firing > 0)
-            source -= aim * (4f * open * MathHelper.SmoothStep(0, 1, firing / 10f));
+        if (CombatWeapon.For(item) == WeaponKind.Unsupported) return;
+        if (Item.staff[item.type]) rotation += MathHelper.PiOver4 * side;
         if (DualMounts)
             DrawArm(sb, center, source, mountSides[hand], hand, firing, color, open);
         var flip = side < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;

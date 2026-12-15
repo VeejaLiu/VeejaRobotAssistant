@@ -282,7 +282,7 @@ Items: {
 
 	Sonar: {
 		// DisplayName: Sonar Scanner Chip
-		// Tooltip: +40% scan radius. Acquires blocked targets; only suitable attacks fire through cover.
+		// Tooltip: +40% scan radius. Requires clear sight.
 	}
 
 	Recycler: {
@@ -317,7 +317,7 @@ Items: {
 
 	MeleeModule: {
 		// DisplayName: Melee Specialist Chip
-		// Tooltip: Melee reach +20%.
+		// Tooltip: Legacy chip. Melee equipment is disabled.
 	}
 
 	MagicModule: {
@@ -537,7 +537,7 @@ UI: {
 	// BlueArea: Blue · Work area
 	// GreenPots: Green · Reachable pots
 	// RedBlocked: Red · Unreachable
-	// AcornHint: Supply acorns in the Warehouse to replant suitable ground.
+	// AcornHint: Supply acorns to replant on regular or Hallowed Grass.
 	// AreaStep: Arrows move one tile. Each size change adds or removes one tile per side.
 	// UsedSlots: Storage · {0} / {1} slots
 	// HealthTitle: Health and repairs
@@ -741,6 +741,7 @@ Combat: {
 	// MaxTier: MK-III · Fully upgraded
 	// KitIIHint: MK-II kit · Anvil · 10 Iron/Lead, 4 Silver/Tungsten, 2 Fallen Stars
 	// KitIIIHint: MK-III kit · Anvil · 8 Iron/Lead, 12 Gold/Platinum, 4 Fallen Stars
+	// WeaponRejected: Unsupported weapon. Try a vanilla repeater, Molten Fury, Phoenix Blaster or Laser Rifle.
 	// SlotRejected: Incompatible item or duplicate chip branch. Nothing was moved.
 	// Ready: Ready
 	// Fighting: Engaging target

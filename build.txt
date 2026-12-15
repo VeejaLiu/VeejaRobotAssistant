@@ -1,5 +1,5 @@
 displayName = Robot Assistant by Veeja
 author = Veeja
-version = 0.2.2
+version = 0.2.6
 buildIgnore = docs/workshop/*, tools/render_workshop.py
 description = Deploy garden, woodland, fishing, mining and combat robots. Multiplayer management via /robot.

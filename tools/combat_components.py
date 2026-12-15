@@ -11,11 +11,11 @@ rows = [
     ('Stabilizer', 'Stabilizer Chip', '稳定器芯片', 'Fire', 1, ['m:BlankBoard', 'Lens'], 'Fire Control I\nRemoves chassis spread\n+5% damage', '火控 I\n消除机体散布\n伤害 +5%'),
     ('Predictive', 'Predictive Fire Control Chip', '预判火控芯片', 'Fire', 2, ['m:Stabilizer', 'm:BlankBoard', 'g:SilverTier:10', 'g:ChipGem:2'], 'Fire Control II\nRemoves chassis spread and predicts target movement\n+10% damage, +10 percentage points of critical chance', '火控 II\n消除机体散布，预判目标移动\n伤害 +10%，暴击率 +10 个百分点'),
     ('Quantum', 'Quantum Overclock Chip', '量子超频芯片', 'Fire', 3, ['m:Predictive', 'm:BlankBoard', 'g:GoldTier:20', 'g:ChipGem:4'], 'Fire Control III\nRemoves chassis spread and predicts target movement\n+15% damage, +10 percentage points of critical chance\n+15% attack speed, +25% projectile speed\n+10 armor penetration', '火控 III\n消除机体散布，预判目标移动\n伤害 +15%，暴击率 +10 个百分点\n攻速 +15%，射弹速度 +25%\n护甲穿透 +10'),
-    ('Sonar', 'Sonar Scanner Chip', '声呐扫描芯片', 'Function', 2, ['m:BlankBoard', 'GlowingMushroom:5'], '+40% scan radius. Acquires blocked targets; only suitable attacks fire through cover.', '扫描距离 +40%。可锁定被遮挡目标，但只有适用的攻击能穿墙。'),
+    ('Sonar', 'Sonar Scanner Chip', '声呐扫描芯片', 'Function', 2, ['m:BlankBoard', 'GlowingMushroom:5'], '+40% scan radius. Requires clear sight.', '扫描距离 +40%。只锁定视线通畅的目标。'),
     ('Recycler', 'Ammo Recycling Chip', '弹药回收芯片', 'Supply', 1, ['m:BlankBoard', 'MusketBall:25|WoodenArrow:25'], 'Supply I\n20% extra chance to conserve ammo', '供弹 I\n额外 20% 概率省弹'),
     ('PrecisionFeed', 'Precision Feed Chip', '精密供弹芯片', 'Supply', 2, ['m:Recycler', 'm:BlankBoard', 'g:SilverTier:10', 'g:ChipGem:2'], 'Supply II\n35% extra chance to conserve ammo\nReloads empty slots from the robot’s backpack', '供弹 II\n额外 35% 概率省弹\n自动从机器人背包补充空弹药槽'),
     ('SpatialSupply', 'Spatial Supply Chip', '空间补给芯片', 'Supply', 3, ['m:PrecisionFeed', 'm:BlankBoard', 'g:GoldTier:20', 'g:ChipGem:4'], 'Supply III\n50% extra chance to conserve ammo\nReloads empty slots from the robot’s backpack\nCan feed directly from the backpack when slots are full', '供弹 III\n额外 50% 概率省弹\n自动从机器人背包补充空弹药槽\n槽满时可直接使用背包中的匹配弹药'),
-    ('MeleeModule', 'Melee Specialist Chip', '近战特化芯片', 'Function', 2, ['m:BlankBoard', 'Chain:3'], 'Melee reach +20%.', '近战攻击距离 +20%。'),
+    ('MeleeModule', 'Melee Specialist Chip', '近战特化芯片', 'Function', 2, ['m:BlankBoard', 'Chain:3'], 'Legacy chip. Melee equipment is disabled.', '旧版芯片。当前不支持近战装备。'),
     ('MagicModule', 'Spell Specialist Chip', '法术特化芯片', 'Function', 2, ['m:BlankBoard', 'FallenStar:2'], 'Magic attack damage +10%.', '魔法攻击伤害 +10%。'),
     ('Alloy', 'Alloy Armor Chip', '合金装甲芯片', 'Armor', 1, ['m:BlankBoard', 'g:IronBar:4'], 'Armor I\n+40% maximum durability, 12 less damage per hit\nProtects against lava', '装甲 I\n耐久上限 +40%，每次受击减伤 12 点\n免疫熔岩伤害'),
     ('Deflector', 'Deflector Shield Chip', '偏导护盾芯片', 'Armor', 2, ['m:Alloy', 'm:BlankBoard', 'g:SilverTier:10', 'g:ChipGem:2'], 'Armor II\n+80% maximum durability, 24 less damage per hit\nLava and knockback immunity\n0.5 seconds of protection after a hit', '装甲 II\n耐久上限 +80%，每次受击减伤 24 点\n免疫熔岩伤害和击退\n受击后保护 0.5 秒'),
@@ -44,6 +44,9 @@ def write_components():
         s.append(f'public sealed class {k} : '+('CombatChip' if b else 'CombatComponent')+'\n{')
         if b:
             s += [f'    internal override ChipBranch Branch => ChipBranch.{b};', f'    internal override int Level => {t};']
+        if k == 'MeleeModule':  # Keep the item type for old saves.
+            s += ['}', '']
+            continue
         s += ['    public override void AddRecipes()', '    {']
         for choice in product(*(x.split('|') for x in ingredients)):
             recipe='CreateRecipe()'+''.join(ingredient(x) for source in choice for x in source.split('+'))

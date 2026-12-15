@@ -117,12 +117,13 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
     private SentinelFishing? inspector;
     private SentinelFishing.Power? reading;
     private ulong refresh;
-    private (Point16, int, int, int, int, FishingRules.Factors) key;
+    private (Point16, int, int, int, int, int, FishingRules.Factors) key;
     private SentinelFishing.Power? ReadPower()
     {
         Locate();
         if (water is not Point16 spot || Rod is not Item rod || Bait is not Item bait) return null;
-        var current = (spot, rod.type, rod.fishingPole, bait.type, bait.bait, FishingRules.Current);
+        var current = (spot, rod.type, rod.fishingPole, bait.type, bait.bait,
+            RobotPotions.FishingBonus(RobotPotions.Nearest(spot.ToWorldCoordinates())), FishingRules.Current);
         if (current.Equals(key) && Main.GameUpdateCount < refresh) return reading;
         key = current;
         refresh = Main.GameUpdateCount + 60;
@@ -268,7 +269,7 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
     {
         Item? bait = Bait;
         Item? pole = Rod;
-        int power = GearPower;
+        int power = GearPower + RobotPotions.FishingBonus(RobotPotions.Nearest(job.Position.ToWorldCoordinates()));
         if (power <= 0 || pole == null || bait == null || !HasRoom || !IsSurface(job.Position) || !Reachable(job.Position))
         {
             FinishJob(job, false);

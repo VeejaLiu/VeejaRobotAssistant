@@ -10,7 +10,13 @@
   <a href="#getting-started">Getting started</a> · <a href="#fishing">Fishing</a> · <a href="#mining">Mining</a> · <a href="#combat">Combat</a> · <a href="#crafting-guide">Recipes</a> · <a href="#development">Development</a>
 </p>
 
-## Multiplayer test build · 0.2.2
+## Potion sharing
+
+Combat robots use the active potions of their deployer. Wrath, Rage, Magic Power, Archery and Ammo Reservation affect compatible equipped weapons. Ironskin, Endurance, Regeneration and Obsidian Skin protect the chassis. See [combat details](docs/combat-sentinel.md#potion-effects).
+
+The Mining Potion reduces normal drilling time by 25% without shortening water or falling-block waits. The Fishing Potion adds 15 fishing power and the Crate Potion enables the native crate bonus. Shared stations use the closest living player to the console and fishing robots use the closest living player to the fishing spot. Bonuses from different players never stack. Robots do not consume potions or store their effects.
+
+## Multiplayer test build · 0.2.6
 
 All five robots use server-side actions in multiplayer. See the [multiplayer command guide / 联机操作说明](docs/multiplayer.md) for shared storage, equipment and mining. The window instructions below describe single-player controls.
 
@@ -78,7 +84,7 @@ See [Gameplay guide](docs/gameplay.md) for recipes, controls, and testing notes.
 
 **Manage → Maintenance** expands the warehouse from 20 to 40, 60 and 80 slots. Each upgrade adds a page of 20 slots. The three costs are 8 Iron/Lead Bars, 10 Gold/Platinum Bars and 10 Hellstone Bars, taken from unfavorited stacks in your inventory. Use the arrows in Warehouse to change pages. All pages are available for fishing, and recall preserves capacity and contents.
 
-The robot selects the nearest reachable liquid surface within 20 tiles horizontally and 12 vertically. It checks an arcing cast over pier edges as well as a direct path. A blocked cast has its own status message. It waits when the pond has fewer than 75 effective tiles, when supplies run out or when all unlocked slots are occupied. Honey counts 1.5 times. Lava needs a compatible pole or bait. Shimmer is excluded. Status shows current fishing power. The Fishing power tab breaks down rod and bait, multiplicative weather, time and lunar effects, other changes from GetFishingConditions, chum (+11/+17/+20), and points lost to pond size. It refreshes once per second before random rolls and catch-specific mod hooks. Full power normally requires 300 liquid tiles, fewer at high altitude. The actual roll uses Terraria's fishing check, including chum and fishing hooks. The sentinel does not borrow your personal gear, luck or buffs. Bait is deducted only after the catch is stored.
+The robot selects the nearest reachable liquid surface within 20 tiles horizontally and 12 vertically. It checks an arcing cast over pier edges as well as a direct path. A blocked cast has its own status message. It waits when the pond has fewer than 75 effective tiles, when supplies run out or when all unlocked slots are occupied. Honey counts 1.5 times. Lava needs a compatible pole or bait. Shimmer is excluded. Status shows current fishing power. The Fishing power tab breaks down rod and bait, multiplicative weather, time and lunar effects, other changes from GetFishingConditions, chum (+11/+17/+20), and points lost to pond size. It refreshes once per second before random rolls and catch-specific mod hooks. Full power normally requires 300 liquid tiles, fewer at high altitude. The actual roll uses Terraria's fishing check, including chum and fishing hooks. Fishing and Crate potions apply while active. The sentinel keeps its own tackle and luck. Bait is deducted only after the catch is stored.
 
 The sentinel calls `Projectile.FishingCheck()` at the selected float, using a separate angler with copies of its rod and bait. Nearby tiles determine biome flags. Vanilla fish, crates and today's Angler quest fish follow the game's catch rules. The Angler must be present, the quest unfinished and the location suitable. A quest fish already in your inventory or that sentinel's warehouse prevents another copy. Turn it in yourself. Enemy rolls are released without spawning anything.
 
@@ -204,7 +210,7 @@ When no enemy is targeted, Patrol matches the farming robots' walking pace. Righ
 
 The blue **Manage** window uses the same draggable title bar as the Garden and Woodland windows. Drag it to keep your inventory visible. The top bar shows durability. **Equipment** groups weapons, ammo and chips. **Combat settings** lets you select mode and target priority, move the anchor and adjust patrol range. **Upgrades** lists slot capacity, kit availability and the next recipe. Status and Recall remain visible across all four tabs. Slots marked × unlock with chassis upgrades. Use **Close** or Esc to leave the panel.
 
-Open **Backpack** to Shift-click items into or out of the 20 onboard slots. Equip weapons and chips under **Equipment**. Matching ammo in unlocked ammo slots always takes priority. Contents survive recall and redeployment. Folded robots cannot be nested. Umbrella, Tragic Umbrella and standard shortswords use a thrust animation. Swords swing through an arc, flails spin and return, and yoyos stay extended briefly. The server checks contacts during the motion. Magic casts show a flash. Unsupported projectile scripts use a simple Sentinel spark. See [combat compatibility](docs/combat-sentinel.md) for limits. Use the same build on every client and server because the animation data changed.
+Open **Backpack** to Shift-click items into or out of the 20 onboard slots. Equip weapons and chips under **Equipment**. Matching ammo in unlocked ammo slots always takes priority. Contents survive recall and redeployment. Folded robots cannot be nested. The Sentinel accepts 21 of the 24 vanilla bullet weapons, 35 of 40 arrow weapons, 35 magic weapons and selected dart weapons and launchers that use the standard held pose and a native projectile. See [supported equipment](docs/combat-sentinel.md#supported-equipment). Older unsupported equipment stays in its slot for removal. Use the same build on every client and server.
 
 At zero durability the Sentinel stops attacking and automatically repairs to full. A wrench taps the chassis and a countdown appears above the Sentinel and in Manage. MK-I takes 60 seconds, MK-II takes 30 seconds and MK-III takes 10 seconds. No materials are required. Folding pauses the timer and redeploying resumes it. The Sentinel only uses ammunition in its own slots.
 
@@ -255,7 +261,6 @@ Each recipe makes one item. A slash separates interchangeable ingredients. The p
 | Deflector Shield Chip | 1 Alloy Armor Chip, 1 Blank Chip Template, 10 Silver/Tungsten Bars, 2 gems |
 | Nano Self-Repair Chip | 1 Deflector Shield Chip, 1 Blank Chip Template, 20 Gold/Platinum Bars, 4 gems |
 | Sonar Scanner Chip | 1 Blank Chip Template, 5 Glowing Mushrooms |
-| Melee Specialist Chip | 1 Blank Chip Template, 3 Chains |
 | Spell Specialist Chip | 1 Blank Chip Template, 2 Fallen Stars |
 
 All four pairs of basic metals are interchangeable within each pair, including in worlds with alternate ores. Every chip uses one Blank Chip Template. At the anvil combine the previous chip, one template, bars and gems. Mix any combination of Diamond, Ruby, Emerald, Sapphire, Topaz, Amethyst and Amber. Old Advanced Logic Circuits and Nano Core Matrices load as templates. Apply retrofit kits in order through **Manage** on a deployed Combat Sentinel. MK-II adds one chip slot and two ammo slots. MK-III adds one more chip slot and a second weapon slot. The folded icon and deployed chassis share the same silhouette. MK-I has a rounded copper shell, MK-II has a swept silver fin and twin blue jets, and MK-III has black and gold armor and three orange jets. Both upgraded models face their movement or target direction, with the visor at the front and the exhaust trailing behind. Upgrading keeps the current durability percentage including armor bonuses, rounded to the nearest point. A disabled robot keeps its repair progress.

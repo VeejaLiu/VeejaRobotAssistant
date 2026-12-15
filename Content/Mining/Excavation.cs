@@ -234,11 +234,14 @@ public sealed partial class MiningStation
 
     private bool DrillReady(Miner m, Point p, int type)
     {
+        float duration = DigTicks;
+        if (duration > 1 && RobotPotions.Nearest(Desk.ToWorldCoordinates())?.HasBuff(BuffID.Mining) == true)
+            duration *= .75f;
         if (m.DrillTarget != p)
         {
             m.DrillTarget = p;
             m.DrillTime = 0;
-            if (Sample("drill-start")) Trace(m, $"drill-start tile={p} type={type} duration={DigTicks}");
+            if (Sample("drill-start")) Trace(m, $"drill-start tile={p} type={type} duration={duration}");
         }
         Vector2 contact = p.ToWorldCoordinates();
         Vector2 offset = contact - m.Position;
@@ -247,8 +250,8 @@ public sealed partial class MiningStation
         if (m.DrillTime % 12 == 0 && IsOre(type) && !Main.dedServ) EmitDrillDebris(contact);
         // Carry only the fractional tick between blocks (e.g. 8 then 7 ticks at tier IV).
         float elapsed = ++m.DrillTime + m.DrillCredit;
-        if (elapsed < DigTicks) return false;
-        m.DrillCredit = (elapsed - DigTicks) % 1f;
+        if (elapsed < duration) return false;
+        m.DrillCredit = (elapsed - duration) % 1f;
         m.DrillTarget = null;
         return true;
     }

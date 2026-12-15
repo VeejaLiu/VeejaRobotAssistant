@@ -282,7 +282,7 @@ Items: {
 
 	Sonar: {
 		DisplayName: 声呐扫描芯片
-		Tooltip: 扫描距离 +40%。可锁定被遮挡目标，但只有适用的攻击能穿墙。
+		Tooltip: 扫描距离 +40%。只锁定视线通畅的目标。
 	}
 
 	Recycler: {
@@ -317,7 +317,7 @@ Items: {
 
 	MeleeModule: {
 		DisplayName: 近战特化芯片
-		Tooltip: 近战攻击距离 +20%。
+		Tooltip: 旧版芯片。当前不支持近战装备。
 	}
 
 	MagicModule: {
@@ -741,6 +741,7 @@ Combat: {
 	MaxTier: MK-III · 已满级
 	KitIIHint: MK-II 套件 · 铁砧或铅砧 · 铁/铅锭 ×10、银/钨锭 ×4、坠落之星 ×2
 	KitIIIHint: MK-III 套件 · 铁砧或铅砧 · 铁/铅锭 ×8、金/铂金锭 ×12、坠落之星 ×4
+	WeaponRejected: 暂不支持这件武器。可尝试原版矿石连弩、熔火之怒、凤凰爆破枪或激光步枪。
 	SlotRejected: 物品不兼容，或同分支芯片已存在；未移动物品。
 	Ready: 已就绪
 	Fighting: 交战中

@@ -175,7 +175,7 @@ public sealed partial class CombatSentinel : ModNPC
             player = Main.player[nearest];
             foreach (Player candidate in Main.ActivePlayers)
                 if (candidate.name == FollowName) { player = candidate; break; }
-            if (!player.active || player.dead) { CancelSwings(); NPC.velocity = Vector2.Zero; return; }
+            if (!player.active || player.dead) { Array.Clear(swings); NPC.velocity = Vector2.Zero; return; }
         }
         bool managing = player.talkNPC == NPC.whoAmI ||
             (!Main.dedServ && ModContent.GetInstance<CombatManagementSystem>().IsOpenFor(this));
@@ -211,11 +211,11 @@ public sealed partial class CombatSentinel : ModNPC
         // Hold position from the first right-click through the handoff to Manage.
         if (managing)
         {
-            CancelSwings();
+            Array.Clear(swings);
             NPC.velocity = Vector2.Zero;
             return;
         }
-        PassiveRecovery();
+        PassiveRecovery(player);
 
         bool escort = Escorting(player);
         Vector2 home = escort ? formationHome ?? EscortHome(player) : Anchor;
@@ -227,7 +227,7 @@ public sealed partial class CombatSentinel : ModNPC
         NPC? enemy = driver == 0 ? main : off;
         if (!catchingUp)
         {
-            Move(player, home, enemy, enemy != null ? CombatWeapon.For(Kit.Items[driver]) : WeaponKind.Unsupported);
+            Move(player, home, enemy);
             for (int hand = 0; hand < Kit.WeaponCount; hand++)
             {
                 if (swings[hand] > 0) continue;
@@ -240,16 +240,13 @@ public sealed partial class CombatSentinel : ModNPC
             }
             KeepSpacing();
         }
-        if (tick % 6 == 1) CheckHazards();
+        if (tick % 6 == 1) CheckHazards(player);
         if (Kit.Disabled)
             return;
         Status = enemy is null ? CombatStatus.Ready : CombatStatus.Fighting;
         if (!catchingUp && player.active && !player.dead)
-        {
             Attack(enemy, player);
-            AdvanceSwings();
-        }
-        else CancelSwings();
+        else Array.Clear(swings);
         if (Status == CombatStatus.Ready && Kit.Durability < MaxDurability * .35f)
             Status = CombatStatus.Damaged;
     }
@@ -364,22 +361,6 @@ public sealed partial class CombatSentinel : ModNPC
     private float Leash => Kit.Mode == CombatMode.Guard ? 88f :
         Kit.Mode == CombatMode.Escort ? 180f : Kit.PatrolTiles * 16f;
 
-    private static float DistanceTo(NPC enemy, Vector2 point) =>
-        Vector2.Distance(point, Vector2.Clamp(point, enemy.TopLeft, enemy.BottomRight));
-
-    private float Reach(WeaponKind kind)
-    {
-        float reach = kind switch
-        {
-            WeaponKind.Flail => 120f,
-            WeaponKind.Yoyo => 168f,
-            WeaponKind.Spear => 82f,
-            WeaponKind.Whip => 98f,
-            _ => 56f
-        };
-        return Kit.Has<MeleeModule>() ? reach * 1.2f : reach;
-    }
-
     private WeaponKind ReadyKind(int hand)
     {
         if (hand >= Kit.WeaponCount) return WeaponKind.Unsupported;
@@ -392,25 +373,19 @@ public sealed partial class CombatSentinel : ModNPC
     private void SelectTargets(Vector2 home)
     {
         WeaponKind a = ReadyKind(0), b = ReadyKind(1);
-        // Give the shorter reach first choice. A dry slot never reserves an enemy.
-        bool preferSecond = a == WeaponKind.Unsupported || (b.IsCloseRange() &&
-            (!a.IsCloseRange() || Reach(b) < Reach(a)));
-        int first = preferSecond && b != WeaponKind.Unsupported ? 1 : 0;
+        // Keep an unarmed target for the chassis pulse when both hands are empty.
+        int first = a == WeaponKind.Unsupported && b != WeaponKind.Unsupported ? 1 : 0;
         leadHand = first;
         int second = 1 - first;
-        WeaponKind primary = first == 0 ? a : b, secondary = first == 0 ? b : a;
-        targets[first] = SelectTarget(home, first, primary, -1);
-        targets[second] = secondary == WeaponKind.Unsupported ? -1 :
-            SelectTarget(home, second, secondary, targets[first]);
+        targets[first] = SelectTarget(home, first, -1);
+        targets[second] = a != WeaponKind.Unsupported && b != WeaponKind.Unsupported
+            ? SelectTarget(home, second, targets[first]) : -1;
     }
 
-    private int SelectTarget(Vector2 home, int hand, WeaponKind kind, int reserved)
+    private int SelectTarget(Vector2 home, int hand, int reserved)
     {
         bool sonar = Kit.Has<Sonar>();
         float radius = sonar ? 560f : 400f;
-        bool close = kind.IsCloseRange();
-        float reach = close ? Reach(kind) : 0;
-        int type = kind == WeaponKind.Unsupported ? ItemID.None : Kit.Items[hand].type;
         int best = -1, shared = -1;
         float score = float.MaxValue;
         foreach (NPC enemy in Main.ActiveNPCs)
@@ -420,17 +395,7 @@ public sealed partial class CombatSentinel : ModNPC
             float distance = Vector2.DistanceSquared(NPC.Center, enemy.Center);
             if (distance > radius * radius || Vector2.DistanceSquared(home, enemy.Center) > (radius + 120) * (radius + 120))
                 continue;
-            bool clear = Visible(enemy);
-            if (!clear && (!sonar || (type != ItemID.DaedalusStormbow &&
-                (type != ItemID.Vilethorn || DistanceTo(enemy, NPC.Center) > 150f))))
-                continue;
-            if (type == ItemID.DaedalusStormbow && !OpenAbove(enemy))
-                continue;
-            if (clear && !close && DualMounts && type != ItemID.DaedalusStormbow &&
-                !Collision.CanHitLine(Muzzle(hand, enemy), 1, 1, enemy.Center, 1, 1))
-                continue;
-            bool inReach = !close || DistanceTo(enemy, NPC.Center) <= reach;
-            if (!inReach && ((reserved >= 0 && enemy.whoAmI != reserved) || DistanceTo(enemy, home) > Leash + reach))
+            if (!Visible(enemy) || (DualMounts && !Collision.CanHitLine(Muzzle(hand, enemy), 1, 1, enemy.Center, 1, 1)))
                 continue;
             // Split only when the alternative can be engaged. Preserve explicit boss focus.
             if (enemy.whoAmI == reserved)
@@ -439,7 +404,7 @@ public sealed partial class CombatSentinel : ModNPC
                 shared = reserved;
                 continue;
             }
-            float value = distance + (clear ? 0f : 15000f);
+            float value = distance;
             if (Kit.Priority == TargetPriority.Boss && enemy.boss)
                 value -= 1_000_000;
             if (Kit.Priority == TargetPriority.Strongest)
@@ -453,17 +418,10 @@ public sealed partial class CombatSentinel : ModNPC
         return best >= 0 ? best : shared;
     }
 
-    private static bool OpenAbove(NPC enemy)
-    {
-        Vector2 start = enemy.Center - new Vector2(0, 160);
-        return WorldGen.InWorld((int)start.X / 16, (int)start.Y / 16, 10) &&
-            Collision.CanHitLine(start, 4, 4, enemy.Center, 2, 2);
-    }
-
     private bool Visible(NPC enemy) =>
         Collision.CanHitLine(NPC.Center, 1, 1, enemy.Center, 1, 1);
 
-    private void Move(Player player, Vector2 home, NPC? enemy, WeaponKind kind)
+    private void Move(Player player, Vector2 home, NPC? enemy)
     {
         Vector2 goal = home;
         if (Kit.Mode == CombatMode.Patrol)
@@ -475,13 +433,7 @@ public sealed partial class CombatSentinel : ModNPC
         if (enemy is not null)
         {
             Vector2 offset = NPC.Center - enemy.Center;
-            float standoff = kind switch
-            {
-                WeaponKind.Yoyo => 112,
-                WeaponKind.Flail => 84,
-                WeaponKind.Boomerang => 130,
-                _ => kind.IsCloseRange() ? 38 : 154
-            };
+            const float standoff = 154f;
             goal = enemy.Center + offset.SafeNormalize(Vector2.UnitX) * standoff;
             float leash = Leash;
             Vector2 delta = goal - home;
@@ -519,35 +471,38 @@ public sealed partial class CombatSentinel : ModNPC
         NPC.velocity = Vector2.Lerp(NPC.velocity, velocity, .2f);
     }
 
-    private void CheckHazards()
+    private void CheckHazards(Player player)
     {
         if (hurtCooldown > 0)
             return;
-        if (NPC.lavaWet && Kit.Level(ChipBranch.Armor) == 0)
+        if (NPC.lavaWet && Kit.Level(ChipBranch.Armor) == 0 && !HasPotion(player, BuffID.ObsidianSkin))
         {
-            Hurt(45, 0);
+            Hurt(player, 45, 0);
             return;
         }
         foreach (NPC hostile in Main.ActiveNPCs)
         {
             if (hostile.friendly || hostile.damage <= 0 || !hostile.Hitbox.Intersects(NPC.Hitbox))
                 continue;
-            Hurt(hostile.damage, Math.Sign(NPC.Center.X - hostile.Center.X));
+            Hurt(player, hostile.damage, Math.Sign(NPC.Center.X - hostile.Center.X));
             return;
         }
         foreach (Projectile shot in Main.ActiveProjectiles)
         {
             if (!shot.hostile || shot.damage <= 0 || !shot.Hitbox.Intersects(NPC.Hitbox))
                 continue;
-            Hurt(shot.damage, Math.Sign(shot.velocity.X));
+            Hurt(player, shot.damage, Math.Sign(shot.velocity.X));
             return;
         }
     }
 
-    private void Hurt(int damage, int direction)
+    private void Hurt(Player player, int damage, int direction)
     {
         int armor = Kit.Level(ChipBranch.Armor);
-        Kit.Durability = Math.Max(0, Kit.Durability - Math.Max(1, Math.Min(damage, 1000) - (armor == 3 ? 35 : armor * 12)));
+        int defense = (armor == 3 ? 35 : armor * 12) + (HasPotion(player, BuffID.Ironskin) ? 8 : 0);
+        int loss = Math.Min(damage, 1000) - defense;
+        if (HasPotion(player, BuffID.Endurance)) loss = (int)(loss * .9f);
+        Kit.Durability = Math.Max(0, Kit.Durability - Math.Max(1, loss));
         if (armor < 2)
             NPC.velocity.X += direction * 2f;
         lastCombat = 180;
@@ -564,19 +519,21 @@ public sealed partial class CombatSentinel : ModNPC
             return;
         NPC.velocity = Vector2.Zero;
         Array.Fill(targets, -1);
-        CancelSwings();
+        Array.Clear(swings);
         repairCredit = 0;
         Kit.RepairTicks = Kit.RepairDuration;
         Kit.Durability = 0;
         Status = CombatStatus.Disabled;
     }
 
-    private void PassiveRecovery()
+    private void PassiveRecovery(Player player)
     {
         int armor = Kit.Level(ChipBranch.Armor);
-        if (Kit.Durability >= MaxDurability || (armor < 3 && lastCombat > 0))
+        if (Kit.Durability >= MaxDurability)
             return;
-        repairCredit += MaxDurability * (armor == 3 ? .02f / 60f : Kit.Tier >= 2 ? .01f / 60f : .004f / 60f);
+        if (HasPotion(player, BuffID.Regeneration)) repairCredit += 2f / 60f;
+        if (armor >= 3 || lastCombat <= 0)
+            repairCredit += MaxDurability * (armor == 3 ? .02f / 60f : Kit.Tier >= 2 ? .01f / 60f : .004f / 60f);
         int amount = (int)repairCredit;
         Kit.Durability = Math.Min(MaxDurability, Kit.Durability + amount);
         repairCredit -= amount;
