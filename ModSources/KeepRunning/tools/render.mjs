@@ -8,8 +8,8 @@ const save = (name, pic) => writeFileSync(path('../' + name), PNG.sync.write(pic
 const ink = 0x100623, white = 0xfffce4, gold = 0xffcf35, mint = 0x83ffcd;
 const tau = 2 * Math.PI, round = Math.round;
 let pic, unit;
-const trim = PNG.sync.read(readFileSync(new URL('gilt.png', import.meta.url)));
-const mini = PNG.sync.read(readFileSync(new URL('mini.png', import.meta.url)));
+const trim = PNG.sync.read(readFileSync(new URL('../../../branding/gold-frame.png', import.meta.url)));
+const mini = PNG.sync.read(readFileSync(new URL('../../../branding/mini-frame.png', import.meta.url)));
 
 function overlay(image, layer) {
   for (let i = 0; i < layer.data.length; i += 4) {

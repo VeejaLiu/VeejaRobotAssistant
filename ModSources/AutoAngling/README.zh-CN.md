@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/workshop/auto-angling.gif" width="792" alt="Auto Angling by Veeja，落日下的红白浮漂随鱼咬钩下沉">
+  <img src="docs/workshop/auto-fishing.gif" width="792" alt="Auto Fishing by Veeja，落日下的红白浮漂随鱼咬钩下沉">
 </p>
 
-# Auto Angling by Veeja
+# Auto Fishing by Veeja
 
-[English](README.md) · [从源码构建](#从源码构建) · [反馈问题](https://github.com/VeejaLiu/AutoAngling/issues)
+[English](README.md) · [从源码构建](#从源码构建) · [反馈问题](https://github.com/VeejaLiu/VeejaTerrariaMods/issues)
 
 站在水边按一下 <kbd>K</kbd>，鱼竿会自动选点、抛竿，等鱼咬钩后提竿再抛。鼠标可以随意移动，不用一直指着水面。
 
@@ -12,7 +12,7 @@
 
 ## 开始钓鱼
 
-1. 在 tModLoader 中启用 **Auto Angling by Veeja**，然后重载模组。
+1. 在 tModLoader 中启用 **Auto Fishing by Veeja**，然后重载模组。
 2. 准备好鱼饵。想用指定的鱼竿就拿在手里。空手或手持其他物品时，会选择快捷栏里渔力最高的鱼竿。
 3. 背包可以开着。关闭全屏地图和对话框，放下鼠标上拖着的物品，站在岸边按 <kbd>K</kbd>。角色脚下出现「**正在自动钓鱼中**」就表示已开始。
 
@@ -21,7 +21,7 @@
 | 想调整什么 | 在哪里设置 |
 | --- | --- |
 | 开始和停止的快捷键 | 设置 → 控制 → 模组控制 → 开始或停止自动钓鱼 |
-| 自动钓鱼和渔获通知 | 模组配置 → Auto Angling by Veeja |
+| 自动钓鱼和渔获通知 | 模组配置 → Auto Fishing by Veeja |
 
 ## 消息设置
 
@@ -55,12 +55,10 @@
 
 ## 从源码构建
 
-已在 Windows、Terraria 1.4.4.9、tModLoader 2026.10.3.1 和 .NET 8 环境中测试。通过「创意工坊 → 开发模组」打开源码目录，在 `ModSources` 下执行以下命令。
+安装 .NET 8 和 tModLoader 后，在[合集根目录](../../README.md)用 PowerShell 7 执行以下命令。
 
-```sh
-git clone https://github.com/VeejaLiu/AutoAngling.git
-cd AutoAngling
-dotnet build
+```powershell
+pwsh -File scripts/build.ps1 -Mod AutoAngling
 ```
 
-也可以在开发模组界面选择「构建并重载」。请保留 `AutoAngling` 文件夹名，确保项目能导入上一级的 `tModLoader.targets` 并加载本地化文件。仓库已包含[所需图标](docs/workshop/README.md)。
+生成的安装包位于 `.artifacts/Mods/AutoAngling.tmod`。要在游戏内开发，请将 `ModSources/AutoAngling` 目录单独链接或复制到游戏的 `ModSources` 下，再选择「构建并重载」。[宣传素材与图标](docs/workshop/README.md)已随源码提供。

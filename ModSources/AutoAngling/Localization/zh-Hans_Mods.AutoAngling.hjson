@@ -1,6 +1,6 @@
 Configs: {
 	AnglingConfig: {
-		DisplayName: Auto Angling by Veeja
+		DisplayName: Auto Fishing by Veeja
 
 		Headers: {
 			Behavior: 行为
@@ -44,11 +44,11 @@ Hooked: 用{1}钓上了{0}！
 Escaped: 鱼线断了，咬住{0}的鱼跑了。
 NoBait: 钓鱼已暂停，没有可用鱼饵。补充鱼饵后请再按一次快捷键。
 SpecialBait: 已选中松露虫，自动钓鱼暂停。请手动操作。
-Conflict: Auto Angling by Veeja 已暂停，请先停用 Auto Fishing 并重载模组。
+Conflict: Auto Fishing by Veeja 已暂停，请停用另一个 Auto Fishing（内部 ID 为 AutoFishing），然后重载模组。
 Keybinds.ToggleAngling.DisplayName: 开始或停止自动钓鱼
 Running: 正在自动钓鱼中
 NoRod: 请手持鱼竿，或将鱼竿放进快捷栏。
 Busy: 请先放下鼠标上拖着的物品，关闭对话和全屏地图，等当前动作结束后再试。
-Disabled: 请先在 Auto Angling by Veeja 模组配置中开启自动钓鱼。
+Disabled: 请先在 Auto Fishing by Veeja 模组配置中开启自动钓鱼。
 NoWater: 附近没有找到能抛到的钓点，请靠近水边或避开障碍。
 NoCast: 抛竿或收线未完成，自动钓鱼已停止。

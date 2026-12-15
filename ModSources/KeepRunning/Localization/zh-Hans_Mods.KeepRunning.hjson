@@ -1,6 +1,6 @@
 Configs: {
 	BackgroundConfig: {
-		DisplayName: Keep Running by Veeja
+		DisplayName: Keep Running – No Pause on Focus Loss by Veeja
 
 		RunInBackground: {
 			Label: 后台运行

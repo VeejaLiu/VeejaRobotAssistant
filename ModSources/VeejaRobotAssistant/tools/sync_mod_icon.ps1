@@ -5,7 +5,7 @@ Add-Type -AssemblyName System.Drawing
 $root = Split-Path -Parent $PSScriptRoot
 $target = Join-Path $root 'icon_small.png'
 $source = [System.Drawing.Bitmap]::new((Join-Path $PSScriptRoot 'robot_badge.png'))
-$frame = [System.Drawing.Bitmap]::new((Join-Path $PSScriptRoot 'veeja_frame.png'))
+$frame = [System.Drawing.Bitmap]::new((Join-Path $PSScriptRoot '../../../branding/mini-frame.png'))
 $small = [System.Drawing.Bitmap]::new(30, 30)
 try {
     if ($frame.Size -ne $small.Size) { throw 'Expected a 30x30 Veeja frame' }

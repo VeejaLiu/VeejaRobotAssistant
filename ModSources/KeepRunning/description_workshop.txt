@@ -1,13 +1,13 @@
-[h1]Keep Running by Veeja[/h1]
+[h1]Keep Running – No Pause on Focus Loss by Veeja[/h1]
 Alt-Tab to check a recipe, answer a message or work in another window. When you come back, the sun has moved and your farms have kept working.
 
 [b]Single player • Client-side • No dependencies[/b]
 
 [h2]How to use it[/h2]
 [list]
-[*]Enable Keep Running by Veeja and reload mods. Background play is on by default.
+[*]Enable Keep Running – No Pause on Focus Loss by Veeja and reload mods. Background play is on by default.
 [*]Switch windows or minimize Terraria while playing.
-[*]To restore pause on focus loss, open [b]Mod Configuration → Keep Running by Veeja[/b], turn off [b]Run in background[/b] and save. The change takes effect immediately.
+[*]To restore pause on focus loss, open [b]Mod Configuration → Keep Running – No Pause on Focus Loss by Veeja[/b], turn off [b]Run in background[/b] and save. The change takes effect immediately.
 [/list]
 
 [b]Your character can still take damage or die.[/b] Open Settings to pause before stepping away. Opening your inventory with Auto Pause enabled also pauses the game. Multiplayer and game speed are unchanged.
@@ -19,11 +19,11 @@ Alt-Tab to check a recipe, answer a message or work in another window. When you 
 
 [h2]使用方法[/h2]
 [list]
-[*]启用 Keep Running by Veeja 并重载模组，默认开启后台运行。
+[*]启用 Keep Running – No Pause on Focus Loss by Veeja 并重载模组，默认开启后台运行。
 [*]进入单人世界，关闭设置后切换窗口或最小化游戏。
-[*]想恢复失焦暂停时，进入 [b]模组配置 → Keep Running by Veeja[/b]，关闭 [b]后台运行[/b] 并保存。无需重载。
+[*]想恢复失焦暂停时，进入 [b]模组配置 → Keep Running – No Pause on Focus Loss by Veeja[/b]，关闭 [b]后台运行[/b] 并保存。无需重载。
 [/list]
 
 [b]角色在后台仍可能受伤或死亡。[/b] 需要暂停时，请先打开游戏内设置。开启原版自动暂停后，打开背包也能暂停。模组不会加快游戏时间，也不改变多人游戏规则。
 
-[url=https://github.com/VeejaLiu/KeepRunning]Source code / 源码[/url]  •  [url=https://github.com/VeejaLiu/KeepRunning/issues]Report a problem / 问题反馈[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]Source code / 源码[/url]  •  [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report a problem / 问题反馈[/url]

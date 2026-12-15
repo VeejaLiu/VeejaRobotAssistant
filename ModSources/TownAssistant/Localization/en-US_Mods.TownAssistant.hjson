@@ -1,17 +1,17 @@
 HappinessPrices: Happiness  ·  Buy {0}%  ·  Sell {1}%
 
 HappinessDetails: {
-	Potential: "Possible {0}"
-	Absent: "Not in town"
+	Potential: Possible {0}
+	Absent: Not in town
 	Housing: Needs housing
 	Distance: "{0} {1} 25 tiles"
 	AnyNeighbor: Any neighbor
-	Counts: "Neighbors  ·  <25 tiles: {0}  ·  25 ≤ d < 120: {1}"
+	Counts: Neighbors  ·  <25 tiles: {0}  ·  25 ≤ d < 120: {1}
 	Love: Loves {0}
 	Like: Likes {0}
 	Dislike: Dislikes {0}
 	Hate: Hates {0}
-	Space: "Room to spare (near ≤2, outer ≤3)"
+	Space: Room to spare (near ≤2, outer ≤3)
 	Crowded: Crowded
 	NoHome: No home · maximum price
 	FarFromHome: Far from home · maximum price

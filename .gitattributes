@@ -1,0 +1,7 @@
+* text=auto
+*.png binary
+*.gif binary
+*.wav binary
+*.ogg binary
+*.ps1 text eol=lf
+*.mjs text eol=lf

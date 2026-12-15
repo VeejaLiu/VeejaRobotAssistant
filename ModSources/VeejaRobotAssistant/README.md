@@ -273,7 +273,7 @@ Translation files cover English, Simplified Chinese, German, Spanish, French, It
 
 ## Development
 
-This is a tModLoader mod source project. Open this directory in VS Code, then use **Workshop → Develop Mods → Build + Reload** inside tModLoader during normal development.
+From the [collection root](../../README.md), run `pwsh -File scripts/build.ps1 -Mod VeejaRobotAssistant`. For in-game development, link this folder to `ModSources/VeejaRobotAssistant` and use **Workshop → Develop Mods → Build + Reload** inside tModLoader during normal development.
 
 - [Development setup](docs/development.md)
 - [Architecture](docs/architecture.md)

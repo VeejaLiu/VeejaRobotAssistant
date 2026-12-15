@@ -1,0 +1,10 @@
+<Project>
+  <!-- Use tModLoader's own generated targets without checking machine paths into Git. -->
+  <PropertyGroup>
+    <TMLTargets Condition="'$(TMLTargets)' == ''">$([System.Environment]::GetFolderPath(MyDocuments))/My Games/Terraria/tModLoader/ModSources/tModLoader.targets</TMLTargets>
+  </PropertyGroup>
+  <Import Project="$(TMLTargets)" Condition="Exists('$(TMLTargets)') and '$(TMLTargets)' != '$(MSBuildThisFileFullPath)'" />
+  <Target Name="RequireTModLoader" BeforeTargets="PrepareForBuild" Condition="'$(tMLSteamPath)' == ''">
+    <Error Text="Set TMLTargets to the absolute path of the tModLoader-generated ModSources/tModLoader.targets file." />
+  </Target>
+</Project>

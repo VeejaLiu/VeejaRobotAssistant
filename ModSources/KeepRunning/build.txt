@@ -1,6 +1,6 @@
-displayName = Keep Running by Veeja
+displayName = Keep Running – No Pause on Focus Loss by Veeja
 author = Veeja
 version = 0.1.0
 side = Client
-homepage = https://github.com/VeejaLiu/KeepRunning
-buildIgnore = .git/*, .gitignore, .gitattributes, .github/*, README.md, docs/*, tools/*, bin/*, obj/*, *.user, *.log, *.bak*, release-notes.md, changelog.txt, description_workshop.txt
+homepage = https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning
+buildIgnore = .git/*, .gitignore, .gitattributes, .github/*, .vs/*, .vscode/*, bin/*, obj/*, *.md, docs/*, tools/*, Properties/*, description_workshop.txt, changelog.txt, *.log, *.user, *.bak*

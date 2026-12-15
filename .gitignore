@@ -1,22 +1,29 @@
-# .NET and tModLoader build output
+# Build files, IDE state and local tools
 bin/
 obj/
-*.tmod
-tModLoader.targets
-
-# IDE and local operating-system files
+.artifacts/
+node_modules/
+__pycache__/
+*.pyc
 .vs/
 .vscode/
+.idea/
 *.user
 *.suo
 .DS_Store
-
-# Local logs and crash dumps
+Thumbs.db
+*.bak*
 *.log
 *.dmp
-
-# Local editor backup copies
-*.bak*
-
-# Python tool caches
-__pycache__/
+.env
+.env.*
+*.tmod
+*.plr
+*.tplr
+*.wld
+*.twld
+*.map
+*.tml
+*.zip
+tModLoader.targets
+!/ModSources/tModLoader.targets

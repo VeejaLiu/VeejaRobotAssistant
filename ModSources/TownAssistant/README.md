@@ -41,7 +41,7 @@ Keep the Mechanic 15 tiles from the Goblin Tinkerer. Move the Dye Trader from **
 Use tModLoader for Terraria 1.4.4.9 and .NET 8.
 
 - Open **Workshop → Develop Mods → Open Sources** in tModLoader.
-- Clone this repository into a directory named `TownAssistant` directly inside `ModSources`. The project imports the parent directory’s `tModLoader.targets`.
+- Link or copy only [this mod folder](.) from the [collection](../../README.md) into `ModSources/TownAssistant`. The project imports the parent directory’s `tModLoader.targets`.
 - Select **Build + Reload** and enable **NPC Happiness Display by Veeja** in the Mods menu. You can also run `dotnet build` from the project directory.
 
 ## Project layout
@@ -58,4 +58,4 @@ Use tModLoader for Terraria 1.4.4.9 and .NET 8.
 
 此客户端模组只显示 NPC 幸福度和价格明细，不改变交易价格或住房规则。无需安装其他模组。
 
-从源码安装时，将仓库放到 `ModSources/TownAssistant`，在 tModLoader 的「创意工坊 → 开发模组」中生成并重新加载，然后启用模组。
+从源码安装时，仅将合集内的 `ModSources/TownAssistant` 目录链接或复制到游戏的 `ModSources/TownAssistant`，在 tModLoader 的「创意工坊 → 开发模组」中生成并重新加载，然后启用模组。

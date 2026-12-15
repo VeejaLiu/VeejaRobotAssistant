@@ -1,6 +1,6 @@
 Configs: {
 	AnglingConfig: {
-		DisplayName: Auto Angling by Veeja
+		DisplayName: Auto Fishing by Veeja
 
 		Headers: {
 			Behavior: Behavior
@@ -44,11 +44,11 @@ Hooked: Hooked {0} with {1}!
 Escaped: The line snapped. The fish got away from your {0}.
 NoBait: Fishing stopped. Restock bait and press the hotkey again.
 SpecialBait: Truffle Worm selected. Reel in manually to continue.
-Conflict: Auto Angling by Veeja is inactive. Disable Auto Fishing and reload mods.
+Conflict: Auto Fishing by Veeja is inactive. Disable the other Auto Fishing (ID AutoFishing) and reload mods.
 Keybinds.ToggleAngling.DisplayName: Toggle automatic fishing
 Running: Auto-fishing
 NoRod: Hold a fishing pole or put one on the hotbar.
 Busy: Put down any dragged item, close dialogue and the full-screen map, and finish your current action.
-Disabled: Enable automatic fishing in the Auto Angling by Veeja config first.
+Disabled: Enable automatic fishing in the Auto Fishing by Veeja config first.
 NoWater: No reachable fishing spot. Move closer to the water or clear the casting path.
 NoCast: Cast or retrieval failed. Automatic fishing has stopped.

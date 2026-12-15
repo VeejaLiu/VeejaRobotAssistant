@@ -1,4 +1,4 @@
-// Pixel art for Auto Angling. All drawing coordinates refer to the logical grid.
+// Pixel art for Auto Fishing. All drawing coordinates refer to the logical grid.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import gifenc from 'gifenc';
@@ -8,8 +8,8 @@ const output = (file, bytes) => writeFileSync(new URL('../' + file, import.meta.
 const ink = 0x091d35, foam = 0xfff9dc, lemon = 0xffda59, aqua = 0x74fff6;
 const { cos, sin, round, PI } = Math;
 let frame;
-const trim = PNG.sync.read(readFileSync(new URL('gilt.png', import.meta.url)));
-const mini = PNG.sync.read(readFileSync(new URL('mini.png', import.meta.url)));
+const trim = PNG.sync.read(readFileSync(new URL('../../../branding/gold-frame.png', import.meta.url)));
+const mini = PNG.sync.read(readFileSync(new URL('../../../branding/mini-frame.png', import.meta.url)));
 
 function overlay(image, layer) {
   for (let i = 0; i < layer.data.length; i += 4) {
@@ -178,6 +178,9 @@ saveIcon('icon_small.png', 30);
 
 // Draw the wordmark on a five-column grid, with a one-pixel forward slant.
 const letters = {
+  F: [31, 31, 24, 30, 24, 24, 24],
+  H: [27, 27, 27, 31, 27, 27, 27],
+  S: [15, 24, 24, 14, 3, 3, 30],
   A: [14, 27, 27, 31, 27, 27, 27],
   G: [15, 24, 16, 23, 19, 27, 15],
   I: [15, 6, 6, 6, 6, 6, 15],
@@ -204,7 +207,7 @@ function word(text, left, top, colors, scale = 4) {
 }
 function wordmark() {
   word('AUTO', 16, 7, [foam, foam, 0xffedab, 0xffd671, 0xffc352, 0xffab40, 0xff8e35]);
-  word('ANGLING', 10, 41, [foam, foam, 0xd4fff6, 0xa2fff5, 0x83f6ef, 0x59e5e8, 0x38c3da]);
+  word('FISHING', 10, 41, [foam, foam, 0xd4fff6, 0xa2fff5, 0x83f6ef, 0x59e5e8, 0x38c3da]);
 }
 
 // Stretch only the straight sections of the trim. Keep the plaque at its own aspect ratio.
@@ -231,7 +234,7 @@ function cover(t, dip, showBite) {
   const view = exportFrame(512, 330);
   start(160, 128);
   box(0, 0, 160, 128, 0x0c3054);
-  word('AUTO ANGLING', 8, 85, [foam, foam, 0xffeda7, lemon, 0xffca42, 0xffab40, 0xff8e35], 2);
+  word('AUTO FISHING', 8, 85, [foam, foam, 0xffeda7, lemon, 0xffca42, 0xffab40, 0xff8e35], 2);
   frame = exportFrame(512, 512);
   view.data.copy(frame.data);
   overlay(frame, trim);
@@ -261,5 +264,5 @@ function animation(file, banner) {
   output('docs/workshop/' + file + '.gif', gif.bytes());
 }
 
-animation('auto-angling', true);
+animation('auto-fishing', true);
 animation('bobber', false);

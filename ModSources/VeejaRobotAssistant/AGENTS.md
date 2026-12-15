@@ -1,14 +1,16 @@
-# AGENTS.md — Veeja Robot Assistant
+# Robot Assistant by Veeja
+
+Apply the [collection conventions](../../AGENTS.md) alongside these project notes. Run shared scripts from the repository root. Run this project's artwork tools from this directory. See [architecture](docs/architecture.md) and [gameplay](docs/gameplay.md) for the current systems.
 
 ## Project overview
 
-A **tModLoader mod for Terraria** (C#, .NET). It adds deployable resident robots that automate farming:
+A **tModLoader mod for Terraria** (C#, .NET). It adds garden, woodland, fishing, mining and combat automation. The farming robots share the following behavior.
 
 - **Garden Sentinel** — the gardening robot variant. It patrols a configurable work area, stores nearby item drops, harvests mature vanilla potion herbs, and replants empty clay pots / planter boxes from its own seed stock.
 - **Woodland Sentinel** — the forestry robot variant (tree-cutting), sharing the same storage infrastructure.
-- Each robot has a 20-slot inventory accessible through the right-click "Manage" window, can be renamed, and can be recalled into a folded item that preserves its name and inventory.
+- Each farming robot has a 20-slot inventory accessible through the right-click "Manage" window, can be renamed, and can be recalled into a folded item that preserves its name and inventory.
 
-Mod metadata lives in `build.txt` (displayName, author, version 0.1). Long-form usage and gameplay details are documented in `README.md` — keep it in sync when behavior changes.
+Mod metadata lives in `build.txt` (displayName, author, version). Long-form usage and gameplay details are documented in `README.md` — keep it in sync when behavior changes.
 
 ## Technology stack
 
@@ -50,13 +52,13 @@ There is no standalone test suite or CI. Development is done in-game:
 - **Localization is mandatory**: all player-facing text goes into the `Localization/*.hjson` files. English (`en-US`) and Simplified Chinese (`zh-Hans`) are both maintained — **new text must be added to both files in the same change**.
 - **Multiplayer safety**: cross-instance actions go through `Mod.HandlePacket` with server-side validation (bounds checks, netmode checks). Follow this pattern for new network actions.
 - Robot jobs are revalidated before execution — a job already handled by a player is discarded, not repeated.
-- Placeholder art: the mod currently uses vanilla placeholder sprites; `icon.png` / `icon_small.png` are the workshop icons.
+- Artwork follows [the shared icon specification](../../branding/README.md). Check the sprite atlases and map heads when changing a robot.
 
 ## Known repository hygiene issue
 
-`Content/Items/` contains a large number of stray `GardenSentinelRemote.cs.bakNNNN` backup files. They are not referenced by the build (csproj only globs `*.cs`), but they are clutter — confirm with the owner before deleting.
+`Content/Items/` may contain local `GardenSentinelRemote.cs.bakNNNN` backup files. They are not referenced by the build (csproj only globs `*.cs`), but they are clutter — confirm with the owner before deleting.
 
 ## Security considerations
 
-- The project is a game mod with no secrets, network services, or external endpoints. The only inbound data path is `HandlePacket`; keep its strict validation (server-only, index bounds, expected sender) intact when extending it.
+- The project is a game mod with no secrets, network services, or external endpoints. For inbound mod packets, keep the strict validation in `HandlePacket` (server-only, index bounds, expected sender) intact when extending it.
 - Do not commit real save data, logs, or anything outside this mod folder.

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="docs/workshop/auto-angling.gif" width="792" alt="Auto Angling by Veeja. A red and white float dips into a lake at sunset.">
+  <img src="docs/workshop/auto-fishing.gif" width="792" alt="Auto Fishing by Veeja. A red and white float dips into a lake at sunset.">
 </p>
 
-# Auto Angling by Veeja
+# Auto Fishing by Veeja
 
-[简体中文](README.zh-CN.md) · [Build from source](#build-from-source) · [Report a problem](https://github.com/VeejaLiu/AutoAngling/issues)
+[简体中文](README.zh-CN.md) · [Build from source](#build-from-source) · [Report a problem](https://github.com/VeejaLiu/VeejaTerrariaMods/issues)
 
 Stand by a pond and press <kbd>K</kbd>. The rod aims for reachable water, reels in each bite and casts again. Move the cursor wherever you like.
 
@@ -12,7 +12,7 @@ Stand by a pond and press <kbd>K</kbd>. The rod aims for reachable water, reels 
 
 ## Your first cast
 
-1. Enable **Auto Angling by Veeja** in tModLoader and reload mods.
+1. Enable **Auto Fishing by Veeja** in tModLoader and reload mods.
 2. Bring bait. Hold your preferred fishing pole, or leave a pole on the hotbar. If your hands are empty or you are holding something else, the strongest pole on the hotbar wins.
 3. You can keep your inventory open while the world is running. Close the full-screen map or dialogue and put down any item on your cursor. Press <kbd>K</kbd> near the water. **Auto-fishing** appears below your character while the mod is active.
 
@@ -21,7 +21,7 @@ Press <kbd>K</kbd> again to take control. A float already in the water stays the
 | To change | Where to look |
 | --- | --- |
 | Start and stop key | Settings → Controls → Mod Controls → Toggle automatic fishing |
-| Automation and catch notifications | Mod Configuration → Auto Angling by Veeja |
+| Automation and catch notifications | Mod Configuration → Auto Fishing by Veeja |
 
 ## Notifications
 
@@ -55,12 +55,10 @@ When reporting a problem, include your tModLoader version, pole, bait, liquid ty
 
 ## Build from source
 
-Tested on Windows with Terraria 1.4.4.9, tModLoader 2026.10.3.1 and .NET 8. Open **Workshop → Develop Mods → Open Sources** and run these commands from the `ModSources` directory.
+Use .NET 8 and tModLoader for Terraria 1.4.4.9. From the [collection root](../../README.md), run the following command with PowerShell 7.
 
-```sh
-git clone https://github.com/VeejaLiu/AutoAngling.git
-cd AutoAngling
-dotnet build
+```powershell
+pwsh -File scripts/build.ps1 -Mod AutoAngling
 ```
 
-You can also select **Build + Reload** in Develop Mods. Keep the directory name `AutoAngling` so the project can import `../tModLoader.targets` and load its localization files. All [artwork](docs/workshop/README.md) is included.
+The package is written to `.artifacts/Mods/AutoAngling.tmod`. For in-game development, link or copy only `ModSources/AutoAngling` into tModLoader’s own `ModSources` folder and select **Build + Reload**. The [artwork guide](docs/workshop/README.md) covers the optional graphics tools.

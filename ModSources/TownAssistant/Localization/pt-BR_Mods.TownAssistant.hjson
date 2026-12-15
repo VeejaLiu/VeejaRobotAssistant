@@ -1,17 +1,17 @@
 HappinessPrices: Felicidade  ·  Compra {0}%  ·  Venda {1}%
 
 HappinessDetails: {
-	Potential: "Possível {0}"
-	Absent: "Ausente"
+	Potential: Possível {0}
+	Absent: Ausente
 	Housing: Sem casa
 	Distance: "{0} {1} 25 blocos"
 	AnyNeighbor: Qualquer vizinho
-	Counts: "Vizinhos  ·  <25 blocos: {0}  ·  25 ≤ d < 120: {1}"
+	Counts: Vizinhos  ·  <25 blocos: {0}  ·  25 ≤ d < 120: {1}
 	Love: Adora {0}
 	Like: Gosta de {0}
 	Dislike: Não gosta de {0}
 	Hate: Odeia {0}
-	Space: "Espaço suficiente (perto ≤2, longe ≤3)"
+	Space: Espaço suficiente (perto ≤2, longe ≤3)
 	Crowded: Superlotação
 	NoHome: Sem casa · preço máximo
 	FarFromHome: Longe de casa · preço máximo
