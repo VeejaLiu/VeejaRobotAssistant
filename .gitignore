@@ -1,0 +1,22 @@
+# .NET and tModLoader build output
+bin/
+obj/
+*.tmod
+tModLoader.targets
+
+# IDE and local operating-system files
+.vs/
+.vscode/
+*.user
+*.suo
+.DS_Store
+
+# Local logs and crash dumps
+*.log
+*.dmp
+
+# Local editor backup copies
+*.bak*
+
+# Local artwork dependencies
+node_modules/
