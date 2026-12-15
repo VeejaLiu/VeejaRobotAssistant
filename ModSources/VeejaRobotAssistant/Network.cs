@@ -21,12 +21,19 @@ public sealed class RobotCommand : ModCommand
 {
     public override CommandType Type => CommandType.Chat;
     public override string Command => "robot";
-    public override string Usage => "/robot [NPC] status|put|take|gear|mode|recall|upgrade|repair|name|move|size|plant; /robot mine start|stop|recall";
+    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|repair|name|move|size|plant; /robot mine start|stop|status|stock|supply|take|import|upgrade|retry|recall";
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         if (Main.netMode != NetmodeID.MultiplayerClient || args.Length == 0)
         {
             caller.Reply(Usage);
+            return;
+        }
+        // Work area visibility is a local display preference.
+        if (args.Length == 2 && args[1] == "area" && int.TryParse(args[0], out int index))
+        {
+            if ((uint)index < Main.maxNPCs && Main.npc[index] is { active: true, ModNPC: IStorageRobot robot })
+                robot.ToggleWorkArea();
             return;
         }
         Network.Request(string.Join(' ', args));
@@ -54,6 +61,11 @@ internal static class Network
     {
         var packet = Packet(Op.Control);
         packet.Write(command);
+        Player player = Main.LocalPlayer;
+        packet.Write((byte)player.selectedItem);
+        packet.Write(player.HeldItem.type);
+        packet.Write(player.HeldItem.stack);
+        packet.Write((int)player.HeldItem.prefix);
         packet.Send();
     }
 
@@ -84,6 +96,18 @@ internal static class Network
 
     private static void Reply(Player p, string text) =>
         ChatHelper.SendChatMessageToClient(NetworkText.FromLiteral(text), Color.LightGreen, p.whoAmI);
+
+    // Only the server moves whole stacks. Concurrent requests recheck the source
+    // and a full inventory leaves the original stack in place.
+    private static void Withdraw(Player player, Item[] source, int number)
+    {
+        if (number <= 0 || number > source.Length || source[number - 1].IsAir) return;
+        int free = Array.FindIndex(player.inventory, 0, 50, item => item.IsAir);
+        if (free < 0) return;
+        player.inventory[free] = source[number - 1];
+        source[number - 1] = new();
+        SyncSlot(player, free);
+    }
 
     internal static void Deploy(Player p, int slot)
     {
@@ -120,6 +144,14 @@ internal static class Network
 
         string command = reader.ReadString();
         if (command.Length > 96) return;
+        // Refuse a stale deposit if the player has already changed the hotbar
+        // selection or moved the stack before the server processes the request.
+        int selected = reader.ReadByte();
+        int type = reader.ReadInt32();
+        int count = reader.ReadInt32();
+        int prefix = reader.ReadInt32();
+        bool sameStack = selected < 50 && selected == p.selectedItem &&
+            type == p.HeldItem.type && count == p.HeldItem.stack && prefix == p.HeldItem.prefix;
         string[] args = command.Split(' ', StringSplitOptions.RemoveEmptyEntries);
         if (args.Length == 0) return;
         if (args[0] == "mine")
@@ -128,8 +160,8 @@ internal static class Network
             string action = args.ElementAtOrDefault(1) ?? "";
             if (action == "start" && !station.Running && !station.AwaitingMiner && station.CheckRoom(false))
             {
-                int depth = args.Length > 2 && int.TryParse(args[2], out int d) ? Math.Clamp(d,10,500) : 30;
-                int reach = args.Length > 3 && int.TryParse(args[3], out int r) ? Math.Clamp(r,5,500) : 20;
+                int depth = args.Length > 2 && int.TryParse(args[2], out int d) ? Math.Clamp(d, 10, 2400) : station.Mouth == Point.Zero ? 30 : station.Depth;
+                int reach = args.Length > 3 && int.TryParse(args[3], out int r) ? Math.Clamp(r, 5, 500) : station.Mouth == Point.Zero ? 20 : station.Reach;
                 Point mouth = station.Mouth == Point.Zero ? station.DefaultMouth : station.Mouth;
                 if (args.Length >= 6 && int.TryParse(args[4], out int dx) && int.TryParse(args[5], out int dy))
                     mouth = station.Desk + new Point(Math.Clamp(dx, -80, 80), Math.Clamp(dy, -80, 80));
@@ -139,13 +171,34 @@ internal static class Network
             if (action == "upgrade" && args.Length == 3 &&
                 Enum.TryParse<MiningStation.Part>(args[2], true, out var part) && Enum.IsDefined(part))
                 station.Upgrade(part);
-            if (action == "supply" && p.selectedItem is >= 0 and < 50 && station.CheckRoom(false))
+            if (action == "supply" && sameStack && station.CheckRoom(false))
             {
                 station.DepositSupply(p.HeldItem);
                 SyncSlot(p, p.selectedItem);
             }
+            if (action == "import") station.ImportSupplies();
+            if (action == "retry" && station.CheckRoom(false)) station.RetryObstacles(args.ElementAtOrDefault(2) == "force");
+            if (action == "take" && args.Length == 4 && station.Connected &&
+                int.TryParse(args[2], out int row) && row > 0 && row <= station.Supplies.Length &&
+                int.TryParse(args[3], out int column))
+                Withdraw(p, station.Supplies[row - 1], column);
+            if (action == "stock" && station.CheckRoom(false))
+            {
+                for (int rowIndex = 0; rowIndex < station.Supplies.Length; rowIndex++)
+                {
+                    string contents = List(station.Supplies[rowIndex]);
+                    if (contents.Length > 0) Reply(p, $"#{rowIndex + 1} · {contents}");
+                }
+                Reply(p, station.StockSummary());
+                return;
+            }
             if (action == "stop" && (station.Running || station.AwaitingMiner)) station.ToggleWork(station.Selected);
-            if (action == "recall" && station.Fleet.Count > 0) station.Recall(p, station.Fleet[^1]);
+            if (action == "recall" && station.Fleet.Count > 0)
+            {
+                int miner = station.Fleet.Count;
+                if (args.Length > 2 && !int.TryParse(args[2], out miner)) return;
+                if (miner > 0 && miner <= station.Fleet.Count) station.Recall(p, station.Fleet[miner - 1]);
+            }
             Reply(p, $"Mining × {station.Fleet.Count} · {station.Running} · {station.Selected}");
             return;
         }
@@ -174,7 +227,7 @@ internal static class Network
                 else if (worker is WoodlandSentinelRobot w) w.PackUp(p.GetSource_GiftOrReward());
                 else fish?.PackUp(p.GetSource_GiftOrReward());
                 return;
-            case "put" when !held.IsAir && !held.favorited && held.ModItem is not (IRobotRemote or CombatFolded or MiningRemote):
+            case "put" when sameStack && !held.IsAir && !held.favorited && held.ModItem is not (IRobotRemote or CombatFolded or MiningRemote):
                 if (fish != null && (held.fishingPole > 0 || held.bait > 0)) fish.Tackle.Deposit(held);
                 else if (combat != null)
                 {
@@ -191,13 +244,16 @@ internal static class Network
             case "gear" when fish != null:
             case "take":
                 if (verb == "gear") slots = fish!.Tackle.Slots;
-                int free = Array.FindIndex(p.inventory, 0, 50, item => item.IsAir);
-                if (free >= 0 && number > 0 && number <= slots.Length && !slots[number - 1].IsAir)
+                if (fish != null && value == "all")
                 {
-                    p.inventory[free] = slots[number - 1];
-                    slots[number - 1] = new();
-                    SyncSlot(p, free);
+                    for (int n = 1; n <= slots.Length; n++) Withdraw(p, slots, n);
                 }
+                else Withdraw(p, slots, number);
+                combat?.ClampVitals();
+                slots = worker?.InventoryItems ?? combat!.Kit.Items;
+                break;
+            case "range" when combat != null && number is >= 6 and <= 40:
+                combat.Kit.PatrolTiles = number;
                 break;
             case "mode" when combat != null && value is "escort" or "guard" or "patrol":
                 combat.Kit.Mode = Enum.Parse<CombatMode>(value, true);
@@ -211,7 +267,7 @@ internal static class Network
             case "name" when value.Length is > 0 and <= 24: worker?.Rename(value); break;
             case "move": worker?.MoveWorkArea(Math.Clamp(number, -1, 1), Math.Clamp(other, -1, 1)); break;
             case "size": worker?.AdjustWorkAreaSize(Math.Clamp(number, -1, 1), Math.Clamp(other, -1, 1)); break;
-            case "plant" when worker is GardenSentinelRobot garden: garden.SetReplantInPlace(value == "same"); break;
+            case "plant" when worker is GardenSentinelRobot garden && value is "same" or "auto": garden.SetReplantInPlace(value == "same"); break;
             case "repair": worker?.Repair(p); break;
             case "upgrade":
                 if (worker != null) worker.UpgradeMovement(p, worker.MovementLevel);
@@ -220,7 +276,8 @@ internal static class Network
         }
         npc.netUpdate = true;
         static string List(Item[] bag) => string.Join(", ", bag.Select((item,k) => item.IsAir ? "" : $"{k+1}:{item.Name}×{item.stack}").Where(s => s != ""));
-        Reply(p, $"#{npc.whoAmI} {npc.FullName} {combat?.Kit.Mode} {List(slots)}" +
+        string settings = combat == null ? "" : $"{combat.Kit.Mode} · {combat.Kit.Priority} · {combat.Kit.PatrolTiles}";
+        Reply(p, $"#{npc.whoAmI} {npc.FullName} {settings} {List(slots)}" +
             (fish == null ? "" : $" | gear {List(fish.Tackle.Slots)}"));
     }
 }

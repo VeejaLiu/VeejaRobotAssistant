@@ -17,17 +17,27 @@ public sealed class RobotExploration : ModSystem
 
     public override void PostUpdateEverything()
     {
-        if (Main.gameMenu || Main.netMode != NetmodeID.SinglePlayer || !Main.mapEnabled ||
+        if (Main.gameMenu || !Main.mapEnabled ||
             !Main.mapReady || Main.refreshMap || WorldGen.gen || WorldGen.noMapUpdate) return;
 
         foreach (NPC npc in Main.ActiveNPCs)
         {
-            if (npc.ModNPC is not (IStorageRobot or CombatSentinel or MiningTerminal { Unit: not null })) continue;
+            if (npc.ModNPC is not (IStorageRobot or CombatSentinel or MiningTerminal)) continue;
             if ((int)(Main.GameUpdateCount % 5) != npc.whoAmI % 5) continue;
             Point center = npc.Center.ToTileCoordinates();
-            if (WorldGen.InWorld(center.X, center.Y, Radius + 1)) Survey(center);
+            if (!WorldGen.InWorld(center.X, center.Y, Radius + 1)) continue;
+            // An NPC can be synced before its surrounding tile sections arrive.
+            if (Main.netMode == NetmodeID.MultiplayerClient &&
+                (!Loaded(center.X - Radius, center.Y - Radius) ||
+                 !Loaded(center.X + Radius, center.Y - Radius) ||
+                 !Loaded(center.X - Radius, center.Y + Radius) ||
+                 !Loaded(center.X + Radius, center.Y + Radius))) continue;
+            Survey(center);
         }
     }
+
+    private static bool Loaded(int x, int y) =>
+        Main.sectionManager.SectionLoaded(Netplay.GetSectionX(x), Netplay.GetSectionY(y));
 
     private static bool Opaque(int x, int y)
     {

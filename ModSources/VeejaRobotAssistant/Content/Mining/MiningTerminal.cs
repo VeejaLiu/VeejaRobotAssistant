@@ -225,10 +225,10 @@ public sealed class MiningRemote : MiningKit
 
     public override void ModifyTooltips(System.Collections.Generic.List<TooltipLine> tooltips)
     {
-        if (Main.gameMenu || Main.netMode != NetmodeID.SinglePlayer)
-            return;
-        MiningStation mine = Current;
+        if (Main.gameMenu) return;
         if (cargo.Length > 0) tooltips.Add(new TooltipLine(Mod, "MiningCargo", Text("PackedCargo", cargo.Length)));
+        if (Main.netMode != NetmodeID.SinglePlayer) return;
+        MiningStation mine = Current;
         tooltips.Add(new TooltipLine(Mod, "FleetLevels", Text("FleetLevels",
             mine.Level(Part.Drill), mine.Level(Part.Movement), mine.Level(Part.Cargo), mine.CargoSize)));
     }

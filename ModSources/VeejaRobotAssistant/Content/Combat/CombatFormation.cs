@@ -15,8 +15,19 @@ public sealed class CombatFormation : ModSystem
 
     public override void PreUpdateNPCs()
     {
-        if (Main.netMode != NetmodeID.SinglePlayer) return;
-        CombatSentinel.Arrange(Main.LocalPlayer, escorts, occupied);
+        if (Main.netMode == NetmodeID.MultiplayerClient) return;
+        if (Main.netMode == NetmodeID.SinglePlayer)
+        {
+            CombatSentinel.Arrange(Main.LocalPlayer, escorts, occupied);
+            return;
+        }
+
+        // Assign each player's escorts independently. A later player must not
+        // clear an earlier group's destinations, including when standing together.
+        foreach (NPC npc in Main.ActiveNPCs)
+            if (npc.ModNPC is CombatSentinel robot) robot.ResetFormation();
+        foreach (Player player in Main.ActivePlayers)
+            if (!player.dead) CombatSentinel.Arrange(player, escorts, occupied);
     }
 
     public override void OnWorldUnload()
@@ -32,6 +43,7 @@ public sealed partial class CombatSentinel
     private const int BodyWidth = 32, BodyHeight = 30;
     private Vector2? formationHome;
     private Vector2? lastSlot;
+    internal void ResetFormation() => formationHome = null;
     private static readonly Vector2[] Slots = BuildSlots();
 
     // Symmetric pairs in world space keep escorts from swapping sides on turns.
@@ -98,13 +110,20 @@ public sealed partial class CombatSentinel
     {
         escorts.Clear();
         occupied.Clear();
-        var menu = ModContent.GetInstance<CombatManagementSystem>();
+        var menu = Main.dedServ ? null : ModContent.GetInstance<CombatManagementSystem>();
         // Reserve paused and stationary units before assigning movable escorts.
         foreach (NPC npc in Main.ActiveNPCs)
         {
             if (npc.ModNPC is not CombatSentinel robot) continue;
-            robot.formationHome = null;
-            if (robot.Escorting(player) && !robot.Kit.Disabled && player.talkNPC != npc.whoAmI && !menu.IsOpenFor(robot))
+            if (Main.netMode == NetmodeID.Server && robot.FollowName != player.name)
+            {
+                if (Vector2.DistanceSquared(npc.Center, player.Center) < 352 * 352)
+                    occupied.Add(npc.Center);
+                if (robot.formationHome is Vector2 destination) occupied.Add(destination);
+                continue;
+            }
+            robot.ResetFormation();
+            if (robot.Escorting(player) && !robot.Kit.Disabled && player.talkNPC != npc.whoAmI && menu?.IsOpenFor(robot) != true)
                 escorts.Add(robot);
             else
             {

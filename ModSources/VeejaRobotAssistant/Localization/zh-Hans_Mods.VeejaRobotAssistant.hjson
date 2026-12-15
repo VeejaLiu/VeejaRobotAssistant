@@ -61,7 +61,7 @@ Mining: {
 	Stalled: 通路受阻，等待重试
 	ClearingFall: 清理落沙
 	Command: /vjra mine — 采矿控制电脑、三台采矿机器人及补给（仅限单人）
-	Solo: 采矿系统仅限单人模式。
+	Solo: /vjra mine 测试套装仅限单人。联机请使用 /robot mine status。
 	Exists: 这个世界已经有一台采矿控制电脑。
 	RoomRequired: 采矿电脑需要放在采矿控制室内。请检查以下条件：
 	Enclose: 空间未封闭或超过 8192 格的检查范围。请检查地板、屋顶和两侧是否有缺口。
@@ -211,7 +211,7 @@ Items: {
 	FishingSentinelRemote: {
 		DisplayName: 折叠钓鱼哨兵
 		TypeName: 折叠钓鱼哨兵
-		Tooltip: 在岸边部署。在管理面板的装备页放入钓竿和鱼饵，鱼获自动存入仓库。仅限单人。
+		Tooltip: 在岸边部署。单人用管理面板装备钓竿和鱼饵，联机用 /robot put。
 		StateWorking: 自动钓鱼已开启
 		StatePaused: 自动钓鱼已暂停
 		PackedState: "{0}"
@@ -220,17 +220,17 @@ Items: {
 
 	MiningComputer: {
 		DisplayName: 采矿控制电脑
-		Tooltip: 3 格宽、5 格高的落地终端。右键检查控制室是否封闭，有无背景墙、出入口和箱子。仅限单人。
+		Tooltip: 3 格宽、5 格高的落地终端。右键检查控制室是否封闭，有无背景墙、出入口和箱子。
 	}
 
 	MiningRemote: {
 		DisplayName: 折叠采矿哨兵
-		Tooltip: 在采矿控制电脑附近使用，加入采矿队。仅限单人。
+		Tooltip: 在采矿控制电脑附近使用，加入采矿队。
 	}
 
 	CombatFolded: {
 		DisplayName: 折叠战斗哨兵
-		Tooltip: 可同时部署多台，护卫模式下自动分散编队。仅限单人。
+		Tooltip: 可同时部署多台，护卫模式下自动分散编队。
 	}
 
 	BlankBoard: {
@@ -401,7 +401,7 @@ Fishing: {
 	Ready: 准备抛竿。
 	Reeling: 鱼上钩了，正在收线！
 	BaitCount: 当前鱼饵 ×{0}
-	Solo: 钓鱼哨兵目前仅支持单人模式。
+	Solo: /vjra fish 测试套装仅限单人。联机请使用 /robot status。
 	Command: /vjra fish 领取钓鱼哨兵、鱼竿和 50 份鱼饵。
 }
 

@@ -224,7 +224,7 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
     public override void AI()
     {
         base.AI();
-        if (Main.netMode != NetmodeID.SinglePlayer || !Reeling || Recovering) return;
+        if (Main.dedServ || !Reeling || Recovering) return;
         switch (Main.GameUpdateCount - hookedAt)
         {
             case 10: SoundEngine.PlaySound(SoundID.Item17, NPC.Center); break;

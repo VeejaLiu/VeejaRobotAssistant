@@ -7,9 +7,12 @@ Use the same Robot Assistant build on the server and all clients. Test with a di
 | Chat command | Behavior / 用途 |
 | --- | --- |
 | `/robot status` | Nearest worker or combat robot within 20 tiles. 查看最近机器人编号和有物品的格子。 |
+| `/robot 5 area` | Toggle a worker’s work area on this client only. 只切换本机的工作区显示。 |
 | `/robot 5 put` | Select the item in your hotbar first. 存入手持物品，鱼竿和鱼饵自动装配。数字 5 是示例 NPC 编号，重进后可能变。 |
 | `/robot 5 take 1` | Withdraw stack 1 into an empty inventory slot. 取回第 1 格整组物品。 |
 | `/robot 5 gear 1` | Remove fishing rod. 取回鱼竿，鱼饵在第 2 至 6 格。 |
+| `/robot 5 take all` / `gear all` | Collect fishing cargo or tackle into empty slots. 背包空位不足时，剩下的整组物品留在钓鱼机器人里。 |
+| `/robot 5 range 24` | Set patrol radius from 6 to 40 tiles. 设置战斗机器人的巡逻半径，范围为 6 至 40 格。 |
 | `/robot 5 name Daisy` | Rename a worker. 名称不含空格。 |
 | `/robot 5 move 1 0` / `/robot 5 size 0 -1` | Shift or resize by one tile along one axis. 横纵两个参数中只有一个为 1 或 -1。 |
 | `/robot 5 plant same` / `/robot 5 plant auto` | Toggle replanting strategy. 原地补种或自动选种。 |
@@ -23,8 +26,11 @@ Use the same Robot Assistant build on the server and all clients. Test with a di
 Right-click a computer in an enclosed control room with walls, a door and an unlocked chest. Use a folded miner nearby. Stand within 15 tiles of the station. 在合格矿房右键电脑，附近部署矿机。关上箱子，站在控制台附近操作。
 
 - `/robot mine start 20 8 10 5` sets depth 20, side reach 8, and a shaft 10 tiles right and 5 down from the top left of the console. 后两个参数是相对电脑左上角的偏移，井口须可达，留出两格净空。坐标为测试示例。
-- `/robot mine stop` pauses work. Resume with `/robot mine start 20 8` at the saved mouth. 省略深度和长度时使用 30、20。
+- `/robot mine stop` pauses work. Resume with `/robot mine start` to keep the saved depth and reach. 首次省略参数时使用深度 30、单侧长度 20。已有矿井沿用原参数。
 - `/robot mine supply` deposits held supplies. `/robot mine upgrade drill` consumes bars from closed storage. 可改为 movement 或 cargo。
-- `/robot mine recall` recalls the last miner. 每次取回最后一台。
+- `/robot mine recall` recalls the last miner. Use `/robot mine recall 1` to recall the first miner. 省略序号时取回最后一台。
+- `/robot mine stock` lists supply rows. `/robot mine take 1 2` withdraws row 1, column 2. 查询补给后按行和列取回整组物品，序号从 1 开始。
+- `/robot mine import` moves eligible supplies from closed storage, excluding keys. 从已关闭的箱子导入补给，保留钥匙。
+- `/robot mine retry` retries changed obstacles. Add `force` to include unchanged ones. 重新检查障碍物，附加 force 时也重试未变化的障碍物。
 
 Wait for the result before moving the selected item. The server controls inventory and work. Concurrent inventory rearrangement under high latency, internet hosting and third-party mod combinations remain unverified. 等待服务器回复再移动物品。跨网高延迟、多人同时整理同一背包、其他模组组合尚未验收。

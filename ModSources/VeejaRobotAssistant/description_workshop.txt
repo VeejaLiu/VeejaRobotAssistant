@@ -2,11 +2,16 @@
 
 Deploy resident robot assistants that take care of the routine work, so you can spend more time exploring, building, and fighting.
 
+[b]Multiplayer[/b] Install the same build on the server and clients. Nearby players share robots, cargo and the mining station. Play with people you trust. Use /robot status for robot IDs and /robot mine status for mining. Wait for confirmation before moving inventory items. [url=https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md]Command guide[/url]
+
 [h2]Features[/h2]
 [list]
 [*][b]Garden Sentinel:[/b] manages potion-herb planters: harvests mature herbs, clears unwanted growth, plants supplied seeds, and collects nearby supplies.
 [*][b]Woodland Sentinel:[/b] manages a woodland: chops eligible trees, clears ground cover when appropriate, plants supplied acorns, and collects nearby supplies.
-[*][b]Management panel:[/b] rename each robot, inspect its inventory, move its work-area center, resize its horizontal and vertical work area, and show its work-area overlay.
+[*][b]Fishing Sentinel:[/b] equip a rod and bait to collect catches on shore.
+[*][b]Mining Sentinel:[/b] connect a mining computer and supply a fleet to dig shafts and tunnels.
+[*][b]Combat Sentinel:[/b] equip a companion and choose guard, patrol or escort mode.
+[*][b]Single-player management panel:[/b] rename each robot, inspect its inventory, move its work-area center, resize its horizontal and vertical work area, and show its work-area overlay.
 [*][b]Portable robots:[/b] recall a robot into folded form while preserving its name and inventory; deploy it again wherever you want a new work-area center.
 [*][b]Configurable behavior:[/b] adjust scan frequency, default work radii, debug logging, and default work-area visibility in Mod Configuration.
 [/list]
@@ -15,19 +20,21 @@ Deploy resident robot assistants that take care of the routine work, so you can 
 [list]
 [*]Craft a Folded Garden Sentinel or Folded Woodland Sentinel.
 [*]Use it to deploy the robot where you want it to work.
-[*]Talk to the robot and choose [b]Manage[/b] to configure its work area and inventory.
+[*]In single player, talk to the robot and choose [b]Manage[/b] to configure its work area and inventory.
 [*]Put seeds or acorns in its inventory, or drop them near the robot for it to collect.
 [/list]
 
 [h2]Language support[/h2]
-Fully localized for English, Simplified Chinese, German, Spanish, French, Italian, Polish, Portuguese (Brazil), and Russian.
+English and Simplified Chinese. Additional translations may fall back to English.
 
 [h2]Early release note[/h2]
 This is an early public release. Please report reproducible issues with your tModLoader version, singleplayer or multiplayer mode, and the relevant section of client.log.
 
 [h1]中文说明[/h1]
 
-部署常驻机器人助手，让它们承担重复的花园与林地工作；你可以把时间留给探索、建造与战斗。
+部署花圃、伐木、钓鱼、采矿和战斗机器人。钓鱼机器人在岸边收集鱼获，采矿队按设定开挖井道，战斗机器人可以驻守、巡逻或跟随。
+
+[b]联机[/b] 服务端与客户端请安装同一份模组。附近玩家可操作共享机器人、库存和矿站，建议与信任的好友游玩。输入 /robot status 查看机器人编号，输入 /robot mine status 查询矿站。请等服务器回复后再移动物品。[url=https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md]联机命令说明[/url]
 
 [list]
 [*][b]花园哨兵：[/b]管理药草花盆，收割成熟药草、清理杂生植物、种下库存种子，并拾取附近物品。
@@ -41,12 +48,12 @@ This is an early public release. Please report reproducible issues with your tMo
 [list]
 [*]合成折叠花园哨兵或折叠林地哨兵。
 [*]在希望工作的地点使用它部署机器人。
-[*]与机器人对话，点击“管理”设置工作区和库存。
+[*]单人模式下与机器人对话，点击“管理”设置工作区和库存。
 [*]把种子或橡实放入库存，或丢在机器人附近让它拾取。
 [/list]
 
 [h2]早期版本说明[/h2]
-这是首个公开测试版本。若遇到可复现的问题，请反馈 tModLoader 版本、单人/多人模式，以及 client.log 中相关日志。
+当前为公开测试版。若遇到可复现的问题，请反馈 tModLoader 版本、单人/多人模式，以及 client.log 中相关日志。
 
 [h2]语言支持[/h2]
-现已完整支持英语、简体中文、德语、西班牙语、法语、意大利语、波兰语、葡萄牙语（巴西）和俄语。
+支持英语与简体中文，其他语言的未翻译内容可能显示为英语。

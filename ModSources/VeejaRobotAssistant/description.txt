@@ -1,1 +1,3 @@
-Deploy resident robot assistants for potion-herb farms and managed woodlands. They patrol their assigned areas, handle nearby drops, and automate their specialized tasks.
+Deploy garden, woodland, fishing, mining and combat robots. Use Manage in single player. In multiplayer, install the same build on the server and clients. Use /robot status and /robot mine status to manage shared robots and mining stations.
+
+部署花圃、伐木、钓鱼、采矿和战斗机器人。单人使用管理面板。联机时服务端与客户端安装同一份模组，用 /robot status 和 /robot mine status 管理共享机器人和采矿站。

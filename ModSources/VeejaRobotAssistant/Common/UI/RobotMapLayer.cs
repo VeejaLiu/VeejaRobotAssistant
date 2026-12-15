@@ -48,6 +48,7 @@ public sealed class RobotMapLayer : ModMapLayer
                 FishingSentinelRobot => Portrait.Fishing,
                 WoodlandSentinelRobot => Portrait.Woodland,
                 CombatSentinel => Portrait.Combat,
+                MiningTerminal when Main.netMode == NetmodeID.MultiplayerClient => Portrait.Mining,
                 _ => null
             };
             if (portrait.HasValue && DrawHead(ref context, portrait.Value, npc.Center))

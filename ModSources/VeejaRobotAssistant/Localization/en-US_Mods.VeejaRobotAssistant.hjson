@@ -61,7 +61,7 @@ Mining: {
 	Stalled: Passage blocked, retrying
 	ClearingFall: Clearing fallen blocks
 	Command: /vjra mine — mining computer, three miners and supplies (single player)
-	Solo: Mining is available in single player only.
+	Solo: The /vjra mine test kit is for single player. Use /robot mine status in multiplayer.
 	Exists: A control computer is already installed in this world.
 	RoomRequired: Place this computer in a mining control room. Check the following requirements.
 	Enclose: Enclose the room with walls, a floor and a roof. The scan stops at 8,192 interior tiles.
@@ -211,7 +211,7 @@ Items: {
 	FishingSentinelRemote: {
 		DisplayName: Folded Fishing Sentinel
 		TypeName: Folded Fishing Sentinel
-		Tooltip: Deploy on shore. Equip a pole and bait in Manage → Tackle. Catches go to the warehouse. Single player only.
+		Tooltip: Deploy on shore. Equip a pole and bait in Manage → Tackle or use /robot put in multiplayer.
 		StateWorking: Automatic fishing enabled
 		StatePaused: Automatic fishing paused
 		PackedState: "{0}"
@@ -220,17 +220,17 @@ Items: {
 
 	MiningComputer: {
 		DisplayName: Mining Control Computer
-		Tooltip: 3×5 floor terminal. Right-click to check the room enclosure, background walls, entrance and chest. Single player only.
+		Tooltip: 3×5 floor terminal. Right-click to check the room enclosure, background walls, entrance and chest.
 	}
 
 	MiningRemote: {
 		DisplayName: Folded Mining Sentinel
-		Tooltip: Use near the mining computer to join its fleet. Single player only.
+		Tooltip: Use near the mining computer to join its fleet.
 	}
 
 	CombatFolded: {
 		DisplayName: Folded Combat Sentinel
-		Tooltip: Deploy multiple sentinels. Escorts automatically spread out. Single player only.
+		Tooltip: Deploy multiple sentinels. Escorts automatically spread out.
 	}
 
 	BlankBoard: {
@@ -401,7 +401,7 @@ Fishing: {
 	Ready: Preparing to cast.
 	Reeling: Reeling in a catch!
 	BaitCount: Active bait ×{0}
-	Solo: Fishing Sentinels require single player.
+	Solo: The /vjra fish test kit is for single player. Use /robot status in multiplayer.
 	Command: /vjra fish grants a Fishing Sentinel, a rod and 50 bait.
 }
 

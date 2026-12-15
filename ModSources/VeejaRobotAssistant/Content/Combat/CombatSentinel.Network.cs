@@ -14,6 +14,8 @@ public sealed partial class CombatSentinel
         writer.Write(Kit.Durability);
         writer.Write(Kit.RepairTicks);
         writer.Write((byte)Kit.Mode);
+        writer.Write((byte)Kit.Priority);
+        writer.Write((byte)Kit.PatrolTiles);
         writer.Write((byte)Status);
         writer.Write(facing);
         for (int i = 0; i < 2; ++i)
@@ -33,6 +35,8 @@ public sealed partial class CombatSentinel
         Kit.Durability = reader.ReadInt32();
         Kit.RepairTicks = reader.ReadInt32();
         Kit.Mode = (CombatMode)reader.ReadByte();
+        Kit.Priority = (TargetPriority)reader.ReadByte();
+        Kit.PatrolTiles = reader.ReadByte();
         Status = (CombatStatus)reader.ReadByte();
         facing = reader.ReadInt32();
         for (int i = 0; i < 2; ++i)

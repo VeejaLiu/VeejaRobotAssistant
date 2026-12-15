@@ -1,6 +1,6 @@
 # Combat Sentinel · 战斗哨兵
 
-Single player only. Garden and Woodland Sentinels retain their existing behavior. This feature does not publish to Steam Workshop or sync loadouts in multiplayer.
+In multiplayer, the server manages equipment, targeting and formations. Use the [multiplayer commands](multiplayer.md) to control individual robots. The panel instructions below apply to single player.
 
 ## Get started
 
@@ -14,7 +14,7 @@ Single player only. Garden and Woodland Sentinels retain their existing behavior
 
 - Use `/vjra combat robot` repeatedly and deploy several from the same position. Check separate guard anchors. Set three or more to Escort and turn around in open space, then enter a two-tile shaft. Check that the formation spreads out again when you emerge. Recall one and save/reload to verify the rest keep their own settings.
 
-All Robot Assistant commands use the `/vjra` prefix. Use `/vjra help` to see the available choices.
+Single-player test commands use the `/vjra` prefix. Use `/vjra help` to see the available choices.
 
 - `/vjra combat` (or `/vjra combat kit`): folded MK-I, wooden bow, 200 wooden arrows and a stabilizer chip.
 - `/vjra combat robot`: folded MK-I only. Use `weapon`, `ammo`, or `chip` after `combat` to claim the bow, arrows, or chip separately.
