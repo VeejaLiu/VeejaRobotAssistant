@@ -103,22 +103,21 @@ public sealed class AnglingPlayer : ModPlayer
             return true;
         }
 
-        // Terraria temporarily selects slot 58 while the cursor carries an item.
-        // Let inventory input finish before interpreting a rod change or a reel.
-        bool dragging = !Main.mouseItem.IsAir || Player.selectedItem == 58;
-        bool uiClick = Player.mouseInterface && (Main.mouseLeft || Player.controlUseItem);
-        if (dragging || uiClick)
-            inventoryInput = true;
-        bool resuming = inventoryInput;
-        if (inventoryInput)
-        {
-            if (dragging || Main.mouseLeft || Player.controlUseItem)
-            {
-                if (Player.HeldItem == rod) Player.controlUseItem = false;
-                return true;
-            }
+        // dropItemCheck temporarily selects the cursor slot. Vanilla bobber AI
+        // kills the float if that slot isn't a rod. Keep the original pole selected
+        // before ItemCheck and projectile AI, leaving both cursor items untouched.
+        if (Player.selectedItem == 58 && (uint)Player.oldSelectItem < 58 &&
+            Player.inventory[Player.oldSelectItem] == rod)
+            Player.selectedItem = Player.oldSelectItem;
+
+        // Consume the inventory click, not the fishing update. A bite during
+        // a drag should still go through the usual reel and recast sequence.
+        if (!Main.mouseLeft && !Player.controlUseItem)
             inventoryInput = false;
-        }
+        else if (Player.mouseInterface || !Main.mouseItem.IsAir)
+            inventoryInput = true;
+        if (inventoryInput)
+            Player.controlUseItem = false;
 
         if (Player.HeldItem != rod || !IsPole(Player.HeldItem) ||
             (Player.controlUseItem && Player.releaseUseItem))
@@ -140,13 +139,6 @@ public sealed class AnglingPlayer : ModPlayer
             wet |= p.wet;
             if (biting < 0 && p.ai[1] < 0 && p.localAI[1] != 0)
                 biting = p.identity;
-        }
-
-        // The game can retract the bobber while a different item is on the cursor.
-        if (resuming && !deployed && (phase == Phase.Waiting || phase == Phase.Casting))
-        {
-            phase = Phase.Returning;
-            recoveredTicks = ticks = 0;
         }
 
         if (phase == Phase.Casting)

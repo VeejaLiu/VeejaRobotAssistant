@@ -6,7 +6,7 @@ Stand on the bank and press [b]K[/b]. Your rod aims for water, reels in bites an
 [h2]Your first cast[/h2]
 [list]
 [*]Bring bait. Hold the rod you want, or let the mod pick the strongest pole on your hotbar.
-[*]You can keep your inventory open. After dragging an item, release the mouse with your rod selected to resume. Close the full-screen map or dialogue and put down any item on your cursor. Press [b]K[/b]. Look for [b]Auto-fishing[/b] below your character.
+[*]You can keep your inventory open. Once fishing starts, you can drag other items without retracting the float. Bites still trigger a reel and recast. Close the full-screen map or dialogue and put down any item on your cursor. Press [b]K[/b]. Look for [b]Auto-fishing[/b] below your character.
 [*]Press [b]K[/b] again, reel manually or switch items to stop. A float left in the water can be reeled in by hand.
 [/list]
 
@@ -33,7 +33,7 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 [h2]怎么开始[/h2]
 [list]
 [*]准备好鱼饵。手持指定鱼竿，或让模组选用快捷栏里渔力最高的鱼竿。
-[*]背包可以开着。拖动物品后，放下物品并松开鼠标，保持原来的鱼竿选中即可继续。关闭全屏地图和对话框，放下鼠标上拖着的物品，按 [b]K[/b]。角色脚下会显示「正在自动钓鱼中」。
+[*]背包可以开着。开始后拖动其他物品不会收回浮漂，咬钩后照常提竿并重抛。关闭全屏地图和对话框，放下鼠标上拖着的物品，按 [b]K[/b]。角色脚下会显示「正在自动钓鱼中」。
 [*]再按一次 [b]K[/b]、手动收线或切换物品即可停止。留在水里的浮漂可以手动收回。
 [/list]
 

@@ -16,7 +16,7 @@ Stand by a pond and press <kbd>K</kbd>. The rod aims for reachable water, reels 
 2. Bring bait. Hold your preferred fishing pole, or leave a pole on the hotbar. If your hands are empty or you are holding something else, the strongest pole on the hotbar wins.
 3. You can keep your inventory open while the world is running. Close the full-screen map or dialogue and put down any item on your cursor. Press <kbd>K</kbd> near the water. **Auto-fishing** appears below your character while the mod is active.
 
-Inventory clicks and dragging keep the session active. Put the item down and release the mouse with the original rod selected to resume.
+Once fishing starts, you can pick up and move items in your inventory. Leave the rod in its slot. The float stays in the water until a bite, and the rod can reel and cast again while you hold another item on the cursor.
 
 Press <kbd>K</kbd> again to take control. A float already in the water stays there until you reel it in. Reeling manually or switching items also ends automatic fishing.
 
