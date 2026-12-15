@@ -160,7 +160,13 @@ public sealed partial class CombatSentinel : ModNPC
 
     public override void AI()
     {
-        if (Main.netMode == NetmodeID.MultiplayerClient) return;
+        if (Main.netMode == NetmodeID.MultiplayerClient)
+        {
+            tick = tick == int.MaxValue ? 0 : tick + 1;
+            for (int hand = 0; hand < swings.Length; hand++)
+                if (swings[hand] > 0) swings[hand]--;
+            return;
+        }
         Player player = Main.LocalPlayer;
         if (Main.netMode == NetmodeID.Server)
         {
@@ -169,7 +175,7 @@ public sealed partial class CombatSentinel : ModNPC
             player = Main.player[nearest];
             foreach (Player candidate in Main.ActivePlayers)
                 if (candidate.name == FollowName) { player = candidate; break; }
-            if (!player.active || player.dead) { NPC.velocity = Vector2.Zero; return; }
+            if (!player.active || player.dead) { CancelSwings(); NPC.velocity = Vector2.Zero; return; }
         }
         bool managing = player.talkNPC == NPC.whoAmI ||
             (!Main.dedServ && ModContent.GetInstance<CombatManagementSystem>().IsOpenFor(this));
@@ -205,6 +211,7 @@ public sealed partial class CombatSentinel : ModNPC
         // Hold position from the first right-click through the handoff to Manage.
         if (managing)
         {
+            CancelSwings();
             NPC.velocity = Vector2.Zero;
             return;
         }
@@ -220,7 +227,7 @@ public sealed partial class CombatSentinel : ModNPC
         NPC? enemy = driver == 0 ? main : off;
         if (!catchingUp)
         {
-            Move(player, home, enemy, enemy != null && CombatWeapon.For(Kit.Items[driver]).IsCloseRange());
+            Move(player, home, enemy, enemy != null ? CombatWeapon.For(Kit.Items[driver]) : WeaponKind.Unsupported);
             for (int hand = 0; hand < Kit.WeaponCount; hand++)
             {
                 if (swings[hand] > 0) continue;
@@ -237,8 +244,12 @@ public sealed partial class CombatSentinel : ModNPC
         if (Kit.Disabled)
             return;
         Status = enemy is null ? CombatStatus.Ready : CombatStatus.Fighting;
-        if (!catchingUp)
+        if (!catchingUp && player.active && !player.dead)
+        {
             Attack(enemy, player);
+            AdvanceSwings();
+        }
+        else CancelSwings();
         if (Status == CombatStatus.Ready && Kit.Durability < MaxDurability * .35f)
             Status = CombatStatus.Damaged;
     }
@@ -361,6 +372,7 @@ public sealed partial class CombatSentinel : ModNPC
         float reach = kind switch
         {
             WeaponKind.Flail => 120f,
+            WeaponKind.Yoyo => 168f,
             WeaponKind.Spear => 82f,
             WeaponKind.Whip => 98f,
             _ => 56f
@@ -373,7 +385,7 @@ public sealed partial class CombatSentinel : ModNPC
         if (hand >= Kit.WeaponCount) return WeaponKind.Unsupported;
         Item item = Kit.Items[hand];
         WeaponKind kind = CombatWeapon.For(item);
-        return kind == WeaponKind.Ranged && CombatWeapon.AmmoSlot(Kit, item) < 0
+        return kind == WeaponKind.Ranged && item.useAmmo != AmmoID.None && CombatWeapon.AmmoSlot(Kit, item) < 0
             ? WeaponKind.Unsupported : kind;
     }
 
@@ -451,7 +463,7 @@ public sealed partial class CombatSentinel : ModNPC
     private bool Visible(NPC enemy) =>
         Collision.CanHitLine(NPC.Center, 1, 1, enemy.Center, 1, 1);
 
-    private void Move(Player player, Vector2 home, NPC? enemy, bool closeWeapon)
+    private void Move(Player player, Vector2 home, NPC? enemy, WeaponKind kind)
     {
         Vector2 goal = home;
         if (Kit.Mode == CombatMode.Patrol)
@@ -463,7 +475,13 @@ public sealed partial class CombatSentinel : ModNPC
         if (enemy is not null)
         {
             Vector2 offset = NPC.Center - enemy.Center;
-            float standoff = closeWeapon ? 38 : 154;
+            float standoff = kind switch
+            {
+                WeaponKind.Yoyo => 112,
+                WeaponKind.Flail => 84,
+                WeaponKind.Boomerang => 130,
+                _ => kind.IsCloseRange() ? 38 : 154
+            };
             goal = enemy.Center + offset.SafeNormalize(Vector2.UnitX) * standoff;
             float leash = Leash;
             Vector2 delta = goal - home;
@@ -546,7 +564,7 @@ public sealed partial class CombatSentinel : ModNPC
             return;
         NPC.velocity = Vector2.Zero;
         Array.Fill(targets, -1);
-        Array.Clear(swings);
+        CancelSwings();
         repairCredit = 0;
         Kit.RepairTicks = Kit.RepairDuration;
         Kit.Durability = 0;

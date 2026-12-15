@@ -24,8 +24,9 @@ public sealed partial class CombatSentinel
                 continue;
             compatible = true;
             int reloadInto = -1;
-            int ammoSlot = kind == WeaponKind.Ranged ? CombatWeapon.AmmoSlot(Kit, weapon, out reloadInto) : -1;
-            if (kind == WeaponKind.Ranged && ammoSlot < 0)
+            bool needsAmmo = kind == WeaponKind.Ranged && weapon.useAmmo != AmmoID.None;
+            int ammoSlot = needsAmmo ? CombatWeapon.AmmoSlot(Kit, weapon, out reloadInto) : -1;
+            if (needsAmmo && ammoSlot < 0)
                 continue;
             anyAmmo = true;
             NPC? enemy = TargetFor(hand);
@@ -53,7 +54,7 @@ public sealed partial class CombatSentinel
             float speed = Math.Clamp(weapon.shootSpeed + (ammo?.shootSpeed ?? 0), 3f, 32f) * (fire == 3 ? 1.25f : 1f);
             Vector2 muzzle = Muzzle(hand, enemy);
             Vector2 position = enemy.Center;
-            if (Kit.Tier > 1 || fire >= 2)
+            if (!handStrike && (Kit.Tier > 1 || fire >= 2))
             {
                 float leadTicks = Math.Min(Vector2.Distance(muzzle, position) / speed, 24f);
                 position += enemy.velocity * leadTicks;
@@ -73,20 +74,22 @@ public sealed partial class CombatSentinel
             int shotType = weapon.type == ItemID.Vilethorn ? (piercing ? ModContent.ProjectileType<CombatPhaseBolt>() : ModContent.ProjectileType<CombatSpark>()) : CombatWeapon.ProjectileFor(weapon, ammo);
             if (handStrike)
             {
-                var hit = enemy.GetIncomingStrikeModifiers(DamageClass.Melee, direction.X < 0 ? -1 : 1);
-                hit.ArmorPenetration += armor;
-                var info = hit.ToHitInfo(damage, Main.rand.Next(100) < crit, knockback);
-                enemy.StrikeNPC(info);
-                if (Main.dedServ) NetMessage.SendStrikeNPC(enemy, info);
-                if (kind == WeaponKind.Melee && shotType > 0)
-                    Spawn(player, muzzle, direction * speed, shotType, Math.Max(1, damage / 2), knockback, armor, crit);
+                BeginSwing(hand, kind, weapon, muzzle, enemy, damage, armor, crit, knockback);
+                if (kind == WeaponKind.Melee && weapon.shoot > ProjectileID.None)
+                    Spawn(player, muzzle, direction * Math.Max(9f, speed), shotType, Math.Max(1, damage / 2), knockback, armor, crit);
             }
             else
             {
                 if (!piercing && !Collision.CanHitLine(muzzle, 1, 1, enemy.Center, 1, 1))
                     continue;
                 if (kind == WeaponKind.Boomerang)
+                {
+                    // The disc starts returning after 19 outward steps. Cover the ranged hover distance.
+                    speed = Math.Max(speed, 10f);
                     shotType = ModContent.ProjectileType<CombatReturnDisc>();
+                }
+                if (shotType == ModContent.ProjectileType<CombatSpark>() && weapon.type != ItemID.Vilethorn)
+                    speed = Math.Max(12f, speed);
                 if (!Spawn(player, muzzle, direction * speed, shotType, damage, knockback, armor, crit))
                     continue;
             }
@@ -96,7 +99,7 @@ public sealed partial class CombatSentinel
                 (Kit.Items[ammoSlot], Kit.Items[reloadInto]) = (Kit.Items[reloadInto], Kit.Items[ammoSlot]);
             if (ammo is not null && CombatWeapon.ShouldConsume(weapon, ammo, Kit.Level(ChipBranch.Supply)))
                 Spend(ammo);
-            if (kind == WeaponKind.Thrown)
+            if (kind == WeaponKind.Thrown && weapon.consumable)
                 Spend(weapon);
             // Preserve the normal single-weapon floor after upgrading. Only two usable
             // ranged weapons share the tighter rate cap; a dry offhand does not slow fire.
@@ -105,7 +108,9 @@ public sealed partial class CombatSentinel
             cooldown[hand] = Math.Max(minimum, (int)Math.Ceiling(effectiveTime));
             mountSides[hand] = MountSide(enemy);
             if (!storm) aims[hand] = direction;
-            swings[hand] = 10;
+            swings[hand] = handStrike ? SwingDuration(kind) : 10;
+            cooldown[hand] = Math.Max(cooldown[hand], swings[hand]);
+            if (Main.dedServ) NPC.netUpdate = true;
             lastCombat = 180;
             fired = true;
             SoundEngine.PlaySound(weapon.UseSound ?? SoundID.Item1, NPC.Center);
@@ -137,7 +142,8 @@ public sealed partial class CombatSentinel
             return false;
         Item first = Kit.Items[0], second = Kit.Items[1];
         return CombatWeapon.For(first) == WeaponKind.Ranged && CombatWeapon.For(second) == WeaponKind.Ranged &&
-            CombatWeapon.AmmoSlot(Kit, first) >= 0 && CombatWeapon.AmmoSlot(Kit, second) >= 0;
+            (first.useAmmo == AmmoID.None || CombatWeapon.AmmoSlot(Kit, first) >= 0) &&
+            (second.useAmmo == AmmoID.None || CombatWeapon.AmmoSlot(Kit, second) >= 0);
     }
 
     private bool DualMounts => Kit.WeaponCount == 2 && !Kit.Items[0].IsAir && !Kit.Items[1].IsAir;

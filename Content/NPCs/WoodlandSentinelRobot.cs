@@ -139,7 +139,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     private bool TryGetTreeRoot(Point16 point, out int height)
     {
         height = 0;
-        Tile soil = Framing.GetTileSafely(point.X, point.Y);
         Tile trunk = Framing.GetTileSafely(point.X, point.Y - 1);
         if (!IsPlantableSoil(point) || !trunk.HasTile || trunk.TileType != TileID.Trees)
             return false;
@@ -180,8 +179,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         Tile soil = Framing.GetTileSafely(point.X, point.Y);
         if (!soil.HasTile)
             return false;
-        // Dirt and grass are intentionally the only initial whitelist: no special-biome trees.
-        return (soil.TileType is TileID.Dirt or TileID.Grass) && !Framing.GetTileSafely(point.X, point.Y - 1).IsHalfBlock;
+        return (soil.TileType is TileID.Dirt or TileID.Grass or TileID.HallowedGrass) && !Framing.GetTileSafely(point.X, point.Y - 1).IsHalfBlock;
     }
 
     private bool CanQueueSaplingAt(Point16 point)
@@ -245,7 +243,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         // Only vanilla decorative grass occupies an otherwise valid sapling location. Do not
         // treat all cuttable tiles as weeds: that would risk destroying player-made objects.
         Tile above = Framing.GetTileSafely(point.X, point.Y - 1);
-        return above.HasTile && above.TileType is TileID.Plants or TileID.Plants2;
+        return above.HasTile && above.TileType is TileID.Plants or TileID.Plants2 or TileID.HallowedPlants or TileID.HallowedPlants2;
     }
 
     private IEnumerable<Point16> ForestTiles()
@@ -421,14 +419,14 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         for (int x = point.X - 2; x <= point.X + 2; x++)
         {
             Tile soil = Framing.GetTileSafely(x, point.Y);
-            if (!soil.HasTile || soil.TileType is not (TileID.Dirt or TileID.Grass))
+            if (!soil.HasTile || soil.TileType is not (TileID.Dirt or TileID.Grass or TileID.HallowedGrass))
                 return false;
             if (soil.TileType == TileID.Dirt)
                 WorldGen.SpreadGrass(x, point.Y, TileID.Dirt, TileID.Grass, repeat: false);
         }
 
         NetMessage.SendTileSquare(-1, point.X, point.Y, 5);
-        return Framing.GetTileSafely(point.X, point.Y).TileType == TileID.Grass;
+        return Framing.GetTileSafely(point.X, point.Y).TileType is TileID.Grass or TileID.HallowedGrass;
     }
 
     protected override bool TryStorePickup(int index)
@@ -444,7 +442,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         return true;
     }
 
-    private static bool IsForestItem(Item item) => item.type is ItemID.Wood or ItemID.Acorn;
+    private static bool IsForestItem(Item item) => item.type is ItemID.Wood or ItemID.Pearlwood or ItemID.Acorn;
     protected override bool IsValidPickupIndex(int index) => index >= 0 && index < Main.maxItems && Main.item[index].active && !Main.item[index].IsAir
         && IsForestItem(Main.item[index]) && IsWithinPickupRange(Main.item[index].Center.ToTileCoordinates());
     private bool InForest(Point point) => point.X >= workCenter.X - WorkRadius && point.X <= workCenter.X + WorkRadius && point.Y >= workCenter.Y - WorkHeight && point.Y <= workCenter.Y + WorkHeight;

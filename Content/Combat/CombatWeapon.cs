@@ -5,27 +5,31 @@ using Terraria.ModLoader;
 
 namespace VeejaRobotAssistant.Content.Combat;
 
-internal enum WeaponKind { Unsupported, Melee, Thrust, Flail, Spear, Boomerang, Whip, Ranged, Magic, Thrown }
+internal enum WeaponKind { Unsupported, Melee, Thrust, Flail, Yoyo, Spear, Boomerang, Whip, Ranged, Magic, Thrown }
 
-// NPCs cannot safely replay Player.ItemCheck: many shoots depend on mouse state, owner animation,
-// buffs or hooks. Accept uncomplicated attacks only; never fire an unreviewed projectile AI.
+// Player.ItemCheck can depend on mouse input and owner animation. Map recognized
+// styles to robot actions and keep projectile AI on an explicit allowlist.
 internal static class CombatWeapon
 {
     public static WeaponKind For(Item item)
     {
         if (item.IsAir || item.damage <= 0 || item.useTime <= 0 || item.sentry ||
-            Excluded(item))
+            item.type == ItemID.CoinGun || item.pick > 0 || item.axe > 0 || item.hammer > 0 ||
+            item.fishingPole > 0 || item.createTile >= TileID.Dirt || item.createWall > 0 || item.ammo != AmmoID.None)
             return WeaponKind.Unsupported;
         if (item.type is ItemID.Umbrella or ItemID.TragicUmbrella)
             return WeaponKind.Thrust;
 
-        bool melee = item.DamageType.CountsAsClass(DamageClass.Melee) &&
-            item.pick == 0 && item.axe == 0 && item.hammer == 0 && item.fishingPole == 0;
+        if (item.useAmmo != AmmoID.None)
+            return !item.consumable && SupportedFamily(item.useAmmo) ? WeaponKind.Ranged : WeaponKind.Unsupported;
+        bool melee = item.DamageType.CountsAsClass(DamageClass.Melee);
         if (!item.consumable && item.shoot > ProjectileID.None &&
             ContentSamples.ProjectilesByType.TryGetValue(item.shoot, out Projectile? sample) && sample is not null)
         {
             // Match standard styles, but only execute the sentinel's own adapters.
-            if (melee && sample.aiStyle == ProjAIStyleID.Flail)
+            if (melee && (sample.aiStyle == ProjAIStyleID.Yoyo || ItemID.Sets.Yoyo[item.type]))
+                return WeaponKind.Yoyo;
+            if (melee && (item.type == ItemID.Flairon || sample.aiStyle is ProjAIStyleID.Flail or ProjAIStyleID.Harpoon))
                 return WeaponKind.Flail;
             if (!item.channel)
             {
@@ -39,10 +43,9 @@ internal static class CombatWeapon
                     return WeaponKind.Boomerang;
             }
         }
-        if (item.channel)
-            return WeaponKind.Unsupported;
         if (item.consumable)
-            return item.type is ItemID.Shuriken or ItemID.ThrowingKnife or ItemID.Grenade ? WeaponKind.Thrown : WeaponKind.Unsupported;
+            return item.shoot > ProjectileID.None && item.DamageType.CountsAsClass(DamageClass.Ranged)
+                ? WeaponKind.Thrown : WeaponKind.Unsupported;
         if (item.type is ItemID.Spear or ItemID.Trident or ItemID.DarkLance or ItemID.CobaltNaginata or ItemID.PalladiumPike)
             return WeaponKind.Spear;
         if (item.type is ItemID.WoodenBoomerang or ItemID.EnchantedBoomerang or ItemID.ThornChakram or ItemID.IceBoomerang)
@@ -51,28 +54,23 @@ internal static class CombatWeapon
             return WeaponKind.Whip;
         if (melee && item.useStyle == ItemUseStyleID.Thrust)
             return WeaponKind.Thrust;
-        if (melee && !item.noMelee && !item.noUseGraphic && item.useStyle == ItemUseStyleID.Swing &&
-            (item.shoot <= ProjectileID.None || SafeMagic(item.shoot)))
+        if (melee && (item.useStyle == ItemUseStyleID.Swing || item.shoot > ProjectileID.None))
             return WeaponKind.Melee;
-        if (item.DamageType.CountsAsClass(DamageClass.Ranged) &&
-            ((item.useAmmo == AmmoID.Arrow && (item.shoot == ProjectileID.WoodenArrowFriendly || item.type == ItemID.DaedalusStormbow)) ||
-             (item.useAmmo == AmmoID.Bullet && item.shoot == ProjectileID.Bullet) ||
-             (item.useAmmo == AmmoID.Dart && item.shoot == ProjectileID.PoisonDartBlowgun) ||
-             (item.useAmmo == AmmoID.Rocket && item.type == ItemID.RocketLauncher)))
-            return WeaponKind.Ranged;
-        if (item.DamageType.CountsAsClass(DamageClass.Magic) && item.mana > 0 && (SafeMagic(item.shoot) || item.type == ItemID.Vilethorn))
+        if (item.DamageType.CountsAsClass(DamageClass.Magic) && (item.shoot > ProjectileID.None || item.mana > 0))
             return WeaponKind.Magic;
+        if (item.DamageType.CountsAsClass(DamageClass.Ranged) && item.shoot > ProjectileID.None)
+            return WeaponKind.Ranged;
         return WeaponKind.Unsupported;
     }
 
     internal static bool IsCloseRange(this WeaponKind kind) =>
-        kind is WeaponKind.Melee or WeaponKind.Thrust or WeaponKind.Flail or WeaponKind.Spear or WeaponKind.Whip;
+        kind is WeaponKind.Melee or WeaponKind.Thrust or WeaponKind.Flail or WeaponKind.Yoyo or WeaponKind.Spear or WeaponKind.Whip;
 
-    private static bool Excluded(Item item) =>
-        item.type == ItemID.OnyxBlaster ||
-        item.type == ItemID.Shotgun || item.type == ItemID.TacticalShotgun ||
-        item.type == ItemID.ClockworkAssaultRifle || item.type == ItemID.VortexBeater ||
-        item.type == ItemID.CoinGun || item.type == ItemID.Boomstick || item.type == ItemID.QuadBarrelShotgun;
+    private static bool SupportedFamily(int family) =>
+        family == AmmoID.Arrow || family == AmmoID.Bullet || family == AmmoID.Dart || family == AmmoID.Rocket ||
+        family is ItemID.FallenStar or ItemID.SandBlock or ItemID.Gel or ItemID.Flare or ItemID.StyngerBolt
+            or ItemID.Snowball or ItemID.CandyCorn or ItemID.ExplosiveJackOLantern or ItemID.Stake
+            or ItemID.Nail or ItemID.Ale;
 
     private static bool SafeMagic(int type) => type is
         ProjectileID.AmethystBolt or ProjectileID.TopazBolt or ProjectileID.SapphireBolt or
@@ -80,7 +78,9 @@ internal static class CombatWeapon
         ProjectileID.WaterBolt or ProjectileID.PurpleLaser;
 
     public static bool SupportsAmmo(Item item) =>
-        (item.ammo == AmmoID.Arrow || item.ammo == AmmoID.Bullet || item.ammo == AmmoID.Dart || item.ammo == AmmoID.Rocket) &&
+        SupportedFamily(item.ammo) && !item.IsAir;
+
+    private static bool NativeAmmo(Item item) =>
         item.shoot is ProjectileID.WoodenArrowFriendly or ProjectileID.FireArrow or
         ProjectileID.FrostburnArrow or ProjectileID.UnholyArrow or ProjectileID.JestersArrow or
         ProjectileID.HellfireArrow or ProjectileID.HolyArrow or ProjectileID.ChlorophyteArrow or
@@ -139,8 +139,18 @@ internal static class CombatWeapon
         return Main.rand.NextFloat() >= 1f - (1f - native) * (1f - salvage);
     }
 
-    public static int ProjectileFor(Item weapon, Item? ammo) =>
-        ammo is null ? weapon.shoot :
-        ammo.shoot == ProjectileID.PoisonDart && weapon.shoot == ProjectileID.PoisonDartBlowgun
-            ? ProjectileID.PoisonDartBlowgun : ammo.shoot;
+    public static int ProjectileFor(Item weapon, Item? ammo)
+    {
+        // Unknown projectile AI can require a player's cursor, buffs or held item.
+        // Keep the item's stats and inventory costs but use a robot-owned effect.
+        if (ammo == null)
+        {
+            if (SafeMagic(weapon.shoot) || weapon.type is ItemID.Shuriken or ItemID.ThrowingKnife or ItemID.Grenade)
+                return weapon.shoot;
+            return ModContent.ProjectileType<CombatSpark>();
+        }
+        if (ammo.shoot == ProjectileID.PoisonDart && weapon.shoot == ProjectileID.PoisonDartBlowgun)
+            return ProjectileID.PoisonDartBlowgun;
+        return NativeAmmo(ammo) ? ammo.shoot : ModContent.ProjectileType<CombatSpark>();
+    }
 }

@@ -10,7 +10,7 @@
   <a href="#getting-started">Getting started</a> · <a href="#fishing">Fishing</a> · <a href="#mining">Mining</a> · <a href="#combat">Combat</a> · <a href="#crafting-guide">Recipes</a> · <a href="#development">Development</a>
 </p>
 
-## Multiplayer test build · 0.2.1
+## Multiplayer test build · 0.2.2
 
 All five robots use server-side actions in multiplayer. See the [multiplayer command guide / 联机操作说明](docs/multiplayer.md) for shared storage, equipment and mining. The window instructions below describe single-player controls.
 
@@ -53,7 +53,7 @@ See [Gameplay guide](docs/gameplay.md) for recipes, controls, and testing notes.
 
 - Deployed robots appear on the minimap, overlay map and full-screen map. In single player, mobile robots survey visible tiles within an eight-tile radius as they travel. The local player map records the first solid surface along each line of sight and keeps brighter discoveries. Old routes are revealed only when revisited. Hover over a portrait to see the robot's name or a miner's number and current status. Overlapping portraits list all robots under the pointer. The four portraits in `Content/RobotMapHeads.png` can be rebuilt with `node tools/draw_map_heads.cjs`.
 - **Garden Sentinel** harvests mature potion herbs, clears unwanted planter growth, plants supplied seeds, and collects nearby supplies.
-- **Woodland Sentinel** chops eligible trees, plants supplied acorns, and collects nearby supplies. It clears grass only on the tile where it is about to plant a sapling.
+- **Woodland Sentinel** chops forest and Hallow trees, collects Wood, Pearlwood and acorns, and replants supplied acorns on suitable ground. It preserves Hallowed Grass. It clears grass only on the tile where it is about to plant a sapling.
 - The robots have distinct pixel artwork and idle, movement and work animations: Garden uses copper/verdigris with a mint lens, while Woodland uses iron/wood with an amber lens. See [Robot animation](docs/robot-animation.md) for art provenance and timing.
 - A separate world registry protects deployed Garden, Woodland and Fishing Sentinels. It records each deployment ID, position, work area, upgrades, repair state and inventory. The server or single-player world restores missing robots, retries when NPC slots are full, and removes the record on successful recall. Look for `[RobotRegistry]` in the log. This protection starts when the updated mod loads a robot. It cannot reconstruct robots already absent from both records or repair a lost world file.
 - Garden Sentinels fly between rows through platforms. Solid floors require an opening at least two tiles wide. The planner checks the robot's full body and searches up to five tiles beyond the work area for detours. Use **Manage** to move or resize the blue rectangle to include the bases of both rows. Reachable pots and planter boxes are green. Red marks inaccessible planters and spaces. Terrain changes refresh the preview automatically. The color key appears below the controls.
@@ -204,7 +204,7 @@ When no enemy is targeted, Patrol matches the farming robots' walking pace. Righ
 
 The blue **Manage** window uses the same draggable title bar as the Garden and Woodland windows. Drag it to keep your inventory visible. The top bar shows durability. **Equipment** groups weapons, ammo and chips. **Combat settings** lets you select mode and target priority, move the anchor and adjust patrol range. **Upgrades** lists slot capacity, kit availability and the next recipe. Status and Recall remain visible across all four tabs. Slots marked × unlock with chassis upgrades. Use **Close** or Esc to leave the panel.
 
-Open **Backpack** to Shift-click items into or out of the 20 onboard slots. Equip weapons and chips under **Equipment**. Matching ammo in unlocked ammo slots always takes priority. Contents survive recall and redeployment. Folded robots cannot be nested. Umbrella, Tragic Umbrella and standard shortswords use a thrust animation. Standard spear, whip, boomerang and spinning flail styles also use simplified Sentinel attacks.
+Open **Backpack** to Shift-click items into or out of the 20 onboard slots. Equip weapons and chips under **Equipment**. Matching ammo in unlocked ammo slots always takes priority. Contents survive recall and redeployment. Folded robots cannot be nested. Umbrella, Tragic Umbrella and standard shortswords use a thrust animation. Swords swing through an arc, flails spin and return, and yoyos stay extended briefly. The server checks contacts during the motion. Magic casts show a flash. Unsupported projectile scripts use a simple Sentinel spark. See [combat compatibility](docs/combat-sentinel.md) for limits. Use the same build on every client and server because the animation data changed.
 
 At zero durability the Sentinel stops attacking and automatically repairs to full. A wrench taps the chassis and a countdown appears above the Sentinel and in Manage. MK-I takes 60 seconds, MK-II takes 30 seconds and MK-III takes 10 seconds. No materials are required. Folding pauses the timer and redeploying resumes it. The Sentinel only uses ammunition in its own slots.
 

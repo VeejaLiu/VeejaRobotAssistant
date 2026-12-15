@@ -537,7 +537,7 @@ UI: {
 	BlueArea: Blue · Work area
 	GreenPots: Green · Reachable pots
 	RedBlocked: Red · Unreachable
-	AcornHint: Supply acorns in the Warehouse to replant suitable ground.
+	AcornHint: Supply acorns to replant on regular or Hallowed Grass.
 	AreaStep: Arrows move one tile. Each size change adds or removes one tile per side.
 	UsedSlots: Storage · {0} / {1} slots
 	HealthTitle: Health and repairs

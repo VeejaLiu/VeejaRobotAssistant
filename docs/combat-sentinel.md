@@ -27,12 +27,26 @@ All Robot Assistant commands use the `/vjra` prefix. Use `/vjra help` to see the
 - MK-I **1 / 2 / 1**, MK-II **1 / 4 / 2**, MK-III **2 / 4 / 3** weapon/ammo/chip slots. Use an Iron or Lead Anvil for all combat recipes. MK-II takes 10 Iron/Lead Bars, 4 Silver/Tungsten Bars and 2 Fallen Stars. MK-III takes 8 Iron/Lead Bars, 12 Gold/Platinum Bars and 4 Fallen Stars. Apply each retrofit in order through **Manage** on the deployed robot. Retrofitting keeps equipment, the current durability percentage and repair progress.
 - Three 3-tier chip branches plus Sonar, Melee and Spell specialists. Only one chip per upgrade branch and one copy of each function chip can be installed.
 - Ammo Recycling, Precision Feed and Spatial Supply give 20%, 35% and 50% extra ammo conservation respectively. All models check every unlocked ammo slot first. Precision Feed and Spatial Supply load the first matching unfavorited onboard reserve stack into an empty slot on a successful shot. Spatial Supply can also draw directly from reserves when all unlocked slots hold other ammo.
-- Regular bows/guns/dart weapons and Rocket Launcher with non-terrain-destroying Rocket I/III use matching allowed ammo. Endless Quiver and Endless Musket Pouch are reusable. Stormbow performs a single-arrow top-down attack, not the full player pattern.
+- Weapons that consume ammo require a matching stack. Alongside arrows, bullets, darts and rockets, the robot recognizes stars, sand, gel, flares, Stynger Bolts, snowballs, candy corn, explosive pumpkins, stakes, nails and ale. Endless Quiver and Endless Musket Pouch are reusable. Special patterns such as Stormbow use one shot per activation.
 - The **Backpack** tab holds 20 spare items across all tiers. Shift-click to store or retrieve. Only equipped weapons and chips are active. Supply II and III can use backpack ammunition. Backpacks retain slot order through recall and world saves.
-- Standard flails using Terraria’s Flail AI use a simplified close-range swing without player channeling or special secondary effects.
-- Both umbrellas, standard shortswords, routine sword swings, standard spears, whips and boomerangs, gem staves, Water Bolt, Space Gun, Vilethorn, and basic thrown items have adapters. Umbrellas and shortswords thrust forward without activating player-only effects. Robot spears/whips apply a short-range strike without player-held animation, whip tags, or summon bonuses. Boomerangs return toward the chassis with a safe projectile; Vilethorn uses its own short bolt. Some media and special attacks are deliberately simplified.
+- Flails spin up, extend and retract. Yoyos extend, hover and return. Only the swept head registers contact. A yoyo can repeat contact every 18 ticks. The server computes hits and replicates each hand's motion to clients.
+- Swords follow a visible arc. Umbrellas, shortswords and spears thrust. Whips extend without summon tags. Each swing can register once per target. Boomerangs use a returning robot disc. Magic casts flash at the tip. Standard gem bolts, Water Bolt and Space Gun retain their projectile types. Vilethorn has its own short bolt.
 - Sonar expands acquisition radius; it does **not** phase standard bullets. Vilethorn uses a short-phase bolt with Sonar. Stormbow still needs an open firing path above the target. Leaf-green ammo can home but does not ignore solid terrain.
-- Other channeled weapons, summons, yoyos, unreviewed scripted weapons/ammunition, and unverified alternate-fire behavior are out of scope. The implementation does not call player-only shooting hooks or promise full behavior for arbitrary modded weapons. Damage starts with the installed item and ammo, not the player's armor/accessories.
+- Unrecognized projectile effects use a Sentinel spark. A channeled spell fires in pulses. A projectile sword may emit a spark alongside the swing. Special effects, alternate fire and player-only hooks are not replayed. Minion and sentry summons, tools, coin spending and unknown ammo families remain unsupported. Modded items must expose a compatible damage class or recognized style.
+
+## 0.2.2 fixed-target check
+
+In an isolated tModLoader 2026.10.3.1 client, a temporary test scene equipped an MK-I with each accepted vanilla item and the first compatible ammo stack by item ID where needed. It assigned a stationary test NPC, invoked one attack and advanced contact and projectile updates. A pass required a decrease in target life. The gallery captures the game renderer with a test target overlay and flight markers.
+
+| Action group | Items with a recorded hit |
+| --- | ---: |
+| Melee including yoyos, flails and boomerangs | 187 |
+| Ranged | 92 |
+| Magic | 75 |
+| Thrown | 19 |
+| Whip | 9 |
+
+All 382 accepted items recorded a hit. Of these, 150 used a simplified spark for all or part of their effect. The other 46 screened candidates were unsupported, including summon and utility items. The screen excluded tools and standalone ammunition. This check does not cover movement, automatic targeting, all ammunition combinations, modded items or live multiplayer.
 
 ## Windows tModLoader acceptance (use a copy of the world and character)
 
@@ -41,7 +55,7 @@ All Robot Assistant commands use the `/vjra` prefix. Use `/vjra help` to see the
 - With a prefixed weapon, 2 ammo stacks and a chip installed, take the robot to zero durability near lava. Save/reload and check that timed repair continues near hazards. Then try recall with full inventory (must refuse); clear one slot, recall, save/reload and redeploy. The weapon must have the same prefix, all equipment must be present once, and no item may have been spilled.
 - Retrofit with a spare folded chassis in inventory and confirm only the kit was consumed. Equip two MK-III weapons and check independent aim and recoil against enemies on opposite sides. With only one target or Boss priority and a reachable boss, verify focus fire. Swap a sword and bow between slots and check pursuit in both orders. Verify a dry bow leaves the other arm free to attack. Check that a blocked target acquired with Sonar by Vilethorn does not divert a regular bow from a visible enemy.
 - Compare the same fast gun and matching ammunition in MK-II and MK-III with an empty offhand: MK-III must not fire more slowly. Test again with an unloaded and then a loaded second ranged weapon. A 16-tick minimum per hand applies only while both ranged weapons have usable ammo; the single-ranged floor remains 12 ticks. Minishark saves one third of shots and Megashark one half before independent chip savings (Minishark with T1: approx. 46.7%).
-- Check both umbrellas and a shortsword for a forward thrust. Empty the slots and check the automatic laser against a nearby target and a wall. Verify the cyan flash, impact sparks, sound, ammo counters and unchanged Vilethorn visuals. Check that explosive or channeled weapons not listed here reject cleanly and that normal crop/forest features are unchanged.
+- Check both umbrellas and a shortsword for a forward thrust. Empty the slots and check the automatic laser against a nearby target and a wall. Verify the cyan flash, impact sparks, sound, ammo counters and unchanged Vilethorn visuals. Check that unsupported summons and coin spending reject cleanly and that normal crop/forest features are unchanged.
 - Inspect gameplay zoom and UI scale, names in English/Simplified Chinese, weapon draw against the body (especially a diagonal native item texture), status and tier, and paused/disabled sprites. Static image checks cannot confirm live UI or combat behavior.
 
 For a quick repository-only check, run `python tools/check_combat_assets.py` with

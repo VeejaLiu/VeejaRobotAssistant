@@ -94,7 +94,7 @@ public sealed partial class CombatSentinel
         int frame = Kit.Disabled ? 12 + tick / 8 % 4
             : yaw == 0 ? 16 + tick / 9 % 4
             : yaw < SidePose ? 20 + Math.Min(3, (yaw - 1) / 2)
-            : firing > 0 ? 8 + (10 - firing) * 4 / 10
+            : firing > 0 ? 8 + (9 - (firing - 1) % 10) * 4 / 10
             : cruising ? 4 + tick / 6 % 4
             : tick / 9 % 4;
         NPC.frame = new Rectangle(0, frame * ArtHeight, ArtWidth, ArtHeight);
@@ -221,6 +221,18 @@ public sealed partial class CombatSentinel
             + new Vector2(0f, lift * (5f * folded + 4f * arc));
         float rotation = aim.ToRotation() + lift * side * folded * 1.05f;
         WeaponKind kind = CombatWeapon.For(item);
+        if (kind.IsCloseRange() && firing > 0 && swingLength[hand] > 0)
+        {
+            DrawSwing(sb, center, hand, kind, weapon, frame, color, open);
+            return;
+        }
+        if (kind == WeaponKind.Magic && firing > 0)
+        {
+            float cast = MathF.Sin(firing * MathHelper.Pi / 10);
+            source += aim * (6 * cast);
+            rotation -= side * .35f * cast;
+            DrawCast(sb, source + aim * 30, cast, side);
+        }
         if (kind.IsCloseRange() || kind == WeaponKind.Magic)
             rotation += MathHelper.PiOver4 * side;
         if ((kind is WeaponKind.Thrust or WeaponKind.Spear) && firing > 0)

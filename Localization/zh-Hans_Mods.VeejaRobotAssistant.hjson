@@ -537,7 +537,7 @@ UI: {
 	BlueArea: 蓝色 · 工作区
 	GreenPots: 绿色 · 可接管花盆
 	RedBlocked: 红色 · 无法到达
-	AcornHint: 在仓库中放入橡实，机器人会在合适的地面补种树苗。
+	AcornHint: 在仓库放入橡实，可在普通草地和神圣草地补种树苗。
 	AreaStep: 方向键每次移动中心 1 格，加减按钮每次向两侧各调整 1 格。
 	UsedSlots: 仓库占用 · {0} / {1} 格
 	HealthTitle: 生命值与维修
