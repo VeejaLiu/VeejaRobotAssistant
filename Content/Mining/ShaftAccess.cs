@@ -3,19 +3,21 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using VeejaRobotAssistant.Common.Navigation;
 
 namespace VeejaRobotAssistant.Content.Mining;
 
 public sealed partial class MiningStation
 {
-    // A preview may be anywhere. Only a confirmed site can change the excavation plan.
+    // Both preview and start validate the two columns against the actual room boundary.
     internal string? MouthProblem(Point p)
     {
         if (!Connected || room is not { Valid: true }) return Text("Repair");
         if (!WorldGen.InWorld(p.X, p.Y, 20) || !WorldGen.InWorld(p.X + ShaftWidth - 1, p.Y, 20))
             return Text("Edge");
         if (MaxDepth(p) < 10) return Text("BottomTooClose", BottomBuffer);
-        if (p.Y <= room.FloorY) return Text("TooHigh", room.FloorY - p.Y + 1);
+        for (int i = 0; i < ShaftWidth; i++)
+            if (room.Protects(new Point(p.X + i, p.Y))) return Text("RoomBoundary");
         if (!ClearForMiner(p.X, p.Y - 2)) return Text("Headroom");
 
         // An existing shaft naturally loses its surface as the miner advances.
@@ -25,13 +27,15 @@ public sealed partial class MiningStation
             Point cell = new(p.X + i, p.Y);
             Tile t = Main.tile[cell.X, cell.Y];
             if (!Safe(cell) || (NeedsClearing(t) && (!DrillAllows(t.TileType) ||
-                (!Gatherable(t.TileType) && !TreeTrunk(t.TileType) && t.TileType != TileID.MinecartTrack && Yield(t.TileType) == 0))))
+                (!Gatherable(t.TileType) && !TreeTrunk(t.TileType) && t.TileType != TileID.MinecartTrack &&
+                    !IsOre(t.TileType) && Yield(t.TileType) == 0 &&
+                    !(NativeTerrain(t.TileType) && CanMineTerrain(cell, t.TileType))))))
                 return Text("Blocked", cell.X, cell.Y);
         }
         return AccessProblem(new Point(p.X, p.Y - 2), null);
     }
 
-    private static bool ClearForMiner(int x, int y)
+    private static bool ClearForMiner(int x, int y, bool allowFallen = false)
     {
         for (int dx = 0; dx < 2; dx++)
         for (int dy = 0; dy < 2; dy++)
@@ -40,6 +44,10 @@ public sealed partial class MiningStation
             if (t.LiquidAmount > 0 && t.LiquidType != LiquidID.Water) return false;
             if (!t.HasTile || t.IsActuated) continue;
             int type = t.TileType;
+            // Search may include a fallen block on a recorded passage. Walk still
+            // requires a clear footprint after RecoverPassage validates and removes it.
+            if (allowFallen && TileID.Sets.Falling[type] && NativeTerrain(type) &&
+                !Wired(t) && !t.HasActuator && t.LiquidAmount == 0) continue;
             if (type is TileID.MinecartTrack or TileID.Bubble or TileID.Cobweb or TileID.LongMoss || Vine(type)) continue;
             if (TileID.Sets.Platforms[type] || type is TileID.OpenDoor or TileID.TrapdoorOpen or TileID.TallGateOpen)
                 continue;
@@ -83,43 +91,20 @@ public sealed partial class MiningStation
     private string? AccessProblem(Point goal, List<Point>? path)
     {
         if (!ClearForMiner(Dock.X, Dock.Y)) return Text("NoAccess");
-        var frontier = new PriorityQueue<Point, int>();
-        var visited = new HashSet<Point> { Dock };
-        var previous = path == null ? null : new Dictionary<Point, Point>();
-        frontier.Enqueue(Dock, 0);
-        while (frontier.TryDequeue(out Point p, out _))
-        {
-            if (p == goal)
-            {
-                if (path != null)
-                {
-                    path.Add(p);
-                    while (p != Dock)
-                    {
-                        p = previous![p];
-                        path.Add(p);
-                    }
-                    // Store from the mine back to the desk for return trips.
-                }
-                return null;
-            }
-            if (visited.Count > 16384) return Text("AccessLimit");
-            Visit(p, p.X - 1, p.Y);
-            Visit(p, p.X + 1, p.Y);
-            Visit(p, p.X, p.Y - 1);
-            Visit(p, p.X, p.Y + 1);
-        }
-        return Text("NoAccess");
+        return AccessRoute(Dock, goal, path);
+    }
 
-        void Visit(Point from, int x, int y)
+    private static string? AccessRoute(Point start, Point goal, List<Point>? path)
+    {
+        var search = new RobotSearch(start, 16384);
+        if (search.Grid(goal, Allowed, path)) return null;
+        return Text(search.Limited ? "AccessLimit" : "NoAccess");
+
+        bool Supported(Point q) => q == goal || Ground(q) || Ladder(q);
+        bool Allowed(Point from, Point next)
         {
-            Point next = new(x, y);
-            if (!WorldGen.InWorld(x, y, 4) || visited.Contains(next) || !ClearForMiner(x, y)) return;
-            bool Supported(Point q) => q == goal || Ground(q) || Ladder(q);
-            if (!Supported(next) && (!Supported(from) || !Supported(new Point(x, y + 1)))) return;
-            visited.Add(next);
-            previous?.Add(next, from);
-            frontier.Enqueue(next, Math.Abs(goal.X - x) + Math.Abs(goal.Y - y));
+            if (!WorldGen.InWorld(next.X, next.Y, 4) || !ClearForMiner(next.X, next.Y)) return false;
+            return Supported(next) || (Supported(from) && Supported(new Point(next.X, next.Y + 1)));
         }
     }
 

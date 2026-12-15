@@ -13,6 +13,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Common.Configs;
+using VeejaRobotAssistant.Common.Navigation;
 
 namespace VeejaRobotAssistant.Content.NPCs;
 
@@ -31,6 +32,8 @@ public interface ISentinelJob
 // and localization keys stay in the subclass through the abstract hooks below.
 public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob : struct, ISentinelJob
 {
+    public string DeploymentId { get; private set; } = Guid.NewGuid().ToString("N");
+
     protected const int InventorySlots = 20;
     protected const int IdleWalkMinimum = 45;
     private const int IdleWalkMaximum = 210;
@@ -47,7 +50,13 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     private const int MinimumWorkAreaHeight = 3;
     private const int MaximumWorkAreaHeight = 60;
 
-    protected readonly Item[] inventory = Enumerable.Range(0, InventorySlots).Select(_ => new Item()).ToArray();
+    protected Item[] inventory = Enumerable.Range(0, InventorySlots).Select(_ => new Item()).ToArray();
+
+    private void RestoreCapacity(int savedSlots)
+    {
+        if (this is FishingSentinelRobot)
+            inventory = FishingSentinelRobot.ResizeCargo(inventory, savedSlots);
+    }
     private readonly List<Item> pendingOverflowItems = [];
     protected readonly List<TJob> jobs = new();
     protected Point16 workCenter;
@@ -55,6 +64,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     private int scanTimer;
     protected int idleBehaviorTimer = IdleWalkMinimum;
     protected float idleTargetX;
+    private readonly GroundNavigator navigation = new();
     private int stuckTimer;
     private int noProgressTimer;
     private int movementLogTimer;
@@ -92,7 +102,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     protected abstract void LogJobSelected(TJob job);
     protected abstract string JobFinishedMessage(TJob job, bool completed);
     protected abstract TJob ReadJobExtraAI(BinaryReader reader);
-    protected abstract void DropPackedRemote(IEntitySource source);
+    protected abstract bool TryDropPackedRemote(IEntitySource source);
     protected abstract void OnMovementStuck();
     protected abstract string GetActivityStatusText();
     protected abstract string GetInventoryStatusText();
@@ -110,6 +120,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     private int presentedCueMask;
     private Point16? presentedJobPosition;
     protected virtual bool IsWoodlandArt => false;
+    protected virtual Vector2 SpriteAnchor => new(29, 30);
     private protected RobotWorkAnimation WorkAnimation => (RobotWorkAnimation)(int)NPC.ai[0];
     protected int WorkAnimationTick => (int)NPC.ai[1];
 
@@ -145,7 +156,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         bool paused = !enabled || Recovering || interactionWasOpen || NPC.ai[2] != 0;
         if (Main.netMode == NetmodeID.MultiplayerClient && !paused && WorkAnimation != RobotWorkAnimation.None)
             NPC.ai[1] = Math.Min(NPC.ai[1] + 1, RobotAnimation.WorkDuration - 1);
-        bool moving = Math.Abs(NPC.velocity.X) > 0.1f;
+        bool moving = Math.Abs(NPC.velocity.X) > 0.1f || Flies && Math.Abs(NPC.velocity.Y) > 0.1f;
         if (moving != wasMoving)
             loopAnimationTick = 0;
         wasMoving = moving;
@@ -197,16 +208,22 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         NPC.frame = new Rectangle(0, frame * RobotAnimation.FrameHeight, RobotAnimation.FrameWidth, RobotAnimation.FrameHeight);
     }
 
+    protected Vector2 SpritePosition(Vector2 screenPos) =>
+        (NPC.Bottom - screenPos + new Vector2(0, -30 + NPC.gfxOffY)).Floor();
+
     public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
     {
         Texture2D texture = TextureAssets.Npc[Type].Value;
         bool left = NPC.spriteDirection < 0;
         // Keep the body anchor fixed through turns; the padded cell is never the hitbox.
-        Vector2 origin = new(left ? RobotAnimation.FrameWidth - 29 : 29, 30);
-        Vector2 position = NPC.Bottom - screenPos + new Vector2(0, -30 + NPC.gfxOffY);
-        position = new Vector2((float)Math.Floor(position.X), (float)Math.Floor(position.Y));
+        Vector2 origin = SpriteAnchor;
+        if (left) origin.X = RobotAnimation.FrameWidth - origin.X;
+        Vector2 position = SpritePosition(screenPos);
         spriteBatch.Draw(texture, position, NPC.frame, drawColor, 0f, origin, NPC.scale,
             left ? SpriteEffects.FlipHorizontally : SpriteEffects.None, 0f);
+        if (Rebuilding)
+            Common.UI.RobotRepairAnimation.Draw(spriteBatch, position + new Vector2(0, 15), RepairStatus,
+                RobotRepair.Duration - RebuildTicks);
         return false;
     }
 
@@ -223,6 +240,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             ChooseIdleWalk();
     }
 
+    public override bool CheckActive() => false;
     public override bool NeedSaving() => true;
 
     public string CustomDisplayName => string.IsNullOrWhiteSpace(customName) ? NPC.TypeName : customName;
@@ -258,6 +276,9 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         Log($"Renamed to {CustomDisplayName}.");
     }
 
+    public string ActivitySummary => GetActivityStatusText();
+    public string SupplySummary => GetInventoryStatusText();
+    public int PendingJobs => QueuedJobCount;
     public bool AutomationEnabled => enabled;
 
     public void ToggleWorkArea() => showWorkArea = !showWorkArea;
@@ -295,7 +316,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             return;
 
         workCenter = new Point16((short)nextX, (short)nextY);
-        ResetJobsAfterWorkAreaChange();
+        ResetJobsForRescan();
         Log(Text("Logs.WorkAreaMoved", workCenter.X, workCenter.Y));
         DebugChat(Text("Logs.WorkAreaMoved", workCenter.X, workCenter.Y));
         NotifyPlayer("Messages.WorkAreaMoved", CustomDisplayName, workCenter.X, workCenter.Y);
@@ -327,22 +348,24 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
         workAreaRadius = nextRadius;
         workAreaHeight = nextHeight;
-        ResetJobsAfterWorkAreaChange();
+        ResetJobsForRescan();
         Log(Text("Logs.WorkAreaResized", WorkRadius, WorkHeight));
         DebugChat(Text("Logs.WorkAreaResized", WorkRadius, WorkHeight));
         NotifyPlayer("Messages.WorkAreaResized", CustomDisplayName, WorkRadius, WorkHeight);
     }
 
-    private void ResetJobsAfterWorkAreaChange()
+    private void ResetJobsForRescan()
     {
-        // Existing jobs were discovered against the old rectangle. Reusing any of them could
-        // make a robot work outside its newly selected area, so discard them atomically.
+        // Revalidate terrain and inventory after moving the work area or rebuilding.
+        if (currentJob is TJob job) OnJobFinishing(job);
+        stuckTimer = noProgressTimer = 0;
+        ResetMovementProgress(float.NaN);
         ResetWorkAnimation();
         jobs.Clear();
         currentJob = null;
         activeJobTimer = 0;
         pickupAnimationItemIndex = -1;
-        scanTimer = ScanIntervalFrames - 1;
+        scanTimer = JobScanFrames - 1;
         idleResting = true;
         idleBehaviorTimer = 0;
         NPC.velocity = Vector2.Zero;
@@ -360,10 +383,14 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             (short)Math.Clamp(workCenter.Y, minY, maxY));
     }
 
-    public void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null)
+    public void RestoreFromPackedItem(string name, Item[] packedInventory, bool packedEnabled = true, Item[]? packedOverflow = null, int rebuildTicks = 0, int movementLevel = 1)
     {
         customName = name;
         enabled = packedEnabled;
+        MovementLevel = RobotMovement.Clamp(movementLevel);
+        RestoreRebuild(rebuildTicks);
+        RestoreCapacity(packedInventory.Length);
+        if (Rebuilding) RepairLog("rebuild-redeployed");
         for (int i = 0; i < inventory.Length && i < packedInventory.Length; i++)
             inventory[i] = packedInventory[i].Clone();
         if (packedOverflow is not null)
@@ -372,11 +399,60 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         NotifyPlayer("Messages.RobotDeployed", CustomDisplayName, workCenter.X, workCenter.Y);
         // NPC.NewNPC invokes OnSpawn before the folded item restores the custom name.  Log only
         // after that restore so every entry for this robot uses the same final display name.
+        ModContent.GetInstance<RobotRegistry>().Track(this);
         LogDeployed();
     }
 
     public IReadOnlyList<Item> OverflowItems => pendingOverflowItems;
-    public bool Recovering => NPC.life * 5 < NPC.lifeMax;
+    public int RebuildTicks { get; private set; }
+    private bool Rebuilding => RebuildTicks > 0;
+    private string RepairStatus => Text("UI.Rebuilding", (RebuildTicks + 59) / 60);
+    public bool Recovering => Rebuilding || NPC.life * 5 < NPC.lifeMax;
+
+    private void RepairLog(string action) =>
+        Mod.Logger.Info($"[{ErrorLogName} #{NPC.whoAmI}] {action} pos={NPC.Center.ToTileCoordinates()} " +
+            $"hp={NPC.life}/{NPC.lifeMax} rebuildTicks={RebuildTicks} enabled={enabled}");
+
+    public override bool CheckDead()
+    {
+        // Keep the same NPC slot alive. Only the authority starts or finishes repairs.
+        NPC.life = Math.Max(1, NPC.life);
+        if (Main.netMode != NetmodeID.MultiplayerClient && !Rebuilding)
+        {
+            ResetJobsForRescan();
+            RestoreRebuild(RobotRepair.Duration);
+            RepairLog("disabled");
+            NPC.netUpdate = true;
+        }
+        return false;
+    }
+
+    private void RestoreRebuild(int remaining)
+    {
+        RebuildTicks = Math.Clamp(remaining, 0, RobotRepair.Duration);
+        NPC.dontTakeDamage = Rebuilding;
+        NPC.noGravity = Rebuilding || Flies;
+        if (Rebuilding)
+        {
+            repairDelay = repairProgress = 0;
+            NPC.velocity = Vector2.Zero;
+            NPC.life = RobotRepair.RebuildLife(RebuildTicks, NPC.lifeMax);
+        }
+        previousLife = NPC.life;
+    }
+
+    private void AdvanceRebuild(int ticks)
+    {
+        RestoreRebuild(RebuildTicks - ticks);
+        if (!Rebuilding)
+        {
+            NPC.life = previousLife = NPC.lifeMax;
+            ResetJobsForRescan();
+            RepairLog("rebuild-complete");
+        }
+        if (RebuildTicks % 60 == 0 || ticks > 1) NPC.netUpdate = true;
+    }
+
     private int previousLife;
     private int repairDelay;
     private int repairProgress;
@@ -395,6 +471,14 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     {
         // Replace the friendly NPC heal with fractional HP accumulated at 60 ticks/sec.
         NPC.friendlyRegen = 0;
+        if (Rebuilding)
+        {
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+                RestoreRebuild(Math.Max(1, RebuildTicks - 1));
+            else
+                AdvanceRebuild(1);
+            return;
+        }
         if (Main.netMode == NetmodeID.MultiplayerClient)
             return;
         TrackDamage();
@@ -418,9 +502,45 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         }
     }
 
+    public int MovementLevel { get; private set; } = 1;
+
+    public void UpgradeMovement(Player player, int expectedLevel)
+    {
+        if (Main.netMode == NetmodeID.MultiplayerClient || !player.active || player.dead ||
+            !NPC.active || NPC.life <= 0 || player.Distance(NPC.Center) > 400f ||
+            this is FishingSentinelRobot || expectedLevel != MovementLevel || MovementLevel >= RobotMovement.MaxLevel)
+            return;
+
+        if (!SpendUpgradeBars(player, MovementLevel)) return;
+        MovementLevel++;
+        NPC.netUpdate = true;
+    }
+
+    protected static bool SpendUpgradeBars(Player player, int level)
+    {
+        int remaining = RobotMovement.Cost(level);
+        if (RobotMovement.Available(player, level) < remaining)
+            return false;
+
+        for (int slot = 0; slot < 50 && remaining > 0; slot++)
+        {
+            Item item = player.inventory[slot];
+            if (!RobotMovement.Accepts(item, level))
+                continue;
+            int used = Math.Min(remaining, item.stack);
+            remaining -= used;
+            item.stack -= used;
+            if (item.stack == 0)
+                item.TurnToAir();
+            if (Main.netMode == NetmodeID.Server)
+                NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: slot);
+        }
+        return true;
+    }
+
     public void Repair(Player player)
     {
-        if (Main.netMode == NetmodeID.MultiplayerClient || player.dead || !NPC.active ||
+        if (Main.netMode == NetmodeID.MultiplayerClient || !player.active || player.dead || !NPC.active ||
             NPC.life <= 0 || NPC.life >= NPC.lifeMax || player.Distance(NPC.Center) > 400f)
             return;
 
@@ -430,22 +550,27 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         Item bar = player.inventory[slot];
         if (--bar.stack == 0)
             bar.TurnToAir();
-        TrackDamage();
-        NPC.life = Math.Min(NPC.lifeMax, NPC.life + (NPC.lifeMax + 3) / 4);
-        previousLife = NPC.life;
+        if (Rebuilding)
+            AdvanceRebuild(RobotRepair.BarCredit);
+        else
+        {
+            TrackDamage();
+            NPC.life = Math.Min(NPC.lifeMax, NPC.life + (NPC.lifeMax + 3) / 4);
+            previousLife = NPC.life;
+        }
+        RepairLog($"manual-repair player={player.whoAmI}");
         NPC.netUpdate = true;
         if (Main.netMode == NetmodeID.Server)
             NetMessage.SendData(MessageID.SyncEquipment, number: player.whoAmI, number2: slot);
     }
 
-    public override void OnKill()
-    {
-        if (Main.netMode != NetmodeID.MultiplayerClient)
-            DropPackedRemote(NPC.GetSource_Death());
-    }
+    protected virtual bool Flies => false;
+    protected float TravelSpeed => 1.25f * RobotMovement.Percent(MovementLevel) / 100f;
 
     public override void AI()
     {
+        if (Flies && Main.netMode != NetmodeID.MultiplayerClient)
+            NPC.velocity = Vector2.Zero;
         UpdateRepairs();
         RunAutomationAI();
         if (Main.netMode != NetmodeID.MultiplayerClient)
@@ -460,9 +585,11 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         UpdateAnimation();
     }
 
+    protected virtual bool PauseForInteraction => true;
     private void RunAutomationAI()
     {
         NPC.timeLeft = 750;
+        if (Rebuilding) return;
         ReleasePendingOverflowItems();
         // Keep the robot still while its dialogue or storage is open so players can interact reliably.
         bool dialogueOpen = Main.netMode != NetmodeID.Server && Main.LocalPlayer.talkNPC == NPC.whoAmI;
@@ -472,7 +599,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             NPC.velocity.X = 0f;
             return;
         }
-        if (dialogueOpen || storageOpen)
+        if (PauseForInteraction && (dialogueOpen || storageOpen))
         {
             NPC.velocity.X = 0f;
             // This is deliberately throttled: it makes a genuine interaction pause visible in
@@ -522,7 +649,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             Log($"AI heartbeat: position={NPC.Center.ToTileCoordinates().X},{NPC.Center.ToTileCoordinates().Y}; active={DescribeJob(currentJob)}; queued={jobs.Count}; idleResting={idleResting}.");
         }
 
-        if (currentJob is null && jobs.Count == 0 && ++scanTimer >= ScanIntervalFrames)
+        if (currentJob is null && jobs.Count == 0 && ++scanTimer >= JobScanFrames)
         {
             scanTimer = 0;
             DiscoverJobs();
@@ -655,7 +782,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         NPC.netUpdate = true;
     }
 
-    private void IdlePatrol()
+    protected virtual void IdlePatrol()
     {
         if (idleResting)
         {
@@ -676,7 +803,14 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             return;
         }
 
-        MoveToward(idleTargetX);
+        if (Flies)
+        {
+            NPC.velocity.X = Math.Clamp(idleTargetX - NPC.Center.X, -TravelSpeed, TravelSpeed);
+            NPC.direction = NPC.spriteDirection = patrolDirection;
+            if (NPC.collideX) idleBehaviorTimer = 0;
+        }
+        else
+            MoveToward(new Vector2(idleTargetX, workCenter.Y * 16), float.PositiveInfinity);
     }
 
     private void ChooseIdleWalk(bool preferOppositeDirection = false)
@@ -696,11 +830,12 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         NPC.netUpdate = true;
     }
 
-    protected void MoveToward(float targetX)
+    protected void MoveToward(Vector2 target, float verticalReach)
     {
+        float targetX = target.X;
         ResetWorkAnimation();
         float horizontalDistance = targetX - NPC.Center.X;
-        if (Math.Abs(horizontalDistance) <= TaskReachHorizontalDistance)
+        if (Math.Abs(horizontalDistance) <= TaskReachHorizontalDistance && Math.Abs(target.Y - NPC.Center.Y) <= verticalReach)
         {
             NPC.velocity.X = 0f;
             stuckTimer = 0;
@@ -709,10 +844,10 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             return;
         }
 
-        int desiredDirection = horizontalDistance > 0f ? 1 : -1;
-        NPC.direction = desiredDirection;
-        NPC.spriteDirection = desiredDirection;
-        NPC.velocity.X = desiredDirection * 1.25f;
+        int desiredDirection = navigation.Direction(NPC, target, TaskReachHorizontalDistance, verticalReach, out bool jump);
+        if (desiredDirection != 0)
+            NPC.direction = NPC.spriteDirection = desiredDirection;
+        NPC.velocity.X = desiredDirection * TravelSpeed;
 
         if (++movementLogTimer >= 60)
         {
@@ -721,7 +856,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             Log($"Moving {job}: x gap={horizontalDistance:0}px, position={NPC.Center.ToTileCoordinates().X},{NPC.Center.ToTileCoordinates().Y}, collision={NPC.collideX}.");
         }
 
-        if (NPC.collideX && NPC.velocity.Y == 0f)
+        if ((jump || NPC.collideX && desiredDirection != 0) && NPC.velocity.Y == 0f)
         {
             NPC.velocity.Y = -5f;
             stuckTimer++;
@@ -801,6 +936,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public string GetStatusText()
     {
+        if (Rebuilding) return CustomDisplayName + " · " + RepairStatus;
         string state = Language.GetTextValue(enabled
             ? "Mods.VeejaRobotAssistant.Dialogue.Working"
             : "Mods.VeejaRobotAssistant.Dialogue.Paused");
@@ -849,7 +985,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     protected static bool DebugLogging => ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging;
     protected static RobotAssistantClientConfig RobotConfig => ModContent.GetInstance<RobotAssistantClientConfig>();
-    private static int ScanIntervalFrames => RobotConfig.ScanIntervalSeconds * 60;
+    protected virtual int JobScanFrames => RobotConfig.ScanIntervalSeconds * 60;
 
     protected void Log(string message)
     {
@@ -881,15 +1017,24 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
             Mod.Logger.Warn($"[{ErrorLogName} #{NPC.whoAmI}] Recall deferred because migration overflow could not be dropped safely.");
             return;
         }
-        DropPackedRemote(source);
+        if (!TryDropPackedRemote(source))
+        {
+            Mod.Logger.Warn($"[{ErrorLogName} #{NPC.whoAmI}] Recall failed to create a folded item. Robot retained.");
+            return;
+        }
         NPC.active = false;
+        ModContent.GetInstance<RobotRegistry>().Forget(DeploymentId);
+        RepairLog("recall");
         NetMessage.SendData(MessageID.SyncNPC, number: NPC.whoAmI);
     }
 
     public override void SaveData(TagCompound tag)
     {
+        tag["deploymentId"] = DeploymentId;
+        tag["movementLevel"] = MovementLevel;
         tag["robotLife"] = NPC.life;
         tag["repairDelay"] = repairDelay;
+        tag["rebuildTicks"] = RebuildTicks;
         tag[CenterTagKey] = workCenter;
         tag["workAreaRadius"] = workAreaRadius;
         tag["workAreaHeight"] = workAreaHeight;
@@ -906,10 +1051,14 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public override void LoadData(TagCompound tag)
     {
+        if (Guid.TryParseExact(tag.GetString("deploymentId"), "N", out Guid id))
+            DeploymentId = id.ToString("N");
         if (tag.ContainsKey("robotLife"))
             NPC.life = Math.Clamp(tag.GetInt("robotLife"), 1, NPC.lifeMax);
         previousLife = NPC.life;
         repairDelay = tag.GetInt("repairDelay");
+        MovementLevel = RobotMovement.Clamp(tag.GetInt("movementLevel"));
+        RestoreRebuild(tag.GetInt("rebuildTicks"));
         workCenter = tag.Get<Point16>(CenterTagKey);
         workAreaRadius = tag.ContainsKey("workAreaRadius") ? tag.GetInt("workAreaRadius") : Math.Clamp(DefaultWorkRadius, MinimumWorkAreaRadius, MaximumWorkAreaRadius);
         workAreaHeight = tag.ContainsKey("workAreaHeight") ? tag.GetInt("workAreaHeight") : Math.Clamp(DefaultWorkAreaHeight, MinimumWorkAreaHeight, MaximumWorkAreaHeight);
@@ -920,7 +1069,9 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         idleResting = tag.ContainsKey("idleResting") && tag.GetBool("idleResting");
         idleTargetX = tag.ContainsKey("idleTargetX") ? tag.GetFloat("idleTargetX") : NPC.Center.X;
         customName = tag.ContainsKey("customName") ? tag.GetString("customName") : string.Empty;
+        if (Rebuilding) RepairLog("rebuild-loaded");
         IList<TagCompound> savedInventory = tag.GetList<TagCompound>("inventory");
+        RestoreCapacity(savedInventory.Count);
         for (int i = 0; i < Math.Min(inventory.Length, savedInventory.Count); i++)
             inventory[i] = ItemIO.Load(savedInventory[i]);
         for (int i = inventory.Length; i < savedInventory.Count; i++)
@@ -931,6 +1082,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public override void SendExtraAI(BinaryWriter writer)
     {
+        writer.Write((byte)MovementLevel);
+        writer.Write((ushort)RebuildTicks);
         writer.Write(workCenter.X);
         writer.Write(workCenter.Y);
         writer.Write(workAreaRadius);
@@ -953,6 +1106,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public override void ReceiveExtraAI(BinaryReader reader)
     {
+        MovementLevel = RobotMovement.Clamp(reader.ReadByte());
+        RestoreRebuild(reader.ReadUInt16());
         workCenter = new Point16(reader.ReadInt16(), reader.ReadInt16());
         workAreaRadius = reader.ReadInt32();
         workAreaHeight = reader.ReadInt32();

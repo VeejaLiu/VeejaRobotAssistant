@@ -1,4 +1,7 @@
 using System;
+using System.IO;
+using System.Linq;
+using Terraria.ModLoader.IO;
 using Terraria.ObjectData;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -172,12 +175,60 @@ public sealed class MiningDeskPriority : GlobalNPC
             Main.LocalPlayer.IsInTileInteractionRange(p.X, p.Y, TileReachCheckSettings.Simple);
     }
 
-    public override bool? CanChat(NPC npc) => AimingAtDesk() ? false : null;
-    public override bool PreHoverInteract(NPC npc, bool mouseIntersects) => !AimingAtDesk();
+    // A parked miner can be standing directly in front of the console.
+    private static bool DeskTakesPriority(NPC npc) => AimingAtDesk() &&
+        !(npc.ModNPC is MiningTerminal { Unit: not null } && npc.Hitbox.Contains(Main.MouseWorld.ToPoint()));
+
+    public override bool? CanChat(NPC npc) => DeskTakesPriority(npc) ? false : null;
+    public override bool PreHoverInteract(NPC npc, bool mouseIntersects) => !DeskTakesPriority(npc);
 }
 
 public sealed class MiningRemote : MiningKit
 {
+    private Item[] cargo = [];
+
+    internal void PackCargo(Item[] items) =>
+        cargo = items.Where(item => !item.IsAir).Select(item => item.Clone()).ToArray();
+
+    public override ModItem Clone(Item newEntity)
+    {
+        var copy = (MiningRemote)base.Clone(newEntity);
+        copy.PackCargo(cargo);
+        return copy;
+    }
+
+    public override void SaveData(TagCompound tag)
+    {
+        if (cargo.Length > 0) tag["cargo"] = cargo.Select(ItemIO.Save).ToList();
+    }
+
+    public override void LoadData(TagCompound tag) =>
+        cargo = tag.GetList<TagCompound>("cargo").Select(ItemIO.Load).Where(item => !item.IsAir).ToArray();
+
+    public override void NetSend(BinaryWriter writer)
+    {
+        writer.Write((byte)cargo.Length);
+        foreach (Item item in cargo) ItemIO.Send(item, writer, true, true);
+    }
+
+    public override void NetReceive(BinaryReader reader)
+    {
+        int count = reader.ReadByte();
+        if (count > MaxCargoSlots) throw new InvalidDataException("Invalid mining cargo size.");
+        cargo = new Item[count];
+        for (int i = 0; i < count; i++) cargo[i] = ItemIO.Receive(reader, true, true);
+    }
+
+    public override void ModifyTooltips(System.Collections.Generic.List<TooltipLine> tooltips)
+    {
+        if (Main.gameMenu || Main.netMode != NetmodeID.SinglePlayer)
+            return;
+        MiningStation mine = Current;
+        if (cargo.Length > 0) tooltips.Add(new TooltipLine(Mod, "MiningCargo", Text("PackedCargo", cargo.Length)));
+        tooltips.Add(new TooltipLine(Mod, "FleetLevels", Text("FleetLevels",
+            mine.Level(Part.Drill), mine.Level(Part.Movement), mine.Level(Part.Cargo), mine.CargoSize)));
+    }
+
     public override void AddRecipes()
     {
         foreach (int pickaxe in new[] { ItemID.IronPickaxe, ItemID.LeadPickaxe })
@@ -193,7 +244,17 @@ public sealed class MiningRemote : MiningKit
         if (!station.Installed || !player.WithinRange(station.Home, 240)) return "Nearby";
         if (!station.CheckRoom(true)) return "Repair";
         if (station.Fleet.Count >= 8) return "Limit";
-        station.Fleet.Add(new Miner { Position = station.Home, Cargo = MiningStation.Empty(station.CargoSize) });
+        if (cargo.Length > 0)
+        {
+            station.UnloadCargo(cargo);
+            cargo = cargo.Where(item => !item.IsAir).ToArray();
+            if (cargo.Length > station.CargoSize) return "CargoNeedsSpace";
+        }
+        Item[] slots = MiningStation.Empty(station.CargoSize);
+        cargo.CopyTo(slots, 0);
+        station.Fleet.Add(new Miner { Position = station.Home, Cargo = slots, Returning = cargo.Length > 0 });
+        cargo = [];
+        station.StartWhenReady();
         return null;
     }
 }
@@ -252,24 +313,6 @@ public sealed class MiningTerminal : ModNPC
         int index = Unit.Motion * 8 + Unit.FrameTick / period % 8;
         Rectangle frame = new(0, index * RobotAnimation.FrameHeight, RobotAnimation.FrameWidth, RobotAnimation.FrameHeight);
         Vector2 feet = Unit.Position + new Vector2(0, 16) - screenPos;
-        if (Unit.DrillTarget is Point drill && Unit.DrillPath.ContainsKey(drill))
-        {
-            Vector2 tip = drill.ToWorldCoordinates() - screenPos;
-            while (Unit.DrillPath.TryGetValue(drill, out Point parent) && drill != parent)
-            {
-                Vector2 joint = parent.ToWorldCoordinates() - screenPos;
-                DrawCable(tip, joint);
-                tip = joint;
-                drill = parent;
-            }
-            DrawCable(tip, Unit.Position - screenPos);
-        }
-        void DrawCable(Vector2 start, Vector2 end)
-        {
-            Vector2 segment = end - start;
-            batch.Draw(TextureAssets.MagicPixel.Value, start, null, Color.Goldenrod, segment.ToRotation(),
-                Vector2.Zero, new Vector2(segment.Length(), 2), SpriteEffects.None, 0);
-        }
         batch.Draw(TextureAssets.Npc[Type].Value, feet, frame, drawColor, 0, new Vector2(Unit.Facing == 1 ? 30 : 50, 54), .75f,
             Unit.Facing == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally, 0);
         return false;
@@ -277,6 +320,16 @@ public sealed class MiningTerminal : ModNPC
 
     public override bool CanChat() => Main.netMode == NetmodeID.SinglePlayer;
     public override string GetChat() => Text("Robot");
-    public override void SetChatButtons(ref string button, ref string button2) => button = Text("Manage");
-    public override void OnChatButtonClicked(bool firstButton, ref string shop) => ModContent.GetInstance<MiningUI>().Open();
+    public override void SetChatButtons(ref string button, ref string button2)
+    {
+        button = Text("Manage");
+        button2 = Text("Recall");
+    }
+
+    public override void OnChatButtonClicked(bool firstButton, ref string shop)
+    {
+        if (Main.netMode != NetmodeID.SinglePlayer || Unit == null || Main.LocalPlayer.talkNPC != NPC.whoAmI) return;
+        if (firstButton) ModContent.GetInstance<MiningUI>().Open();
+        else ModContent.GetInstance<MiningUI>().RequestRecall(this);
+    }
 }

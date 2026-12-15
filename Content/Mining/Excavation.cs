@@ -10,14 +10,20 @@ namespace VeejaRobotAssistant.Content.Mining;
 
 public sealed partial class MiningStation
 {
-    // Ordinary soil, early ores and natural gem blocks only.
-    private static int Ore(int tile) => tile switch
+    // For ores this is only a stack-space hint. Always collect actual game drops.
+    private static int ExpectedOreDrop(int tile) => tile switch
     {
         TileID.Copper => ItemID.CopperOre, TileID.Tin => ItemID.TinOre,
         TileID.Iron => ItemID.IronOre, TileID.Lead => ItemID.LeadOre,
         TileID.Silver => ItemID.SilverOre, TileID.Tungsten => ItemID.TungstenOre,
         TileID.Gold => ItemID.GoldOre, TileID.Platinum => ItemID.PlatinumOre,
         TileID.Demonite => ItemID.DemoniteOre, TileID.Crimtane => ItemID.CrimtaneOre,
+        TileID.Meteorite => ItemID.Meteorite, TileID.Hellstone => ItemID.Hellstone,
+        TileID.Cobalt => ItemID.CobaltOre, TileID.Palladium => ItemID.PalladiumOre,
+        TileID.Mythril => ItemID.MythrilOre, TileID.Orichalcum => ItemID.OrichalcumOre,
+        TileID.Adamantite => ItemID.AdamantiteOre, TileID.Titanium => ItemID.TitaniumOre,
+        TileID.Chlorophyte => ItemID.ChlorophyteOre, TileID.LunarOre => ItemID.LunarOre,
+        TileID.FossilOre => ItemID.FossilOre,
         TileID.Amethyst => ItemID.Amethyst, TileID.Topaz => ItemID.Topaz,
         TileID.Sapphire => ItemID.Sapphire, TileID.Emerald => ItemID.Emerald,
         TileID.Ruby => ItemID.Ruby, TileID.Diamond => ItemID.Diamond,
@@ -31,7 +37,7 @@ public sealed partial class MiningStation
         TileID.Stone => ItemID.StoneBlock, TileID.Mud => ItemID.MudBlock,
         TileID.SnowBlock => ItemID.SnowBlock, TileID.IceBlock => ItemID.IceBlock,
         TileID.ClayBlock => ItemID.ClayBlock,
-        _ => Ore(tile)
+        _ => ExpectedOreDrop(tile)
     };
 
     private static bool Unsafe(Tile t) => t.LiquidAmount > 0 && t.LiquidType != LiquidID.Water;
@@ -42,7 +48,8 @@ public sealed partial class MiningStation
     private static bool Herb(int type) => type is TileID.ImmatureHerbs or TileID.MatureHerbs or TileID.BloomingHerbs;
 
     private static bool Vine(int type) => type is TileID.Vines or TileID.MushroomVines or TileID.JungleVines
-        or TileID.HallowedVines or TileID.CrimsonVines or TileID.CorruptVines or TileID.AshVines;
+        or TileID.HallowedVines or TileID.CrimsonVines or TileID.CorruptVines or TileID.AshVines
+        or TileID.VineFlowers;
 
     private static bool CoinPile(int type) => type is TileID.CopperCoinPile or TileID.SilverCoinPile
         or TileID.GoldCoinPile or TileID.PlatinumCoinPile;
@@ -50,20 +57,35 @@ public sealed partial class MiningStation
     private static bool Gatherable(int type) => CoinPile(type) || Vine(type) || type is TileID.Cobweb or TileID.ExposedGems
         or TileID.MushroomPlants or TileID.Cattail or TileID.Seaweed;
 
-    private static bool Decoration(int type) => Herb(type) || Gatherable(type) || SealDecoration(type) || type is TileID.WaterDrip or TileID.HoneyDrip or TileID.LavaDrip or TileID.SandDrip
-        or TileID.DyePlants
+    // Only clear vegetation occupying a work cell. Nearby plants must not block a cut.
+    private static bool BiomePlant(int type) => type is TileID.JunglePlants or TileID.JunglePlants2
+        or TileID.CorruptPlants or TileID.CrimsonPlants
+        or TileID.HallowedPlants or TileID.HallowedPlants2 or TileID.AshPlants or TileID.OasisPlants
+        or TileID.JungleThorns or TileID.CorruptThorns or TileID.CrimsonThorns;
+
+    private static bool Decoration(int type) => BiomePlant(type) || Herb(type) || Gatherable(type) || SealDecoration(type) ||
+        type is TileID.WaterDrip or TileID.HoneyDrip or TileID.LavaDrip or TileID.SandDrip
+        or TileID.DyePlants or TileID.PlantDetritus
         or TileID.LargePiles or TileID.LargePiles2 or TileID.Pots;
+
+    private static bool Temple(Point p)
+    {
+        if (!WorldGen.InWorld(p.X, p.Y, 1)) return false;
+        Tile tile = Main.tile[p.X, p.Y];
+        return tile.WallType == WallID.LihzahrdBrickUnsafe || (tile.HasTile && tile.TileType == TileID.LihzahrdBrick);
+    }
 
     private bool Safe(Point p) => ProtectionAt(p, out _) == null;
 
-    private string? ProtectionAt(Point p, out Point at, bool sealingLava = false)
+    private string? ProtectionAt(Point p, out Point at, bool sealingLiquid = false)
     {
         at = p;
         if (p.Y >= BottomLimit) return "BottomProtected";
         if (!WorldGen.InWorld(p.X, p.Y, 12) || room?.Protects(p) == true) return "WaterProtected";
+        if (Temple(p)) return "TempleProtected";
         Tile center = Main.tile[p.X, p.Y];
-        if (Unsafe(center) && !(sealingLava && Automation.PreventFlooding &&
-            center.LiquidType == LiquidID.Lava && (InBounds(p) || CanSealMargin(p)))) return "WaterLiquid";
+        if (Unsafe(center) && !(sealingLiquid && Automation.PreventFlooding &&
+            center.LiquidType is (LiquidID.Lava or LiquidID.Honey) && (InBounds(p) || CanSealMargin(p)))) return "WaterLiquid";
         if (!InBounds(p))
         {
             if (center.HasActuator || center.IsActuated) return "WaterActuator";
@@ -76,10 +98,13 @@ public sealed partial class MiningStation
             at = new(x, y);
             // With sealing enabled, ManageWater isolates the exposed edges before Dig.
             // A diagonal pool behind intact rock cannot flow into the cut.
-            if (!Automation.PreventFlooding && t.LiquidAmount > 0 && t.LiquidType == LiquidID.Lava)
+            if (!Automation.PreventFlooding && t.LiquidAmount > 0 && t.LiquidType is (LiquidID.Lava or LiquidID.Honey))
                 return "WaterLiquid";
             if (!t.HasTile) continue;
             if (MiningControlTile.IsComputer(t)) return "WaterProtected";
+            // Removing a support next to the cut can also break a protected object.
+            if (t.TileType is TileID.PlanteraBulb or TileID.Larva or TileID.DemonAltar or TileID.ShadowOrbs)
+                return "WaterFurniture";
             if (Main.tileFrameImportant[t.TileType] && !Decoration(t.TileType) && !Salvageable(t.TileType) &&
                 NeedsClearing(t))
                 return "WaterFurniture";
@@ -88,23 +113,23 @@ public sealed partial class MiningStation
     }
 
     internal static bool NeedsClearing(Tile tile) => tile.HasTile &&
-        !RopeTile(tile.TileType) && !TorchTile(tile.TileType) && tile.TileType is not (TileID.Platforms or TileID.Bubble);
+        !RopeTile(tile.TileType) && !TorchTile(tile.TileType) && !PlatformTile(tile.TileType) && tile.TileType != TileID.Bubble;
 
     // Avoid invoking other mods' CanKillTile hooks on every frame. Dig revalidates on use.
     internal bool CanPreviewDig(Point p, Tile tile) => Safe(p) && DrillAllows(tile.TileType) &&
         (Decoration(tile.TileType) || Salvageable(tile.TileType) ||
-            ((Yield(tile.TileType) != 0 || NativeTerrain(tile.TileType)) && !WouldFlood(p)));
+            ((IsOre(tile.TileType) || Yield(tile.TileType) != 0 || NativeTerrain(tile.TileType)) && !WouldFlood(p)));
 
-    // Also cap lava immediately below a cut before opening the floor.
+    // Also cap lava and honey immediately below a cut before opening the floor.
     private static bool WouldFlood(Point p)
     {
         return Automation.PreventFlooding && (Wet(p) || Wet(new(p.X, p.Y - 1)) ||
-            Wet(new(p.X - 1, p.Y)) || Wet(new(p.X + 1, p.Y)) || ExposedLava(new(p.X, p.Y + 1)));
+            Wet(new(p.X - 1, p.Y)) || Wet(new(p.X + 1, p.Y)) || ExposedHazard(new(p.X, p.Y + 1)));
     }
 
     private void Block(Miner m, Point p, string reason = "protected-or-unsafe", bool waterBehind = false)
     {
-        if (reason != "water-barrier")
+        if (reason is not ("water-barrier" or "lake-protected"))
         {
             Route r = m.Job!;
             r.ProblemKey = ProtectionAt(p, out Point cause);
@@ -120,9 +145,14 @@ public sealed partial class MiningStation
                 "chest-removal-denied" => "ChestRemovalDenied",
                 _ => r.ProblemKey
             };
-            if (reason == "sand-unstable") r.ProblemKey = "UnstableSand";
+            if (reason == "sand-unstable") r.ProblemKey ??= "UnstableSand";
             if (reason == "no-light-site") r.ProblemKey = "NoLightSite";
-            if (reason == "drill-tier") r.ProblemKey = "NeedDrillII";
+            if (reason == "drill-tier")
+            {
+                int power = OrePower(Main.tile[p.X, p.Y].TileType);
+                r.ProblemKey = DrillProblem(power);
+                r.RetryPower = Math.Min(r.RetryPower, power);
+            }
             if (r.ProblemKey != null)
                 Trace(m, $"protection reason={r.ProblemKey} face={p} {WaterSample(r.ProblemLocation)}");
         }
@@ -132,17 +162,21 @@ public sealed partial class MiningStation
             Main.tile[causeTile.X, causeTile.Y] is { HasTile: true, TileType: TileID.DemonAltar })
         {
             job.ProblemKey = "AltarProtected";
-            if (job.Side != 0) job.AltarStops.Add(job.Distance);
             Trace(m, $"altar-protected tile={causeTile} level={job.Level} distance={job.Distance}");
         }
-        else job.AltarStops.Clear();
+        else if (reason is not ("lake-protected" or "drill-tier"))
+        {
+            job.RetryPower = int.MaxValue;
+        }
         Obstacle(m, p, reason == "unsupported-tile" ? "unsupported" : "player", reason);
+        job.BlockReason = reason;
         m.Job!.Obstacle = p;
-        m.Job.ObstacleSignature = m.Job.ProblemKey is "WaterWiring" or "WaterActuator" or "WaterFurniture" or "WaterProtected" or "AltarProtected" ||
+        m.Job.ObstacleSignature = m.Job.ProblemKey is "WaterWiring" or "WaterActuator" or "WaterFurniture" or "WaterProtected" or "AltarProtected" or "TempleProtected" ||
             reason is "unsupported-tile" or "missing-floor" ? SiteSignature(m.Job) : null;
-        m.Job.FloodRisk = reason == "water-barrier" && job.ProblemKey != "AltarProtected";
+        m.Job.FloodRisk = reason == "water-barrier" && job.ProblemKey is not ("AltarProtected" or "TempleProtected");
         m.Job.WaterBehind = waterBehind;
         Release(m);
+        if (job == Routes[0] && job.ProblemKey == "TempleProtected" && Automation.Rope) bypassPending = true;
     }
 
     private void Need(Miner m, SupplyNeed need)
@@ -153,24 +187,24 @@ public sealed partial class MiningStation
         m.Status = "Supply";
     }
 
-    private void Place(Miner m, Point p, Item stack, bool sealingLava = false)
+    private void Place(Miner m, Point p, Item stack, bool sealingLiquid = false)
     {
-        if (ProtectionAt(p, out _, sealingLava) != null || Main.tile[p.X, p.Y].HasTile) { Block(m, p); return; }
+        if (ProtectionAt(p, out _, sealingLiquid) != null || Main.tile[p.X, p.Y].HasTile) { Block(m, p); return; }
         if (!TryPlaceBlock(p, stack.createTile, stack, stack.placeStyle)) Block(m, p, "placement-denied");
     }
 
-    private static bool TryPlaceBlock(Point p, int type, Item stack, int style = 0)
+    private bool TryPlaceBlock(Point p, int type, Item stack, int style = 0)
     {
-        WorldGen.PlaceTile(p.X, p.Y, type, mute: true, forced: true, style: style);
+        WorldGen.PlaceTile(p.X, p.Y, type, mute: false, forced: true, style: style);
         Tile placed = Main.tile[p.X, p.Y];
         if (!placed.HasTile || placed.TileType != type) return false;
-        if (--stack.stack == 0) stack.TurnToAir();
+        if (!IsTestSupply(stack) && --stack.stack == 0) stack.TurnToAir();
         return true;
     }
 
-    private void ClearDecoration(Miner m, Point p, bool sealingLava = false)
+    private void ClearDecoration(Miner m, Point p, bool sealingLiquid = false)
     {
-        if (ProtectionAt(p, out _, sealingLava) != null) { Block(m, p); return; }
+        if (ProtectionAt(p, out _, sealingLiquid) != null) { Block(m, p); return; }
         Tile tile = Main.tile[p.X, p.Y];
         int type = tile.TileType;
         if (!tile.HasTile || !Decoration(type)) return;
@@ -202,22 +236,43 @@ public sealed partial class MiningStation
         {
             m.DrillTarget = p;
             m.DrillTime = 0;
-            Trace(m, $"drill-start tile={p} type={type} duration={DigTicks}");
+            if (Sample("drill-start")) Trace(m, $"drill-start tile={p} type={type} duration={DigTicks}");
         }
-        Vector2 offset = p.ToWorldCoordinates() - m.Position;
+        Vector2 contact = p.ToWorldCoordinates();
+        Vector2 offset = contact - m.Position;
         m.Facing = offset.X < 0 ? -1 : 1;
         m.Motion = offset.Y > Math.Abs(offset.X) ? 4 : 3;
-        if (++m.DrillTime < DigTicks) return false;
+        if (m.DrillTime % 12 == 0 && IsOre(type) && !Main.dedServ) EmitDrillDebris(contact);
+        // Carry only the fractional tick between blocks (e.g. 8 then 7 ticks at tier IV).
+        float elapsed = ++m.DrillTime + m.DrillCredit;
+        if (elapsed < DigTicks) return false;
+        m.DrillCredit = (elapsed - DigTicks) % 1f;
         m.DrillTarget = null;
         return true;
     }
 
-    private bool DrillAllows(int type) => drive >= 2 || type is not (TileID.Demonite or TileID.Crimtane);
+    private static void EmitDrillDebris(Vector2 contact)
+    {
+        Vector2 local = contact - Main.Camera.ScaledPosition;
+        Vector2 size = Main.Camera.ScaledSize;
+        if (local.X < -16 || local.Y < -16 || local.X > size.X + 16 || local.Y > size.Y + 16) return;
 
-    private void Dig(Miner m, Point p)
+        Vector2 impact = contact + Main.rand.NextVector2Circular(5f, 5f);
+        Dust.NewDustPerfect(impact, DustID.Stone, new Vector2(Main.rand.NextFloat(-1f, 1f), -1.4f), Scale: .8f);
+        Dust spark = Dust.NewDustPerfect(impact, DustID.Torch, new Vector2(Main.rand.NextFloat(-1.5f, 1.5f), -1f), Scale: .7f);
+        spark.noLight = true;
+    }
+
+    private void Dig(Miner m, Point p, bool vein = false)
     {
         Tile t = Main.tile[p.X, p.Y];
         int drop = Yield(t.TileType);
+        if (!DrillAllows(t.TileType))
+        {
+            LogOreSkip(m, p, t.TileType, "drill-tier", onRoute: true);
+            Block(m, p, "drill-tier");
+            return;
+        }
         if (WorldGen.InWorld(p.X, p.Y, 12) && WouldFlood(p))
         {
             Block(m, p, "water-barrier");
@@ -245,16 +300,18 @@ public sealed partial class MiningStation
             Salvage(m, new(p.X, p.Y - 1));
             return;
         }
-        if (!DrillAllows(t.TileType)) { Block(m, p, "drill-tier"); return; }
-        bool native = t.TileType is TileID.Demonite or TileID.Crimtane || (drop == 0 && NativeTerrain(t.TileType));
-        if (!t.HasTile || !Safe(p) || !WorldGen.CanKillTile(p.X, p.Y) ||
-            (drop == 0 && (!native || !CanMineTerrain(p, t.TileType))))
+        bool ore = IsOre(t.TileType);
+        bool native = ore || (drop == 0 && NativeTerrain(t.TileType));
+        // Optional vein cuts were already validated before any sealing work.
+        if (!t.HasTile || !Safe(p) || (!vein && !WorldGen.CanKillTile(p.X, p.Y)) ||
+            (!ore && drop == 0 && (!native || !CanMineTerrain(p, t.TileType))))
         {
-            Block(m, p, drop == 0 ? "unsupported-tile" : "break-denied");
+            if (ore) LogOreSkip(m, p, t.TileType, "break-denied", onRoute: !vein);
+            Block(m, p, !ore && drop == 0 ? "unsupported-tile" : "break-denied");
             return;
         }
         bool leave = !Automation.CollectTerrain && drop is (ItemID.DirtBlock or ItemID.StoneBlock);
-        if (!leave && !m.Cargo.Any(i => i.IsAir || (i.type == drop && i.stack < i.maxStack)))
+        if (!leave && !m.Cargo.Any(i => i.IsAir || (drop > 0 && i.type == drop && i.stack < i.maxStack)))
         {
             m.Status = "Full";
             if (Automation.FullReturn) ReturnHome(m, "cargo-full");
@@ -262,25 +319,37 @@ public sealed partial class MiningStation
         }
         if (!DrillReady(m, p, t.TileType)) return;
         int original = t.TileType;
+        // Tile framing may remove the sand above immediately when its support breaks.
+        bool falling = TileID.Sets.Falling[original] || (above.HasTile && TileID.Sets.Falling[above.TileType]);
         if (native)
-            BreakForLoot(m, p, "terrain");
+            BreakForLoot(m, p, ore ? "ore" : "terrain");
         else if ((above.HasTile && (Herb(above.TileType) || above.TileType is TileID.Pots or TileID.DyePlants)) ||
             IsTorch(above) || IsTorch(Main.tile[p.X - 1, p.Y]) || IsTorch(Main.tile[p.X + 1, p.Y]))
             BreakForLoot(m, p, "support", noItem: !leave, ignore: leave ? drop : 0);
         else WorldGen.KillTile(p.X, p.Y, noItem: !leave);
-        Trace(m, $"drill-end tile={p} ticks={m.DrillTime} cleared={!Main.tile[p.X,p.Y].HasTile} drop={drop}");
+        if (Sample("drill-end")) Trace(m, $"drill-end tile={p} ticks={m.DrillTime} cleared={!Main.tile[p.X,p.Y].HasTile} drop={drop}");
         if (Main.tile[p.X,p.Y].HasTile && Main.tile[p.X,p.Y].TileType == original)
         {
+            if (vein)
+            {
+                LogOreSkip(m, p, original, "tile-unchanged", onRoute: false);
+                reservedOre.Remove(m.Vein.Dequeue());
+                return;
+            }
             Block(m, p, "tile-unchanged");
             return;
         }
         if (!native && !Main.tile[p.X, p.Y].HasTile && !leave)
             InventoryTransfer.Store(m.Cargo, new Item(drop));
-        m.Drilled = !Main.tile[p.X, p.Y].HasTile;
-        if (TileID.Sets.Falling[original] || (above.HasTile && TileID.Sets.Falling[above.TileType]))
-        {
+        m.WorkAdvanced = !Main.tile[p.X, p.Y].HasTile;
+        if (falling || (above.HasTile && TileID.Sets.Falling[above.TileType]))
             m.SettleUntil = tick + 15;
-            m.Drilled = false;
+        if (Automation.FastMiningTest)
+        {
+            // Even with flood protection disabled, give newly exposed liquid time to flow.
+            if (Wet(p)) m.SettleUntil = Math.Max(m.SettleUntil, tick + WaterWorkTicks);
+            foreach (Point adjacent in neighbors)
+                if (Wet(adjacent)) m.SettleUntil = Math.Max(m.SettleUntil, tick + WaterWorkTicks);
         }
         if (m.PendingLoot.Count > 0) CollectPending(m);
     }
@@ -310,8 +379,13 @@ public sealed partial class MiningStation
             Point p = new(x, y);
             if (!InBounds(p) || m.DrillPath.ContainsKey(p) || DeferredOre(p)) continue;
             Tile t = Main.tile[x, y];
-            if (!t.HasTile || Ore(t.TileType) == 0 || !DrillAllows(t.TileType) || !Safe(p)) continue;
+            if (!t.HasTile || !IsOre(t.TileType) || !Safe(p)) continue;
             if (!extending && !WithinToolReach(m, p)) continue;
+            if (!DrillAllows(t.TileType))
+            {
+                LogOreSkip(m, p, t.TileType, "drill-tier", onRoute: false);
+                continue;
+            }
             if (!reservedOre.Add(p)) continue;
             m.DrillPath[p] = extending ? center : p;
             m.Vein.Enqueue(p);
@@ -330,7 +404,9 @@ public sealed partial class MiningStation
     }
 
     internal bool WaitingForStock(Route route) => route.Waiting != SupplyNeed.None &&
-        (!route.Auxiliary || Automation.Rope) && (route.Side == 0 || route.Level <= ShaftCursor);
+        !(Automation.FastMiningTest && (route.Waiting is SupplyNeed.Rope or SupplyNeed.Floor ||
+            Automation.Lights && route.Waiting is SupplyNeed.Torch or SupplyNeed.WaterTorch)) &&
+        (!route.Auxiliary || Automation.Rope) && (route.Side == 0 || route.Level <= SideLimit);
 
     private bool CanSupply(Miner m, SupplyNeed need)
     {
@@ -341,7 +417,7 @@ public sealed partial class MiningStation
             SupplyNeed.Rope => !Automation.Rope || FindSupply(m, rope: true) != null,
             SupplyNeed.Torch => Automation.Lights && FindSupply(m, rope: false) != null,
             SupplyNeed.WaterTorch => Automation.Lights && FindSupply(m, rope: false, underwater: true) != null,
-            SupplyNeed.Floor => !Automation.Bridge || Support(),
+            SupplyNeed.Floor => !Automation.Bridge || FindPlatform(m) != null || Support(),
             SupplyNeed.Roof => Support(),
             SupplyNeed.Wall => !Automation.PreventFlooding || Support(),
             SupplyNeed.Stone => !Automation.PreventFlooding || Stone(),
@@ -363,17 +439,36 @@ public sealed partial class MiningStation
     {
         int x = p.X - Mouth.X;
         int offset = x - (x & 1);
-        if (offset == 0 || offset % RopeSpacing != 0 || p.Y < Mouth.Y + Interval - TunnelHeight) return false;
+        if (offset == 0 || p.Y < Mouth.Y + Interval - TunnelHeight) return false;
         int row = p.Y - Mouth.Y;
         return SegmentAt(offset, row) is Route segment &&
             (RopeRowReady(offset, row) || segment.Owner != null &&
                 (segment.Cursor == row || segment.StandDepth == row));
     }
 
-    private bool CrossesRopeShaft(Point p) => InRopeShaft(p) || InRopeShaft(new(p.X + 1, p.Y));
+    private bool CrossesRopeShaft(Point p)
+    {
+        if (InRopeShaft(p) || InRopeShaft(new(p.X + 1, p.Y))) return true;
+        // At a landing the supporting rope can start just below the footprint.
+        int depth = p.Y + 2 - Mouth.Y;
+        if (depth < Interval || depth % Interval != 0) return false;
+        for (int dx = 0; dx < ShaftWidth; dx++)
+        {
+            int offset = p.X + dx - Mouth.X;
+            if (offset != 0 && (offset & 1) == 0 && SegmentAt(offset, depth) != null &&
+                RopeRowReady(offset, depth)) return true;
+        }
+        return false;
+    }
 
     private void RepairFloor(Miner m, Point floor)
     {
+        SiteWork(m, "floor-repair", floor);
+        if (Automation.PreventFlooding && IsLake(floor))
+        {
+            AvoidLake(m, floor, floor);
+            return;
+        }
         Tile t = Main.tile[floor.X, floor.Y];
         if (t.HasTile && Salvageable(t.TileType))
         {
@@ -385,21 +480,42 @@ public sealed partial class MiningStation
             ClearDecoration(m, floor);
             return;
         }
+        Item? platform = FindPlatform(m);
+        if (platform != null)
+        {
+            if (!Safe(floor) || t.HasTile) { Block(m, floor); return; }
+            int type = platform.createTile, style = platform.placeStyle;
+            if (TryPlaceBlock(floor, type, platform, style))
+            {
+                if (Sample("platform-placed")) Trace(m, $"platform-placed tile={floor} type={type} style={style}");
+                return;
+            }
+            // A platform may require an adjacent anchor. Only retry an empty cell.
+            if (Main.tile[floor.X, floor.Y].HasTile) return;
+        }
         if (BuildingMaterial(m) is Item support) Place(m, floor, support);
+        else if (platform != null) Block(m, floor, "placement-denied");
         else Need(m, SupplyNeed.Floor);
     }
 
     private void Work(Miner m, Route route)
     {
-        bool shaft = route.Side == 0;
+        LakeBypass? bypass = route.Detour;
+        bool shaft = route.Direction == 0;
         bool main = shaft && !route.Auxiliary;
-        if (route.Auxiliary && !Automation.Rope) { Release(m); return; }
+        if (!Automation.Rope && (route.Auxiliary || bypass != null || main && ReclaimingOre)) { Release(m); return; }
         Point face = Face(route);
         int x = face.X, y = face.Y;
         if (!InBounds(face)) { Block(m, face); return; }
+        if (SiteTaken(route, face, route.Direction, m))
+        {
+            Trace(m, $"task-yield face={face} reason=occupied");
+            Release(m);
+            return;
+        }
         if (m.PendingLoot.Count > 0 && AtPickupSite(m) && !CollectPending(m)) return;
         // A cap may have just been built by the previous water step.
-        if (shaft && y == BottomLimit - 1 && y - Mouth.Y >= ShaftEnd(route.Offset))
+        if (bypass == null && shaft && y == BottomLimit - 1 && y - Mouth.Y >= ShaftEnd(route.Offset))
         {
             Trace(m, $"shaft-bottom-finished offset={route.Offset} depth={y - Mouth.Y} floor={y}");
             if (main && Repairing) repairAt = -1;
@@ -424,11 +540,19 @@ public sealed partial class MiningStation
 
         if (m.Vein.Count > 0)
         {
+            SiteWork(m, "vein", target);
             Tile ore = Main.tile[target.X, target.Y];
-            if (!ore.HasTile || Ore(ore.TileType) == 0 || !DrillAllows(ore.TileType) || !Safe(target) || !DrillConnected(m, target) ||
+            if (!ore.HasTile || !IsOre(ore.TileType) || !Safe(target) || !DrillConnected(m, target) ||
                 (!Automation.Bridge && ExcavatedFloor(target)))
             {
                 Trace(m, $"vein-skip tile={target} reason=changed-or-protected");
+                reservedOre.Remove(m.Vein.Dequeue());
+                return;
+            }
+            bool allowed = DrillAllows(ore.TileType);
+            if (!allowed || !WorldGen.CanKillTile(target.X, target.Y))
+            {
+                LogOreSkip(m, target, ore.TileType, allowed ? "break-denied" : "drill-tier", onRoute: false);
                 reservedOre.Remove(m.Vein.Dequeue());
                 return;
             }
@@ -437,13 +561,13 @@ public sealed partial class MiningStation
                 SealCut(m, target, optional: true);
                 return;
             }
-            Dig(m, target);
+            Dig(m, target, vein: true);
             if (m.Job != null && !Main.tile[target.X, target.Y].HasTile)
             {
                 reservedOre.Remove(m.Vein.Dequeue());
                 if (ExcavatedFloor(target)) m.FloorRepairs.Enqueue(target);
                 FindOre(m, target, true);
-                if (m.Vein.Count == 0) Trace(m, $"vein-end face={face} last={target}");
+                if (m.Vein.Count == 0 && Sample("vein-end")) Trace(m, $"vein-end face={face} last={target}");
             }
             return;
         }
@@ -470,7 +594,7 @@ public sealed partial class MiningStation
             if (!Safe(p)) { Block(m, p); return; }
             Tile t = Main.tile[p.X, p.Y];
             if (ClearAttachments(m, p)) return;
-            if (shaft && i == 0 && Automation.Rope && t.HasTile && t.TileType == TileID.Platforms)
+            if (shaft && i == 0 && Automation.Rope && t.HasTile && PlatformTile(t.TileType))
             {
                 Salvage(m, p, allowPlatform: true);
                 return;
@@ -502,10 +626,11 @@ public sealed partial class MiningStation
                 QueueGatherables(m, shaft ? new(x + i, y) : new(x, y - i));
             if (m.GatherQueue.Count > 0) return;
         }
-        if (Automation.Track && !(main && Repairing) && m.Scanned != face)
+        if (Automation.Track && bypass == null && (!main || !Repairing || ReclaimingOre) && m.Scanned != face)
         {
             m.Scanned = face;
             m.DrillPath.Clear();
+            m.LoggedOreSkips.Clear();
             for (int i = 0; i < (shaft ? ShaftWidth : TunnelHeight); i++)
             {
                 Point origin = shaft ? new(x + i, y) : new(x, y - i);
@@ -516,7 +641,7 @@ public sealed partial class MiningStation
             }
             if (m.Vein.Count > 0)
             {
-                Trace(m, $"vein-start face={face} exposed={m.Vein.Count}");
+                if (Sample("vein-start")) Trace(m, $"vein-start face={face} exposed={m.Vein.Count}");
                 return;
             }
         }
@@ -525,6 +650,7 @@ public sealed partial class MiningStation
         {
             if (route.Auxiliary && !EnsureLight(m, route, face, beforeDig: false)) return;
             PlaceRope(m, face);
+            m.WorkAdvanced = Main.tile[x, y].HasTile && RopeTile(Main.tile[x, y].TileType);
             if (Main.tile[x, y].HasTile && RopeTile(Main.tile[x, y].TileType) && (Repairing || m.WaterFace == face))
                 Trace(m, $"shaft-rope-restored tile={face}");
             return;
@@ -532,12 +658,26 @@ public sealed partial class MiningStation
         Point floor = new(x, y + 1);
         Tile support = Main.tile[x, y + 1];
         if (!shaft && floor.Y < BottomLimit && Automation.Bridge && !InRopeShaft(floor) &&
+            (bypass == null || x < Mouth.X || x >= Mouth.X + ShaftWidth) &&
             (!support.HasTile || Decoration(support.TileType) || Salvageable(support.TileType)))
         {
             RepairFloor(m, floor);
             return;
         }
         if (!EnsureLight(m, route, face, beforeDig: false)) return;
+        route.SiteTask = null;
+
+        if (bypass != null)
+        {
+            if (shaft && !RopeRowReady(x - Mouth.X, y - Mouth.Y))
+            {
+                Block(m, face, "rope-not-secured");
+                return;
+            }
+            AdvanceBypass(m, bypass);
+            m.WorkAdvanced = true;
+            return;
+        }
 
         if (route.Auxiliary)
         {
@@ -546,10 +686,13 @@ public sealed partial class MiningStation
                 Block(m, face, "rope-not-secured");
                 return;
             }
-            if (ContinueRopeRun(m, route)) return;
+            if (ContinueRopeRun(m, route))
+            {
+                m.WorkAdvanced = true;
+                return;
+            }
             Trace(m, $"rope-run-finished offset={route.Offset} row={route.Cursor} step={route.VerticalStep}");
             Release(m);
-            m.ContinueRopeWork = true;
             InspectSideShafts(route.Offset);
             return;
         }
@@ -557,21 +700,18 @@ public sealed partial class MiningStation
         m.DrillTarget = null;
         if (main && Repairing)
         {
-            repairAt++;
-            Trace(m, $"shaft-repair-advance verified={repairAt} depth={route.Done}");
-            if (repairAt == route.Done)
-            {
-                repairAt = -1;
-                Release(m);
-            }
+            AdvanceRepair(m);
+            m.WorkAdvanced = true;
             return;
         }
         int offset = route.Side * route.Distance;
-        bool intersection = !shaft && Automation.Rope && offset % RopeSpacing == 0;
+        bool intersection = !shaft && Automation.Rope && ShaftAt(offset, route.Level);
         bool finished = route.Advance(Limit(route));
+        m.WorkAdvanced = true;
         if (intersection) InspectSideShafts(offset);
-        Trace(m, $"advance face={face} progress={route.Completed}/{Limit(route)}");
-        if (finished || intersection || route.AltarStops.Contains(route.Distance) ||
+        if (Sample("advance")) Trace(m, $"advance face={face} progress={route.Completed}/{Limit(route)}");
+        if (finished || intersection ||
+            (!shaft && SiteTaken(route, Face(route), route.Direction, m)) ||
             (shaft && route.Done % Interval == 0 && Fleet.Count == 1))
             Release(m);
     }

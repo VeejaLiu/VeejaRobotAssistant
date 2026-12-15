@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using System.Collections.Generic;
 using System.Linq;
 using Terraria;
 using Terraria.DataStructures;
@@ -24,18 +25,6 @@ public sealed partial class MiningStation
     private bool HasLight(Point face, int direction, int start = 0, bool upward = false)
     {
         bool shaft = direction == 0;
-        // A lit branch can illuminate its own three-row landing. Do not extend
-        // that light through the rock separating two branch levels.
-        if (shaft && start == 0 && face.X != Mouth.X && face.Y >= Mouth.Y &&
-            WorldGen.InWorld(face.X, face.Y, 4) && !WorldGen.SolidTile(face.X, face.Y))
-        {
-            int row = (face.Y - Mouth.Y) % Interval;
-            if (row >= Interval - TunnelHeight)
-            {
-                Point landing = new(face.X, face.Y + Interval - 1 - row);
-                if (HasLight(landing, 1) || HasLight(landing, -1)) return true;
-            }
-        }
         for (int d = start; d < LightSpacing; d++)
         {
             bool open = false;
@@ -50,7 +39,46 @@ public sealed partial class MiningStation
             }
             if (d > 0 && !open) break;
         }
+        if (shaft && start == 0)
+            foreach (Point p in LandingCells(face, upward))
+                if (Lit(Main.tile[p.X, p.Y], p.X, p.Y)) return true;
         return false;
+    }
+
+    // Look around the nearest landing, including the first cuts beyond it.
+    // Each ray needs a clear vertical connection and a clear horizontal row.
+    private IEnumerable<Point> LandingCells(Point face, bool upward)
+    {
+        if (face.Y < Mouth.Y) yield break;
+        int row = (face.Y - Mouth.Y) % Interval;
+        int bottom = face.Y + Interval - 1 - row;
+        if (row < Interval - TunnelHeight && !upward) bottom -= Interval;
+        if (bottom < Mouth.Y) yield break;
+        for (int side = -1; side <= 1; side += 2)
+        {
+            int edge = side < 0 ? face.X : face.X + ShaftWidth - 1;
+            for (int y = bottom; y > bottom - TunnelHeight; y--)
+            {
+                int turn = System.Math.Abs(face.Y - y);
+                bool clear = true;
+                for (int i = 0; i <= turn; i++)
+                {
+                    int sy = face.Y + (y < face.Y ? -i : i);
+                    if (!WorldGen.InWorld(edge, sy, 2) || WorldGen.SolidTile(edge, sy))
+                    {
+                        clear = false;
+                        break;
+                    }
+                }
+                if (!clear) continue;
+                for (int d = 0; d + turn + edge - face.X < LightSpacing; d++)
+                {
+                    int x = edge + side * d;
+                    if (!WorldGen.InWorld(x, y, 2) || WorldGen.SolidTile(x, y)) break;
+                    yield return new Point(x, y);
+                }
+            }
+        }
     }
 
     private bool WaitForLight(Miner m, Route route, Point face, bool wet = false)
@@ -59,6 +87,7 @@ public sealed partial class MiningStation
         route.LightDirection = route.Direction;
         route.LightUpward = route.VerticalStep < 0;
         route.LightRetryAt = tick + 120;
+        SiteWork(m, "light", face);
         Need(m, wet ? SupplyNeed.WaterTorch : SupplyNeed.Torch);
         return false;
     }
@@ -82,6 +111,7 @@ public sealed partial class MiningStation
         // alone never authorizes advancing the route cursor.
         Lighting.AddLight(m.Position, 1f, .85f, .6f);
         if (beforeDig) return true;
+        SiteWork(m, "light", face);
         bool needWaterTorch = false;
         Point? remove = null, support = null, temporaryMount = null;
         for (int d = 0; d < LightSpacing; d++)
@@ -93,12 +123,12 @@ public sealed partial class MiningStation
                 Point p = dir == 0 ? new(column.X + 1, column.Y) : new(column.X, column.Y - i);
                 if (!InBounds(p) || !Safe(p)) continue;
                 Tile t = Main.tile[p.X, p.Y];
-                if (t.HasTile && t.TileType != TileID.Platforms) continue;
+                if (t.HasTile && !PlatformTile(t.TileType)) continue;
                 Point mount = dir == 0 ? new(p.X + 1, p.Y) : new(p.X, p.Y + 1);
                 Tile baseTile = Main.tile[mount.X, mount.Y];
                 bool anchored = t.WallType != WallID.None || WorldGen.SolidTile(mount.X, mount.Y) ||
                     (dir != 0 && WorldGen.SolidTile(p.X - dir, p.Y)) ||
-                    (dir != 0 && baseTile is { HasTile: true, TileType: TileID.Platforms, IsActuated: false });
+                    (dir != 0 && baseTile.HasTile && !baseTile.IsActuated && PlatformTile(baseTile.TileType));
                 // Use the next cut as an anchor only if no permanent mount is available.
                 if (!anchored && !t.HasTile && (dir == 0
                     ? WorldGen.SolidTile(p.X, p.Y + 1)
@@ -115,6 +145,24 @@ public sealed partial class MiningStation
                     continue;
                 }
                 if (Mount(p, stack)) return true;
+            }
+        }
+        // Reuse a nearby dry mount without dismantling the landing or occupying a rope column.
+        if (dir == 0)
+        {
+            foreach (Point p in LandingCells(face, upward))
+            {
+                if (p.X == face.X || System.Math.Abs(p.X - face.X) > Interval || !InBounds(p) ||
+                    ShaftAt(p.X - Mouth.X, p.Y - Mouth.Y + 1) || !Safe(p)) continue;
+                Tile t = Main.tile[p.X, p.Y];
+                if (t.HasTile || t.LiquidAmount != 0 || Wired(t) || t.HasActuator || t.IsActuated ||
+                    TileEntity.ByPosition.ContainsKey(new Point16(p.X, p.Y))) continue;
+                Tile floor = Main.tile[p.X, p.Y + 1];
+                if (t.WallType == WallID.None && !WorldGen.SolidTile(p.X, p.Y + 1) &&
+                    !(floor.HasTile && !floor.IsActuated && PlatformTile(floor.TileType)) &&
+                    !WorldGen.SolidTile(p.X - 1, p.Y) && !WorldGen.SolidTile(p.X + 1, p.Y)) continue;
+                if (available.IsAir) return WaitForLight(m, route, face);
+                if (Mount(p, available)) return true;
             }
         }
         if (temporaryMount is Point temporary)
@@ -151,6 +199,9 @@ public sealed partial class MiningStation
             }
         }
         if (needWaterTorch) return WaitForLight(m, route, face, true);
+        route.LightFace = face;
+        route.LightDirection = dir;
+        route.LightUpward = upward;
         Trace(m, $"no-light-site face={face} dir={dir} upward={upward} support={support} temporary={temporaryMount}");
         Block(m, face, "no-light-site");
         return false;
@@ -191,6 +242,7 @@ public sealed partial class MiningStation
         // Keep the entire two-wide shaft and all three rows of each branch open.
         int offset = p.X - Mouth.X;
         if (!margin && ((offset - (offset & 1)) % RopeSpacing == 0 ||
+            SegmentAt(offset - (offset & 1), p.Y - Mouth.Y) != null ||
             (direction == 0 && (p.Y - Mouth.Y) % Interval >= Interval - TunnelHeight))) return false;
         Rectangle box = new(p.X * 16, p.Y * 16, 16, 16);
         return !Main.LocalPlayer.Hitbox.Intersects(box) &&

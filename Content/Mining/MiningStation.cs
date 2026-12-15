@@ -7,33 +7,57 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using VeejaRobotAssistant.Common.Navigation;
 
 namespace VeejaRobotAssistant.Content.Mining;
 
 internal enum SupplyNeed { None, Rope, Floor, Roof, Wall, Stone, Torch, WaterTorch, LightStone }
 
-internal sealed class Route(int level, int side, int offset = 0)
+internal sealed class Route(int level, int side, int offset = 0, Route? branch = null)
 {
     internal SupplyNeed Waiting;
     internal Point LightFace;
     internal int LightDirection;
     internal bool LightUpward;
     internal int LightRetryAt;
-    internal int BypassRetryAt;
-    // An altar can split a branch. Keep the real gap, and try other reachable fronts.
-    internal readonly HashSet<int> AltarStops = new();
+    internal int PassageRetryAt;
+    internal Point? LavaFace;
+    internal int LavaDeadline;
+    internal int PublishedAt = -1;
+    internal bool RepairRope;
+    internal (string Kind, Point Target, Point Face)? SiteTask;
+    internal int RetryPower = int.MaxValue;
+    // The level owns progress. Each exposed column has its own claim, supplies and blocker.
+    internal Dictionary<int, Route>? Fronts;
+    internal readonly HashSet<(int First, int Last)> LakeGaps = branch?.LakeGaps ?? new();
+    internal Route FrontAt(int distance, int tick)
+    {
+        Fronts ??= new();
+        if (!Fronts.TryGetValue(distance, out Route? front))
+            Fronts[distance] = front = new(Level, Side, branch: this) { Cursor = distance, PublishedAt = tick };
+        return front;
+    }
+    internal LakeBypass? Detour;
+    internal int BypassEnd;
+    internal int LinkEnd;
+    internal bool ShortShaft => Auxiliary && BypassEnd == 0 && Offset % MiningStation.RopeSpacing != 0;
     internal readonly int Level = level, Side = side;
     internal readonly int Offset = offset;
     internal int VerticalStep, StandDepth;
     internal bool Reachable;
     internal bool Auxiliary => Offset != 0;
     internal (int Level, int Side) Key => Auxiliary ? (0, Offset) : (Level, Side);
-    internal int Done;
+    private int done;
+    internal int Done
+    {
+        get => branch?.Done ?? done;
+        set { if (branch != null) branch.Done = value; else done = value; }
+    }
     // Done is the contiguous prefix. A side shaft can open a separate stretch.
-    internal readonly HashSet<int> Beyond = new();
+    internal readonly HashSet<int> Beyond = branch?.Beyond ?? new();
     internal int Cursor;
     internal bool Inward;
-    internal int Direction => Inward ? -Side : Side;
+    internal int Direction => Detour?.Direction ?? (Inward ? -Side : Side);
     internal int Distance => Cursor == 0 ? Done + 1 : Cursor;
     internal int Completed => Done + Beyond.Count;
     internal bool Cleared(int distance) => distance <= Done || Beyond.Contains(distance);
@@ -42,13 +66,17 @@ internal sealed class Route(int level, int side, int offset = 0)
     {
         if (Side == 0) return ++Done == limit;
         int d = Distance;
+        branch?.Fronts?.Remove(d);
         Beyond.Add(d);
         while (Beyond.Remove(Done + 1)) Done++;
         Cursor = d + (Inward ? -1 : 1);
-        return Cursor < 1 || Cursor > limit || Cleared(Cursor);
+        if (Cursor < 1 || Cursor > limit || Cleared(Cursor)) return true;
+        // Stop when two crews meet or the next column has its own pending dependency.
+        return branch?.Fronts != null && !branch.Fronts.TryAdd(Cursor, this);
     }
     internal Miner? Owner;
     internal Point? Obstacle;
+    internal string? BlockReason;
     internal bool FloodRisk;
     internal bool WaterBehind;
     internal string? ProblemKey;
@@ -65,11 +93,11 @@ internal sealed class Miner
     internal Route? Job;
     internal bool Returning;
     internal bool Switching;
-    internal bool ContinueRopeWork;
     internal string Status = "Idle";
     internal string StatusText => MiningStation.Text(Returning && Status is not
         ("DepotFull" or "Stalled" or "ClearingFall") ? "Returning" : Status);
     internal readonly Queue<Point> Vein = new();
+    internal readonly HashSet<Point> LoggedOreSkips = new();
     internal readonly Queue<(Point Cell, int Type)> GatherQueue = new();
     internal readonly HashSet<Point> GatherSeen = new();
     internal Point? GatherScan;
@@ -85,20 +113,28 @@ internal sealed class Miner
     internal int CutActions;
     internal Point? Scanned;
     internal List<Point>? AccessPath;
-    internal int AccessStep;
+    internal int AccessStep, NextReturnSearch;
     internal readonly Stack<Point> Trail = new();
     internal Queue<Point>? Transfer;
     internal int Facing = 1, Motion, DrillTime, FrameTick;
     internal Point? DrillTarget;
     internal string? LastIssue;
     internal int RetryAt;
-    internal bool Drilled;
-    internal float MoveCredit;
+    internal int TravelRemaining;
+    internal Point? ReturnLiquid;
+    internal int ReturnLiquidUntil;
+    internal bool WorkAdvanced;
+    internal float MoveCredit, DrillCredit;
     internal int LastMoveTick = -1;
     internal Point? SandFace;
     internal int SandChecks, SettleUntil;
     internal Point? RecoveryCell;
     internal int RecoveryAttempts;
+    internal int PassageFailures;
+    internal bool SeekOtherWork;
+    internal bool DispatchDue;
+    internal int LastDispatch = -1;
+    internal (RobotSearch Search, Point Start, bool Blocked)? ReturnSearch;
 }
 
 public sealed partial class MiningStation : ModSystem
@@ -151,32 +187,87 @@ public sealed partial class MiningStation : ModSystem
     // Mouth anchors the left column. On a three-wide console use its middle and right columns.
     internal Point DefaultMouth => new(Desk.X +
         (Main.tile[Desk.X, Desk.Y].TileType == ModContent.TileType<MiningConsole>() ? 1 : 0),
-        room!.FloorY + 2);
+        room!.FloorY + 4);
 
-    internal bool SetMouth(Point p)
+    // Keep a selected entrance separate from the mine whose progress is saved.
+    internal readonly record struct Layout(Point Site, int Depth, int Reach);
+    private Layout? pendingLayout;
+    internal Layout Selected => pendingLayout ?? new Layout(Mouth, Depth, Reach);
+    internal bool AwaitingMiner { get; private set; }
+
+    internal bool ConfirmMouth(Layout layout)
     {
-        if (!CheckRoom(true) || !ValidateMouth(p)) return false;
-        if (Mouth == p) return true;
-        Running = false;
-        Mouth = p;
-        Depth = Math.Max(10, Depth);
-        Plan();
+        if (Main.netMode != NetmodeID.SinglePlayer || !CheckRoom(true) || !ValidateMouth(layout.Site)) return false;
+        layout = layout with { Depth = Math.Clamp(layout.Depth, 10, MaxDepth(layout.Site)), Reach = Math.Clamp(layout.Reach, 5, 500) };
+        AwaitingMiner = false;
+        pendingLayout = layout == new Layout(Mouth, Depth, Reach) ? null : layout;
+        if (pendingLayout != null) Running = false;
+        StationLog($"site-confirmed site={layout.Site} depth={layout.Depth} reach={layout.Reach} fleet={Fleet.Count}");
         return true;
     }
 
-    internal void ToggleWork()
+    internal void ResizeSelected(Layout layout)
     {
+        if (Main.netMode != NetmodeID.SinglePlayer || layout.Site != Selected.Site) return;
+        Running = false;
+        AwaitingMiner = false;
+        if (layout.Site != Mouth)
+        {
+            pendingLayout = layout;
+            return;
+        }
+        pendingLayout = null;
+        Depth = layout.Depth;
+        Reach = layout.Reach;
+        Plan(preserveProgress: true);
+    }
+
+    internal void StartWhenReady()
+    {
+        if (!AwaitingMiner || Fleet.Count == 0) return;
+        AwaitingMiner = false;
+        ToggleWork(Selected);
+    }
+
+    internal void ToggleWork(Layout layout)
+    {
+        if (Main.netMode != NetmodeID.SinglePlayer) return;
+        if (AwaitingMiner)
+        {
+            AwaitingMiner = false;
+            StationLog("start-cancelled");
+            return;
+        }
         if (Running) Running = false;
-        else if (Mouth == Point.Zero) Main.NewText(Text("Pick"));
-        else if (CheckRoom(true)) Running = ValidateMouth(Mouth);
+        else
+        {
+            if (!ConfirmMouth(layout)) return;
+            if (Fleet.Count == 0)
+            {
+                AwaitingMiner = true;
+                StationLog($"start-wait site={Selected.Site} reason=no-miners");
+                return;
+            }
+            if (pendingLayout is Layout next)
+            {
+                bool sameSite = Mouth == next.Site;
+                (Mouth, Depth, Reach) = (next.Site, next.Depth, next.Reach);
+                pendingLayout = null;
+                Plan(preserveProgress: sameSite);
+            }
+            holdForStart = false;
+            Running = true;
+        }
+        CancelDispatch();
         if (Running && Automation.PreventFlooding) InspectShaft();
         if (Running && Automation.Rope) InspectSideShafts();
-        StationLog($"running={Running} speed={MoveMultiplier}x fleet={Fleet.Count} depth={Depth} reach={Reach} drive={drive} movement={movement} cargo={CargoSize} " +
-            $"ticksPerTile={DigTicks} drillBudget={(Automation.FastMiningTest ? 2 : 1)} sealTicks={WaterWorkTicks} interval={Interval} rope={Automation.Rope} lights={Automation.Lights} bridge={Automation.Bridge} " +
+        StationLog($"running={Running} speed={TravelSpeed} fleet={Fleet.Count} depth={Depth} reach={Reach} drive={drive} movement={movement} cargo={CargoSize} " +
+            $"ticksPerTile={DigTicks} workBudget={(Automation.FastMiningTest ? FastWorkLimit : 1)} sealTicks={WaterWorkTicks} interval={Interval} rope={Automation.Rope} lights={Automation.Lights} bridge={Automation.Bridge} " +
             $"track={Automation.Track} collect={Automation.CollectTerrain} supplyReturn={Automation.SupplyReturn} " +
             $"fullReturn={Automation.FullReturn} stock={StockSummary()}");
     }
     internal bool Running;
+    private bool holdForStart;
     internal const int ShaftWidth = 2, TunnelHeight = 3, ScanRadius = 3;
     internal const int RopeSpacing = 100;
     internal const int RockGap = 3, Interval = TunnelHeight + RockGap;
@@ -192,9 +283,27 @@ public sealed partial class MiningStation : ModSystem
     private readonly Dictionary<(int Level, int Side), int> progress = new();
     private readonly Dictionary<(int Level, int Side), HashSet<int>> stretches = new();
     private int repairAt = -1;
+    private bool sideDescent;
+    // A side shaft can unlock jobs, never the unexcavated part of the main shaft.
+    internal int DeepestBranch
+    {
+        get
+        {
+            for (int level = Depth / Interval; level > 0 && level * 2 < Routes.Count; level--)
+                if (Routes[level * 2 - 1].Completed > 0 || Routes[level * 2].Completed > 0)
+                    return level * Interval;
+            return 0;
+        }
+    }
+
+    // Only the side network gets the extra depth. MainStandDepth still stops at the repair.
+    private int SideLimit => Automation.Rope && (Repairing
+        ? Routes[0].Obstacle != null && (sideDescent || Routes[0].FloodRisk ||
+            Routes[0].ProblemKey is "LakeProtected" or "BypassUnavailable")
+        : sideDescent) ? Depth : ShaftCursor;
     internal bool Repairing => repairAt >= 0 && Routes.Count > 0 && repairAt < Routes[0].Done;
     private int ShaftCursor => Repairing ? repairAt : Routes[0].Done;
-    internal Point Face(Route route) => new(Mouth.X + (route.Side switch
+    internal Point Face(Route route) => route.Detour is LakeBypass path ? Mouth + path.Face : new(Mouth.X + (route.Side switch
     {
         -1 => -route.Distance,
         1 => ShaftWidth - 1 + route.Distance,
@@ -202,6 +311,18 @@ public sealed partial class MiningStation : ModSystem
     }), Mouth.Y + (route.Auxiliary ? route.Cursor : route.Side == 0 ? ShaftCursor : route.Level - 1));
     internal readonly List<Miner> Fleet = new();
     internal readonly List<Route> Routes = new();
+    internal IEnumerable<Route> WorkRecords
+    {
+        get
+        {
+            foreach (Route route in Routes)
+            {
+                if (route.Side == 0) yield return route;
+                else if (route.Fronts != null)
+                    foreach (Route front in route.Fronts.Values) yield return front;
+            }
+        }
+    }
     // Only pre-upgrade worlds have private storage. Never serialize live chest contents.
     private Item[] pending = [];
     internal int PendingStacks => pending.Count(i => !i.IsAir);
@@ -212,11 +333,20 @@ public sealed partial class MiningStation : ModSystem
     public override void ClearWorld()
     {
         Mouth = Desk = Point.Zero;
+        pendingLayout = null;
+        AwaitingMiner = false;
         room = null;
         legacy = false;
         Fleet.Clear();
+        CancelDispatch();
+        bypassPending = false;
+        obstacleChecks.Clear();
+        ClearTaskPool();
         Routes.Clear();
         ropeSegments.Clear();
+        linkRows.Clear();
+        bypasses.Clear();
+        sideDescent = false;
         progress.Clear();
         stretches.Clear();
         repairAt = -1;
@@ -227,11 +357,18 @@ public sealed partial class MiningStation : ModSystem
         Supplies = NewSupplies();
         pending = [];
         openedDoors.Clear();
+        holdForStart = false;
         Running = false;
         drive = movement = cargoLevel = 1;
         Depth = 120;
         Reach = 50;
         tick = 0;
+        logSamples.Clear();
+        recentLogs.Clear();
+        logWindow = suppressed = nextSummary = 0;
+        budgetTick = -1;
+        reportAfter = slices = completedSearches = 0;
+        peakDispatch = 0;
     }
 
     public override void SaveWorldData(TagCompound tag)
@@ -246,15 +383,27 @@ public sealed partial class MiningStation : ModSystem
             ["x"] = Mouth.X, ["y"] = Mouth.Y, ["running"] = Running,
             ["depth"] = Depth, ["reach"] = Reach, ["shaftWidth"] = ShaftWidth, ["interval"] = Interval,
             ["supplies"] = Supplies.SelectMany(row => row).Select(ItemIO.Save).ToList(),
-            ["miners"] = Fleet.Select(m => new TagCompound {
-                ["cargo"] = m.Cargo.Select(ItemIO.Save).ToList()
-            }).ToList(),
+            ["miners"] = Fleet.Select(SaveMiner).ToList(),
+            ["holdForStart"] = holdForStart,
             ["repairAt"] = repairAt,
+            ["lakeBypasses"] = bypasses.Select(b => b.Save()).ToList(),
+            ["sideDescent"] = sideDescent,
+            ["links"] = Routes.Where(r => r.ShortShaft).Select(r => new TagCompound {
+                ["offset"] = r.Offset, ["top"] = r.Level, ["end"] = r.LinkEnd
+            }).ToList(),
             ["routes"] = progress.Select(r => new TagCompound {
                 ["level"] = r.Key.Level, ["side"] = r.Key.Side, ["done"] = r.Value,
                 ["beyond"] = stretches.TryGetValue(r.Key, out var extra) ? extra.Order().ToList() : new List<int>()
             }).ToList()
         };
+        if (pendingLayout != null || AwaitingMiner)
+        {
+            Layout selected = Selected;
+            data["selectedSite"] = selected.Site;
+            data["selectedDepth"] = selected.Depth;
+            data["selectedReach"] = selected.Reach;
+            data["awaitingMiner"] = AwaitingMiner;
+        }
         if (PendingStacks > 0) data["depot"] = pending.Where(i => !i.IsAir).Select(ItemIO.Save).ToList();
         tag["mine"] = data;
     }
@@ -270,9 +419,9 @@ public sealed partial class MiningStation : ModSystem
 
     public override void LoadWorldData(TagCompound tag)
     {
-        movement = Math.Clamp(tag.GetInt("miningMovement"), 1, 3);
-        cargoLevel = Math.Clamp(tag.GetInt("miningCargo"), 1, 4);
-        drive = tag.ContainsKey("miningDrive") ? Math.Clamp(tag.GetInt("miningDrive"), 1, 3) : 1;
+        movement = Math.Clamp(tag.GetInt("miningMovement"), 1, MaxLevel);
+        cargoLevel = Math.Clamp(tag.GetInt("miningCargo"), 1, MaxLevel);
+        drive = tag.ContainsKey("miningDrive") ? Math.Clamp(tag.GetInt("miningDrive"), 1, MaxLevel) : 1;
         if (!tag.ContainsKey("mine")) return;
         var data = tag.GetCompound("mine");
         Mouth = new Point(data.GetInt("x"), data.GetInt("y"));
@@ -292,7 +441,8 @@ public sealed partial class MiningStation : ModSystem
             for (int i = 0; i < Supplies.Length; i++)
                 Array.Copy(saved, i * SupplyColumns, Supplies[i], 0, SupplyColumns);
         }
-        foreach (var entry in data.GetList<TagCompound>("miners").Take(8))
+        var miners = data.GetList<TagCompound>("miners").Take(8).ToArray();
+        foreach (var entry in miners)
             Fleet.Add(new Miner { Position = Home, Cargo = ReadItems(entry, "cargo", CargoSize), Returning = true });
         Plan();
         // A different layout must inspect the actual terrain, even at overlapping levels.
@@ -302,6 +452,11 @@ public sealed partial class MiningStation : ModSystem
             StationLog($"layout-replanned interval={Interval} height={TunnelHeight} gap={RockGap}");
             return;
         }
+        sideDescent = data.GetBool("sideDescent");
+        foreach (var link in data.GetList<TagCompound>("links"))
+            AddShortShaft(link.GetInt("offset"), link.GetInt("top"), link.GetInt("end"));
+        foreach (Point shaft in data.GetList<Point>("shortShafts"))
+            AddShortShaft(shaft.X, shaft.Y);
         foreach (var entry in data.GetList<TagCompound>("routes"))
         {
             int side = entry.GetInt("side"), level = entry.GetInt("level");
@@ -313,7 +468,24 @@ public sealed partial class MiningStation : ModSystem
                 stretches[(level, side)] = entry.GetList<int>("beyond").Where(d => d is > 0 and <= 500).ToHashSet();
         }
         if (data.ContainsKey("repairAt")) repairAt = Math.Clamp(data.GetInt("repairAt"), -1, 2399);
+        foreach (TagCompound saved in data.GetList<TagCompound>("lakeBypasses"))
+            RestoreBypass(saved);
         RestoreProgress();
+        if (!legacy && data.ContainsKey("selectedSite"))
+        {
+            Point site = data.Get<Point>("selectedSite");
+            if (WorldGen.InWorld(site.X, site.Y, 20) && WorldGen.InWorld(site.X + ShaftWidth - 1, site.Y, 20) &&
+                MaxDepth(site) >= 10)
+            {
+                pendingLayout = new Layout(site, Math.Clamp(data.GetInt("selectedDepth"), 10, MaxDepth(site)),
+                    Math.Clamp(data.GetInt("selectedReach"), 5, 500));
+                AwaitingMiner = data.GetBool("awaitingMiner") && !Automation.FastMiningTest && Fleet.Count == 0 && !Running;
+            }
+        }
+        if (legacy || Mouth == Point.Zero) return;
+        holdForStart = data.GetBool("holdForStart") || (Automation.FastMiningTest && data.GetBool("running"));
+        for (int i = 0; i < miners.Length; i++)
+            RestoreMiner(Fleet[i], miners[i]);
     }
 
     private void RememberProgress()
@@ -343,10 +515,12 @@ public sealed partial class MiningStation : ModSystem
                 r.Beyond.UnionWith(extra.Where(d => d > r.Done && d <= Reach));
             while (r.Beyond.Remove(r.Done + 1)) r.Done++;
         }
+        BindBypasses();
     }
 
     internal void Plan(bool preserveProgress = false)
     {
+        holdForStart = false;
         if (Mouth != Point.Zero && Depth > MaxDepth(Mouth))
         {
             int limit = MaxDepth(Mouth);
@@ -360,13 +534,21 @@ public sealed partial class MiningStation : ModSystem
         {
             progress.Clear();
             stretches.Clear();
+            bypasses.Clear();
+            sideDescent = false;
             repairAt = -1;
         }
         foreach (var m in Fleet)
         {
             Release(m);
+            m.SeekOtherWork = false;
             if (m.AccessPath != null) m.Returning = true;
         }
+        var shortShafts = Routes.Where(r => preserveProgress && r.ShortShaft).ToArray();
+        CancelDispatch();
+        bypassPending = false;
+        obstacleChecks.Clear();
+        ClearTaskPool();
         Routes.Clear();
         Routes.Add(new Route(0, 0));
         for (int level = Interval; level <= Depth; level += Interval)
@@ -375,6 +557,7 @@ public sealed partial class MiningStation : ModSystem
             Routes.Add(new Route(level, 1));
         }
         ropeSegments.Clear();
+        linkRows.Clear();
         for (int offset = RopeSpacing; offset <= Reach; offset += RopeSpacing)
         for (int level = Interval; level <= Depth; level += Interval)
         for (int x = -offset; x <= offset; x += 2 * offset)
@@ -383,17 +566,22 @@ public sealed partial class MiningStation : ModSystem
             ropeSegments.Add((x, level), segment);
             Routes.Add(segment);
         }
+        foreach (Route shaft in shortShafts) AddShortShaft(shaft.Offset, shaft.Level, shaft.LinkEnd);
         if (preserveProgress) RestoreProgress();
     }
 
     private void Release(Miner m)
     {
-        m.ContinueRopeWork = false;
+        if (dispatcher == m) CancelDispatch();
+        m.DispatchDue = false;
+        m.ReturnSearch = null;
         m.ClaimedTorch = null;
         if (m.Job != null)
         {
+            WakeDispatch();
+            if (m.Job.Waiting == SupplyNeed.None) m.Job.SiteTask = null;
             m.Job.Owner = null;
-            if (!m.Job.Auxiliary) m.Job.Cursor = 0;
+            if (m.Job.Side == 0 && !m.Job.Auxiliary) m.Job.Cursor = 0;
             m.Job.Inward = false;
         }
         m.Transfer = null;
@@ -420,6 +608,7 @@ public sealed partial class MiningStation : ModSystem
     {
         while (m.Vein.TryDequeue(out Point p)) reservedOre.Remove(p);
         m.DrillPath.Clear();
+        m.LoggedOreSkips.Clear();
         m.Scanned = null;
     }
 
@@ -441,6 +630,7 @@ public sealed partial class MiningStation : ModSystem
         {
             Tile t = Main.tile[x,y];
             h.Add(t.HasTile ? t.TileType : -1);
+            h.Add(t.WallType);
             h.Add(t.IsActuated);
             h.Add(t.HasActuator);
             h.Add(t.RedWire || t.GreenWire || t.BlueWire || t.YellowWire);
@@ -453,17 +643,18 @@ public sealed partial class MiningStation : ModSystem
     internal int RetryObstacles(bool force)
     {
         int skipped = 0;
-        foreach (var r in Routes)
+        foreach (var r in WorkRecords)
         {
-            if (r.Obstacle == null) continue;
+            if (r.Obstacle == null || r.ProblemKey == "BypassOutside") continue;
             if (!force && r.ObstacleSignature is int old && SiteSignature(r) == old)
             {
                 skipped++;
                 continue;
             }
             r.Obstacle = null;
-            r.AltarStops.Clear();
+            r.RetryPower = int.MaxValue;
         }
+        ClearTaskPool();
         StationLog($"retry-obstacles force={force} unchanged={skipped}");
         return skipped;
     }
@@ -473,7 +664,7 @@ public sealed partial class MiningStation : ModSystem
 
     internal string StockSummary()
     {
-        int wood = 0, stone = 0, rope = 0, torch = 0;
+        int wood = 0, stone = 0, rope = 0, torch = 0, platforms = 0;
         foreach (var slots in SupplySources())
         foreach (var item in slots)
         {
@@ -483,9 +674,11 @@ public sealed partial class MiningStation : ModSystem
                 case 1: rope += item.stack; break;
                 case 2: stone += item.stack; break;
                 case 3: wood += item.stack; break;
+                case PlatformRow when !item.favorited: platforms += item.stack; break;
             }
         }
-        return Text("Stock", wood, stone, rope, torch);
+        if (Automation.FastMiningTest) return Text("TestStock", wood, stone);
+        return Text("Stock", wood, stone, rope, torch, platforms);
     }
 
     internal string StorageSummary()
@@ -500,13 +693,15 @@ public sealed partial class MiningStation : ModSystem
         return PendingStacks > 0 ? Text("Migrating", PendingStacks) : Text("Chests", count, free, total);
     }
 
-    private void Unload(Item[] cargo)
+    internal void UnloadCargo(Item[] cargo)
     {
+        // Use the same room inventory for both passes, across every unlocked chest.
+        var boxes = Storage().ToArray();
         foreach (Item item in cargo)
         {
             if (item.IsAir) continue;
             // Merge across all boxes before taking an empty slot in any of them.
-            foreach (var slots in Storage())
+            foreach (var slots in boxes)
             {
                 foreach (var target in slots)
                 {
@@ -517,7 +712,7 @@ public sealed partial class MiningStation : ModSystem
                 if (item.IsAir) break;
             }
             if (item.IsAir) continue;
-            foreach (var slots in Storage())
+            foreach (var slots in boxes)
             {
                 int index = Array.FindIndex(slots, slot => slot.IsAir);
                 if (index < 0) continue;
@@ -528,38 +723,45 @@ public sealed partial class MiningStation : ModSystem
         }
     }
 
-    internal void Recall(Player player)
+    internal bool Recall(Player player, Miner miner)
     {
-        if (Running || Fleet.Any(m => !Docked(m))) return;
+        if (Main.netMode != NetmodeID.SinglePlayer || !Fleet.Contains(miner)) return false;
+        int slot = Array.FindIndex(player.inventory, 0, 50, item => item.IsAir);
+        if (slot < 0) { Main.NewText(Text("RecallNeedsSlot")); return false; }
+        Item packed = new(ModContent.ItemType<MiningRemote>());
+        if (packed.ModItem is not MiningRemote remote) return false;
+
+        int before = miner.Cargo.Count(i => !i.IsAir);
+        if (before > 0 && CheckRoom(false)) UnloadCargo(miner.Cargo);
+        remote.PackCargo(miner.Cargo);
+        int remaining = miner.Cargo.Count(i => !i.IsAir);
+        Trace(miner, $"manual-recall cargoBefore={before} packed={remaining}");
+        Release(miner);
+        Fleet.Remove(miner);
+        if (Fleet.Count == 0) Running = holdForStart = false;
+        player.inventory[slot] = packed;
+        if (remaining > 0) Main.NewText(Text("PackedCargo", remaining));
+        return true;
+    }
+
+    internal void PackComputer(Player player)
+    {
+        if (Main.netMode != NetmodeID.SinglePlayer || !Connected || Fleet.Count != 0 || Running) return;
         var source = player.GetSource_Misc("MiningRecall");
-        if (Fleet.Count > 0)
-        {
-            var last = Fleet[^1];
-            Release(last);
-            foreach (var item in last.Cargo)
-                if (!item.IsAir) player.QuickSpawnItem(source, item, item.stack);
-            Fleet.RemoveAt(Fleet.Count - 1);
-            player.QuickSpawnItem(source, ModContent.ItemType<MiningRemote>());
-        }
-        else
-        {
-            if (!Connected) return;
-            WorldGen.KillTile(Desk.X, Desk.Y);
-            if (Connected) return;
-            foreach (var row in Supplies)
-            foreach (var item in row)
-                if (!item.IsAir) player.QuickSpawnItem(source, item, item.stack);
-            foreach (var item in pending)
-                if (!item.IsAir) player.QuickSpawnItem(source, item, item.stack);
-            var upgrades = (drive, movement, cargoLevel);
-            ClearWorld();
-            (drive, movement, cargoLevel) = upgrades;
-        }
+        WorldGen.KillTile(Desk.X, Desk.Y);
+        if (Connected) return;
+        foreach (var row in Supplies)
+        foreach (var item in row)
+            if (!item.IsAir) player.QuickSpawnItem(source, item, item.stack);
+        foreach (var item in pending)
+            if (!item.IsAir) player.QuickSpawnItem(source, item, item.stack);
+        var upgrades = (drive, movement, cargoLevel);
+        ClearWorld();
+        (drive, movement, cargoLevel) = upgrades;
     }
 
     private void ReturnHome(Miner m, string reason)
     {
-        m.ContinueRopeWork = false;
         if (!m.Returning)
         {
             // After unloading, replay the verified approach to an isolated work face.
@@ -572,6 +774,7 @@ public sealed partial class MiningStation : ModSystem
             }
             m.DrillTarget = null;
             m.DrillTime = 0;
+            if (m.Trail.TryPeek(out Point start)) PlanReturn(m, start, blocked: false);
             Trace(m, $"return reason={reason} occupied={m.Cargo.Count(i => !i.IsAir)}/{m.Cargo.Length}");
         }
         m.ClaimedTorch = null;
@@ -581,129 +784,75 @@ public sealed partial class MiningStation : ModSystem
 
     private bool NeedsRope(Route route)
     {
-        if (route.Side != 0 || !Automation.Rope) return false;
+        if (route.Direction != 0 || !Automation.Rope) return false;
         Point face = Face(route);
         if (!WorldGen.InWorld(face.X, face.Y, 12)) return false;
         Tile t = Main.tile[face.X, face.Y];
         return !t.HasTile || !RopeTile(t.TileType);
     }
 
-    private Route? NextRoute(Miner miner)
+    // Queue references, not live dictionary iterators. Fronts can disappear while a miner advances.
+    private readonly Queue<Route> obstacleChecks = new();
+    private void CheckObstacles()
     {
-        // A finished run holds first refusal only until this dispatch. If the
-        // worker cannot reach another gap, the rest of the fleet may take over.
-        miner.ContinueRopeWork = false;
-        // A miner can spend its own cargo or shared stock. Cache misses only for this dispatch.
-        int missing = 0;
-        bool? torches = null, ropes = null;
-        bool CanStart(Route r, Point face, int direction, bool upward)
+        if (tick % 60 == 1 && obstacleChecks.Count == 0)
+            foreach (Route r in WorkRecords)
+                if (r.Obstacle != null) obstacleChecks.Enqueue(r);
+        for (int n = 0; n < 16 && obstacleChecks.TryDequeue(out Route? r); n++)
         {
-            if (!InBounds(face)) return true; // Work reports the world boundary.
-            if (r.Auxiliary &&
-                !(Main.tile[face.X, face.Y].HasTile && RopeTile(Main.tile[face.X, face.Y].TileType)) &&
-                !(ropes ??= CanSupply(miner, SupplyNeed.Rope)))
+            if (r.Obstacle == null) continue;
+            if (r.ObstacleSignature is int old && SiteSignature(r) != old)
             {
-                r.Waiting = SupplyNeed.Rope;
-                return false;
+                r.Obstacle = null;
+                r.RetryPower = int.MaxValue;
+                WakeDispatch();
+                continue;
             }
-            if ((torches ??= CanSupply(miner, SupplyNeed.Torch)) || HasLight(face, direction, upward: upward))
-                return true;
-            if (r.Waiting is not (SupplyNeed.WaterTorch or SupplyNeed.LightStone))
+            if (r.ProblemKey == "NeedGoldKey" && RoomKey(ItemID.GoldenKey) != null ||
+                r.ProblemKey == "NeedShadowKey" && RoomKey(ItemID.ShadowKey) != null ||
+                r.ProblemKey == "NoLightSite" && HasLight(r.LightFace, r.LightDirection, upward: r.LightUpward))
             {
-                r.Waiting = SupplyNeed.Torch;
-                r.LightFace = face;
-                r.LightDirection = direction;
-                r.LightUpward = upward;
-                r.LightRetryAt = tick + 120;
+                r.Obstacle = null;
+                r.ProblemKey = null;
+                WakeDispatch();
+                continue;
             }
-            return false;
-        }
-        bool Ready(Route r)
-        {
-            SupplyNeed need = r.Waiting;
-            if (r.Auxiliary && need == SupplyNeed.None) return true;
-            if (need is SupplyNeed.None or SupplyNeed.Rope)
+            // The flow can drain after the initial observation window.
+            if (r.BlockReason == "lake-protected" &&
+                r.ProblemKey is "LakeProtected" or "BypassUnavailable" &&
+                !IsLake(r.ProblemLocation))
             {
-                if (!NeedsRope(r)) return true;
-                need = SupplyNeed.Rope;
+                r.Obstacle = null;
+                r.ProblemKey = null;
+                r.LavaFace = null;
+                WakeDispatch();
+                StationLog($"lake-recheck cleared={r.ProblemLocation} level={r.Level} side={r.Side}");
             }
-            int bit = 1 << (int)need;
-            if ((missing & bit) == 0 && CanSupply(miner, need)) return true;
-            missing |= bit;
-            if (need is SupplyNeed.Torch or SupplyNeed.WaterTorch or SupplyNeed.LightStone &&
-                tick >= r.LightRetryAt)
-            {
-                r.LightRetryAt = tick + 120;
-                // A side shaft can offer a different lit face of this same route.
-                // CanStart checks each offered direction before it can be assigned.
-                if (need == SupplyNeed.Torch || HasLight(r.LightFace, r.LightDirection, upward: r.LightUpward))
-                    return true;
-            }
-            if (r.Waiting != need)
-            {
-                r.Waiting = need;
-                Trace(miner, $"supply-missing need={need} action=defer offset={r.Offset} depth={r.Done}");
-            }
-            return false;
+            if (!r.FloodRisk || r.Obstacle is not Point p || WouldFlood(p)) continue;
+            r.Obstacle = null;
+            r.FloodRisk = false;
+            WakeDispatch();
+            StationLog($"water-barrier cleared at={p} level={r.Level} side={r.Side}");
         }
-        var shaft = Routes[0];
-        if (Repairing && shaft.Owner == null && shaft.Obstacle == null && Ready(shaft) && CanStart(shaft, Face(shaft), 0, false))
-        {
-            if (!RepairAccessClear()) return null;
-            Trace(miner, $"route-choice reason=shaft-repair from={repairAt} depth={shaft.Done}");
-            return shaft;
-        }
-        int depth = miner.Trail.TryPeek(out var at) ? at.Y + 2 - Mouth.Y : 0;
-        var jobs = new HashSet<Route>();
-        if (Automation.Rope && !Repairing && ShaftCursor >= Interval &&
-            !Fleet.Any(other => other != miner &&
-                (other.Job?.Auxiliary == true || other.ContinueRopeWork)))
-        {
-            foreach (Route link in ropeSegments.Values)
-            {
-                if (link.Owner != null || link.Obstacle != null || link.Done >= Limit(link) ||
-                    link.Level > ShaftCursor || !link.Reachable || !Ready(link)) continue;
-                jobs.Add(link);
-            }
-            if (jobs.Count > 0 && FindTransfer(miner, jobs, CanStart, shaftsOnly: true) is Route repair) return repair;
-            jobs.Clear();
-        }
-        Route? best = null;
-        // Plan lists unlocked levels from shallow to deep, left before right.
-        foreach (var r in Routes.Skip(1))
-        {
-            if (r.Auxiliary) continue;
-            if (r.Level > ShaftCursor) break;
-            if (r.Owner != null || r.Done >= Reach || (r.Obstacle != null &&
-                (r.AltarStops.Count == 0 || tick < r.BypassRetryAt)) || !Ready(r)) continue;
-            jobs.Add(r);
-            if (r.AltarStops.Contains(r.Distance) || !CanStart(r, Face(r), r.Side, false)) continue;
-            best ??= r;
-            if (r.Level == depth && best.Level != depth) best = r;
-        }
-        if (FindTransfer(miner, jobs, CanStart) is Route nearby) return nearby;
-        foreach (Route r in jobs)
-            if (r.AltarStops.Contains(r.Distance)) r.BypassRetryAt = tick + 300;
-        if (best != null)
-        {
-            Trace(miner, $"route-choice depth={depth} level={best.Level} side={best.Side} branch={best.Done} reason={(depth == best.Level ? "same-level" : "shallowest-open")}");
-            return best;
-        }
-        if (Repairing || shaft.Owner != null || shaft.Obstacle != null || shaft.Done >= Limit(shaft) || !Ready(shaft) ||
-            !CanStart(shaft, Face(shaft), 0, false)) return null;
-        jobs.Clear();
-        jobs.Add(shaft);
-        if (FindTransfer(miner, jobs, CanStart) is Route main) return main;
-        Trace(miner, $"route-choice depth={depth} shaft={shaft.Done} reason=no-open-branch");
-        return shaft;
     }
 
     public override void PostUpdateWorld()
     {
         if (Main.netMode != NetmodeID.SinglePlayer) return;
+        returnNodes = 1024;
         ClosePassedDoors();
         if (!Installed) return;
-        if (Running && Automation.Rope && tick % 60 == 0) InspectSideShafts();
+        if (dispatcher != null && (!Running || dispatcher.Job != null || dispatcher.Returning && !dispatcher.SeekOtherWork))
+            CancelDispatch();
+        if (Running && Automation.Rope && tick % (tick < sleepUntil ? 300 : 60) == 0)
+        {
+            if (tick % 300 == 0 && dispatch == null && tick >= sleepUntil)
+            {
+                TryReturnForOre();
+                bypassPending = true;
+            }
+            InspectSideShafts();
+        }
         if (Running && Automation.PreventFlooding && tick % 60 == 0) InspectShaft();
         if (legacy)
         {
@@ -716,57 +865,89 @@ public sealed partial class MiningStation : ModSystem
         {
             MiningTerminal.Ensure(this);
             bool valid = CheckRoom(Running);
-            if (valid && PendingStacks > 0) Unload(pending);
-            if (Running && valid) Running = ValidateMouth(Mouth);
-            foreach (Route r in Routes)
-            {
-                if (r.Obstacle != null && (r.ProblemKey == "NeedGoldKey" && RoomKey(ItemID.GoldenKey) != null ||
-                    r.ProblemKey == "NeedShadowKey" && RoomKey(ItemID.ShadowKey) != null))
+            if (valid && PendingStacks > 0) UnloadCargo(pending);
+            // Reloading in fast test mode suspends movement, not delivery at the dock.
+            if (valid)
+                foreach (Miner parked in Fleet)
                 {
-                    r.Obstacle = null;
-                    r.ProblemKey = null;
+                    if ((!holdForStart && (parked.Returning || parked.Job != null)) ||
+                        !parked.Cargo.Any(item => !item.IsAir) || !Docked(parked)) continue;
+                    UnloadCargo(parked.Cargo);
+                    if (parked.Cargo.Any(item => !item.IsAir))
+                    {
+                        parked.Returning = true;
+                        parked.Status = "DepotFull";
+                    }
+                    else
+                    {
+                        if (parked.Status == "DepotFull") parked.Status = "Idle";
+                        Trace(parked, $"unloaded parked=true held={holdForStart}");
+                    }
                 }
-                if (!r.FloodRisk || r.Obstacle is not Point p || WouldFlood(p)) continue;
-                r.Obstacle = null;
-                r.FloodRisk = false;
-                StationLog($"water-barrier cleared at={p} level={r.Level} side={r.Side}");
-            }
+            if (Running && valid) Running = ValidateMouth(Mouth);
         }
+        if (Running) CheckObstacles();
+        else if (dispatcher != null) CancelDispatch();
+        if (holdForStart) return;
         foreach (var m in Fleet)
         {
             m.Motion = 0;
             m.FrameTick++;
+            m.TravelRemaining = Automation.FastMiningTest ? FastTravelLimit : 0;
             if (m.Trail.Count > 0 && m.FrameTick % 3 == 0 && m.PendingLoot.Count == 0)
                 CollectNearby(m);
+            Route? alternate = null;
+            if (m.SeekOtherWork)
+            {
+                if (Running && m.Job == null && m.Cargo.Any(item => item.IsAir) && !TryDispatch(m, out alternate)) continue;
+                if (dispatcher == m) CancelDispatch();
+                m.SeekOtherWork = false;
+                if (alternate != null)
+                {
+                    Trace(m, $"passage-reassign level={alternate.Level} side={alternate.Side} offset={alternate.Offset}");
+                    m.Returning = false;
+                    m.Status = "Switching";
+                    m.RetryAt = 0;
+                }
+            }
             if (!Running || m.Returning)
             {
                 if (!Running && m.Job != null) Release(m);
                 if (!m.Returning && !Docked(m)) ReturnHome(m, "paused");
-                if (!Retrace(m) || !FollowAccess(m, true) || !WalkFloor(m, Parking(m))) continue;
+                if (!Retrace(m) || !FollowAccess(m, true)) continue;
+                // Delivery starts at the dock even if the final walk to parking takes longer.
+                bool parked = WalkFloor(m, Parking(m));
                 if (m.Status == "DepotFull" && tick % 30 != 0) continue;
                 bool carrying = m.Cargo.Any(i => !i.IsAir);
-                if (carrying) Unload(m.Cargo);
+                if (carrying) UnloadCargo(m.Cargo);
                 if (m.Cargo.Any(i => !i.IsAir))
                 {
-                    if (m.Status != "DepotFull") Trace(m, "retry=storage-full");
+                    if (m.Status != "DepotFull") Trace(m, $"retry=storage-full remaining={m.Cargo.Count(item => !item.IsAir)} {StorageSummary()}");
                     m.Status = "DepotFull";
                     m.Returning = true;
                     continue;
                 }
                 if (carrying) Trace(m, "unloaded");
+                if (!parked) continue;
                 m.Returning = false;
+                m.PassageFailures = 0;
                 m.Status = "Idle";
                 if (!Running) continue;
             }
             if (m.Job == null)
             {
-                if (tick % 15 != 0) continue;
-                var next = NextRoute(m);
+                Route? next = alternate;
                 if (next == null)
                 {
-                    bool waiting = Routes.Any(WaitingForStock);
+                    if (tick % 15 == 0) m.DispatchDue = true;
+                    if (!m.DispatchDue || !TryDispatch(m, out next)) continue;
+                }
+                m.DispatchDue = false;
+                if (next == null)
+                {
+                    bool waiting = WorkRecords.Any(WaitingForStock);
                     if (waiting && m.Status != "Supply" && Logging)
-                        Trace(m, $"dispatch-wait needs={string.Join(",", Routes.Where(WaitingForStock)
+                        Trace(m, $"dispatch-wait needs={string.Join(",", WorkRecords.Where(WaitingForStock)
                             .GroupBy(r => r.Waiting).Select(g => $"{g.Key}={g.Count()}"))} {StockSummary()}");
                     m.Status = waiting ? "Supply" : "Idle";
                     if (waiting && !Automation.SupplyReturn && !Repairing) continue;
@@ -779,13 +960,14 @@ public sealed partial class MiningStation : ModSystem
                 m.LastIssue = null;
                 if (next.Waiting != SupplyNeed.None)
                     Trace(m, $"supply-resumed need={next.Waiting} level={next.Level} side={next.Side} offset={next.Offset}");
-                if (next.AltarStops.Count > 0)
-                    Trace(m, $"altar-bypass level={next.Level} side={next.Side} distance={next.Distance} inward={next.Inward}");
                 SupplyNeed required = next.Waiting;
                 next.Waiting = SupplyNeed.None;
+                taskPool.Remove(next);
+                next.PublishedAt = -1;
                 next.Owner = m;
                 m.Job = next;
                 Point planned = Face(next);
+                if (next.SiteTask is { } task && task.Face != planned) next.SiteTask = null;
                 if (next.Auxiliary && NeedsRope(next) && FindSupply(m, rope: true) == null)
                 {
                     Need(m, SupplyNeed.Rope);
@@ -793,7 +975,7 @@ public sealed partial class MiningStation : ModSystem
                 }
                 if (InBounds(planned) && !HasLight(planned, next.Direction, upward: next.VerticalStep < 0))
                 {
-                    // Reserve one real unit during travel. No inventory mutation until placement.
+                    // Claim the light source during travel. Only placement consumes real stock.
                     m.ClaimedTorch = Automation.Lights ? FindSupply(m, rope: false,
                         underwater: required == SupplyNeed.WaterTorch) : null;
                     if (m.ClaimedTorch == null)
@@ -805,13 +987,20 @@ public sealed partial class MiningStation : ModSystem
             }
             if (m.AccessPath == null && !WalkFloor(m, Dock)) continue;
             if (!FollowAccess(m, false)) continue;
-            m.Drilled = false;
-            Work(m, m.Job);
-            // Only a successful drill permits a second step. It revalidates the
-            // work face and cannot advance movement, water or return timers twice.
-            if (Automation.FastMiningTest && m.Drilled && !m.Returning && m.Job != null &&
-                m.PendingLoot.Count == 0 && tick >= m.WaterCheckAt)
-                Work(m, m.Job);
+            RunWork(m);
+        }
+    }
+
+    private void RunWork(Miner m)
+    {
+        // Revalidate each cut. Only explicit progress earns another step this tick.
+        int budget = Automation.FastMiningTest ? FastWorkLimit : 1;
+        while (budget-- > 0 && m.Job is Route route && !m.Returning)
+        {
+            m.WorkAdvanced = false;
+            Work(m, route);
+            if (!m.WorkAdvanced || m.Job != route || m.PendingLoot.Count != 0 ||
+                tick < m.SettleUntil || tick < m.WaterCheckAt || tick < m.RetryAt) break;
         }
     }
 

@@ -1,6 +1,7 @@
 Mining: {
+	FleetLevels: 本世界采矿队 · 钻头 {0} 级 · 移动 {1} 级 · 货仓 {2} 级（{3} 格）
 	MapMiner: 采矿机器人 {0} 号 · {1}
-	ShaftRepair: 正在修复主井第 {0} 格附近的积水段。
+	ShaftRepair: 正在修复主井第 {0} 格附近的液体渗漏。
 	WaterProtected: （{0}，{1}）在保护区域或世界边界内。
 	WaterWiring: 为保护电线，已跳过（{0}，{1}）所在矿道。
 	WaterActuator: （{0}，{1}）的方块由开关控制，已跳过这条矿道。
@@ -8,10 +9,14 @@ Mining: {
 	NeedTorch: "{0} 条矿道缺火把"
 	NeedWaterTorch: "{0} 条矿道缺防水火把"
 	NeedManualLight: "{0} 条矿道未照明，请放火把或开启自动照明"
-	NeedDrillII: （{0}，{1}）的魔矿或猩红矿需要 II 级钻头。
-	NoLightSite: （{0}，{1}）附近无法固定火把，请补光后重试。
+	NeedDrillII: （{0}，{1}）的矿石需要 II 级钻头。
+	NeedDrillIII: （{0}，{1}）的矿石需要 III 级钻头。
+	NeedDrillIV: （{0}，{1}）的矿石需要 IV 级钻头。
+	BeyondDrillLimit: （{0}，{1}）的矿石超出最高级钻头的开采能力。
+	NoLightSite: （{0}，{1}）附近无法固定火把，补光后会自动重试。
 	NeedStone: "{0} 条等石材"
 	NeedSupport: "{0} 条等石材或木材"
+	NeedFloor: "{0} 条等平台、石材或木材"
 	AuxLeft: 左侧 {0} 格辅助井，深 {1} 格
 	AuxRight: 右侧 {0} 格辅助井，深 {1} 格
 	MainDepth: 主井深 {0} 格
@@ -19,6 +24,14 @@ Mining: {
 	BranchRight: 第 {0} 层右侧
 	WaterLiquid: （{0}，{1}）附近有危险液体。
 	WaterFurniture: （{0}，{1}）有受保护的物件或机关。
+	LakeProtected: 已避开（{0}，{1}）的大型液体池，跳过该段施工。
+	BypassUnavailable: （{0}，{1}）附近无法安全接回主井，尝试从侧井下挖。
+	BypassOutside: 原绕行通道超出当前矿区，请恢复原深度和单侧长度。
+	BypassProgress: 主井绕行施工 {0}/{1} · 将在深度 {2} 格接回主井
+	OreReturn: 正在补采主井第 {0} 格附近的矿石。
+	OreBypassProgress: 主井绕开矿脉 {0}/{1} · 将在深度 {2} 格接回主井
+	BypassNeedsRope: 请开启自动铺绳，继续绕行施工。
+	TempleProtected: 已保留（{0}，{1}）的丛林神庙，尝试从其他绳井绕行。
 	AltarProtected: 已保留（{0}，{1}）的祭坛，尝试从其他绳井施工。
 	WaterStone: （{0}，{1}）封水缺少石材，补充后重试。
 	WaterOccupied: （{0}，{1}）有人或机器人，移开后重试。
@@ -43,7 +56,7 @@ Mining: {
 	UpgradeIron: 升级 · 铁锭或铅锭 × {0}
 	UpgradeGold: 升级 · 金锭或铂金锭 × {0}
 	UpgradeHell: 升级 · 狱石锭 × {0}
-	NeedBars: 控制室箱子里的材料不足。{0}
+	NeedBars: 可用材料不足。{0}
 	Upgraded: 全队升级完成 · {0} 已升至 {1} 级
 	Stalled: 通路受阻，等待重试
 	ClearingFall: 清理落沙
@@ -57,32 +70,33 @@ Mining: {
 	Chest: 控制室内至少需要一个未上锁的箱子，用于补给和存放矿物。
 	Reconnect: 请在合格的控制室内摆放电脑并右键连接采矿队。
 	Repair: 请先补齐控制室条件，再部署机器人。
-	SetMouth: 确认脚下位置
-	ConfirmMouth: 确认井口位置
 	FollowFeet: 跟随脚下
 	Following: 跟随脚下（{0}，{1}）
-	Candidate: 预览井口（{0}，{1}）
-	MouthPosition: 已确认井口（{0}，{1}）
+	MouthPosition: 井口（{0}，{1}）
 	ResetMouth: 控制室下方
-	Pick: 请先确认一个可达的井口。
 	Edge: 井口离世界边缘太近，请向内移动。
-	TooHigh: 井口须低于室内地板，还需下移 {0} 格。
+	RoomBoundary: 井口不能占用控制室或破坏地板和墙体，请移到室外。
+	ConfirmSite: 确定井口
+	SiteConfirmed: 井口已确定
+	SavedSite: 回到已选井口
+	CanConfirmSite: 可先确定井口，再部署采矿机器人。
+	QueueStart: 开工 / 继续（部署后启动）
+	CancelStart: 取消等待开工
+	WaitingDeployment: 正在等待部署，第一台采矿机器人就位后自动开工。
 	Ground: 井口左侧没有实心地面，请调整位置。
 	Headroom: 井口上方需要 2×2 格无障碍空间。
 	NoAccess: 井口不可达，请检查门锁、门扇空间和 2×2 通路。
 	AccessLimit: 通路搜索超出范围，请靠近控制室。
-	SiteReady: 可达。确认新位置将暂停并重置进度。
-	ConfirmFirst: 请先确认预览中的井口位置，再开工。
 	Nearby: 请在采矿控制电脑 15 格内部署。
 	Limit: 已部署 8 台机器人，达到上限。
 	Computer: 采矿控制电脑已就绪。可设置主井深度和每侧分支的长度。
-	Robot: 此终端与采矿控制电脑共用矿井设置、耗材仓和房间箱子。
+	Robot: 采矿机器人
 	Manage: 矿井管理
-	Title: 矿井控制室   ·   {0} 台机器人   ·   已挖深度 {1}   ·   总宽 {2}
-	Depth: 深度 {0}
-	Reach: 单侧长度 {0}
+	SideTitle: 矿井控制室   ·   {0} 台机器人   ·   主井 {1} 格   ·   最深矿道 {2} 格
+	Title: 矿井控制室   ·   {0} 台机器人   ·   已挖深度 {1}
+	Depth: 挖掘深度
+	Reach: 单侧长度
 	Preview: 矿井预览
-	Legend: 挖 3 留 3 · 蓝色待挖 · 红色受阻 · 建筑和箱子将被回收
 	On: 开
 	Off: 关
 	Rope: 主井与辅助绳井
@@ -93,19 +107,21 @@ Mining: {
 	SupplyReturn: 缺料返航
 	FullReturn: 满载返航
 	Retry: 重试受阻矿道（{0}）
-	Stock: 仓库和箱子合计   火把 {3}   绳子 {2}   石材 {1}   木材 {0}
+	TestStock: 调试供应   火把、绳子、木平台无限   石材 {1}   木材 {0}
+	Stock: 仓库和箱子合计   火把 {3}   绳子 {2}   平台 {4}   石材 {1}   木材 {0}
 	PlanSection: 矿道规划
 	ShaftSection: 井口定位
 	FleetSection: 机器人调度
 	SupplyTitle: 共享耗材仓
-	SupplyTransfer: Shift 点击存取 · 行内为仓内数量
-	SupplyPriority: 优先使用随身耗材和仓内库存，缺料时从房间箱子补给。
+	SupplyTransfer: Shift 点击存取
 	SupplyTorches: 火把
 	SupplyRopes: 绳子
 	SupplyStone: 石材
 	SupplyWood: 木材
 	SupplyKeys: 钥匙
-	SupplyKeysHint: 仅手动存入。开锁成功消耗一把金钥匙，暗影钥匙可重复使用。
+	SupplyPlatforms: 平台
+	SupplyPlatformsHint: 搭桥和补地面优先使用平台，缺少平台时使用石材或木材。
+	SupplyKeysHint: 手动存入。金钥匙消耗，暗影钥匙可复用。
 	SupplyTorchesHint: 可直接放置的火把。水下仅使用能在水中燃烧的火把。
 	SupplyRopesHint:
 		'''
@@ -124,26 +140,25 @@ Mining: {
 		珍珠木、白蜡木、王朝木、阴森木。
 		可用于铺路、加固和水道侧壁。
 		'''
-	SupplyHint: 悬停类别查看可用材料。箱子「全部取出」不影响耗材仓。
-	ImportSupplies: 从房间箱子转入耗材
-	SuppliesMoved: 已从箱子转入 {0} 件耗材，放不下的留在原处。
-	NoSuppliesMoved: 箱子中没有可转入的耗材，或对应仓位已满。
-	SupplyRejected: 该物品不能用作耗材。悬停左侧类别查看可用材料。
+	ImportSupplies: 从箱子转入
+	SuppliesMoved: 已转入 {0} 件。
+	NoSuppliesMoved: 没有可转入的耗材或仓位已满。
+	SupplyRejected: 不支持该物品。
 	SupplyRowOnly: 这一行只能放入{0}。
-	SupplyFull: 这一行已满，剩余耗材留在背包里。
-	Chests: 已连接 {0} 个箱子   ·   空位 {1}/{2}   ·   自动补给和卸货
+	SupplyFull: 该行已满。
+	Chests: 箱子 {0} · 空位 {1}/{2}
 	Migrating: 旧仓库还有 {0} 组物品等待转移，请腾出箱子空位。
 	Blocked: 矿道受阻，方块坐标（{0}，{1}）。请检查后重试。
 	TabSettings: 挖矿设置
 	TabWarehouse: 仓库
 	TabUpgrades: 升级
 	TabStatus: 当前状态
-	PlanSize: 总宽 {0} 格   ·   最大深度 {1} 格   ·   底部预留 {2} 格
+	PlanSize: 最大深度 {0} 格
+	TotalWidth: 总宽 {0} 格
+	ReplanWarning: 更换井口后开工将重置矿道进度。
+	SavedReplanWarning: 井口已保存，可部署机器人。在新井口开工将重置旧矿道进度。
 	BottomTooClose: 井口太低，预留底部 {0} 格后不足以开井，请将井口上移。
 	BottomProtected: 已到世界底部安全层，无法在（{0}，{1}）施工。
-	FixedSpacing: 主井宽 2 格   ·   矿道挖 3 格，留 3 格
-	Nudge: 方向键每次移动 1 格
-	ConfirmedSite: 井口已确认，可以调整位置后重新确认。
 	DrillSection: 钻头
 	MovementSection: 行走与攀爬
 	CargoSection: 背包
@@ -151,31 +166,35 @@ Mining: {
 	PartLevel2: 等级二
 	PartLevel3: 等级三
 	PartLevel4: 等级四
-	DrillUnlock: 挖掘速度 快 → 更快 · 升级解锁魔矿、猩红矿的开采与连锁追踪
-	DrillFaster: 挖掘速度 更快 → 最快 · 已解锁魔矿、猩红矿的开采与连锁追踪
-	DrillMax: 挖掘速度 最快 · 已解锁魔矿、猩红矿的开采与连锁追踪
+	DrillUnlock: 挖掘力 45% → 65% · 解锁魔矿、猩红矿、陨石和狱石
+	DrillFaster: 挖掘力 65% → 110% · 解锁钴、钯金、秘银和山铜
+	DrillFastest: 挖掘力 110% → 225% · 解锁精金、钛金、叶绿和夜明矿
+	DrillMax: 挖掘力 225% · 已解锁全部原版矿石
 	MovementGain: 升级后全队行走和攀爬更快，缩短转场和返航时间
 	MovementMax: 全队行走和攀爬速度已达到最高等级
 	CargoGain: 每台机器人背包 {0} 格 → {1} 格 · 可携带更多物品再返航
 	CargoMax: 每台机器人可携带 {0} 格物品
-	DrillUpgradeHint: 二级加快挖掘，解锁魔矿和猩红矿的开采与追踪。三级进一步加快挖掘。
+	DrillUpgradeHint: 升级可提高挖掘速度和挖掘力。矿工会跳过能力不足的矿脉，升级后重新尝试被矿石挡住的通道。
 	MovementUpgradeHint: 升级后全队行走和攀爬更快。
 	CargoUpgradeHint: 每台机器人初始有 20 格背包，每升一级增加 20 格，最多 80 格。
 	MaxPart: 已满级
-	TestUpgradeSource: 快速调试已开启，钻头和移动等级暂不影响速度。升级材料从箱内扣除。
-	UpgradeSource: 升级材料从控制室连接的箱子中扣除，升级后全队生效。
-	BarsAvailable: 箱内可用锭 {0}   ·   本次需要 {1}
+	TestUpgradeSource: 调试速度已开启 · 背包优先，箱子补足
+	UpgradeSource: 优先使用背包，其次使用箱子，跳过收藏物品。
+	BarsAvailable: 可用 {0} · 需要 {1}
 	RouteSection: 矿道受阻
 	RoutesClear: 当前没有受阻的矿道。
+	WorkBlocked: 暂时受阻，通路或现场变化后自动重试。
+	ProtectedOnly: 仅剩受保护区域，已停止开挖。
 	WorkingNow: 施工中
 	StoppedNow: 未开工或已暂停
-	Hint: 修改深度或单侧长度会暂停施工并重新检查矿道。
 	Complete: 计划中的矿道已全部完工。
 	Pause: 暂停并全员返航
 	Start: 开工 / 继续
 	Pack: 收起控制电脑
-	Recall: 收起最后一台机器人
-	Wait: 请先暂停，等待全员返航。
+	RecallNeedsSlot: 请在背包中空出一格，再收起采矿机器人。
+	PackedCargo: 折叠机器人保管着 {0} 组未入箱的物品，重新部署时会再次尝试入箱。
+	CargoNeedsSpace: 当前机器人容量不足，请先腾出控制室箱子空间，再部署。
+	Recall: 收起这台机器人
 	NoRobots: 请在电脑附近部署折叠采矿机器人。
 	Status: 机器人 {0}    {1}    当前矿道进度 {2}    背包 {3}/{4}
 	Returning: 返航中
@@ -189,6 +208,16 @@ Mining: {
 }
 
 Items: {
+	FishingSentinelRemote: {
+		DisplayName: 折叠钓鱼哨兵
+		TypeName: 折叠钓鱼哨兵
+		Tooltip: 在岸边部署。在管理面板的装备页放入钓竿和鱼饵，鱼获自动存入仓库。仅限单人。
+		StateWorking: 自动钓鱼已开启
+		StatePaused: 自动钓鱼已暂停
+		PackedState: "{0}"
+		PackedInventory: 仓库 · {0}/{1} 格，共 {2} 件物品
+	}
+
 	MiningComputer: {
 		DisplayName: 采矿控制电脑
 		Tooltip: 3 格宽、5 格高的落地终端。右键检查控制室是否封闭，有无背景墙、出入口和箱子。仅限单人。
@@ -205,18 +234,8 @@ Items: {
 	}
 
 	BlankBoard: {
-		DisplayName: 空白芯片基板
-		Tooltip: 一级芯片通用底材。
-	}
-
-	LogicCircuit: {
-		DisplayName: 高级逻辑电路
-		Tooltip: 二级芯片通用底材。
-	}
-
-	NanoMatrix: {
-		DisplayName: 纳米核心矩阵
-		Tooltip: 三级芯片通用底材。
+		DisplayName: 空白芯片模板
+		Tooltip: 用于制作和升级所有芯片。
 	}
 
 	UpgradeII: {
@@ -231,17 +250,34 @@ Items: {
 
 	Stabilizer: {
 		DisplayName: 稳定器芯片
-		Tooltip: 消除机体散布；伤害 +5%。
+		Tooltip:
+			'''
+			火控 I
+			消除机体散布
+			伤害 +5%
+			'''
 	}
 
 	Predictive: {
 		DisplayName: 预判火控芯片
-		Tooltip: 预判瞄准；伤害 +10%，暴击率 +10 个百分点。
+		Tooltip:
+			'''
+			火控 II
+			消除机体散布，预判目标移动
+			伤害 +10%，暴击率 +10 个百分点
+			'''
 	}
 
 	Quantum: {
 		DisplayName: 量子超频芯片
-		Tooltip: 射弹速度 +25%，攻速和伤害 +15%，护甲穿透 +10。
+		Tooltip:
+			'''
+			火控 III
+			消除机体散布，预判目标移动
+			伤害 +15%，暴击率 +10 个百分点
+			攻速 +15%，射弹速度 +25%
+			护甲穿透 +10
+			'''
 	}
 
 	Sonar: {
@@ -251,17 +287,32 @@ Items: {
 
 	Recycler: {
 		DisplayName: 弹药回收芯片
-		Tooltip: 额外 20% 概率不消耗弹药。
+		Tooltip:
+			'''
+			供弹 I
+			额外 20% 概率省弹
+			'''
 	}
 
 	PrecisionFeed: {
 		DisplayName: 精密供弹芯片
-		Tooltip: 额外 35% 概率省弹；当前槽耗尽后自动使用下一格匹配弹药。
+		Tooltip:
+			'''
+			供弹 II
+			额外 35% 概率省弹
+			自动从机器人背包补充空弹药槽
+			'''
 	}
 
 	SpatialSupply: {
 		DisplayName: 空间补给芯片
-		Tooltip: 额外 50% 概率省弹。
+		Tooltip:
+			'''
+			供弹 III
+			额外 50% 概率省弹
+			自动从机器人背包补充空弹药槽
+			槽满时可直接使用背包中的匹配弹药
+			'''
 	}
 
 	MeleeModule: {
@@ -276,17 +327,35 @@ Items: {
 
 	Alloy: {
 		DisplayName: 合金装甲芯片
-		Tooltip: 耐久上限 +40%，防御 +12，获得热防护。
+		Tooltip:
+			'''
+			装甲 I
+			耐久上限 +40%，每次受击减伤 12 点
+			免疫熔岩伤害
+			'''
 	}
 
 	Deflector: {
 		DisplayName: 偏导护盾芯片
-		Tooltip: 耐久上限 +80%，防御 +24，免疫击退；受击冷却 0.5 秒。
+		Tooltip:
+			'''
+			装甲 II
+			耐久上限 +80%，每次受击减伤 24 点
+			免疫熔岩伤害和击退
+			受击后保护 0.5 秒
+			'''
 	}
 
 	Nanorepair: {
 		DisplayName: 纳米自修芯片
-		Tooltip: 耐久上限 +120%，防御 +35，作战每秒修复 2%。
+		Tooltip:
+			'''
+			装甲 III
+			耐久上限 +120%，每次受击减伤 35 点
+			免疫熔岩伤害和击退
+			受击后保护 0.5 秒
+			每秒修复 2% 最大耐久，战斗中也生效
+			'''
 	}
 
 	GardenSentinelRemote: {
@@ -310,7 +379,34 @@ Items: {
 	}
 }
 
+Fishing: {
+	CheckFailed: 钓鱼判定出错，稍后重试。请查看客户端日志。
+	Power: 当前钓点渔力  {0}
+	Base: 鱼竿 {0} + 鱼饵 {1} = 基础渔力 {2}
+	Weather: 降雨 {0}%    云层 {1}%    时段 {2}%
+	Moons: 月相 {0}%    血月 {1}%
+	Extra: 环境修正后 {0}    其他修正 {1}    投饵桶 +{2}
+	Penalty: 有效水域 {0} / {1} 格    水域修正 {2} 点
+	Pond: 有效水域 {0} 格 · 满渔力需要 {1} 格
+	Tackle: 鱼竿 · {0}    鱼饵 · {1} ×{2}
+	Small: 水域过小，至少需要 75 格有效水域。
+	Lava: 岩浆钓鱼需要熔岩钓竿或熔岩鱼饵。
+	NoWater: 左右 20 格、上下 12 格内没有找到水面。
+	Blocked: 找到水面，但抛竿路径被挡住了。请靠近开口。
+	Last: 本次最近鱼获 · {0}
+	NeedRod: 请在装备页放入钓竿。
+	NeedBait: 请在装备页放入鱼饵。不会使用松露虫。
+	Full: 仓库已满，请腾出一格以继续钓鱼。
+	Casting: 已抛竿，等待咬钩。
+	Ready: 准备抛竿。
+	Reeling: 鱼上钩了，正在收线！
+	BaitCount: 当前鱼饵 ×{0}
+	Solo: 钓鱼哨兵目前仅支持单人模式。
+	Command: /vjra fish 领取钓鱼哨兵、鱼竿和 50 份鱼饵。
+}
+
 NPCs: {
+	FishingSentinelRobot.DisplayName: 钓鱼哨兵
 	MiningTerminal.DisplayName: 采矿哨兵
 	CombatSentinel.DisplayName: 战斗哨兵
 	GardenSentinelRobot.DisplayName: 花圃巡卫
@@ -358,6 +454,11 @@ Dialogue: {
 }
 
 Logs: {
+	Fishing: {
+		Completed: 钓鱼成功 · {0}
+		Discarded: 收回浮标 · {0}
+	}
+
 	WorkAreaMoved: 工作区已移动。新中心：{0}, {1}。
 	WorkAreaResized: 工作区尺寸已调整。左右半径：{0}；上下半径：{1}。
 
@@ -399,15 +500,69 @@ Logs: {
 }
 
 UI: {
+	PackedBag: 背包
+	PackedSlots: "{0}  {1}/{2}"
+	PackedOverflow: 额外存放 {0} 组物品
+	ShowContents: 按住 Shift 查看背包物品
 	Repair: 维修
+	Rebuilding: 已损坏 · 自动维修中（剩余 {0} 秒）
+	RebuildHint: 消耗 1 个未收藏的铁锭或铅锭，缩短 {0} 秒维修时间。
 	RepairHint: 消耗背包中 1 个未标为收藏的铁锭或铅锭，恢复 25% 生命值。
 	Recovering: 生命值低于 20%，暂停工作，恢复到 20% 后继续。
 	Storage: 管理
+	TabArea: 工作区
+	TabWarehouse: 仓库
+	TabService: 维护与升级
+	TabPower: 渔力明细
+	TabTackle: 钓鱼装备
+	TacklePole: 钓竿
+	TackleBait: 鱼饵 · 从左到右依次使用
+	TackleHint: 拖放或按住 Shift 点击装卸装备。装备不占仓库空间。
+	UnequipTackle: 卸下全部装备
+	TakeAllFish: 拿取全部（所有仓库页）
+	FishLeftovers: 背包空间不足，未取出的物品仍保留在钓鱼哨兵中。
+	FishCargo: 仓库 Lv.{0} · {1} 格
+	FishExpand: 扩容至 {0} 格
+	FishCost: 背包中未收藏的{0}（持有 / 需要） {1} / {2}
+	FishMax: 仓库已满级，共 4 页，每页 20 格。
+	WatchFishing: 收起背包，继续钓鱼
+	TransferFishing: 打开背包（自动暂停）
+	TabStatus: 状态
+	CenterTitle: 工作区中心坐标
+	SizeTitle: 工作区总尺寸（格）
+	CenterX: 横坐标
+	CenterY: 纵坐标
+	AreaWidth: 总宽度
+	AreaHeight: 总高度
+	BlueArea: 蓝色 · 工作区
+	GreenPots: 绿色 · 可接管花盆
+	RedBlocked: 红色 · 无法到达
+	AcornHint: 在仓库中放入橡实，机器人会在合适的地面补种树苗。
+	AreaStep: 方向键每次移动中心 1 格，加减按钮每次向两侧各调整 1 格。
+	UsedSlots: 仓库占用 · {0} / {1} 格
+	HealthTitle: 生命值与维修
+	DriveTitle: 移动速度升级
+	NextSpeed: 下级移速 {0}% · 可用{1} {2}/{3}
+	PendingJobs: 等待任务 · {0}
+	HealthValue: 生命值 · {0} / {1}
+	InspectionHint: 单人模式下，关闭管理窗口后机器人将继续工作。
 	ManagementTitle: "{0}的管理"
 	StorageHint: 拖动标题栏移动窗口；Shift 点击可快速存入或取出
 	WorkAreaCenter: 中心：{0}, {1} | 范围：左右+/-{2}，上下+/-{3}
+	RobotSpeed: 移速 {0} 级 · {1}%
+	SpeedMax: 已满级
+	SpeedUpgrade: 升级 ↑
+	SpeedBars1: 铁锭或铅锭
+	SpeedBars2: 金锭或铂金锭
+	SpeedBars3: 狱石锭
+	SpeedHint: 点击将移速提升至 {0}%。背包中可用的{1}为 {2}/{3}，不消耗收藏物品。
+	PlantBalanced: 播种策略：均衡
+	PlantBalancedHint: 从库存种子中选出工作区内种得最少的品种，株数相同时随机选择。点击切换为原位种植。
+	PlantOriginal: 播种策略：原位种植
+	PlantOriginalHint: 收割后补种同种药草，缺种时等待。新空盆均衡播种。点击切换为均衡并清除原位记录。
 	Rename: 重命名
 	Close: 关闭
+	GardenLegend: 蓝色为工作区，绿色为可接管的花盆和种植箱，红色为无法到达的区域或花盆。
 	ShowWorkArea: 显示工作范围
 	HideWorkArea: 隐藏工作范围
 	MoveWorkAreaUp: 工作区向上移动 1 格
@@ -431,12 +586,17 @@ Configs: {
 	MiningAutomationConfig: {
 		FastMiningTest: {
 			Label: 快速采矿测试
-			Tooltip: 每刻最多钻进 2 块，隔水施工间隔 3 刻，行走和攀爬速度提高到 8 倍，并记录采矿调试日志。每次读档后暂停采矿，需在终端手动开工。测试结束后请关闭。
+			Tooltip: 沿可通行的路线瞬移，每台机器人每刻最多执行 64 步施工。火把（含水下火把）、绳子和木平台无限供应。遇到落沙和液体流动时仍会等待。每次读档后暂停采矿，需在终端手动开工。测试结束后请关闭。
+		}
+
+		MiningLogging: {
+			Label: 采矿后台日志
+			Tooltip: 默认开启。仅将采矿任务、进度和障碍记录到客户端日志 client.log，不在聊天框显示，也不改变采矿速度。
 		}
 
 		PreventFlooding: {
-			Label: 自动隔离积水和岩浆
-			Tooltip: 逐格填石、封边、挖通。隔离岩浆必须使用石材。自动修复进液的主井，启用铺绳时回收并补回绳子。
+			Label: 自动隔离积水、蜂蜜和岩浆
+			Tooltip: 逐格封堵小水坑、小蜂蜜池和小岩浆池。同种液体上下左右连通超过 32 格时绕开。隔离岩浆必须使用石材。自动修复进液的主井，启用铺绳时回收并补回绳子。
 		}
 
 		DisplayName: 采矿哨兵自动化
@@ -453,12 +613,12 @@ Configs: {
 
 		Bridge: {
 			Label: 自动填坑搭桥
-			Tooltip: 优先使用石材，其次使用木材补齐矿道地面。
+			Tooltip: 优先用平台补齐矿道地面，缺少平台时用石材或木材。
 		}
 
 		Track: {
 			Label: 追踪矿脉
-			Tooltip: 沿裸露矿脉向八个方向连锁开采，限挖掘范围内的安全矿石。
+			Tooltip: 追踪矿区内的裸露矿脉，包括标记为矿石的模组方块。跳过不安全或钻头等级不足的矿石。
 		}
 
 		CollectTerrain: {
@@ -487,7 +647,7 @@ Configs: {
 
 		EnableDebugLogging: {
 			Label: 启用调试日志
-			Tooltip: 将详细的机器人巡视与任务事件写入客户端日志，并将关键摘要显示在聊天框。默认关闭；错误始终会记录。
+			Tooltip: 将机器人巡视和任务事件写入客户端日志，在聊天框显示关键摘要。默认关闭，错误始终会记录。采矿日志由“采矿后台日志”单独控制。
 		}
 
 		ScanIntervalSeconds: {
@@ -527,6 +687,21 @@ Messages: {
 }
 
 Combat: {
+	TabEquipment: 装备
+	TabBackpack: 背包
+	TabSettings: 战斗设置
+	TabUpgrades: 机体升级
+	EquipmentHelp: 从玩家背包拖动物品到对应的装备槽。
+	SlotHelp: 数字表示已解锁槽位与总槽位，升级机体可解锁标有 × 的槽位。
+	BagUsed: 已用 {0}/{1} 格
+	ModeLabel: 战斗模式
+	PriorityLabel: 索敌优先级
+	Anchor: 锚点（{0}，{1}）
+	PatrolRadius: 巡逻范围
+	Capacity: 武器槽 {0}   ·   弹药槽 {1}   ·   芯片槽 {2}
+	KitReady: 套件已备齐
+	KitMissing: 缺少未收藏的升级套件
+	UpgradeDone: 机体升级完成
 	SelectedItemsGranted: 已发放：{0}
 	WoodlandGranted: 已发放折叠林地巡卫。
 	CommandInventoryFull: 请先空出 {0} 个普通背包格；本次未发放任何物品。
@@ -548,7 +723,7 @@ Combat: {
 	Durability: 耐久
 	Weapons: 武器
 	Ammo: 弹药
-	Backpack: 背包  ·  Shift 点击快速存取，移至上方装备栏后生效
+	Backpack: 背包  ·  Shift 点击快速存取
 	BackpackRejected: 背包已满或无法存放折叠机器人。
 	Chips: 芯片
 	Mode: 模式：{0}
@@ -561,8 +736,11 @@ Combat: {
 	Boss: Boss 优先
 	Reanchor: 锚点设为当前位置
 	Range: 范围：左右 {0} 格
-	Upgrade: 升级机体
-	UpgradeHint: 需要背包里有下一阶的机体改装套件。
+	UpgradeToII: 升至 MK-II · 芯片槽 +1，弹药槽 +2
+	UpgradeToIII: 升至 MK-III · 芯片槽 +1，武器槽 +1
+	MaxTier: MK-III · 已满级
+	KitIIHint: MK-II 套件 · 铁砧或铅砧 · 铁/铅锭 ×10、银/钨锭 ×4、坠落之星 ×2
+	KitIIIHint: MK-III 套件 · 铁砧或铅砧 · 铁/铅锭 ×8、金/铂金锭 ×12、坠落之星 ×4
 	SlotRejected: 物品不兼容，或同分支芯片已存在；未移动物品。
 	Ready: 已就绪
 	Fighting: 交战中
@@ -571,7 +749,9 @@ Combat: {
 	Disabled: 自动维修中，剩余 {0} 秒
 	Damaged: 机身受损
 	BasicMetal: 任意铜锭／锡锭
-	MechSoul: 任意机械 Boss 魂
+	SilverTier: 任意银锭／钨锭
+	ChipGem: 任意宝石
+	GoldTier: 任意金锭／铂金锭
 }
 
 Projectiles: {

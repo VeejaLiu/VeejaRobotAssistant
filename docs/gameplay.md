@@ -5,6 +5,7 @@
 | Robot | Purpose | Supply it needs |
 | --- | --- | --- |
 | Garden Sentinel | Manages potion-herb planters | Potion-herb seeds |
+| Fishing Sentinel (single player) | Fishes from shore | Fishing pole and bait |
 | Woodland Sentinel | Manages trees in its assigned area | Acorns |
 
 Craft each folded robot at an anvil. The recipes accept either iron or lead bars and any vanilla wood, so worlds with either ore type are supported.
@@ -13,16 +14,14 @@ Craft each folded robot at an anvil. The recipes accept either iron or lead bars
 
 Use a folded robot at the desired work-area center. Talk to the deployed robot and choose **Manage**.
 
-The management panel allows you to:
+| Manage tab | Controls |
+| --- | --- |
+| Work area | Move the center one tile, adjust the full width and height, and toggle the overlay. Garden Sentinels also have a planting strategy selector and a color key. |
+| Warehouse | Drag items or Shift-click to transfer between the 20 robot slots and your inventory. |
+| Maintenance | Repair damage, check material costs and upgrade movement speed. |
+| Status | Check the current task, queue, supplies and health, or rename the robot. |
 
-- view and transfer its 20 inventory slots;
-- rename the robot;
-- move the work-area center one tile at a time;
-- increase or decrease horizontal and vertical work ranges;
-- show or hide the visual work-area overlay; and
-- close the panel with its button or `Esc`.
-
-Closing Manage also hides the work-area overlay. Recalling a robot turns it back into its folded item and keeps its custom name and stored items. Deploying it again deliberately creates a new work-area center at the new location.
+Click **Close** or press `Esc` to finish. Closing Manage also hides the work-area overlay. Recalling a robot turns it back into its folded item and keeps its custom name and stored items. Deploying it again deliberately creates a new work-area center at the new location.
 
 ## Pickup behavior
 

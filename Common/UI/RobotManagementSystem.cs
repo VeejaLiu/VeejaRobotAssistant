@@ -24,6 +24,7 @@ public sealed class RobotManagementSystem : ModSystem
     private UserInterface? userInterface;
     private StorageState? storageState;
     private int robotIndex = -1;
+    private IStorageRobot? selectedRobot;
     private bool closeChatNextUpdate;
     private bool storageOpen;
     private bool uiFaultLogged;
@@ -37,30 +38,43 @@ public sealed class RobotManagementSystem : ModSystem
 
     public override void Unload()
     {
-        storageState?.CloseRenamePopup();
+        storageState?.ResetPages();
         userInterface = null;
         storageState = null;
         robotIndex = -1;
+        selectedRobot = null;
         closeChatNextUpdate = false;
         storageOpen = false;
     }
 
     public void Open(int npcIndex)
     {
+        if (npcIndex < 0 || npcIndex >= Main.maxNPCs || !Main.npc[npcIndex].active ||
+            Main.npc[npcIndex].ModNPC is not IStorageRobot selected)
+            return;
+        if (storageOpen) Close();
         robotIndex = npcIndex;
+        selectedRobot = selected;
         storageOpen = true;
-        GetRobot()?.EnableWorkAreaOverlay();
+        if (selected is FishingSentinelRobot) selected.HideWorkArea();
+        else selected.EnableWorkAreaOverlay();
         // This call originates from an NPC chat button. Defer closing vanilla chat by one UI tick;
         // closing it during GUIChatDrawInner can make vanilla index its just-cleared button array.
         closeChatNextUpdate = true;
-        Main.playerInventory = true;
+        storageState?.Open();
         userInterface?.SetState(storageState);
+    }
+
+    public override void OnWorldUnload()
+    {
+        if (storageOpen)
+            Close();
     }
 
     private void Close()
     {
         // A parent close can bypass the modal's own cancel path (recall, reload, or NPC removal).
-        storageState?.CloseRenamePopup();
+        storageState?.ResetPages();
         IStorageRobot? robot = GetRobot();
         robot?.HideWorkArea();
         if (storageOpen && robot is not null)
@@ -69,9 +83,9 @@ public sealed class RobotManagementSystem : ModSystem
                 Color.LightGreen);
         }
         robotIndex = -1;
+        selectedRobot = null;
         closeChatNextUpdate = false;
         storageOpen = false;
-        Main.blockInput = false;
         userInterface?.SetState(null);
     }
 
@@ -81,15 +95,15 @@ public sealed class RobotManagementSystem : ModSystem
         return storage.IsStorageUiActive() && storage.robotIndex == npcIndex;
     }
 
-    public static bool IsOpen()
+    public static bool IsWarehouseOpen()
     {
         RobotManagementSystem storage = ModContent.GetInstance<RobotManagementSystem>();
-        return storage.IsStorageUiActive();
+        return storage.IsStorageUiActive() && storage.storageState?.InWarehouse == true && Main.playerInventory;
     }
 
     internal IStorageRobot? GetRobot()
     {
-        return HasOpenRobot() ? Main.npc[robotIndex].ModNPC as IStorageRobot : null;
+        return HasOpenRobot() ? selectedRobot : null;
     }
 
     internal void RenameOpenRobot(string name)
@@ -108,9 +122,12 @@ public sealed class RobotManagementSystem : ModSystem
     internal bool TryDeposit(ref Item item)
     {
         IStorageRobot? robot = GetRobot();
-        if (robot is null || item.IsAir)
+        if (robot is null || item.IsAir || !IsWarehouseOpen())
             return false;
 
+        if (robot is FishingSentinelRobot angler && (storageState?.InTackle == true ||
+            item.fishingPole > 0 || item.bait > 0))
+            return angler.Tackle.Deposit(item);
         int originalStack = item.stack;
         InventoryTransfer.Store(robot.InventoryItems, item);
         if (item.stack <= 0)
@@ -120,7 +137,11 @@ public sealed class RobotManagementSystem : ModSystem
 
     public override void UpdateUI(GameTime gameTime)
     {
-        if (!storageOpen || !HasOpenRobot() || !Main.playerInventory)
+        if (!storageOpen)
+            return;
+        if (!HasOpenRobot() || Main.LocalPlayer.dead || (storageState?.InWarehouse == true && !Main.playerInventory
+            && !storageState.LiveWarehouse)
+            || (!closeChatNextUpdate && (Main.LocalPlayer.talkNPC >= 0 || Main.LocalPlayer.chest != -1)))
         {
             Close();
             return;
@@ -148,7 +169,7 @@ public sealed class RobotManagementSystem : ModSystem
     {
         // Terraria consumes text input after the normal UI update. Reading it here follows the
         // lifecycle used by Magic Storage and prevents the game from swallowing typed characters.
-        if (HasOpenRobot() && Main.playerInventory)
+        if (storageOpen && HasOpenRobot())
             storageState?.ProcessTextInput();
     }
 
@@ -191,13 +212,14 @@ public sealed class RobotManagementSystem : ModSystem
 
         try
         {
-            // Draw this local visual after tiles so it is legible, but keep it near the player to
-            // avoid painting a distant robot's entire work area across the map.
+            // The selected work area can span more than the usual overlay cutoff.
             List<IStorageRobot> visibleRobots = [];
             for (int index = 0; index < Main.maxNPCs; index++)
             {
-                if (Main.npc[index].ModNPC is not IStorageRobot robot || !robot.ShowWorkArea
-                    || Vector2.DistanceSquared(Main.LocalPlayer.Center, Main.npc[index].Center) > 2400f * 2400f)
+                if (!Main.npc[index].active || Main.npc[index].ModNPC is not IStorageRobot robot || !robot.ShowWorkArea)
+                    continue;
+                if (!(storageOpen && index == robotIndex)
+                    && Vector2.DistanceSquared(Main.LocalPlayer.Center, Main.npc[index].Center) > 2400f * 2400f)
                     continue;
 
                 visibleRobots.Add(robot);
@@ -244,8 +266,26 @@ public sealed class RobotManagementSystem : ModSystem
         if (!WorkAreaOverlay.DrawArea(Main.spriteBatch, area))
             return;
 
+        if (robot is GardenSentinelRobot garden)
+        {
+            foreach (var (tiles, accessible) in garden.Preview())
+            {
+                Rectangle bounds = new((int)(tiles.X * 16 - Main.screenPosition.X),
+                    (int)(tiles.Y * 16 - Main.screenPosition.Y), tiles.Width * 16, 16);
+                Texture2D marker = TextureAssets.MagicPixel.Value;
+                if (accessible is null)
+                {
+                    Main.spriteBatch.Draw(marker, bounds, Color.Red * .23f);
+                    continue;
+                }
+                Color tint = accessible.Value ? Color.SpringGreen : Color.OrangeRed;
+                bounds.Inflate(-1, -1);
+                Main.spriteBatch.Draw(marker, bounds, tint * .45f);
+                Main.spriteBatch.Draw(marker, new Rectangle(bounds.X, bounds.Bottom - 3, bounds.Width, 3), tint);
+            }
+        }
         WorkAreaOverlay.DrawCenter(Main.spriteBatch, robot.WorkCenter.ToWorldCoordinates() - Main.screenPosition);
-        if (robot.ActiveJobPosition is Point16 target)
+        if (robot is not GardenSentinelRobot && robot.ActiveJobPosition is Point16 target)
         {
             Texture2D pixel = TextureAssets.MagicPixel.Value;
             Vector2 targetPosition = target.ToWorldCoordinates() - Main.screenPosition;
@@ -259,7 +299,7 @@ public sealed class RobotManagementSystem : ModSystem
     private bool HasOpenRobot()
     {
         return robotIndex >= 0 && robotIndex < Main.maxNPCs && Main.npc[robotIndex].active
-            && Main.npc[robotIndex].ModNPC is IStorageRobot;
+            && selectedRobot != null && ReferenceEquals(Main.npc[robotIndex].ModNPC, selectedRobot);
     }
 
     // Main.playerInventory is a vanilla-wide flag: it can remain true for a player's ordinary
@@ -267,230 +307,330 @@ public sealed class RobotManagementSystem : ModSystem
     private bool IsStorageUiActive() => storageOpen && HasOpenRobot()
         && userInterface is not null && ReferenceEquals(userInterface.CurrentState, storageState);
 
-    private sealed class StorageState : UIState
+    private sealed class StorageState(RobotManagementSystem owner) : UIState
     {
-        private readonly RobotManagementSystem owner;
-        private RenamePopup? renamePopup;
-
-        public StorageState(RobotManagementSystem owner)
-        {
-            this.owner = owner;
-        }
+        private enum Page { Area, Warehouse, Service, Status, Power, Tackle }
+        private readonly UIElement content = new();
+        private readonly UIElement tabs = new();
+        private readonly RenamePopup rename = new(owner);
+        private static readonly Color Accent = new(128, 226, 255);
+        private static readonly Color Muted = new(195, 212, 243);
+        private Page? page;
+        private bool openedInventory;
+        public bool InTackle => page == Page.Tackle;
+        public bool InWarehouse => page == Page.Warehouse || InTackle;
+        public bool LiveWarehouse => Main.autoPause && owner.GetRobot() is FishingSentinelRobot;
+        private static string Text(string key, params object[] args) =>
+            Language.GetTextValue("Mods.VeejaRobotAssistant.UI." + key, args);
 
         public override void OnInitialize()
         {
-            InputShield shield = new();
-            shield.Width.Set(0f, 1f);
-            shield.Height.Set(0f, 1f);
-            Append(shield);
+            var window = new RobotWindow(350, owner.CloseFromButton)
+            {
+                BackgroundColor = new Color(43, 59, 102) * .96f,
+                BorderColor = new Color(106, 137, 198)
+            };
+            Append(window);
+            window.Append(new RobotLabel(10, 10, 478,
+                () => Text("ManagementTitle", owner.GetRobot()?.CustomDisplayName ?? ""), alignLeft: true));
+            Place(window, tabs, 0, 43, 576, 36);
+            Place(window, content, 0, 89, 576, 237);
+            rename.Width.Set(0, 1);
+            rename.Height.Set(0, 1);
+            Append(rename);
+        }
 
-            RobotWindow panel = new(268f, owner.CloseFromButton);
-            Append(panel);
+        private static void Place(UIElement parent, UIElement element, int x, int y, int width, int height)
+        {
+            element.Left.Set(x, 0);
+            element.Top.Set(y, 0);
+            element.Width.Set(width, 0);
+            element.Height.Set(height, 0);
+            parent.Append(element);
+        }
 
-            RobotTitle title = new(owner);
-            title.Left.Set(12f, 0f);
-            title.Top.Set(8f, 0f);
-            panel.Append(title);
+        private void Section(int x, int y, int width, int height)
+        {
+            var panel = new UIPanel
+            {
+                BackgroundColor = new Color(29, 42, 82) * .88f,
+                BorderColor = new Color(84, 111, 172)
+            };
+            Place(content, panel, x, y, width, height);
+        }
 
-            UIText hint = new(Language.GetText("Mods.VeejaRobotAssistant.UI.StorageHint"), 0.65f);
-            hint.Left.Set(12f, 0f);
-            hint.Top.Set(31f, 0f);
-            panel.Append(hint);
+        private void Label(int x, int y, int width, Func<string> caption, Color? color = null, bool left = false) =>
+            content.Append(new RobotLabel(x, y, width, caption, color: color, alignLeft: left));
 
-            WorkCenterLabel workCenter = new(owner);
-            workCenter.HAlign = 1f;
-            workCenter.Left.Set(-12f, 0f);
-            workCenter.Top.Set(35f, 0f);
-            panel.Append(workCenter);
+        private void Button(int x, int y, int width, Func<string> caption, Action click) =>
+            Place(content, new RobotButton(caption, click), x, y, width, 32);
 
-            renamePopup = new RenamePopup(owner);
-            renamePopup.Width.Set(0f, 1f);
-            renamePopup.Height.Set(0f, 1f);
+        private void RestoreInventory()
+        {
+            if (openedInventory && Main.mouseItem.IsAir && Main.LocalPlayer.chest == -1 && Main.LocalPlayer.talkNPC < 0)
+                Main.playerInventory = false;
+            openedInventory = false;
+        }
 
-            RepairButton repair = new(owner);
-            repair.Left.Set(12f, 0f);
-            repair.Top.Set(180f, 0f);
-            panel.Append(repair);
+        public void ResetPages()
+        {
+            if (rename.IsOpen) rename.CloseFromParent();
+            RestoreInventory();
+            page = null;
+            content.RemoveAllChildren();
+        }
 
-            RenameButton rename = new(renamePopup.Open);
-            rename.Left.Set(12f, 0f);
-            rename.Top.Set(214f, 0f);
-            panel.Append(rename);
+        public void Open()
+        {
+            ResetPages();
+            tabs.RemoveAllChildren();
+            bool fishing = owner.GetRobot() is FishingSentinelRobot;
+            Page[] pages = fishing ? [Page.Tackle, Page.Warehouse, Page.Power, Page.Service, Page.Status]
+                : [Page.Area, Page.Warehouse, Page.Service, Page.Status];
+            int stride = 584 / pages.Length;
+            int x = 0;
+            foreach (Page target in pages)
+            {
+                Place(tabs, new RobotTab(() => Text("Tab" + target), () => page == target,
+                    () => Select(target)), x, 0, stride - 8, 36);
+                x += stride;
+            }
+            tabs.Recalculate();
+            Select(pages[0]);
+        }
 
-            WorkAreaButton workArea = new(owner);
-            workArea.Left.Set(132f, 0f);
-            workArea.Top.Set(214f, 0f);
-            panel.Append(workArea);
+        private void Select(Page next)
+        {
+            if (page == next || rename.IsOpen || owner.GetRobot() is not IStorageRobot robot) return;
+            RestoreInventory();
+            content.RemoveAllChildren();
+            page = next;
+            switch (next)
+            {
+                case Page.Area: ShowArea(robot); break;
+                case Page.Tackle:
+                case Page.Warehouse:
+                    if (!LiveWarehouse)
+                    {
+                        openedInventory = !Main.playerInventory;
+                        Main.playerInventory = true;
+                    }
+                    else if (Main.mouseItem.IsAir) Main.playerInventory = false;
+                    if (next == Page.Tackle && robot is FishingSentinelRobot fish) ShowTackle(fish);
+                    else ShowWarehouse(robot);
+                    break;
+                case Page.Service: ShowService(robot); break;
+                case Page.Power when robot is FishingSentinelRobot angler:
+                    Section(0, 0, 576, 75);
+                    Label(14, 9, 548, () => angler.PowerInfo, Color.Gold, true);
+                    Label(14, 40, 548, () => angler.Detail(0), Accent, true);
+                    Section(0, 83, 576, 148);
+                    for (int i = 1; i <= 4; i++)
+                    {
+                        int row = i;
+                        Label(14, 61 + row * 33, 548, () => angler.Detail(row), row == 4 ? Accent : Color.White, true);
+                    }
+                    break;
+                case Page.Status: ShowStatus(robot); break;
+            }
+            content.Recalculate();
+        }
 
-            WorkAreaMoveButton up = new(owner, 0, -1, "^", "MoveWorkAreaUp");
-            up.Left.Set(330f, 0f);
-            up.Top.Set(180f, 0f);
-            panel.Append(up);
+        private void ShowArea(IStorageRobot robot)
+        {
+            Section(0, 0, 283, 126);
+            Section(293, 0, 283, 126);
+            Label(14, 8, 254, () => Text("CenterTitle"), Accent, true);
+            Label(307, 8, 255, () => Text("SizeTitle"), Accent, true);
 
-            WorkAreaMoveButton left = new(owner, -1, 0, "<", "MoveWorkAreaLeft");
-            left.Left.Set(296f, 0f);
-            left.Top.Set(214f, 0f);
-            panel.Append(left);
+            void Row(int x, int y, string key, Func<int> value, string less, string more, Action<int> change)
+            {
+                Label(x, y + 5, 88, () => Text(key), left: true);
+                Button(x + 92, y, 39, () => less, () => change(-1));
+                Label(x + 132, y + 5, 83, () => value().ToString(), Color.Gold);
+                Button(x + 216, y, 39, () => more, () => change(1));
+            }
+            Row(14, 36, "CenterX", () => robot.WorkCenter.X, "←", "→", d => owner.MoveWorkArea(d, 0));
+            Row(14, 78, "CenterY", () => robot.WorkCenter.Y, "↑", "↓", d => owner.MoveWorkArea(0, d));
+            Row(307, 36, "AreaWidth", () => robot.WorkAreaRadius * 2 + 1, "−", "+", d => owner.AdjustWorkAreaSize(d, 0));
+            Row(307, 78, "AreaHeight", () => robot.WorkAreaHeight * 2 + 1, "−", "+", d => owner.AdjustWorkAreaSize(0, d));
 
-            WorkAreaMoveButton down = new(owner, 0, 1, "v", "MoveWorkAreaDown");
-            down.Left.Set(330f, 0f);
-            down.Top.Set(214f, 0f);
-            panel.Append(down);
+            Button(0, 136, 283, () => Text(robot.ShowWorkArea ? "HideWorkArea" : "ShowWorkArea"), owner.ToggleWorkArea);
+            if (robot is GardenSentinelRobot)
+            {
+                Place(content, new PlantingButton(owner), 297, 137, 270, 30);
+                Label(0, 175, 188, () => Text("BlueArea"), Accent);
+                Label(194, 175, 188, () => Text("GreenPots"), Color.SpringGreen);
+                Label(388, 175, 188, () => Text("RedBlocked"), Color.Salmon);
+            }
+            else
+            {
+                Label(293, 141, 283, () => robot.SupplySummary, Color.Gold);
+                Label(8, 175, 560, () => Text("AcornHint"), Muted);
+            }
+            Label(8, 205, 560, () => Text("AreaStep"), Muted);
+        }
 
-            WorkAreaMoveButton right = new(owner, 1, 0, ">", "MoveWorkAreaRight");
-            right.Left.Set(364f, 0f);
-            right.Top.Set(214f, 0f);
-            panel.Append(right);
+        private static string Capacity(IStorageRobot robot)
+        {
+            int used = 0;
+            foreach (Item item in robot.InventoryItems)
+                if (!item.IsAir) used++;
+            return Text("UsedSlots", used, robot.InventoryItems.Length);
+        }
 
-            UIText horizontalWorkArea = new(Language.GetText("Mods.VeejaRobotAssistant.UI.HorizontalWorkArea"), 0.55f);
-            horizontalWorkArea.Left.Set(404f, 0f);
-            horizontalWorkArea.Top.Set(187f, 0f);
-            panel.Append(horizontalWorkArea);
+        private void ShowTackle(FishingSentinelRobot fish)
+        {
+            Section(0, 0, 144, 114);
+            Section(154, 0, 422, 114);
+            Label(8, 10, 128, () => Text("TacklePole"), Accent);
+            Label(164, 10, 402, () => Text("TackleBait"), Accent);
+            Place(content, new InventoryGrid(owner) { Equipment = true }, 45, 46, 460, 56);
+            Label(8, 123, 560, () => fish.TackleInfo, Color.Gold);
+            Label(8, 155, 560, () => Text("TackleHint"), Muted);
+            FishingActions(fish, true);
+        }
 
-            WorkAreaSizeButton narrower = new(owner, -1, 0, "-", "HorizontalShrinkHint");
-            narrower.Left.Set(510f, 0f);
-            narrower.Top.Set(180f, 0f);
-            panel.Append(narrower);
+        private void FishingActions(FishingSentinelRobot fish, bool equipment)
+        {
+            Button(LiveWarehouse ? 8 : 148, 196, 280, () => Text(equipment ? "UnequipTackle" : "TakeAllFish"), () =>
+            {
+                if (owner.GetRobot() != fish || Main.netMode != NetmodeID.SinglePlayer || !Main.mouseItem.IsAir) return;
+                var (moved, remaining) = WithdrawAll(fish, equipment);
+                if (moved) SoundEngine.PlaySound(SoundID.Grab);
+                if (remaining) Main.NewText(Text("FishLeftovers"), Color.Gold);
+            });
+            if (LiveWarehouse)
+                Button(300, 196, 268, () => Text(Main.playerInventory ? "WatchFishing" : "TransferFishing"), () =>
+                {
+                    if (!Main.mouseItem.IsAir) return;
+                    openedInventory = Main.playerInventory = !Main.playerInventory;
+                });
+        }
 
-            WorkAreaSizeButton wider = new(owner, 1, 0, "+", "HorizontalExpandHint");
-            wider.Left.Set(544f, 0f);
-            wider.Top.Set(180f, 0f);
-            panel.Append(wider);
+        private void ShowWarehouse(IStorageRobot robot)
+        {
+            var grid = new InventoryGrid(owner);
+            if (robot is FishingSentinelRobot { CargoLevel: > 1 } fish)
+            {
+                Label(10, 6, 190, () => Capacity(robot), Accent, true);
+                Button(202, 0, 40, () => "‹", () => grid.Page = (grid.Page + fish.CargoLevel - 1) % fish.CargoLevel);
+                Label(245, 6, 78, () => $"{grid.Page + 1} / {fish.CargoLevel}");
+                Button(326, 0, 40, () => "›", () => grid.Page = (grid.Page + 1) % fish.CargoLevel);
+                Label(372, 6, 198, () => robot.SupplySummary, Color.Gold);
+            }
+            else
+            {
+                Label(12, 6, 265, () => Capacity(robot), Accent, true);
+                Label(297, 6, 265, () => robot.SupplySummary, Color.Gold);
+            }
+            Section(0, 38, 576, 130);
+            Place(content, grid, 10, 48, 560, 112);
+            if (robot is FishingSentinelRobot angler)
+            {
+                Label(8, 168, 560, () => angler.ActivitySummary, Color.Gold);
+                FishingActions(angler, false);
+            }
+            else Label(10, 180, 556, () => Text("StorageHint"), Muted);
+        }
 
-            UIText verticalWorkArea = new(Language.GetText("Mods.VeejaRobotAssistant.UI.VerticalWorkArea"), 0.55f);
-            verticalWorkArea.Left.Set(404f, 0f);
-            verticalWorkArea.Top.Set(221f, 0f);
-            panel.Append(verticalWorkArea);
+        private void ShowService(IStorageRobot robot)
+        {
+            Section(0, 0, 576, 105);
+            Section(0, 116, 576, 112);
+            Label(16, 19, 256, () => robot.RebuildTicks > 0
+                ? Text("Rebuilding", (robot.RebuildTicks + 59) / 60) : Text("HealthTitle"), Accent, true);
+            Place(content, new RepairButton(owner), 290, 15, 270, 30);
+            Label(16, 59, 544, () => robot.RebuildTicks > 0
+                ? Text("RebuildHint", RobotRepair.BarCredit / 60) : Text("RepairHint"), Muted, true);
+            if (robot is FishingSentinelRobot angler)
+            {
+                Label(16, 137, 255, () => Text("FishCargo", angler.CargoLevel, angler.InventoryItems.Length), Accent, true);
+                Button(282, 132, 278, () => angler.CargoLevel == FishingSentinelRobot.MaxCargoLevel
+                    ? Text("SpeedMax") : Text("FishExpand", angler.InventoryItems.Length + 20), () =>
+                {
+                    if (owner.GetRobot() != angler || angler.CargoLevel >= FishingSentinelRobot.MaxCargoLevel) return;
+                    SoundEngine.PlaySound(angler.UpgradeCargo() ? SoundID.Item37 : SoundID.MenuClose);
+                });
+                Label(16, 180, 544, () =>
+                {
+                    int level = angler.CargoLevel;
+                    return level == FishingSentinelRobot.MaxCargoLevel ? Text("FishMax") :
+                        Text("FishCost", Text("SpeedBars" + level), RobotMovement.Available(Main.LocalPlayer, level),
+                            RobotMovement.Cost(level));
+                }, Muted, true);
+                return;
+            }
+            Label(16, 137, 245, () => Text("DriveTitle"), Accent, true);
+            Place(content, new MovementButton(owner), 282, 132, 278, 30);
+            Label(16, 180, 544, () =>
+            {
+                int level = robot.MovementLevel;
+                return level >= RobotMovement.MaxLevel ? Text("SpeedMax") :
+                    Text("NextSpeed", RobotMovement.Percent(level + 1), Text("SpeedBars" + level),
+                        RobotMovement.Available(Main.LocalPlayer, level), RobotMovement.Cost(level));
+            }, Muted, true);
+        }
 
-            WorkAreaSizeButton shorter = new(owner, 0, -1, "-", "VerticalShrinkHint");
-            shorter.Left.Set(510f, 0f);
-            shorter.Top.Set(214f, 0f);
-            panel.Append(shorter);
-
-            WorkAreaSizeButton taller = new(owner, 0, 1, "+", "VerticalExpandHint");
-            taller.Left.Set(544f, 0f);
-            taller.Top.Set(214f, 0f);
-            panel.Append(taller);
-
-            InventoryGrid grid = new(owner);
-            grid.Left.Set(12f, 0f);
-            grid.Top.Set(58f, 0f);
-            grid.Width.Set(560f, 0f);
-            grid.Height.Set(112f, 0f);
-            panel.Append(grid);
-
-            // Appended last so this modal receives mouse input before the storage beneath it.
-            Append(renamePopup);
+        private void ShowStatus(IStorageRobot robot)
+        {
+            Section(0, 0, 576, 116);
+            Label(14, 13, 392, () => robot.CustomDisplayName, Accent, true);
+            Button(423, 8, 138, () => Text("Rename"), rename.Open);
+            Label(14, 49, 548, () => robot.RebuildTicks > 0 ? Text("Rebuilding", (robot.RebuildTicks + 59) / 60)
+                : robot.Recovering ? Text("Recovering") : robot.ActivitySummary, Color.Gold, true);
+            if (robot is FishingSentinelRobot angler)
+            {
+                Label(14, 81, 548, () => angler.PowerInfo, left: true);
+                Section(0, 126, 576, 105);
+                Label(14, 136, 548, () => angler.PondInfo, Accent, true);
+                Label(14, 166, 548, () => angler.CatchInfo, left: true);
+                Place(content, new RepairButton(owner), 14, 194, 270, 30);
+                Label(296, 198, 264, () => Capacity(robot));
+                return;
+            }
+            Label(14, 81, 265, () => Text("PendingJobs", robot.PendingJobs), left: true);
+            Label(300, 81, 260, () => Text("HealthValue", robot.NPC.life, robot.NPC.lifeMax), left: true);
+            Section(0, 126, 576, 100);
+            Label(14, 138, 265, () => Capacity(robot), left: true);
+            Label(300, 138, 260, () => robot.SupplySummary, left: true);
+            Label(14, 169, 546, () => Text("WorkAreaCenter", robot.WorkCenter.X, robot.WorkCenter.Y,
+                robot.WorkAreaRadius, robot.WorkAreaHeight), Muted, true);
+            Label(14, 196, 546, () => Text("InspectionHint"), Muted, true);
         }
 
         public void ProcessTextInput()
         {
-            if (renamePopup?.IsOpen == true)
-            {
-                renamePopup.ProcessTextInput();
-                return;
-            }
-
-            // The management window intentionally blocks vanilla input while open, so it must
-            // own the normal Escape-to-close behavior rather than relying on player inventory.
-            if (KeyTyped(Keys.Escape))
+            if (rename.IsOpen) rename.ProcessTextInput();
+            else if (Main.keyState.IsKeyDown(Keys.Escape) && !Main.oldKeyState.IsKeyDown(Keys.Escape))
                 owner.CloseFromButton();
         }
-        public void CloseRenamePopup() => renamePopup?.CloseFromParent();
-
-        private static bool KeyTyped(Keys key) => Main.keyState.IsKeyDown(key) && !Main.oldKeyState.IsKeyDown(key);
-
-        public override void Update(GameTime gameTime)
-        {
-            base.Update(gameTime);
-            // The management window is modal: its input must not leak into world actions or
-            // the vanilla UI behind it.
-            Main.LocalPlayer.mouseInterface = true;
-            Main.blockInput = true;
-        }
     }
 
-    private sealed class InputShield : UIElement
+    private static Item Withdraw(Item item) => Main.LocalPlayer.GetItem(Main.myPlayer, item.Clone(),
+        GetItemSettings.InventoryEntityToPlayerInventorySettings);
+
+    private static (bool Moved, bool Remaining) WithdrawAll(FishingSentinelRobot fish, bool equipment)
     {
-        public override void Update(GameTime gameTime)
+        Item[] slots = equipment ? fish.Tackle.Slots : fish.InventoryItems;
+        bool moved = false, remaining = false;
+        for (int i = 0; i < slots.Length; i++)
         {
-            base.Update(gameTime);
-            Main.LocalPlayer.mouseInterface = true;
-            Main.blockInput = true;
+            Item item = slots[i];
+            if (item.IsAir) continue;
+            slots[i] = Withdraw(item);
+            moved |= slots[i].IsAir || slots[i].stack < item.stack;
+            remaining |= !slots[i].IsAir;
         }
-    }
-
-    private sealed class RobotTitle : UIText
-    {
-        private readonly RobotManagementSystem owner;
-        private string lastText = string.Empty;
-
-        public RobotTitle(RobotManagementSystem owner) : base(string.Empty, 0.9f)
-        {
-            this.owner = owner;
-        }
-
-        public override void Update(GameTime gameTime)
-        {
-            string name = owner.GetRobot()?.CustomDisplayName ?? string.Empty;
-            string next = Language.GetTextValue("Mods.VeejaRobotAssistant.UI.ManagementTitle", name);
-            if (next != lastText)
-            {
-                SetText(next);
-                lastText = next;
-            }
-            base.Update(gameTime);
-        }
-    }
-
-    private sealed class WorkCenterLabel : UIText
-    {
-        private readonly RobotManagementSystem owner;
-        private string lastText = string.Empty;
-        private bool localizationFaultLogged;
-
-        public WorkCenterLabel(RobotManagementSystem owner) : base(string.Empty, 0.6f)
-        {
-            this.owner = owner;
-        }
-
-        public override void Update(GameTime gameTime)
-        {
-            IStorageRobot? robot = owner.GetRobot();
-            Point16 center = robot?.WorkCenter ?? Point16.Zero;
-            int radius = robot?.WorkAreaRadius ?? 0;
-            int height = robot?.WorkAreaHeight ?? 0;
-            string next;
-            try
-            {
-                // Pass an explicit object array so this remains correct if tModLoader exposes
-                // fixed-arity overloads alongside its params overload.
-                next = Language.GetTextValue("Mods.VeejaRobotAssistant.UI.WorkAreaCenter",
-                    new object[] { center.X, center.Y, radius, height });
-            }
-            catch (Exception exception)
-            {
-                if (!localizationFaultLogged)
-                {
-                    localizationFaultLogged = true;
-                    ModContent.GetInstance<VeejaRobotAssistant>().Logger.Error(
-                        "Could not format the work-area label. Using a safe fallback until the UI is reloaded.", exception);
-                }
-                next = $"Center: {center.X}, {center.Y} | Range: +/-{radius} x +/-{height}";
-            }
-            if (next != lastText)
-            {
-                SetText(next);
-                lastText = next;
-            }
-            base.Update(gameTime);
-        }
+        return (moved, remaining);
     }
 
     private sealed class InventoryGrid : UIElement
     {
         private const int Columns = 10;
         private const int Slots = 20;
+        internal int Page { get; set; }
+        internal bool Equipment { get; init; }
         private const float SlotPitch = 56f;
         private readonly RobotManagementSystem owner;
 
@@ -517,30 +657,37 @@ public sealed class RobotManagementSystem : ModSystem
             float originalInventoryScale = Main.inventoryScale;
             // ItemSlot.Draw reads this global scale.  Raise it only while drawing this small
             // robot grid, then restore it so the player's normal inventory setting is untouched.
-            float scale = MathHelper.Clamp(originalInventoryScale + 0.2f, 0.95f, 1f);
+            const float scale = 1f;
             Main.inventoryScale = scale;
             try
             {
-                for (int slot = 0; slot < Slots; slot++)
+                Item[] items = Equipment && robot is FishingSentinelRobot fish ? fish.Tackle.Slots : robot.InventoryItems;
+                for (int slot = 0; slot < (Equipment ? FishingTackle.SlotCount : Slots); slot++)
                 {
                     Vector2 position = dimensions.Position() + new Vector2(slot % Columns * SlotPitch * scale, slot / Columns * SlotPitch * scale);
-                    ref Item item = ref robot.InventoryItems[slot];
+                    if (Equipment && slot > 0) position.X += 126;
+                    ref Item item = ref items[Page * Slots + slot];
                     Rectangle hitbox = new((int)position.X, (int)position.Y, (int)(SlotPitch * scale), (int)(SlotPitch * scale));
                     if (hitbox.Contains(Main.mouseX, Main.mouseY))
                     {
                         Main.LocalPlayer.mouseInterface = true;
-                        if (ItemSlot.ShiftInUse && Main.mouseLeft && Main.mouseLeftRelease && !item.IsAir)
+                        bool reject = robot is FishingSentinelRobot && !Main.mouseItem.IsAir &&
+                            (Equipment ? !FishingTackle.Accepts(slot, Main.mouseItem)
+                                : Main.mouseItem.fishingPole > 0 || Main.mouseItem.bait > 0);
+                        if (!Main.playerInventory || reject)
+                        {
+                            if (!item.IsAir) ItemSlot.MouseHover(ref item, ItemSlot.Context.BankItem);
+                        }
+                        else if (ItemSlot.ShiftInUse && Main.mouseLeft && Main.mouseLeftRelease && !item.IsAir)
                         {
                             // Match Magic Storage's Shift-withdraw path: vanilla chooses the best
                             // player inventory stack and returns any remainder to this slot.
-                            Item withdrawn = item.Clone();
-                            item = Main.LocalPlayer.GetItem(Main.myPlayer, withdrawn,
-                                GetItemSettings.InventoryEntityToPlayerInventorySettings);
+                            item = Withdraw(item);
                             Main.mouseLeftRelease = false;
                             SoundEngine.PlaySound(SoundID.Grab);
                             continue;
                         }
-                        ItemSlot.Handle(ref item, ItemSlot.Context.BankItem);
+                        else ItemSlot.Handle(ref item, ItemSlot.Context.BankItem);
                     }
                     ItemSlot.Draw(spriteBatch, ref item, ItemSlot.Context.BankItem, position);
                 }
@@ -595,137 +742,107 @@ public sealed class RobotManagementSystem : ModSystem
             if (IsMouseHovering)
             {
                 string hint = Language.GetTextValue("Mods.VeejaRobotAssistant.UI.RepairHint");
-                if (robot.Recovering)
+                if (robot.RebuildTicks > 0)
+                    hint = Language.GetTextValue("Mods.VeejaRobotAssistant.UI.RebuildHint", RobotRepair.BarCredit / 60);
+                else if (robot.Recovering)
                     hint += "\n" + Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Recovering");
                 Main.instance.MouseText(hint);
             }
         }
     }
 
-    private sealed class RenameButton : UIPanel
+    private sealed class MovementButton : UIPanel
     {
-        private readonly Action openPopup;
+        private readonly RobotManagementSystem owner;
+        private const string Keys = "Mods.VeejaRobotAssistant.UI.";
 
-        public RenameButton(Action openPopup)
+        public MovementButton(RobotManagementSystem owner)
         {
-            this.openPopup = openPopup;
-            Width.Set(112f, 0f);
+            this.owner = owner;
+            Width.Set(278f, 0f);
             Height.Set(30f, 0f);
-            SetPadding(6f);
         }
 
         public override void LeftClick(UIMouseEvent evt)
         {
             base.LeftClick(evt);
-            openPopup();
+            if (owner.GetRobot() is not IStorageRobot robot)
+                return;
+            int level = robot.MovementLevel;
+            if (level >= RobotMovement.MaxLevel || RobotMovement.Available(Main.LocalPlayer, level) < RobotMovement.Cost(level))
+                return;
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                ModPacket packet = owner.Mod.GetPacket();
+                packet.Write((byte)VeejaRobotAssistant.PacketType.UpgradeMovement);
+                packet.Write(owner.robotIndex);
+                packet.Write((byte)level);
+                packet.Send();
+            }
+            else
+                robot.UpgradeMovement(Main.LocalPlayer, level);
         }
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             base.DrawSelf(spriteBatch);
-            CalculatedStyle dimensions = GetDimensions();
-            // Resolve at draw time because UIState is constructed before localization is finalized.
-            Utils.DrawBorderString(spriteBatch, Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Rename"),
-                dimensions.Position() + new Vector2(10f, 8f), Color.White, 0.7f);
+            if (owner.GetRobot() is not IStorageRobot robot)
+                return;
+            int level = robot.MovementLevel;
+            bool max = level >= RobotMovement.MaxLevel;
+            int available = RobotMovement.Available(Main.LocalPlayer, level);
+            int cost = RobotMovement.Cost(level);
+            string label = Language.GetTextValue(Keys + "RobotSpeed", level, RobotMovement.Percent(level));
+            label += "   " + Language.GetTextValue(Keys + (max ? "SpeedMax" : "SpeedUpgrade"));
+            Utils.DrawBorderString(spriteBatch, label, GetDimensions().Position() + new Vector2(139f, 7f),
+                max ? Color.Gold : available >= cost ? Color.LightGreen : Color.Silver, 0.7f, 0.5f);
+            if (IsMouseHovering && !max)
+            {
+                string material = Language.GetTextValue(Keys + "SpeedBars" + level);
+                Main.instance.MouseText(Language.GetTextValue(Keys + "SpeedHint",
+                    RobotMovement.Percent(level + 1), material, available, cost));
+            }
         }
     }
 
-    private sealed class WorkAreaButton : UIPanel
+    private sealed class PlantingButton : UIPanel
     {
         private readonly RobotManagementSystem owner;
 
-        public WorkAreaButton(RobotManagementSystem owner)
+        public PlantingButton(RobotManagementSystem owner)
         {
             this.owner = owner;
-            Width.Set(132f, 0f);
+            Width.Set(270f, 0f);
             Height.Set(30f, 0f);
-            SetPadding(6f);
         }
 
         public override void LeftClick(UIMouseEvent evt)
         {
             base.LeftClick(evt);
-            owner.ToggleWorkArea();
+            if (owner.GetRobot() is not GardenSentinelRobot garden)
+                return;
+            if (Main.netMode == NetmodeID.MultiplayerClient)
+            {
+                ModPacket packet = owner.Mod.GetPacket();
+                packet.Write((byte)VeejaRobotAssistant.PacketType.SetPlantingStrategy);
+                packet.Write(owner.robotIndex);
+                packet.Write(!garden.ReplantInPlace);
+                packet.Send();
+            }
+            else
+                garden.SetReplantInPlace(!garden.ReplantInPlace);
         }
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
             base.DrawSelf(spriteBatch);
-            bool shown = owner.GetRobot()?.ShowWorkArea == true;
-            string key = shown ? "Mods.VeejaRobotAssistant.UI.HideWorkArea" : "Mods.VeejaRobotAssistant.UI.ShowWorkArea";
-            Utils.DrawBorderString(spriteBatch, Language.GetTextValue(key), GetDimensions().Position() + new Vector2(9f, 8f), Color.White, 0.65f);
-        }
-    }
-
-    private sealed class WorkAreaMoveButton : UIPanel
-    {
-        private readonly RobotManagementSystem owner;
-        private readonly int horizontalTiles;
-        private readonly int verticalTiles;
-        private readonly string symbol;
-        private readonly string tooltipKey;
-
-        public WorkAreaMoveButton(RobotManagementSystem owner, int horizontalTiles, int verticalTiles, string symbol, string tooltipKey)
-        {
-            this.owner = owner;
-            this.horizontalTiles = horizontalTiles;
-            this.verticalTiles = verticalTiles;
-            this.symbol = symbol;
-            this.tooltipKey = tooltipKey;
-            Width.Set(30f, 0f);
-            Height.Set(30f, 0f);
-            SetPadding(4f);
-        }
-
-        public override void LeftClick(UIMouseEvent evt)
-        {
-            base.LeftClick(evt);
-            owner.MoveWorkArea(horizontalTiles, verticalTiles);
-        }
-
-        protected override void DrawSelf(SpriteBatch spriteBatch)
-        {
-            base.DrawSelf(spriteBatch);
-            CalculatedStyle dimensions = GetDimensions();
-            Utils.DrawBorderString(spriteBatch, symbol, dimensions.Position() + new Vector2(10f, 7f), Color.White, 0.7f);
+            if (owner.GetRobot() is not GardenSentinelRobot garden)
+                return;
+            string key = "Mods.VeejaRobotAssistant.UI." + (garden.ReplantInPlace ? "PlantOriginal" : "PlantBalanced");
+            Utils.DrawBorderString(spriteBatch, Language.GetTextValue(key),
+                GetDimensions().Position() + new Vector2(135f, 7f), Color.White, 0.7f, 0.5f);
             if (IsMouseHovering)
-                Main.instance.MouseText(Language.GetTextValue($"Mods.VeejaRobotAssistant.UI.{tooltipKey}"));
-        }
-    }
-
-    private sealed class WorkAreaSizeButton : UIPanel
-    {
-        private readonly RobotManagementSystem owner;
-        private readonly int horizontalTiles;
-        private readonly int verticalTiles;
-        private readonly string symbol;
-        private readonly string tooltipKey;
-
-        public WorkAreaSizeButton(RobotManagementSystem owner, int horizontalTiles, int verticalTiles, string symbol, string tooltipKey)
-        {
-            this.owner = owner;
-            this.horizontalTiles = horizontalTiles;
-            this.verticalTiles = verticalTiles;
-            this.symbol = symbol;
-            this.tooltipKey = tooltipKey;
-            Width.Set(30f, 0f);
-            Height.Set(30f, 0f);
-            SetPadding(4f);
-        }
-
-        public override void LeftClick(UIMouseEvent evt)
-        {
-            base.LeftClick(evt);
-            owner.AdjustWorkAreaSize(horizontalTiles, verticalTiles);
-        }
-
-        protected override void DrawSelf(SpriteBatch spriteBatch)
-        {
-            base.DrawSelf(spriteBatch);
-            CalculatedStyle dimensions = GetDimensions();
-            Utils.DrawBorderString(spriteBatch, symbol, dimensions.Position() + new Vector2(10f, 7f), Color.White, 0.7f);
-            if (IsMouseHovering)
-                Main.instance.MouseText(Language.GetTextValue($"Mods.VeejaRobotAssistant.UI.{tooltipKey}"));
+                Main.instance.MouseText(Language.GetTextValue(key + "Hint"));
         }
     }
 

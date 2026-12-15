@@ -11,24 +11,27 @@ public sealed partial class MiningStation
     internal static MiningAutomationConfig Automation => ModContent.GetInstance<MiningAutomationConfig>();
     internal enum Part { Drill, Movement, Cargo }
     private const int SlotsPerLevel = 20;
+    internal const int MaxCargoSlots = SlotsPerLevel * MaxLevel;
     private int drive = 1, movement = 1, cargoLevel = 1;
     internal int CargoSize => cargoLevel * SlotsPerLevel;
-    private static int MovePercent(int level) => 100 + 40 * (level - 1);
-    private float MoveMultiplier => Automation.FastMiningTest ? 8f : MovePercent(movement) / 100f;
-    internal static int BaseDigTicks(int level) => level switch { 3 => 30, 2 => 55, _ => 90 };
-    internal int DigTicks => Automation.FastMiningTest ? 1 : BaseDigTicks(drive);
+    private static float MoveSpeed(int level) => level switch { 4 => 4.8f, 3 => 3.6f, 2 => 2.8f, _ => 2f };
+    private string TravelSpeed => Automation.FastMiningTest ? "instant" : $"{MoveSpeed(movement)}x";
+    private const int FastTravelLimit = 4096;
+    private const int FastWorkLimit = 64;
+    internal static float BaseDigTicks(int level) => level switch { 4 => 7.5f, 3 => 15f, 2 => 27.5f, _ => 45f };
+    internal float DigTicks => Automation.FastMiningTest ? 1 : BaseDigTicks(drive);
 
     internal int Level(Part part) => part switch { Part.Drill => drive, Part.Movement => movement, _ => cargoLevel };
-    internal static int MaxLevel(Part part) => part == Part.Cargo ? 4 : 3;
+    internal const int MaxLevel = 4;
     internal static string UpgradeBenefit(Part part, int level)
     {
-        bool max = level == MaxLevel(part);
+        bool max = level == MaxLevel;
         if (part == Part.Movement) return Text(max ? "MovementMax" : "MovementGain");
         if (part == Part.Cargo)
             return max ? Text("CargoMax", level * SlotsPerLevel)
                 : Text("CargoGain", level * SlotsPerLevel, (level + 1) * SlotsPerLevel);
 
-        return Text(level switch { 1 => "DrillUnlock", 2 => "DrillFaster", _ => "DrillMax" });
+        return Text(level switch { 1 => "DrillUnlock", 2 => "DrillFaster", 3 => "DrillFastest", _ => "DrillMax" });
     }
 
     internal static int UpgradeCost(int level) => level == 1 ? 8 : 10;
@@ -36,7 +39,8 @@ public sealed partial class MiningStation
         Text(level switch { 1 => "UpgradeIron", 2 => "UpgradeGold", _ => "UpgradeHell" }, UpgradeCost(level));
 
     private System.Collections.Generic.IEnumerable<Item> UpgradeStacks(int level) =>
-        Storage().SelectMany(slots => slots).Where(item => !item.IsAir && !item.favorited && (level switch
+        Main.LocalPlayer.inventory.Take(50).Concat(Storage().SelectMany(slots => slots))
+        .Where(item => !item.IsAir && !item.favorited && (level switch
         {
             1 => item.type is ItemID.IronBar or ItemID.LeadBar,
             2 => item.type is ItemID.GoldBar or ItemID.PlatinumBar,
@@ -48,7 +52,7 @@ public sealed partial class MiningStation
     internal bool Upgrade(Part part)
     {
         int level = Level(part);
-        if (Main.netMode != NetmodeID.SinglePlayer || level >= MaxLevel(part) || !CheckRoom(true)) return false;
+        if (Main.netMode != NetmodeID.SinglePlayer || level >= MaxLevel || !CheckRoom(true)) return false;
         var stacks = UpgradeStacks(level).ToArray();
         int remaining = UpgradeCost(level);
         if (stacks.Sum(item => item.stack) < remaining)
@@ -68,8 +72,18 @@ public sealed partial class MiningStation
         {
             case Part.Drill:
                 drive++;
-                foreach (Route route in Routes)
-                    if (route.ProblemKey == "NeedDrillII") route.Obstacle = null;
+                WakeDispatch();
+                foreach (Route route in WorkRecords)
+                {
+                    // A bypass may have hit a different obstacle at the other end.
+                    if (route.RetryPower > DrillPower(drive)) continue;
+                    route.RetryPower = int.MaxValue;
+                    route.Obstacle = null;
+                    route.ProblemKey = null;
+                    StationLog($"drill-retry level={route.Level} side={route.Side} offset={route.Offset} drive={drive}");
+                }
+                foreach (Miner miner in Fleet) miner.Scanned = null;
+                if (Running && Automation.Rope && Routes.Count > 0) TryReturnForOre();
                 break;
             case Part.Movement:
                 movement++;
@@ -84,7 +98,7 @@ public sealed partial class MiningStation
                 }
                 break;
         }
-        StationLog($"upgrade part={part} level={Level(part)} ticksPerTile={DigTicks} movement={MoveMultiplier} cargo={CargoSize}");
+        StationLog($"upgrade part={part} level={Level(part)} ticksPerTile={DigTicks} movement={TravelSpeed} cargo={CargoSize}");
         Main.NewText(Text("Upgraded", Text(part + "Section"), Level(part)));
         return true;
     }

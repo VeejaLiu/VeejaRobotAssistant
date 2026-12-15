@@ -115,3 +115,54 @@ internal sealed class RobotButton : UIPanel
         Utils.DrawBorderString(batch, text, box.Center(), IsMouseHovering ? Color.Gold : Color.White, scale, .5f, .45f);
     }
 }
+
+internal sealed class RobotTab(Func<string> caption, Func<bool> active, Action select) : UIPanel
+{
+    public override void LeftClick(UIMouseEvent evt)
+    {
+        base.LeftClick(evt);
+        select();
+    }
+
+    protected override void DrawSelf(SpriteBatch batch)
+    {
+        bool selected = active();
+        BackgroundColor = selected ? new Color(65, 92, 160) :
+            IsMouseHovering ? new Color(39, 54, 96) : new Color(24, 34, 62);
+        BorderColor = selected ? new Color(147, 197, 253) : new Color(15, 23, 42);
+        base.DrawSelf(batch);
+        string text = caption();
+        float scale = Math.Min(.8f, (GetDimensions().Width - 14) / Math.Max(1f, FontAssets.MouseText.Value.MeasureString(text).X));
+        Utils.DrawBorderString(batch, text, GetDimensions().Center(),
+            selected || IsMouseHovering ? Color.White : new Color(167, 186, 212), scale, .5f, .45f);
+    }
+}
+
+internal class RobotLabel : UIElement
+{
+    private readonly Func<string> caption;
+    private readonly Func<string>? hint;
+    private readonly Color color;
+    private readonly bool alignLeft;
+    internal RobotLabel(int x, int y, int width, Func<string> caption, Func<string>? hint = null, Color? color = null, bool alignLeft = false)
+    {
+        this.caption = caption;
+        this.alignLeft = alignLeft;
+        this.hint = hint;
+        this.color = color ?? Color.White;
+        Left.Set(x, 0);
+        Top.Set(y, 0);
+        Width.Set(width, 0);
+        Height.Set(22, 0);
+    }
+    protected override void DrawSelf(SpriteBatch batch)
+    {
+        string text = caption();
+        var box = GetDimensions();
+        float scale = Math.Min(.8f, box.Width / Math.Max(1f, Terraria.GameContent.FontAssets.MouseText.Value.MeasureString(text).X));
+        Vector2 position = box.Center();
+        if (alignLeft) position.X = box.X;
+        Utils.DrawBorderString(batch, text, position, color, scale, alignLeft ? 0f : .5f, .45f);
+        if (IsMouseHovering && hint != null) Main.instance.MouseText(hint());
+    }
+}

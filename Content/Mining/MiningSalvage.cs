@@ -39,7 +39,7 @@ public sealed partial class MiningStation
 
     private static bool CanMineTerrain(Point p, int type) => Main.tileMoss[type] || StoneTile(type) || WoodTile(type) ||
         type is TileID.WoodenBeam or TileID.BorealBeam or TileID.RichMahoganyBeam or
-            TileID.MushroomBeam or TileID.Sand or TileID.HardenedSand ||
+            TileID.MushroomBeam or TileID.Sand or TileID.Silt or TileID.Slush or TileID.HardenedSand ||
         Main.LocalPlayer.HasEnoughPickPowerToHurtTile(p.X, p.Y);
 
     private bool StabilizeSand(Miner m, Point face)
@@ -47,10 +47,12 @@ public sealed partial class MiningStation
         Point roof = new(face.X, face.Y - TunnelHeight);
         if (!InBounds(roof)) return false;
         Tile t = Main.tile[roof.X, roof.Y];
-        if (!t.HasTile || !TileID.Sets.Falling[t.TileType]) return false;
+        if (!t.HasTile) return BraceOpenRoof(m, roof);
+        if (!TileID.Sets.Falling[t.TileType]) return false;
         if (m.SandFace != face) { m.SandFace = face; m.SandChecks = 0; }
         if (m.SandChecks >= 12) { Block(m, roof, "sand-unstable"); return true; }
-        if (!Safe(roof)) { Block(m, roof, "sand-unstable"); return true; }
+        if (!Safe(roof) || Wired(t) || t.HasActuator || t.IsActuated)
+        { Block(m, roof, "sand-unstable"); return true; }
         if (WouldFlood(roof)) { SealCut(m, roof, optional: false); return true; }
         if (BuildingMaterial(m) is not Item support)
         { Need(m, SupplyNeed.Roof); return true; }
@@ -74,8 +76,8 @@ public sealed partial class MiningStation
 
     private static bool Salvageable(int type)
     {
-        if (type == TileID.MinecartTrack || TreeTrunk(type)) return true;
-        if (RopeTile(type) || type is TileID.Platforms or TileID.Bubble ||
+        if (type is TileID.MinecartTrack or TileID.MarbleColumn || TreeTrunk(type)) return true;
+        if (RopeTile(type) || PlatformTile(type) || type == TileID.Bubble ||
             type == ModContent.TileType<MiningConsole>() || Decoration(type)) return false;
         if (type is TileID.DemonAltar or TileID.ShadowOrbs or TileID.PlanteraBulb or TileID.Larva) return false;
         if (type is TileID.WoodenBeam or TileID.MushroomBeam or TileID.RichMahoganyBeam or TileID.BorealBeam)
@@ -92,16 +94,16 @@ public sealed partial class MiningStation
     }
 
     // Only dismantle the object touched by the work face. Verify its full footprint first.
-    private void Salvage(Miner m, Point p, bool allowPlatform = false, bool sealingLava = false)
+    private void Salvage(Miner m, Point p, bool allowPlatform = false, bool sealingLiquid = false)
     {
         Tile tile = Main.tile[p.X, p.Y];
         int type = tile.TileType;
-        bool platform = allowPlatform && type == TileID.Platforms;
+        bool platform = allowPlatform && PlatformTile(type);
         // Only a touching vanilla boulder may extend beyond a side wall.
-        bool EdgeBoulder(Point cell) => type == TileID.Boulder && !sealingLava &&
+        bool EdgeBoulder(Point cell) => type == TileID.Boulder && !sealingLiquid &&
             (InBounds(new(cell.X - 1, cell.Y)) || InBounds(new(cell.X + 1, cell.Y)));
         if ((!InBounds(p) && !EdgeBoulder(p)) || !tile.HasTile || (!platform && !Salvageable(type)) ||
-            ProtectionAt(p, out _, sealingLava) != null) { Block(m, p); return; }
+            ProtectionAt(p, out _, sealingLiquid) != null) { Block(m, p); return; }
         // Rail frames encode connections, not a furniture footprint.
         bool rail = type == TileID.MinecartTrack;
         bool tree = TreeTrunk(type);
@@ -116,12 +118,12 @@ public sealed partial class MiningStation
         }
         if (!WorldGen.InWorld(top.X, top.Y, 12) || !WorldGen.InWorld(top.X + width - 1, top.Y + height - 1, 12))
         { Block(m, p); return; }
-        bool allowEdge = width == 2 && height == 2 && type == TileID.Boulder && !sealingLava &&
+        bool allowEdge = width == 2 && height == 2 && type == TileID.Boulder && !sealingLiquid &&
             (InBounds(p) || EdgeBoulder(p)) && p.X >= top.X && p.X < top.X + 2 && p.Y >= top.Y && p.Y < top.Y + 2;
         bool chest = Container(type);
         // Validate every piece before a single native break. Other cells of the
         // same object may be submerged too. Leave their liquid to the seal pass.
-        if (sealingLava && (p.X < top.X || p.X >= top.X + width || p.Y < top.Y || p.Y >= top.Y + height))
+        if (sealingLiquid && (p.X < top.X || p.X >= top.X + width || p.Y < top.Y || p.Y >= top.Y + height))
         { Block(m, p, "invalid-footprint"); return; }
         for (int x = top.X; x < top.X + width; x++)
         for (int y = top.Y; y < top.Y + height; y++)
@@ -132,13 +134,13 @@ public sealed partial class MiningStation
                 !WorldGen.CanKillTile(x, y)))
             { Block(m, p, "boulder-protected"); return; }
             Point cell = new(x, y);
-            if (cell.Y >= BottomLimit) { Block(m, cell); return; }
-            if (sealingLava && (!InBounds(cell) || !part.HasTile || part.TileType != type ||
-                ProtectionAt(cell, out _, sealingLava: true) != null ||
+            if (cell.Y >= BottomLimit || Temple(cell)) { Block(m, cell); return; }
+            if (sealingLiquid && (!InBounds(cell) || !part.HasTile || part.TileType != type ||
+                ProtectionAt(cell, out _, sealingLiquid: true) != null ||
                 (data != null && !TileObjectData.TopLeft(x, y).Equals(top)) ||
                 (!chest && !WorldGen.CanKillTile(x, y))))
             { Block(m, cell, "protected-footprint"); return; }
-            if (room?.Protects(cell) == true || (Unsafe(part) && !sealingLava) ||
+            if (room?.Protects(cell) == true || (Unsafe(part) && !sealingLiquid) ||
                 TileEntity.ByPosition.ContainsKey(new Point16(x,y)))
             { Block(m, new(x, y)); return; }
         }

@@ -28,7 +28,7 @@ public sealed class RobotAssistantCommand : ModCommand
 
     public override string Command => "vjra";
 
-    public override string Usage => "/vjra [help|garden|woodland|seeds|init|mine|combat [kit|robot|weapon|ammo|chip]|status|s|recall|r|name <name>]";
+    public override string Usage => "/vjra [help|garden|woodland|fish|seeds|init|mine|combat [kit|robot|weapon|ammo|chip]|status|s|recall|r|name <name>]";
 
     public override string Description => SentinelText.Get("CommandDescription");
 
@@ -38,6 +38,20 @@ public sealed class RobotAssistantCommand : ModCommand
         if (action == "help")
         {
             ShowHelp(caller);
+            return;
+        }
+
+        if (action == "fish" && args.Length == 1)
+        {
+            if (Main.netMode != NetmodeID.SinglePlayer)
+            {
+                caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Fishing.Solo"));
+                return;
+            }
+            var source = caller.Player.GetSource_Misc("FishingTest");
+            caller.Player.QuickSpawnItem(source, ModContent.ItemType<FishingSentinelRemote>());
+            caller.Player.QuickSpawnItem(source, ItemID.ReinforcedFishingPole);
+            caller.Player.QuickSpawnItem(source, ItemID.EnchantedNightcrawler, 50);
             return;
         }
 
@@ -172,6 +186,7 @@ public sealed class RobotAssistantCommand : ModCommand
         caller.Reply(SentinelText.Get("CommandGarden"));
         caller.Reply(SentinelText.Get("CommandCombat"));
         caller.Reply(MiningStation.Text("Command"));
+        caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Fishing.Command"));
         caller.Reply(SentinelText.Get("CommandSupplies"));
     }
 

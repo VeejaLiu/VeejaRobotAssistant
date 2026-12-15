@@ -5,27 +5,12 @@ using Terraria.ModLoader;
 
 namespace VeejaRobotAssistant.Content.Combat;
 
+[LegacyName("LogicCircuit", "NanoMatrix")]
 public sealed class BlankBoard : CombatComponent
 {
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddRecipeGroup("VeejaRobotAssistant:BasicMetal", 4).AddIngredient(ItemID.Glass, 2).AddIngredient(ItemID.FallenStar), 1).Register();
-    }
-}
-
-public sealed class LogicCircuit : CombatComponent
-{
-    public override void AddRecipes()
-    {
-        Station(CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.Wire, 4).AddIngredient(ItemID.HellstoneBar, 2), 2).Register();
-    }
-}
-
-public sealed class NanoMatrix : CombatComponent
-{
-    public override void AddRecipes()
-    {
-        Station(CreateRecipe().AddIngredient<LogicCircuit>().AddIngredient(ItemID.HallowedBar, 2).AddIngredient(ItemID.CrystalShard, 4), 3).Register();
+        CreateRecipe().AddRecipeGroup("VeejaRobotAssistant:BasicMetal", 3).AddIngredient(ItemID.Glass, 2).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -33,7 +18,7 @@ public sealed class UpgradeII : CombatComponent
 {
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.HellstoneBar, 8).AddIngredient(ItemID.Wire, 6), 2).Register();
+        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 10).AddRecipeGroup("VeejaRobotAssistant:SilverTier", 4).AddIngredient(ItemID.FallenStar, 2).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -41,7 +26,7 @@ public sealed class UpgradeIII : CombatComponent
 {
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<LogicCircuit>().AddIngredient(ItemID.HallowedBar, 8).AddRecipeGroup("VeejaRobotAssistant:MechSoul", 3), 3).Register();
+        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 8).AddRecipeGroup("VeejaRobotAssistant:GoldTier", 12).AddIngredient(ItemID.FallenStar, 4).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -51,7 +36,7 @@ public sealed class Stabilizer : CombatChip
     internal override int Level => 1;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.Lens, 2), 1).Register();
+        CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.Lens).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -61,7 +46,7 @@ public sealed class Predictive : CombatChip
     internal override int Level => 2;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<Stabilizer>().AddIngredient<LogicCircuit>().AddIngredient(ItemID.Lens, 2), 2).Register();
+        CreateRecipe().AddIngredient<Stabilizer>().AddIngredient<BlankBoard>().AddRecipeGroup("VeejaRobotAssistant:SilverTier", 10).AddRecipeGroup("VeejaRobotAssistant:ChipGem", 2).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -71,7 +56,7 @@ public sealed class Quantum : CombatChip
     internal override int Level => 3;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<Predictive>().AddIngredient<NanoMatrix>().AddIngredient(ItemID.CrystalShard, 6), 3).Register();
+        CreateRecipe().AddIngredient<Predictive>().AddIngredient<BlankBoard>().AddRecipeGroup("VeejaRobotAssistant:GoldTier", 20).AddRecipeGroup("VeejaRobotAssistant:ChipGem", 4).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -81,7 +66,7 @@ public sealed class Sonar : CombatChip
     internal override int Level => 2;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<LogicCircuit>().AddIngredient(ItemID.GlowingMushroom, 10), 2).Register();
+        CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.GlowingMushroom, 5).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -91,8 +76,8 @@ public sealed class Recycler : CombatChip
     internal override int Level => 1;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.MusketBall, 50).AddRecipeGroup(RecipeGroupID.IronBar, 2), 1).Register();
-        Station(CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.WoodenArrow, 50).AddRecipeGroup(RecipeGroupID.IronBar, 2), 1).Register();
+        CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.MusketBall, 25).AddTile(TileID.Anvils).Register();
+        CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.WoodenArrow, 25).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -102,7 +87,7 @@ public sealed class PrecisionFeed : CombatChip
     internal override int Level => 2;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<Recycler>().AddIngredient<LogicCircuit>().AddIngredient(ItemID.Wire, 4), 2).Register();
+        CreateRecipe().AddIngredient<Recycler>().AddIngredient<BlankBoard>().AddRecipeGroup("VeejaRobotAssistant:SilverTier", 10).AddRecipeGroup("VeejaRobotAssistant:ChipGem", 2).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -112,7 +97,7 @@ public sealed class SpatialSupply : CombatChip
     internal override int Level => 3;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<PrecisionFeed>().AddIngredient<NanoMatrix>().AddIngredient(ItemID.SoulofLight, 5), 3).Register();
+        CreateRecipe().AddIngredient<PrecisionFeed>().AddIngredient<BlankBoard>().AddRecipeGroup("VeejaRobotAssistant:GoldTier", 20).AddRecipeGroup("VeejaRobotAssistant:ChipGem", 4).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -122,7 +107,7 @@ public sealed class MeleeModule : CombatChip
     internal override int Level => 2;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<LogicCircuit>().AddIngredient(ItemID.Chain, 5), 2).Register();
+        CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.Chain, 3).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -132,7 +117,7 @@ public sealed class MagicModule : CombatChip
     internal override int Level => 2;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<LogicCircuit>().AddIngredient(ItemID.ManaCrystal), 2).Register();
+        CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.FallenStar, 2).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -142,7 +127,7 @@ public sealed class Alloy : CombatChip
     internal override int Level => 1;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<BlankBoard>().AddIngredient(ItemID.Obsidian, 8).AddRecipeGroup(RecipeGroupID.IronBar, 4), 1).Register();
+        CreateRecipe().AddIngredient<BlankBoard>().AddRecipeGroup(RecipeGroupID.IronBar, 4).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -152,7 +137,7 @@ public sealed class Deflector : CombatChip
     internal override int Level => 2;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<Alloy>().AddIngredient<LogicCircuit>().AddIngredient(ItemID.HellstoneBar, 4), 2).Register();
+        CreateRecipe().AddIngredient<Alloy>().AddIngredient<BlankBoard>().AddRecipeGroup("VeejaRobotAssistant:SilverTier", 10).AddRecipeGroup("VeejaRobotAssistant:ChipGem", 2).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -162,6 +147,6 @@ public sealed class Nanorepair : CombatChip
     internal override int Level => 3;
     public override void AddRecipes()
     {
-        Station(CreateRecipe().AddIngredient<Deflector>().AddIngredient<NanoMatrix>().AddIngredient(ItemID.SoulofNight, 5), 3).Register();
+        CreateRecipe().AddIngredient<Deflector>().AddIngredient<BlankBoard>().AddRecipeGroup("VeejaRobotAssistant:GoldTier", 20).AddRecipeGroup("VeejaRobotAssistant:ChipGem", 4).AddTile(TileID.Anvils).Register();
     }
 }

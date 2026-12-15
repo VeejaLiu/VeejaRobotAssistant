@@ -5,23 +5,21 @@ import re
 
 root = Path(__file__).resolve().parents[1]
 rows = [
-    ('BlankBoard', 'Blank Chip Board', '空白芯片基板', '', 1, ['g:BasicMetal:4','Glass:2','FallenStar'], 'Component for tier-one chips.', '一级芯片通用底材。'),
-    ('LogicCircuit', 'Advanced Logic Circuit', '高级逻辑电路', '', 2, ['m:BlankBoard', 'Wire:4', 'HellstoneBar:2'], 'Component for tier-two chips.', '二级芯片通用底材。'),
-    ('NanoMatrix', 'Nano Core Matrix', '纳米核心矩阵', '', 3, ['m:LogicCircuit', 'HallowedBar:2', 'CrystalShard:4'], 'Component for tier-three chips.', '三级芯片通用底材。'),
-    ('UpgradeII', 'MK-II Retrofit', 'MK-II 改装套件', '', 2, ['m:BlankBoard', 'HellstoneBar:8', 'Wire:6'], 'Fit to a deployed MK-I in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-I，保留全部装备。'),
-    ('UpgradeIII', 'MK-III Retrofit', 'MK-III 改装套件', '', 3, ['m:LogicCircuit', 'HallowedBar:8', 'g:MechSoul:3'], 'Fit to a deployed MK-II in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-II，保留全部装备。'),
-    ('Stabilizer', 'Stabilizer Chip', '稳定器芯片', 'Fire', 1, ['m:BlankBoard', 'Lens:2'], 'Removes chassis spread; +5% damage.', '消除机体散布；伤害 +5%。'),
-    ('Predictive', 'Predictive Fire Control Chip', '预判火控芯片', 'Fire', 2, ['m:Stabilizer', 'm:LogicCircuit', 'Lens:2'], 'Predictive aim; +10% damage and +10 crit chance.', '预判瞄准；伤害 +10%，暴击率 +10 个百分点。'),
-    ('Quantum', 'Quantum Overclock Chip', '量子超频芯片', 'Fire', 3, ['m:Predictive', 'm:NanoMatrix', 'CrystalShard:6'], '+25% projectile speed, +15% attack speed and damage, +10 armor penetration.', '射弹速度 +25%，攻速和伤害 +15%，护甲穿透 +10。'),
-    ('Sonar', 'Sonar Scanner Chip', '声呐扫描芯片', 'Function', 2, ['m:LogicCircuit', 'GlowingMushroom:10'], '+40% scan radius. Acquires blocked targets; only suitable attacks fire through cover.', '扫描距离 +40%。可锁定被遮挡目标，但只有适用的攻击能穿墙。'),
-    ('Recycler', 'Ammo Recycling Chip', '弹药回收芯片', 'Supply', 1, ['m:BlankBoard', 'MusketBall:50|WoodenArrow:50', 'g:IronBar:2'], '20% extra chance to save ammo.', '额外 20% 概率不消耗弹药。'),
-    ('PrecisionFeed', 'Precision Feed Chip', '精密供弹芯片', 'Supply', 2, ['m:Recycler', 'm:LogicCircuit', 'Wire:4'], '35% extra chance to save ammo; automatically moves to the next compatible slot.', '额外 35% 概率省弹；当前槽耗尽后自动使用下一格匹配弹药。'),
-    ('SpatialSupply', 'Spatial Supply Chip', '空间补给芯片', 'Supply', 3, ['m:PrecisionFeed', 'm:NanoMatrix', 'SoulofLight:5'], '50% extra ammo saving.', '额外 50% 概率省弹。'),
-    ('MeleeModule', 'Melee Specialist Chip', '近战特化芯片', 'Function', 2, ['m:LogicCircuit', 'Chain:5'], 'Melee reach +20%.', '近战攻击距离 +20%。'),
-    ('MagicModule', 'Spell Specialist Chip', '法术特化芯片', 'Function', 2, ['m:LogicCircuit', 'ManaCrystal'], 'Magic attack damage +10%.', '魔法攻击伤害 +10%。'),
-    ('Alloy', 'Alloy Armor Chip', '合金装甲芯片', 'Armor', 1, ['m:BlankBoard', 'Obsidian:8', 'g:IronBar:4'], '+40% durability, +12 defense, thermal protection.', '耐久上限 +40%，防御 +12，获得热防护。'),
-    ('Deflector', 'Deflector Shield Chip', '偏导护盾芯片', 'Armor', 2, ['m:Alloy', 'm:LogicCircuit', 'HellstoneBar:4'], '+80% durability, +24 defense, no knockback; 0.5-second hit cooldown.', '耐久上限 +80%，防御 +24，免疫击退；受击冷却 0.5 秒。'),
-    ('Nanorepair', 'Nano Self-Repair Chip', '纳米自修芯片', 'Armor', 3, ['m:Deflector', 'm:NanoMatrix', 'SoulofNight:5'], '+120% durability, +35 defense, 2% repair per second in combat.', '耐久上限 +120%，防御 +35，作战每秒修复 2%。'),
+    ('BlankBoard', 'Blank Chip Template', '空白芯片模板', '', 1, ['g:BasicMetal:3', 'Glass:2'], 'Used to craft and upgrade all chips.', '用于制作和升级所有芯片。'),
+    ('UpgradeII', 'MK-II Retrofit', 'MK-II 改装套件', '', 2, ['g:IronBar:10', 'g:SilverTier:4', 'FallenStar:2'], 'Fit to a deployed MK-I in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-I，保留全部装备。'),
+    ('UpgradeIII', 'MK-III Retrofit', 'MK-III 改装套件', '', 3, ['g:IronBar:8', 'g:GoldTier:12', 'FallenStar:4'], 'Fit to a deployed MK-II in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-II，保留全部装备。'),
+    ('Stabilizer', 'Stabilizer Chip', '稳定器芯片', 'Fire', 1, ['m:BlankBoard', 'Lens'], 'Fire Control I\nRemoves chassis spread\n+5% damage', '火控 I\n消除机体散布\n伤害 +5%'),
+    ('Predictive', 'Predictive Fire Control Chip', '预判火控芯片', 'Fire', 2, ['m:Stabilizer', 'm:BlankBoard', 'g:SilverTier:10', 'g:ChipGem:2'], 'Fire Control II\nRemoves chassis spread and predicts target movement\n+10% damage, +10 percentage points of critical chance', '火控 II\n消除机体散布，预判目标移动\n伤害 +10%，暴击率 +10 个百分点'),
+    ('Quantum', 'Quantum Overclock Chip', '量子超频芯片', 'Fire', 3, ['m:Predictive', 'm:BlankBoard', 'g:GoldTier:20', 'g:ChipGem:4'], 'Fire Control III\nRemoves chassis spread and predicts target movement\n+15% damage, +10 percentage points of critical chance\n+15% attack speed, +25% projectile speed\n+10 armor penetration', '火控 III\n消除机体散布，预判目标移动\n伤害 +15%，暴击率 +10 个百分点\n攻速 +15%，射弹速度 +25%\n护甲穿透 +10'),
+    ('Sonar', 'Sonar Scanner Chip', '声呐扫描芯片', 'Function', 2, ['m:BlankBoard', 'GlowingMushroom:5'], '+40% scan radius. Acquires blocked targets; only suitable attacks fire through cover.', '扫描距离 +40%。可锁定被遮挡目标，但只有适用的攻击能穿墙。'),
+    ('Recycler', 'Ammo Recycling Chip', '弹药回收芯片', 'Supply', 1, ['m:BlankBoard', 'MusketBall:25|WoodenArrow:25'], 'Supply I\n20% extra chance to conserve ammo', '供弹 I\n额外 20% 概率省弹'),
+    ('PrecisionFeed', 'Precision Feed Chip', '精密供弹芯片', 'Supply', 2, ['m:Recycler', 'm:BlankBoard', 'g:SilverTier:10', 'g:ChipGem:2'], 'Supply II\n35% extra chance to conserve ammo\nReloads empty slots from the robot’s backpack', '供弹 II\n额外 35% 概率省弹\n自动从机器人背包补充空弹药槽'),
+    ('SpatialSupply', 'Spatial Supply Chip', '空间补给芯片', 'Supply', 3, ['m:PrecisionFeed', 'm:BlankBoard', 'g:GoldTier:20', 'g:ChipGem:4'], 'Supply III\n50% extra chance to conserve ammo\nReloads empty slots from the robot’s backpack\nCan feed directly from the backpack when slots are full', '供弹 III\n额外 50% 概率省弹\n自动从机器人背包补充空弹药槽\n槽满时可直接使用背包中的匹配弹药'),
+    ('MeleeModule', 'Melee Specialist Chip', '近战特化芯片', 'Function', 2, ['m:BlankBoard', 'Chain:3'], 'Melee reach +20%.', '近战攻击距离 +20%。'),
+    ('MagicModule', 'Spell Specialist Chip', '法术特化芯片', 'Function', 2, ['m:BlankBoard', 'FallenStar:2'], 'Magic attack damage +10%.', '魔法攻击伤害 +10%。'),
+    ('Alloy', 'Alloy Armor Chip', '合金装甲芯片', 'Armor', 1, ['m:BlankBoard', 'g:IronBar:4'], 'Armor I\n+40% maximum durability, 12 less damage per hit\nProtects against lava', '装甲 I\n耐久上限 +40%，每次受击减伤 12 点\n免疫熔岩伤害'),
+    ('Deflector', 'Deflector Shield Chip', '偏导护盾芯片', 'Armor', 2, ['m:Alloy', 'm:BlankBoard', 'g:SilverTier:10', 'g:ChipGem:2'], 'Armor II\n+80% maximum durability, 24 less damage per hit\nLava and knockback immunity\n0.5 seconds of protection after a hit', '装甲 II\n耐久上限 +80%，每次受击减伤 24 点\n免疫熔岩伤害和击退\n受击后保护 0.5 秒'),
+    ('Nanorepair', 'Nano Self-Repair Chip', '纳米自修芯片', 'Armor', 3, ['m:Deflector', 'm:BlankBoard', 'g:GoldTier:20', 'g:ChipGem:4'], 'Armor III\n+120% maximum durability, 35 less damage per hit\nLava and knockback immunity\n0.5 seconds of protection after a hit\nRepairs 2% of maximum durability per second, even in combat', '装甲 III\n耐久上限 +120%，每次受击减伤 35 点\n免疫熔岩伤害和击退\n受击后保护 0.5 秒\n每秒修复 2% 最大耐久，战斗中也生效'),
 ]
 def ingredient(s):
     parts=s.split(':')
@@ -39,20 +37,24 @@ from itertools import product
 def write_components():
     s = ['// Generated by tools/combat_components.py.', 'using Terraria;', 'using Terraria.ID;', 'using Terraria.ModLoader;', '', 'namespace VeejaRobotAssistant.Content.Combat;', '']
     for k,en,zh,b,t,ingredients,*_ in rows:
+        if k == 'BlankBoard':
+            s.append('[LegacyName("LogicCircuit", "NanoMatrix")]')
+        if b and ingredients.count('m:BlankBoard') != 1:
+            raise ValueError(f'{k} must use one blank chip template')
         s.append(f'public sealed class {k} : '+('CombatChip' if b else 'CombatComponent')+'\n{')
         if b:
             s += [f'    internal override ChipBranch Branch => ChipBranch.{b};', f'    internal override int Level => {t};']
         s += ['    public override void AddRecipes()', '    {']
         for choice in product(*(x.split('|') for x in ingredients)):
             recipe='CreateRecipe()'+''.join(ingredient(x) for source in choice for x in source.split('+'))
-            s.append(f'        Station({recipe}, {t}).Register();')
+            s.append(f'        {recipe}.AddTile(TileID.Anvils).Register();')
         s += ['    }', '}', '']
     (root/'Content/Combat/CombatComponents.cs').write_text('\n'.join(s),encoding='utf-8')
 if __name__ == '__main__':
     write_components()
     for i,lang in enumerate(('en-US','zh-Hans')):
         p=root/f'Localization/{lang}_Mods.VeejaRobotAssistant.hjson'
-        loc = p.read_text()
+        loc = p.read_text(encoding='utf-8')
         block = []
         items = [('CombatFolded','Folded Combat Sentinel','折叠战斗哨兵','Deploy multiple sentinels. Escorts automatically spread out. Single player only.','可同时部署多台，护卫模式下自动分散编队。仅限单人。')]
         items += [(k,en,zh,help_en,help_zh) for k,en,zh,b,t,recipe,help_en,help_zh in rows]
@@ -61,4 +63,4 @@ if __name__ == '__main__':
         for item_key,*_ in items:
             loc = re.sub(r'(?m)^\t'+re.escape(item_key)+r': \{\n(?:\t\t[^\n]*\n)*\t\}\n', '', loc)
         loc=re.sub(r'(?m)^Items:\s*\{',lambda m:m.group(0)+'\n'+'\n'.join(block),loc,count=1)
-        p.write_text(loc)
+        p.write_text(loc, encoding='utf-8')

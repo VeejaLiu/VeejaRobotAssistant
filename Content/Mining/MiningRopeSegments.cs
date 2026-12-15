@@ -11,7 +11,8 @@ public sealed partial class MiningStation
     // Each segment owns its landing and the rows down to the next landing.
     // Its two neighbours can also reach it from the opposite direction.
     private readonly Dictionary<(int Offset, int Level), Route> ropeSegments = new();
-    private static int SegmentStart(Route r) => r.Level - (r.Level == Interval ? TunnelHeight : 2);
+    private readonly Dictionary<(int Offset, int Row), Route> linkRows = new();
+    private static int SegmentStart(Route r) => r.Level - (r.ShortShaft || (r.Level == Interval && r.BypassEnd == 0) ? TunnelHeight : 2);
 
     // Keep a solid two-block floor over liquid in the protected bottom rows.
     // Derive this from the world so reloads and periodic rope scans agree.
@@ -25,13 +26,21 @@ public sealed partial class MiningStation
         return Wet(new(x, BottomLimit)) || Wet(new(x + 1, BottomLimit)) ? Depth - 1 : Depth;
     }
 
-    private int SegmentEnd(Route r) => r.Level + Interval > Depth ?
+    private int SegmentEnd(Route r) => r.BypassEnd > 0 ? r.BypassEnd : r.ShortShaft ?
+        (r.LinkEnd == Depth ? ShaftEnd(r.Offset) : r.LinkEnd) : r.Level + Interval > Depth ?
         Math.Min(ShaftEnd(0), ShaftEnd(r.Offset)) : r.Level + Interval - 2;
 
     private Route? SegmentAt(int offset, int row)
     {
         if (row < Interval - TunnelHeight || row >= Depth) return null;
         int level = Math.Min(Depth / Interval, (row + 2) / Interval) * Interval;
+        if (offset % RopeSpacing != 0)
+        {
+            foreach (LakeBypass path in bypasses)
+                if (path.Offset == offset && path.Link is Route linkRoute &&
+                    row >= SegmentStart(linkRoute) && row < path.Bottom) return linkRoute;
+            return linkRows.GetValueOrDefault((offset, row));
+        }
         Route? segment = ropeSegments.GetValueOrDefault((offset, Math.Max(Interval, level)));
         return segment != null && row < SegmentEnd(segment) ? segment : null;
     }
@@ -75,13 +84,16 @@ public sealed partial class MiningStation
 
         bool Take(int row, int nextStand, int direction)
         {
-            if (row >= ShaftCursor || SegmentAt(current.Offset, row) is not Route next ||
-                next.Level > ShaftCursor || next.Obstacle != null || next.Waiting != SupplyNeed.None ||
+            if (row >= SideLimit || SegmentAt(current.Offset, row) is not Route next || row >= SegmentEnd(next) ||
+                next.Level > SideLimit || (Repairing && SegmentEnd(next) > SideLimit) || next.Obstacle != null || next.Waiting != SupplyNeed.None ||
+                tick < next.PassageRetryAt ||
                 (next.Owner != null && next.Owner != miner) || RopeRowReady(current.Offset, row)) return false;
             if (next != current)
             {
+                if (SiteTaken(next, new(Mouth.X + next.Offset, Mouth.Y + row), 0, miner)) return false;
                 current.Owner = null;
                 next.Owner = miner;
+                next.PublishedAt = -1;
                 miner.Job = next;
                 miner.BackSteps = 0;
                 Trace(miner, $"rope-continue offset={next.Offset} from={current.Level} to={next.Level} row={row} step={direction}");
@@ -97,12 +109,14 @@ public sealed partial class MiningStation
     {
         foreach (Route r in ropeSegments.Values)
         {
-            if ((offset.HasValue && offset != r.Offset) || r.Owner != null || r.Level > ShaftCursor) continue;
+            if ((offset.HasValue && offset != r.Offset) || r.Owner != null || r.Level > SideLimit) continue;
             int count = ReadyRows(r);
             int previous = r.Done;
             r.Done = count;
+            if (previous != count) WakeDispatch();
             if (count == Limit(r))
             {
+                r.RepairRope = false;
                 if (previous != count && r.Level + Interval > Depth && SegmentEnd(r) < Depth)
                     StationLog($"shaft-bottom-finished offset={r.Offset} depth={SegmentEnd(r)} floor={BottomLimit - 1}");
                 r.Waiting = SupplyNeed.None;
@@ -110,17 +124,52 @@ public sealed partial class MiningStation
                 r.FloodRisk = false;
             }
             else if (previous == Limit(r))
+            {
+                r.RepairRope = true;
                 StationLog($"rope-gap offset={r.Offset} level={r.Level} missing={Limit(r) - count}");
+            }
+            // Each fully cleared landing opens its own branch even if the next
+            // segment hits another lake. Never credit a planned or broken rope.
+            if (r.ShortShaft || (SideLimit > ShaftCursor && r.Level >= ShaftCursor - Interval))
+            {
+                int last = r.ShortShaft ? r.LinkEnd : r.Level;
+                for (int level = r.Level; level <= last && level <= SideLimit; level += Interval)
+                    if (RopeRowReady(r.Offset, level - 1) && RopeRowReady(r.Offset, level - 2) &&
+                        RopeRowReady(r.Offset, level - TunnelHeight)) RecordLanding(level);
+            }
             int side = r.Offset < 0 ? -1 : 1;
             int d = Math.Abs(r.Offset);
+            // Both columns were excavated by the rope crew, not by a branch job.
+            void RecordLanding(int level)
+            {
+                Route branch = Routes[level / Interval * 2 - (r.Offset < 0 ? 1 : 0)];
+                int previousCount = branch.Completed;
+                for (int col = Math.Abs(r.Offset) - 1; col <= Math.Abs(r.Offset); col++)
+                {
+                    if (branch.Fronts != null && branch.Fronts.TryGetValue(col, out Route? front))
+                    {
+                        if (front.Owner != null) continue;
+                        branch.Fronts.Remove(col);
+                    }
+                    if (!branch.Cleared(col)) branch.Beyond.Add(col);
+                }
+                while (branch.Beyond.Remove(branch.Done + 1)) branch.Done++;
+                if (previousCount == branch.Completed) return;
+                ClearTaskPool();
+                StationLog($"landing-open level={level} offset={r.Offset} completed={branch.Completed}");
+            }
             bool Entry(int level)
             {
-                if (level < Interval || level > ShaftCursor) return false;
+                if (level < Interval || level > SideLimit || level % Interval != 0) return false;
                 Route branch = Routes[level / Interval * 2 - (side < 0 ? 1 : 0)];
                 return (branch.Cleared(d) && branch.Cleared(d - 1)) ||
                     (RopeRowReady(r.Offset, level - 1) && RopeRowReady(r.Offset, level - 2));
             }
-            r.Reachable = Entry(r.Level) || Entry(r.Level + Interval) || Entry(r.Level - Interval);
+            r.Reachable = Entry(r.Level) || Entry(r.BypassEnd > 0 ? r.BypassEnd : r.Level + Interval) ||
+                (!r.ShortShaft && r.BypassEnd == 0 && Entry(r.Level - Interval));
+            if (r.ShortShaft)
+                for (int level = r.Level + 2 * Interval; !r.Reachable && level <= r.LinkEnd; level += Interval)
+                    r.Reachable = Entry(level);
         }
     }
 }

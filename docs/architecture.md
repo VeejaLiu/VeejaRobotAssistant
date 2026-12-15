@@ -24,7 +24,7 @@ The management panel must block world interaction while open, close with `Esc`, 
 ## Combat Sentinel (single player)
 
 The combat chassis is separate from `StorageRobotBase`: it does not scan farms, handle
-worker inventory packets, or reuse worker drop-on-death behavior. `CombatLoadout`
+worker inventory packets, or use the worker HP system. Both worker types intercept lethal hits in CheckDead and retain their NPC through a server-authoritative rebuild. The remaining ticks persist with the deployed NPC or folded item. `CombatLoadout`
 owns all nine persisted slots; `CombatSentinel` owns the deployed state machine;
 `CombatWeapon` constrains the item/ammo adapters. Shutdown is a durability transition,
 not NPC death. The retrofit consumes a kit rather than a chassis to avoid ambiguous

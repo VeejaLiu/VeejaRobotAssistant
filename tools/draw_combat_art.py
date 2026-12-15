@@ -29,11 +29,224 @@ def canvas(w, h):
 def save(im, name):
     im.resize((im.width*2, im.height*2), Image.Resampling.NEAREST).save(OUT / (name + '.png'), optimize=True)
 
-def body(frame, tier=0):
+def upgraded_body(frame, tier):
+    a,d=canvas(40,36)
+    state,f=divmod(frame,4)
+    off=2 if state==3 else 0
+    heavy=tier==3
+    # One logical pixel is two world pixels. Pivot stays at (26,19).
+    colors={'#':INK,'d':'#38314d','s':'#575879','m':'#909fc1','w':'#d3e4f3',
+            'h':'#fffde7','b':'#35538b','c':'#409fdf','i':'#88f8ff',
+            'g':'#e39234','y':'#ffdb68','r':'#ad4834','o':'#ff6438'}
+    if state==3:
+        colors.update(i='#546587',c='#465373',o='#8b3748')
+    def stamp(x,y,*rows):
+        for v,row in enumerate(rows,y+off):
+            for u,key in enumerate(row,x):
+                if key!='.':
+                    d.point((u,v),fill=colors[key])
+    # All frames face right. Keep the eye above the forward equipment pivot.
+    # Rear exhaust angles down in hover and stretches back in flight.
+    if state==3:
+        stamp(8-f,6-f,'...s','..m.','dds.','.s..')
+    else:
+        outer,mid=('o','y') if heavy else ('c','i')
+        for j,v in enumerate((13,18,23) if heavy else (15,21)):
+            length=(3,4,5,4)[(f+j)%4]+(2 if state==1 else (2,1,0,0)[f] if state==2 else 0)
+            for k in range(length):
+                drop=k//4 if state==1 else (k+1)//2
+                core='h' if k<2 else mid
+                if k==length-1:
+                    stamp(8-k,v+drop,outer)
+                else:
+                    stamp(8-k,v+drop-1,outer,core,mid)
+    if not heavy:
+        # Swept dorsal fin, silver fairing and recessed blue side bearing.
+        stamp(8,6,'###',
+                  '#hw###',
+                  '.#whwc###',
+                  '..#mwiccb##',
+                  '...#mbbbcms#',
+                  '....#sbccbbs#')
+        for v in (13,19):
+            stamp(9,v,'.######','#mwwwwm#','#ibbbbs#','#cscccs#','.######')
+        stamp(12,10,'.....#########',
+                    '...##mwwwhhhhh##',
+                    '..#shwwwwwwwwwmm##',
+                    '.#mwwbccbbmmmmwwwm#',
+                    '#mwbbsbbbsbbbbbbbbb#',
+                    '#mbs######d#########',
+                    '#bs#mmwwmm#dbciihh#',
+                    '#bs#mbbbbm#dbcciii#',
+                    '#bs#wbiibw#dddddd#',
+                    '#ms#mbccbm#bmmwwm#',
+                    '#wm#smmmm#bbsbbb#',
+                    '.#ws#####bmwwmm#',
+                    '..#mmmbbbmms###',
+                    '...##sssss##',
+                    '.....#####')
+    else:
+        # Stepped tail vanes, triple exhaust and an armored brow.
+        stamp(8,5,'####',
+                  '#hyy###',
+                  '.#ygssm###',
+                  '..#rgddssmg###',
+                  '...#ygdddgyygg##',
+                  '....#rgssdddggr#')
+        stamp(7,9,'#######','#yyggss###','.#ggddddsg##','..##rrggggg#')
+        for v in (11,16,21):
+            stamp(9,v,'.######','#gygggs#','#orddds#','#rggggs#','.######')
+        stamp(12,9,'.......########',
+                   '.....##gyyyyhhy##',
+                   '...##gsmmsddgggyy##',
+                   '..#gssdddddssddggyy#',
+                   '.#ysddsggggggggggggy#',
+                   '#yssdggyyyyyyyyyyyyyg#',
+                   '#gs########dr#########',
+                   '#rd#gyyyyg#ddrooyyhh#',
+                   '#gd#ysssdg#ddrooooyy#',
+                   '#yd#ysorgd#dddddddd#',
+                   '#gd#gsrrdg#sggggggg#',
+                   '#rs#gggggr#dssdddg#',
+                   '.#gs######sgggyyg#',
+                   '..#yggdddsmmssgg#',
+                   '...#rgyyyyyygg##',
+                   '....##ddddds##',
+                   '......######')
+    if state==3:
+        stamp(24,16,'dddddd','drrrrd')
+    else:
+        # A travelling visor glint, a steady flight strip, or a bright pulse that decays.
+        hue='y' if heavy else 'i'
+        x=26 if heavy else 25
+        if state==0:
+            stamp(x,16,hue*5)
+            stamp(x+(3,2,0,1)[f],16,'hh')
+        elif state==1:
+            stamp(x,16,hue*2+'hhh')
+            stamp(10,13 if heavy else 15,('y' if heavy else 'i')*(1,2,3,2)[f])
+        else:
+            stamp(x,16,'h'*(5-f)+hue*f)
+            stamp(x,17,hue*(5-f))
+            stamp(17,18,('hh','hy','yy','or')[f] if heavy else ('hh','hi','ii','ic')[f])
+    return a
+
+def front_view(tier, yaw, beat):
+    """Draw a frontal pose or one of four quarter turns on the logical grid."""
+    im,d=canvas(40,36)
+    basic,heavy=tier==1,tier==3
+    shadow,plate,edge,shine,lens,glow=[
+        (SHADE,COPPER,GOLD,SUN,TEAL,CYAN),
+        ('#35538b','#909fc1','#d3e4f3','#fffde7','#35538b','#88f8ff'),
+        ('#ad4834','#575879','#e39234','#ffdb68','#ad4834','#ff6438')
+    ][tier-1]
+    def box(x,y,w,h,c):
+        if w>0 and h>0: d.rectangle((x,y,x+w-1,y+h-1),fill=c)
+    def panel(x,y,w,h,c):
+        box(x+1,y,w-2,h,c)
+        box(x,y+1,w,h-2,c)
+    # The far fin disappears behind the dome as the near bearing comes into view.
+    if not basic:
+        for side in (-1,1):
+            root=(14 if side<0 else 25)-yaw
+            tip=(7 if side<0 else 32)-(yaw*3 if side>0 else 0)
+            top=(5 if heavy else 6)+(yaw if side>0 else 0)
+            d.polygon([(tip,top),(tip-3*side,top),(root-3*side,13),(root,15)],fill=INK)
+            d.line([(tip-side,top+1),(root,13)],fill=edge,width=2)
+            d.line([(tip-2*side,top+1),(root-side,12)],fill=shine)
+            if heavy:
+                d.line([(tip,top+4),(root-side,14)],fill=INK,width=3)
+                d.line([(tip,top+4),(root-side,13)],fill=edge)
+    # Pivot the exhaust outlets from below the hull to the rear.
+    engines=[(19,24)] if basic else [(13,23),(26,23)]
+    if heavy: engines.insert(1,(19,25))
+    for j,(x,y) in enumerate(engines):
+        if not basic and yaw>=2:
+            continue
+        if not basic:
+            x-=round((x-9)*yaw/4)
+            y+=round(((11 if heavy else 14)+j*5-y)*yaw/4)
+        panel(x-3,y-2,7,5,INK)
+        box(x-2,y,5,1,edge)
+        for k in range((2 if basic else 4)+(0,2,1,1)[(beat+j)%4]):
+            dx=0 if basic else round(k*yaw/4)
+            dy=k if basic else k-dx
+            width=2 if k<2 else 1 if k<4 else 0
+            box(x-dx-width,y+2+dy,width*2+1,1,glow if not basic else GOLD)
+            if k<3: box(x-dx,y+2+dy,1,1,LIGHT)
+    top=(12,10,9)[tier-1]
+    width=(14,18,20)[tier-1]+yaw//2*2
+    left=20-width//2+round(yaw*.5)
+    bottom=25 if heavy else 24
+    for j in range(bottom-top+1):
+        cut=(4,2,1,1)[j] if j<4 else max(0,3-(bottom-top-j)*2)
+        box(left+cut,top+j,width-2*cut,1,INK)
+        if 0<j<bottom-top:
+            box(left+cut+1,top+j,width-2*cut-2,1,plate if j<5 else DARK)
+    box(left+4,top+1,width-8,1,shine)
+    box(left+3,top+2,width-6,2,edge if not heavy else DARK)
+    box(left+2,top+4,width-4,1,edge if heavy or basic else shadow)
+    # The brow, scanner and chin turn together, with a foreshortened visor.
+    eye=20+(1 if basic else 2)*yaw
+    eye=min(eye,left+width-4)
+    if heavy:
+        box(eye-2,top+1,4,4,edge)
+        box(eye-1,top+1,2,4,shine)
+        box(left+2,top+5,width-4,1,shine)
+    elif not basic:
+        box(eye-2,top+1,4,3,shadow)
+        box(eye-1,top+1,2,3,glow)
+    v=17 if basic else 15
+    half=6-yaw//2 if basic else 8-yaw
+    panel(eye-half,v,2*half,6,INK)
+    box(eye-half+1,v+1,2*half-2,4,lens if basic else DARK)
+    box(eye-half+1,v+2,2*half-2,2,lens)
+    scan=0 if yaw else (-2,0,2,0)[beat]
+    span=min(half-1,3 if basic else 4)
+    box(eye-span+scan,v+2,span*2,2,glow)
+    box(eye-1+scan,v+2,2,1,LIGHT if tier!=2 else '#fffde7')
+    box(eye-half+2,v+6,2*half-4,1,edge)
+    if not basic:
+        box(eye-half+3,v+7,2*half-6,1,plate)
+        box(eye-1,v+6,2,2,shine)
+    for side in (-1,1):
+        size=4 if basic else 6
+        w=size+(yaw//2 if basic else yaw) if side<0 else size-yaw*2
+        if w<3: continue
+        x=left-2+(yaw if basic else 0) if side<0 else left+width+2-w
+        y=16 if basic else 15
+        panel(x,y,w,8 if basic else 9,INK)
+        panel(x+1,y+1,w-2,6 if basic else 7,STEEL if basic else edge if heavy else plate)
+        box(x+1,y+2,w-2,1,LIT if basic else shine)
+        box(x+1,y+4,w-2,2,DARK)
+        if w>=5:
+            box(x+2,y+4,w-4,2,glow)
+    if basic:
+        box(16,24,8,1,COPPER)
+        box(17,25,6,1,DARK)
+    if yaw and not basic:
+        # Near nacelles emerge at the back while the far jets pass behind the shell.
+        for j in range(tier):
+            x=max(9,left-2-yaw//2)
+            y=(22 if heavy else 21)-round((tier-1-j)*5*yaw/4)
+            if j and yaw<3: continue
+            panel(x-1,y-2,4,5,INK)
+            box(x,y-1,2,3,edge)
+            box(x,y,1,1,glow)
+            for k in range(yaw+1):
+                dy=round(k*(5-yaw)/4)
+                box(x-2-k,y+dy,1,2 if k<yaw else 1,glow)
+                if k<2: box(x-2-k,y+dy,1,1,LIGHT)
+    return im
+
+def body(frame, tier=1):
+    if frame>=16:
+        return front_view(tier,max(0,frame-19),frame%4)
+    if tier>1:
+        return upgraded_body(frame,tier)
     a,d=canvas(40,36)
     state, f=divmod(frame,4)
-    y=0 if state == 3 else (0,-1,-1,0)[f]
-    y+=2 if state==3 else 0
+    y=2 if state==3 else 0
     def p(coords,c): d.polygon([(x,v+y) for x,v in coords],fill=c)
     def r(box,c): d.rectangle((box[0],box[1]+y,box[2],box[3]+y),fill=c)
     # One character per 2x2 block. Keep the side pivot at (26,19).
@@ -42,9 +255,10 @@ def body(frame, tier=0):
         r((17-f,9-f,17-f,9-f),SHADE)
         r((19-f,7-f,19-f,7-f),STEEL)
     else:
-        tip=28+(0,2,1,0)[f]+(2 if state==1 else 0)
-        p([(17,24),(22,24),(21,27),(19,tip),(18,27)],COPPER)
-        p([(18,25),(21,25),(19,tip-1)],SUN)
+        tip=28+(0,2,1,0)[f]+(2 if state==1 else (2,1,0,0)[f] if state==2 else 0)
+        tail=19-((3,4,3,2)[f] if state==1 else 0)
+        p([(17,24),(22,24),(21,27),(tail,tip),(18,27)],COPPER)
+        p([(18,25),(21,25),(tail,tip-1)],SUN)
         r((19,25,20,26),LIGHT)
     shell=(
         ".....########.....",
@@ -69,11 +283,15 @@ def body(frame, tier=0):
         for x,key in enumerate(row,11):
             if key!='.':
                 r((x,v,x,v),colors[key])
-    if state==2:
-        r((13,11,14,11),SUN)
-        r((12,10,12,10),LIGHT)
-    for i in range(tier):
-        r((16+2*i,14,16+2*i,14),(SUN,CYAN,LIGHT)[tier-1])
+    if state==0:
+        r((17,19,21,19),CYAN)
+        x=(21,19,17,18)[f]
+        r((x,19,x,19),LIGHT)
+    elif state==2:
+        r((17,19,22-f,19),LIGHT)
+        if f<2:
+            r((13-f,11-f,14-f,11-f),SUN)
+            r((12-f,10-f,12-f,10-f),LIGHT)
     return a
 
 def chip_icon(branch, level, key):
@@ -93,9 +311,8 @@ def chip_icon(branch, level, key):
     r((6,4,11,4),upper); r((4,6,4,11),upper)
     for pin in (6,9,12):
         r((1,pin,3,pin),INK); r((2,pin,3,pin),GOLD); r((14,pin,16,pin),INK); r((14,pin,15,pin),GOLD)
-    if key in ('BlankBoard','LogicCircuit','NanoMatrix'):
-        r((6,6,11,11),INK if level==1 else upper); r((7,7,10,10),base if level==1 else glow)
-        if level==3: r((8,8,9,9),LIGHT)
+    if key == 'BlankBoard':
+        r((6,6,11,11),INK); r((7,7,10,10),base)
     elif branch=='Armor':
         d.polygon([(5,6),(12,6),(12,9),(9,12),(8,12),(5,9)],fill=glow)
         d.line([(7,8),(8,9),(10,7)],fill=INK)
@@ -127,13 +344,18 @@ def bubble(row):
         d.line([(3,7),(7,3),(8,4)],fill=RUST,width=2); d.rectangle((3,6,4,7),fill=GOLD)
     return a
 
+def save_chassis():
+    for tier in range(1,4):
+        atlas=Image.new('RGBA',(40,36*24))
+        for i in range(24):
+            atlas.paste(body(i,tier),(0,36*i))
+        suffix='' if tier==1 else f'Tier{tier}'
+        save(atlas,'CombatSentinel'+suffix)
+        icon=body(0,tier)
+        save(icon.crop((10,11,30,30) if tier==1 else icon.getbbox()),'CombatFolded'+suffix)
+
 def main():
-    atlas=Image.new('RGBA',(40,36*16))
-    for i in range(16): atlas.paste(body(i),(0,36*i))
-    save(atlas,'CombatSentinel')
-    for i in range(1,4):
-        im=body(0,i)
-        save(im.crop((10,11,30,30)), 'CombatFolded' if i==1 else f'CombatFoldedTier{i}')
+    save_chassis()
     states=Image.new('RGBA',(12,48))
     for n in range(4): states.paste(bubble(n),(0,12*n))
     save(states,'CombatBubbles')

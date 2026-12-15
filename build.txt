@@ -1,4 +1,5 @@
 displayName = Robot Assistant by Veeja
 author = Veeja
 version = 0.2.0
+buildIgnore = docs/workshop/*, tools/render_workshop.py
 description = Deploy configurable robots to tend potion-herb farms, manage woodlands, and outfit a single-player combat sentinel. Supports English, Chinese, German, Spanish, French, Italian, Polish, Portuguese, and Russian.

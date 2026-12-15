@@ -11,6 +11,9 @@ public sealed class MiningAutomationConfig : ModConfig
     public bool FastMiningTest { get; set; }
 
     [DefaultValue(true)]
+    public bool MiningLogging { get; set; } = true;
+
+    [DefaultValue(true)]
     public bool Rope { get; set; } = true;
 
     [DefaultValue(true)]

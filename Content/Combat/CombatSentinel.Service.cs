@@ -10,6 +10,10 @@ public sealed partial class CombatSentinel
 {
     internal void Reanchor() => Anchor = Bound(NPC.Center);
 
+    internal bool HasUpgradeKit(Player player) => Kit.Tier < 3 &&
+        Array.FindIndex(player.inventory, 0, 50, item => !item.IsAir && !item.favorited &&
+            (Kit.Tier == 1 ? item.ModItem is UpgradeII : item.ModItem is UpgradeIII)) >= 0;
+
     internal bool Upgrade(Player player)
     {
         if (!CanManage(player))
@@ -17,7 +21,11 @@ public sealed partial class CombatSentinel
         if ((Kit.Tier == 1 && Consume<UpgradeII>(player)) || (Kit.Tier == 2 && Consume<UpgradeIII>(player)))
         {
             int previousDuration = Kit.RepairDuration;
+            int previousMax = MaxDurability;
+            int current = Math.Clamp(Kit.Durability, 0, previousMax);
             Kit.Tier++;
+            // Include equipped armor on both sides and round to the nearest durability point.
+            Kit.Durability = (current * MaxDurability + previousMax / 2) / previousMax;
             Kit.RepairTicks = (int)Math.Ceiling(Kit.RepairTicks * (double)Kit.RepairDuration / previousDuration);
             SoundEngine.PlaySound(SoundID.Item4, NPC.Center);
             return true;

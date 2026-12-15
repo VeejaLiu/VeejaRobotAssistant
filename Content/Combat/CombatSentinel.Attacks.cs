@@ -9,7 +9,7 @@ namespace VeejaRobotAssistant.Content.Combat;
 
 public sealed partial class CombatSentinel
 {
-    private void Attack(NPC? enemy, Player player)
+    private void Attack(NPC? fallback, Player player)
     {
         if (!player.active || player.dead) return;
         bool compatible = false, anyWeapon = false, anyAmmo = false, fired = false;
@@ -23,10 +23,12 @@ public sealed partial class CombatSentinel
             if (kind == WeaponKind.Unsupported)
                 continue;
             compatible = true;
-            int ammoSlot = kind == WeaponKind.Ranged ? CombatWeapon.AmmoSlot(Kit, weapon) : -1;
+            int reloadInto = -1;
+            int ammoSlot = kind == WeaponKind.Ranged ? CombatWeapon.AmmoSlot(Kit, weapon, out reloadInto) : -1;
             if (kind == WeaponKind.Ranged && ammoSlot < 0)
                 continue;
             anyAmmo = true;
+            NPC? enemy = TargetFor(hand);
             if (enemy is null || !enemy.active || cooldown[hand] > 0)
                 continue;
             Item? ammo = ammoSlot < 0 ? null : Kit.Items[ammoSlot];
@@ -37,11 +39,9 @@ public sealed partial class CombatSentinel
             if (!line && !piercing && !(storm && Kit.Has<Sonar>()))
                 continue;
             int fire = Kit.Level(ChipBranch.Fire);
-            bool meleeSpec = handStrike && Kit.Has<MeleeModule>();
             bool magicSpec = kind == WeaponKind.Magic && Kit.Has<MagicModule>();
-            float distance = Vector2.Distance(NPC.Center, new Vector2(Math.Clamp(NPC.Center.X, enemy.Left.X, enemy.Right.X), Math.Clamp(NPC.Center.Y, enemy.Top.Y, enemy.Bottom.Y)));
-            float reach = kind == WeaponKind.Flail ? 120f : kind == WeaponKind.Spear ? 82f : kind == WeaponKind.Whip ? 98f : 56f;
-            if (handStrike && distance > reach * (meleeSpec ? 1.2f : 1f))
+            float distance = DistanceTo(enemy, NPC.Center);
+            if (handStrike && distance > Reach(kind))
                 continue;
             if (piercing && distance > 150)
                 continue;
@@ -51,7 +51,7 @@ public sealed partial class CombatSentinel
             int armor = weapon.ArmorPenetration + (fire == 3 ? 10 : 0);
             float knockback = weapon.knockBack + (ammo?.knockBack ?? 0);
             float speed = Math.Clamp(weapon.shootSpeed + (ammo?.shootSpeed ?? 0), 3f, 32f) * (fire == 3 ? 1.25f : 1f);
-            Vector2 muzzle = Muzzle(hand);
+            Vector2 muzzle = Muzzle(hand, enemy);
             Vector2 position = enemy.Center;
             if (Kit.Tier > 1 || fire >= 2)
             {
@@ -63,11 +63,10 @@ public sealed partial class CombatSentinel
             if (storm)
             {
                 muzzle = enemy.Center + new Vector2(0, -160);
-                if (!WorldGen.InWorld((int)muzzle.X / 16, (int)muzzle.Y / 16, 10) ||
-                    !Collision.CanHitLine(muzzle, 4, 4, enemy.Center, 2, 2))
+                if (!OpenAbove(enemy))
                     continue;
             }
-            Vector2 direction = (position - muzzle).SafeNormalize(aim);
+            Vector2 direction = (position - muzzle).SafeNormalize(aims[hand]);
             if (fire == 0 && (kind is WeaponKind.Ranged or WeaponKind.Thrown))
                 direction = direction.RotatedBy(Main.rand.NextFloat(-.045f, .045f));
 
@@ -90,6 +89,9 @@ public sealed partial class CombatSentinel
                     continue;
             }
 
+            // Commit the transfer only after a successful shot. Keep the original item and its metadata.
+            if (reloadInto >= 0)
+                (Kit.Items[ammoSlot], Kit.Items[reloadInto]) = (Kit.Items[reloadInto], Kit.Items[ammoSlot]);
             if (ammo is not null && CombatWeapon.ShouldConsume(weapon, ammo, Kit.Level(ChipBranch.Supply)))
                 Spend(ammo);
             if (kind == WeaponKind.Thrown)
@@ -99,8 +101,9 @@ public sealed partial class CombatSentinel
             int minimum = kind == WeaponKind.Boomerang ? 56 : kind == WeaponKind.Ranged && HasDualRangedLoadout() ? 16 : 12;
             float effectiveTime = Math.Max(weapon.useTime, weapon.useAnimation) * Kit.Cadence / (fire == 3 ? 1.15f : 1f);
             cooldown[hand] = Math.Max(minimum, (int)Math.Ceiling(effectiveTime));
-            if (!storm) aim = direction;
-            firing = 10;
+            mountSides[hand] = MountSide(enemy);
+            if (!storm) aims[hand] = direction;
+            swings[hand] = 10;
             lastCombat = 180;
             fired = true;
             SoundEngine.PlaySound(weapon.UseSound ?? SoundID.Item1, NPC.Center);
@@ -110,14 +113,15 @@ public sealed partial class CombatSentinel
         if (!anyWeapon || (compatible && !anyAmmo))
         {
             Status = CombatStatus.Empty;
+            NPC? enemy = fallback;
             if (enemy is not null && Visible(enemy) && cooldown[0] == 0 &&
                 Vector2.DistanceSquared(NPC.Center, enemy.Center) < 200 * 200 &&
-                Spawn(player, Muzzle(0), (enemy.Center - Muzzle(0)).SafeNormalize(aim) * 5f,
+                Spawn(player, Muzzle(0, enemy), (enemy.Center - Muzzle(0, enemy)).SafeNormalize(aims[0]) * 5f,
                     ModContent.ProjectileType<CombatSpark>(), 4, 0, 0, 0, pulse: true))
             {
                 SoundEngine.PlaySound(SoundID.Item12 with { Volume = .45f, Pitch = .35f }, NPC.Center);
                 cooldown[0] = 70;
-                firing = 8;
+                swings[0] = 8;
                 lastCombat = 180;
             }
         }
@@ -134,7 +138,16 @@ public sealed partial class CombatSentinel
             CombatWeapon.AmmoSlot(Kit, first) >= 0 && CombatWeapon.AmmoSlot(Kit, second) >= 0;
     }
 
-    private Vector2 Muzzle(int hand) => NPC.Center + new Vector2(13 * facing, hand == 0 ? 0 : 10);
+    private bool DualMounts => Kit.WeaponCount == 2 && !Kit.Items[0].IsAir && !Kit.Items[1].IsAir;
+
+    private Vector2 Mount(int hand, int side) => NPC.Center + (DualMounts
+        ? new Vector2(18 * side, hand == 0 ? -12 : 12)
+        : new Vector2(13 * side, 0));
+
+    private int MountSide(NPC enemy) => DualMounts && Math.Abs(enemy.Center.X - NPC.Center.X) > 1f
+        ? Math.Sign(enemy.Center.X - NPC.Center.X) : facing;
+
+    private Vector2 Muzzle(int hand, NPC enemy) => Mount(hand, MountSide(enemy));
 
     private bool Spawn(Player player, Vector2 origin, Vector2 velocity, int type, int damage, float knockback, int armor, int crit, bool pulse = false)
     {

@@ -18,6 +18,26 @@ public sealed class MiningUI : ModSystem
 {
     private UserInterface? ui;
     private bool clearChat;
+    private MiningTerminal? recallRequest;
+
+    // GUIChatDrawInner still uses talkNPC after invoking the chat button.
+    internal void RequestRecall(MiningTerminal terminal) => recallRequest = terminal;
+
+    private void FinishRecall()
+    {
+        if (recallRequest is not MiningTerminal terminal) return;
+        recallRequest = null;
+        Player player = Main.LocalPlayer;
+        int index = player.talkNPC;
+        if (Main.netMode != NetmodeID.SinglePlayer || !player.active || player.dead ||
+            (uint)index >= Main.maxNPCs || !Main.npc[index].active ||
+            !ReferenceEquals(Main.npc[index].ModNPC, terminal) || terminal.Unit is not Miner miner) return;
+        if (!Current.Recall(player, miner)) return;
+        player.SetTalkNPC(-1);
+        Main.npcChatCornerItem = 0;
+        Main.npcChatText = string.Empty;
+        terminal.NPC.active = false;
+    }
     internal void Open()
     {
         if (!Current.Installed || Main.netMode != NetmodeID.SinglePlayer) return;
@@ -39,19 +59,24 @@ public sealed class MiningUI : ModSystem
         if (ui?.CurrentState is MinePanel panel) panel.RestoreInventory();
         ui?.SetState(null);
     }
-    public override void OnWorldUnload() => Close();
+    public override void OnWorldUnload()
+    {
+        recallRequest = null;
+        Close();
+    }
 
     public override void PostDrawTiles()
     {
         if (ui?.CurrentState is not MinePanel { Preview: true } panel || !Current.Connected) return;
         Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp,
             DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
-        try { MinePreview.DrawWorld(Main.spriteBatch, Current, panel.Site, panel.Problem != null); }
+        try { MinePreview.DrawWorld(Main.spriteBatch, Current, panel.Proposal, panel.Problem != null); }
         finally { Main.spriteBatch.End(); }
     }
 
     public override void UpdateUI(GameTime gameTime)
     {
+        FinishRecall();
         if (ui?.CurrentState == null) return;
         if (clearChat)
         {
@@ -134,7 +159,8 @@ internal sealed class MinePanel(Action close) : UIState
         return b;
     }
 
-    private void Number(UIElement parent, int x, string key, Func<int> value, Action<int> set, int min, Func<int> maximum, int step)
+    private void NumberRow(UIElement parent, int y, string title, Func<string> detail,
+        Func<int> value, Action<int> set, int min, Func<int> maximum, int step)
     {
         void Change(int sign)
         {
@@ -142,16 +168,21 @@ internal sealed class MinePanel(Action close) : UIState
             if (max < min) return;
             int next = Math.Clamp(value() + sign * step, min, max);
             if (next == value()) return;
-            mine.Running = false;
             set(next);
-            mine.Plan(preserveProgress: true);
+            if (!following && Site == mine.Selected.Site) mine.ResizeSelected(Proposal);
         }
-        Button(parent, x, 35, 34, () => "−", () => Change(-1));
-        Button(parent, x + 240, 35, 34, () => "+", () => Change(1));
-        parent.Append(new MineLabel(x + 36, 39, 202, () => Text(key, value())));
+        parent.Append(new MineLabel(22, y + 6, 112, () => Text(title), alignLeft: true));
+        parent.Append(new MineLabel(146, y + 6, 200, detail, color: new Color(187, 210, 246), alignLeft: true));
+        Button(parent, 366, y, 40, () => "−", () => Change(-1), 34);
+        parent.Append(new MineLabel(406, y + 6, 108, () => value().ToString(), color: Color.Gold));
+        Button(parent, 514, y, 40, () => "+", () => Change(1), 34);
     }
 
-    private Point? draft;
+    private RobotButton? workButton, packButton;
+    private int shownFleetSize;
+    private int requestedDepth, requestedReach;
+    internal Layout Proposal => new(Site, Math.Min(requestedDepth, MaxDepth(Site)), requestedReach);
+    private bool IsSelected => !following && Proposal == mine.Selected;
     private bool following;
     private int refresh;
     private ulong forceRetryUntil;
@@ -160,7 +191,7 @@ internal sealed class MinePanel(Action close) : UIState
 
     private void RefreshSite()
     {
-        Site = following ? MinePreview.Underfoot : draft ?? mine.Mouth;
+        if (following) Site = MinePreview.Underfoot;
         Problem = mine.MouthProblem(Site);
         refresh = 15;
     }
@@ -169,23 +200,55 @@ internal sealed class MinePanel(Action close) : UIState
     {
         base.Update(gameTime);
         if (--refresh <= 0 || (following && Site != MinePreview.Underfoot)) RefreshSite();
+        if (shownFleetSize != mine.Fleet.Count)
+        {
+            shownFleetSize = mine.Fleet.Count;
+            if (shownFleetSize > 0 && packButton != null && workButton != null)
+            {
+                packButton.Remove();
+                packButton = null;
+                workButton.Width.Set(576, 0);
+                workButton.Recalculate();
+            }
+            if (page == Page.Status)
+            {
+                content.RemoveAllChildren();
+                ShowStatus();
+                content.Recalculate();
+            }
+        }
+        if (workButton != null)
+            workButton.BackgroundColor = !mine.Running && !mine.AwaitingMiner && Problem != null
+                ? new Color(65, 74, 99) : new Color(35, 122, 93);
     }
 
     private void Propose(Point? point)
     {
         Preview = Automation.Preview;
         following = point == null;
-        draft = point;
+        if (point.HasValue) Site = point.Value;
         RefreshSite();
     }
 
-    private void Confirm()
+    private void SelectLayout(Layout layout)
+    {
+        requestedDepth = layout.Depth;
+        requestedReach = layout.Reach;
+        Propose(layout.Site == Point.Zero ? null : layout.Site);
+    }
+
+    private void ConfirmSite()
     {
         RefreshSite();
-        if (!mine.SetMouth(Site)) { RefreshSite(); return; }
-        draft = null;
-        following = false;
+        if (mine.ConfirmMouth(Proposal)) SelectLayout(mine.Selected);
+    }
+
+    private void ToggleWork()
+    {
         RefreshSite();
+        mine.ToggleWork(Proposal);
+        if (mine.Running || mine.AwaitingMiner) SelectLayout(mine.Selected);
+        else RefreshSite();
     }
 
     private void Direction(UIElement parent, int x, int y, string symbol, int dx, int dy) =>
@@ -193,8 +256,7 @@ internal sealed class MinePanel(Action close) : UIState
 
     public override void OnInitialize()
     {
-        following = mine.Mouth == Point.Zero;
-        RefreshSite();
+        SelectLayout(mine.Selected);
         var window = new RobotWindow(504, close)
         {
             HAlign = 1f, VAlign = .5f,
@@ -205,10 +267,12 @@ internal sealed class MinePanel(Action close) : UIState
         float margin = Math.Clamp(Main.screenWidth / Main.UIScale - 1180f, 16f, 210f);
         window.Left.Set(-margin, 0);
         window.Top.Set(0, 0);
-        window.Append(new MineLabel(0, 10, 486, () => Text("Title", mine.Fleet.Count, mine.Routes[0].Done, mine.TotalWidth)));
+        window.Append(new MineLabel(0, 10, 486, () => mine.DeepestBranch > mine.Routes[0].Done
+            ? Text("SideTitle", mine.Fleet.Count, mine.Routes[0].Done, mine.DeepestBranch)
+            : Text("Title", mine.Fleet.Count, mine.Routes[0].Done)));
         foreach (Page target in Enum.GetValues<Page>())
         {
-            var tab = new MineTab("Tab" + target, () => page == target, () => SelectPage(target));
+            var tab = new RobotTab(() => Text("Tab" + target), () => page == target, () => SelectPage(target));
             tab.Left.Set((int)target * 146, 0);
             tab.Top.Set(43, 0);
             tab.Width.Set(138, 0);
@@ -222,57 +286,50 @@ internal sealed class MinePanel(Action close) : UIState
         SelectPage(Page.Settings);
         window.Append(new MineLabel(0, 410, 576, () => page switch
         {
-            Page.Warehouse => Text("SupplyHint"),
             Page.Upgrades => Text(Automation.FastMiningTest ? "TestUpgradeSource" : "UpgradeSource"),
             Page.Status => mine.StockSummary(),
-            _ => Text("Hint")
+            _ => string.Empty
         }, color: new Color(187, 210, 246)));
-        Button(window, 0, 438, 282, () => Text(mine.Running ? "Pause" : "Start"), () =>
-        {
-            if (!mine.Running && (following || draft.HasValue))
+        shownFleetSize = mine.Fleet.Count;
+        bool empty = shownFleetSize == 0;
+        workButton = Button(window, 0, 438, empty ? 282 : 576, () => Text(mine.AwaitingMiner ? "CancelStart" :
+                mine.Running ? "Pause" : mine.Fleet.Count == 0 ? "QueueStart" : "Start"),
+            ToggleWork, 40);
+        if (empty)
+            packButton = Button(window, 294, 438, 282, () => Text("Pack"), () =>
             {
-                RefreshSite();
-                Main.NewText(Problem ?? Text("ConfirmFirst"));
-                return;
-            }
-            mine.ToggleWork();
-        }, 40).BackgroundColor = new Color(35, 122, 93);
-        Button(window, 294, 438, 282, () => Text(mine.Fleet.Count == 0 ? "Pack" : "Recall"), () =>
-        {
-            if (mine.Running || mine.Fleet.Any(m => !mine.Docked(m))) Main.NewText(Text("Wait"));
-            else
-            {
-                mine.Recall(Main.LocalPlayer);
+                mine.PackComputer(Main.LocalPlayer);
                 if (!mine.Installed) close();
-            }
-        }, 40);
+            }, 40);
     }
 
     private void ShowSettings()
     {
-        var plan = new MineSection(0, 0, 576, 104, "PlanSection");
+        var plan = new MineSection(0, 0, 576, 124, "PlanSection");
         content.Append(plan);
         int LimitAtSite() => MaxDepth(Site);
-        plan.Append(new MineLabel(110, 6, 458, () => Text("PlanSize", mine.TotalWidth, LimitAtSite(), BottomBuffer)));
-        Number(plan, 8, "Depth", () => mine.Depth, v => mine.Depth = v, 10, LimitAtSite, 10);
-        Number(plan, 294, "Reach", () => mine.Reach, v => mine.Reach = v, 5, () => 500, 5);
-        plan.Append(new MineLabel(8, 73, 560, () => Text(Preview ? "Legend" : "FixedSpacing")));
+        NumberRow(plan, 34, "Depth", () => Text("PlanSize", LimitAtSite()),
+            () => Proposal.Depth, v => requestedDepth = v, 10, LimitAtSite, 10);
+        NumberRow(plan, 78, "Reach", () => Text("TotalWidth", requestedReach * 2 + ShaftWidth),
+            () => requestedReach, v => requestedReach = v, 5, () => 500, 5);
 
-        var shaft = new MineSection(0, 114, 576, 204, "ShaftSection");
+        var shaft = new MineSection(0, 134, 576, 184, "ShaftSection");
         content.Append(shaft);
-        shaft.Append(new MineLabel(126, 6, 434, () => Text(following ? "Following" :
-            draft.HasValue ? "Candidate" : "MouthPosition", Site.X, Site.Y)));
-        Button(shaft, 16, 44, 185, () => Text("FollowFeet"), () => Propose(null), 36);
-        Button(shaft, 16, 88, 185, () => Text("ResetMouth"), () => Propose(mine.DefaultMouth), 36);
-        Direction(shaft, 272, 44, "^", 0, -1);
-        Direction(shaft, 232, 88, "<", -1, 0);
-        Direction(shaft, 272, 88, "v", 0, 1);
-        Direction(shaft, 312, 88, ">", 1, 0);
-        shaft.Append(new MineLabel(370, 48, 190, () => Text("Nudge")));
-        Button(shaft, 370, 88, 190, () => Text(following ? "SetMouth" : "ConfirmMouth"), Confirm, 36)
-            .BackgroundColor = new Color(48, 99, 164);
-        shaft.Append(new MineLabel(10, 153, 556, () => Problem ??
-            Text(following || draft.HasValue ? "SiteReady" : "ConfirmedSite"), color: Color.Gold));
+        shaft.Append(new MineLabel(126, 6, 434, () => Text(following ? "Following" : "MouthPosition", Site.X, Site.Y)));
+        Button(shaft, 14, 40, 154, () => Text("FollowFeet"), () => Propose(null), 36);
+        Button(shaft, 14, 86, 154, () => Text("ResetMouth"), () => Propose(mine.DefaultMouth), 36);
+        Button(shaft, 178, 40, 154, () => Text(IsSelected ? "SiteConfirmed" : "ConfirmSite"),
+            () => { if (!IsSelected) ConfirmSite(); }, 36);
+        Button(shaft, 178, 86, 154, () => Text("SavedSite"), () => SelectLayout(mine.Selected), 36);
+        Direction(shaft, 404, 44, "^", 0, -1);
+        Direction(shaft, 364, 88, "<", -1, 0);
+        Direction(shaft, 404, 88, "v", 0, 1);
+        Direction(shaft, 444, 88, ">", 1, 0);
+        shaft.Append(new MineLabel(10, 140, 556, () => Problem ??
+            (mine.AwaitingMiner ? Text("WaitingDeployment") :
+                mine.Mouth != Point.Zero && Site != mine.Mouth ?
+                    Text(IsSelected && mine.Fleet.Count == 0 ? "SavedReplanWarning" : "ReplanWarning") :
+                mine.Fleet.Count == 0 ? Text(IsSelected ? "NoRobots" : "CanConfirmSite") : string.Empty), color: Color.Gold));
     }
 
     private void ShowUpgrades()
@@ -283,7 +340,7 @@ internal sealed class MinePanel(Action close) : UIState
             var panel = new MineSection(0, (int)part * 109, 576, 100, part + "Section", hint);
             content.Append(panel);
             int level = mine.Level(part);
-            bool max = level == MaxLevel(part);
+            bool max = level == MaxLevel;
             string caption = Text("PartLevel" + level);
             if (!max) caption += " → " + Text("PartLevel" + (level + 1));
             panel.Append(new MineLabel(110, 5, 454, () => caption, hint));
@@ -309,7 +366,7 @@ internal sealed class MinePanel(Action close) : UIState
     {
         var fleet = new MineSection(0, 0, 576, 232, "FleetSection");
         content.Append(fleet);
-        fleet.Append(new MineLabel(112, 6, 454, () => mine.Fleet.Count == 0 ? Text("NoRobots") : Guidance()));
+        fleet.Append(new MineLabel(112, 6, 454, () => mine.Fleet.Count == 0 ? Text(mine.AwaitingMiner ? "WaitingDeployment" : "NoRobots") : Guidance()));
         int spacing = Math.Min(48, 192 / Math.Max(1, mine.Fleet.Count));
         for (int i = 0; i < mine.Fleet.Count; i++)
         {
@@ -321,7 +378,7 @@ internal sealed class MinePanel(Action close) : UIState
         content.Append(routes);
         routes.Append(new MineLabel(10, 44, 556, BlockedRoute, color: Color.Gold));
         Button(routes, 284, 6, 280, () => Text(Main.GameUpdateCount < forceRetryUntil ? "ForceRetry" : "Retry",
-            mine.Routes.Count(r => r.Obstacle != null)), () =>
+            mine.WorkRecords.Count(r => r.Obstacle != null)), () =>
         {
             int skipped = mine.RetryObstacles(Main.GameUpdateCount < forceRetryUntil);
             forceRetryUntil = skipped > 0 ? Main.GameUpdateCount + 240 : 0;
@@ -333,11 +390,12 @@ internal sealed class MinePanel(Action close) : UIState
     private string Guidance()
     {
         if (mine.Running && mine.Fleet.Any(m => m.Status == "DepotFull")) return Text("DepotFull");
-        if (mine.Running && mine.Routes.Any(mine.WaitingForStock))
+        if (mine.Running && mine.WorkRecords.Any(mine.WaitingForStock))
         {
-            var groups = mine.Routes.Where(mine.WaitingForStock).GroupBy(r => r.Waiting switch
+            var groups = mine.WorkRecords.Where(mine.WaitingForStock).GroupBy(r => r.Waiting switch
             {
                 SupplyNeed.Rope => "NeedRope",
+                SupplyNeed.Floor => "NeedFloor",
                 SupplyNeed.Torch => Automation.Lights ? "NeedTorch" : "NeedManualLight",
                 SupplyNeed.WaterTorch => Automation.Lights ? "NeedWaterTorch" : "NeedManualLight",
                 SupplyNeed.Stone => "NeedStone",
@@ -346,18 +404,25 @@ internal sealed class MinePanel(Action close) : UIState
             });
             return string.Join(" · ", groups.Select(g => Text(g.Key, g.Count())));
         }
-        if (mine.Repairing && mine.Routes[0].Obstacle == null)
-            return Text("ShaftRepair", mine.Face(mine.Routes[0]).Y - mine.Mouth.Y + 1);
+        if (mine.Running && mine.RestState is string state) return Text(state);
+        if (mine.Repairing && mine.Routes[0] is { Obstacle: null, Detour: null })
+        {
+            if (mine.ReclaimingOre && !Automation.Rope) return Text("BypassNeedsRope");
+            return Text(mine.ReclaimingOre ? "OreReturn" : "ShaftRepair", mine.Face(mine.Routes[0]).Y - mine.Mouth.Y + 1);
+        }
+        if (mine.Running && mine.Routes[0] is { Detour: LakeBypass path, Obstacle: null })
+            return Automation.Rope ? Text(path.OrePower > 0 ? "OreBypassProgress" : "BypassProgress", path.Step, path.Length, path.Bottom)
+                : Text("BypassNeedsRope");
         if (mine.PlanComplete()) return Text("Complete");
         return Text(mine.Running ? "WorkingNow" : "StoppedNow");
     }
 
     private string BlockedRoute()
     {
-        int count = mine.Routes.Count(r => r.Obstacle != null);
+        int count = mine.WorkRecords.Count(r => r.Obstacle != null);
         int index = count == 0 ? 0 : (int)(Main.GameUpdateCount / 240 % (ulong)count);
         Route? blocked = null;
-        foreach (Route r in mine.Routes)
+        foreach (Route r in mine.WorkRecords)
         {
             if (r.Obstacle == null || index-- > 0) continue;
             blocked = r;
@@ -385,26 +450,6 @@ internal sealed class MinePanel(Action close) : UIState
     }
 }
 
-internal sealed class MineTab(string key, Func<bool> active, Action select) : UIPanel
-{
-    public override void LeftClick(UIMouseEvent evt)
-    {
-        base.LeftClick(evt);
-        select();
-    }
-
-    protected override void DrawSelf(SpriteBatch batch)
-    {
-        bool selected = active();
-        BackgroundColor = selected ? new Color(65, 92, 160) :
-            IsMouseHovering ? new Color(39, 54, 96) : new Color(24, 34, 62);
-        BorderColor = selected ? new Color(147, 197, 253) : new Color(15, 23, 42);
-        base.DrawSelf(batch);
-        Utils.DrawBorderString(batch, Text(key), GetDimensions().Center(),
-            selected || IsMouseHovering ? Color.White : new Color(167, 186, 212), .8f, .5f, .45f);
-    }
-}
-
 internal class MineSection : UIPanel
 {
     internal MineSection(int x, int y, int width, int height, string title, string? hint = null)
@@ -420,27 +465,6 @@ internal class MineSection : UIPanel
     }
 }
 
-internal sealed class MineLabel : UIElement
-{
-    private readonly Func<string> caption;
-    private readonly string? hint;
-    private readonly Color color;
-    internal MineLabel(int x, int y, int width, Func<string> caption, string? hint = null, Color? color = null)
-    {
-        this.caption = caption;
-        this.hint = hint;
-        this.color = color ?? Color.White;
-        Left.Set(x, 0);
-        Top.Set(y, 0);
-        Width.Set(width, 0);
-        Height.Set(22, 0);
-    }
-    protected override void DrawSelf(SpriteBatch batch)
-    {
-        string text = caption();
-        var box = GetDimensions();
-        float scale = Math.Min(.8f, box.Width / Math.Max(1f, Terraria.GameContent.FontAssets.MouseText.Value.MeasureString(text).X));
-        Utils.DrawBorderString(batch, text, box.Center(), color, scale, .5f, .45f);
-        if (IsMouseHovering && hint != null) Main.instance.MouseText(Text(hint));
-    }
-}
+internal sealed class MineLabel(int x, int y, int width, Func<string> caption, string? hint = null,
+    Color? color = null, bool alignLeft = false)
+    : RobotLabel(x, y, width, caption, hint == null ? null : () => Text(hint), color, alignLeft);

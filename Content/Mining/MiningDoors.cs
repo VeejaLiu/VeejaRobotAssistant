@@ -60,6 +60,17 @@ public sealed partial class MiningStation
 
     private bool FollowAccess(Miner miner, bool homeward)
     {
+        int before;
+        do
+        {
+            before = miner.TravelRemaining;
+            if (FollowAccessStep(miner, homeward)) return true;
+        } while (miner.TravelRemaining > 0 && miner.TravelRemaining < before);
+        return false;
+    }
+
+    private bool FollowAccessStep(Miner miner, bool homeward)
+    {
         if (miner.AccessPath == null)
         {
             if (homeward) return true;
@@ -87,6 +98,35 @@ public sealed partial class MiningStation
             return true;
         }
         Point next = miner.AccessPath[index];
+        if (tick < miner.RetryAt) return false;
+        if (!ClearForMiner(next.X, next.Y))
+        {
+            // Keep the travelled half for recall and saves. If partway through a step,
+            // return to its last safe endpoint before taking the detour.
+            int anchor = index + (homeward ? -1 : 1);
+            if ((uint)anchor < miner.AccessPath.Count && !Walk(miner, miner.AccessPath[anchor]))
+                return false;
+            var detour = new List<Point>();
+            if ((uint)anchor < miner.AccessPath.Count &&
+                AccessRoute(miner.AccessPath[anchor], homeward ? Dock : miner.AccessPath[0], detour) == null)
+            {
+                if (homeward)
+                {
+                    detour.Reverse();
+                    miner.AccessPath.RemoveRange(anchor, miner.AccessPath.Count - anchor);
+                    miner.AccessPath.AddRange(detour);
+                    miner.AccessStep = anchor - 1;
+                }
+                else
+                {
+                    miner.AccessPath.RemoveRange(0, anchor + 1);
+                    miner.AccessPath.InsertRange(0, detour);
+                    miner.AccessStep = detour.Count - 2;
+                }
+                Trace(miner, $"access-replan blocked={next} homeward={homeward} steps={detour.Count}");
+                return false;
+            }
+        }
         if (Walk(miner, next)) miner.AccessStep += homeward ? 1 : -1;
         return false;
     }

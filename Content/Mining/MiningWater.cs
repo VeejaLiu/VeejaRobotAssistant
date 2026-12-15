@@ -10,7 +10,7 @@ namespace VeejaRobotAssistant.Content.Mining;
 
 public sealed partial class MiningStation
 {
-    private static int WaterWorkTicks => Automation.FastMiningTest ? 3 : 12;
+    private const int WaterWorkTicks = 12;
 
     // Verify from the surface down. Repair has a separate cursor so that the
     // shaft and its branches retain their completed lengths across a reload.
@@ -20,18 +20,26 @@ public sealed partial class MiningStation
         int verified = ShaftCursor;
         for (int row = 0; row < verified; row++)
         {
+            if (BypassedRow(row)) continue;
             Point p = new(Mouth.X, Mouth.Y + row);
             if (!WorldGen.InWorld(p.X, p.Y, 12)) return;
             if (!Wet(p) && !Wet(new(p.X + 1, p.Y))) continue;
             repairAt = row;
             Route shaft = Routes[0];
+            shaft.Detour = null;
+            shaft.ProblemKey = null;
+            shaft.LavaFace = null;
+            shaft.PassageRetryAt = 0;
+            ClearTaskPool();
             shaft.Waiting = SupplyNeed.None;
             shaft.Obstacle = null;
             shaft.FloodRisk = false;
             StationLog($"shaft-repair-start from={row} depth={shaft.Done}");
             foreach (Miner m in Fleet)
             {
-                if (m.Job == null || (m.Job.Side != 0 && m.Job.Level <= row)) continue;
+                if (m.Job == null || (m.Job != shaft &&
+                    (m.Job.Auxiliary ? SegmentEnd(m.Job) : m.Job.Level) <= row &&
+                    m.Position.Y + 16 <= (Mouth.Y + row) * 16)) continue;
                 Release(m);
                 ReturnHome(m, "shaft-repair");
             }
@@ -49,11 +57,78 @@ public sealed partial class MiningStation
     {
         Tile t = Main.tile[p.X, p.Y];
         if (t.HasTile && t.TileType == TileID.Bubble) return false;
-        return t.LiquidAmount > 0 && t.LiquidType is LiquidID.Water or LiquidID.Lava &&
+        return t.LiquidAmount > 0 && t.LiquidType is LiquidID.Water or LiquidID.Lava or LiquidID.Honey &&
             !(t.HasTile && !t.IsActuated && WorldGen.SolidTile(p.X, p.Y));
     }
 
-    private static bool ExposedLava(Point p) => Main.tile[p.X, p.Y].LiquidType == LiquidID.Lava && Wet(p);
+    private static bool ExposedHazard(Point p) => Main.tile[p.X, p.Y].LiquidType is (LiquidID.Lava or LiquidID.Honey) && Wet(p);
+
+    private const int MaxPuddleTiles = 32;
+    private static readonly Point[] WaterNeighbors = [new(-1, 0), new(1, 0), new(0, -1), new(0, 1)];
+
+    private static bool IsPoolTile(Point p, int liquid) => WorldGen.InWorld(p.X, p.Y, 1) &&
+        Main.tile[p.X, p.Y].LiquidType == liquid && Wet(p);
+
+    // Follow one liquid type beyond the planned mine, but stop as soon as it exceeds the limit.
+    private static bool IsLake(Point start)
+    {
+        // Use the same liquids for sealing and avoidance. Never mix adjacent pools.
+        if (!WorldGen.InWorld(start.X, start.Y, 1) || !Wet(start)) return false;
+        int liquid = Main.tile[start.X, start.Y].LiquidType;
+        Span<Point> queue = stackalloc Point[MaxPuddleTiles];
+        queue[0] = start;
+        int count = 1;
+        for (int i = 0; i < count; i++)
+        foreach (Point delta in WaterNeighbors)
+        {
+            Point next = queue[i] + delta;
+            if (!IsPoolTile(next, liquid) || queue[..count].Contains(next)) continue;
+            if (count == queue.Length) return true;
+            queue[count++] = next;
+        }
+        return false;
+    }
+
+    private static Point? LakeAtCut(Point p)
+    {
+        if (IsLake(p)) return p;
+        foreach (Point delta in WaterNeighbors)
+            if (IsLake(p + delta)) return p + delta;
+        return null;
+    }
+
+    // A thin stream can connect dozens of tiles to a lake for just a few ticks.
+    // Store the deadline on the job so changing workers cannot restart the wait.
+    private bool WaitForLava(Miner m, Point liquid)
+    {
+        Tile tile = Main.tile[liquid.X, liquid.Y];
+        if (tile.LiquidType != LiquidID.Lava || tile.LiquidAmount is 0 or > 32 || !Wet(liquid)) return false;
+        Route route = m.Job!;
+        Point face = Face(route);
+        if (route.LavaFace != face)
+        {
+            route.LavaFace = face;
+            route.LavaDeadline = tick + 300;
+            Trace(m, $"lava-wait face={face} at={liquid} amount={tile.LiquidAmount} until={route.LavaDeadline}");
+        }
+        if (tick >= route.LavaDeadline) return false;
+        route.PassageRetryAt = Math.Min(route.LavaDeadline, tick + 60);
+        Release(m);
+        return true;
+    }
+
+    private void AvoidLake(Miner m, Point target, Point water)
+    {
+        if (WaitForLava(m, water)) return;
+        Route route = m.Job!;
+        route.ProblemKey = "LakeProtected";
+        route.ProblemLocation = water;
+        if (route.Side != 0)
+            FindLakeGap(route);
+        Trace(m, $"lake-protected face={target} water={water} level={route.Level} distance={route.Distance} liquid={Main.tile[water.X, water.Y].LiquidType}");
+        Block(m, target, "lake-protected");
+        if (route == Routes[0] && Automation.Rope) bypassPending = true;
+    }
 
     // Build one cross-section at a time. The next end cap becomes the next face.
     private bool ManageWater(Miner m, Point face)
@@ -64,16 +139,25 @@ public sealed partial class MiningStation
         Point across = shaft ? new(1, 0) : new(0, -1);
         int width = shaft ? ShaftWidth : TunnelHeight;
         Point last = face + new Point(across.X * (width - 1), across.Y * (width - 1));
+        // Check the whole cross-section before salvaging tracks or placing the first seal.
+        for (int i = 0; i < width; i++)
+        {
+            Point p = face + new Point(across.X * i, across.Y * i);
+            if (LakeAtCut(p) is not Point lake) continue;
+            AvoidLake(m, p, lake);
+            return true;
+        }
         Point? risk = null;
         for (int i = 0; i < width; i++)
         {
             Point p = face + new Point(across.X * i, across.Y * i);
             if (!WorldGen.InWorld(p.X, p.Y, 12)) { Block(m, p); return true; }
-            if (Main.tile[p.X, p.Y] is { HasTile: true, TileType: TileID.MinecartTrack })
+            if (Main.tile[p.X, p.Y] is { HasTile: true, TileType: TileID.MinecartTrack } track && !Unsafe(track))
             {
                 Salvage(m, p);
                 return true;
             }
+            if (WaitForLava(m, p)) return true;
             if (WouldFlood(p)) risk ??= p;
         }
         // Once construction starts, finish the floor or bottom cap before reopening.
@@ -88,7 +172,7 @@ public sealed partial class MiningStation
             m.SeepFace = null;
             return false;
         }
-        if (ProtectionAt(target, out _, sealingLava: true) != null)
+        if (ProtectionAt(target, out _, sealingLiquid: true) != null)
             return WaterStop(m, target, target, "protected-face");
 
         // Do not build inside the miner or close off the open return corridor.
@@ -98,6 +182,7 @@ public sealed partial class MiningStation
             Point p = face + new Point(across.X * i, across.Y * i);
             Point back = p - forward;
             if (!Wet(back)) continue;
+            if (WaitForLava(m, back)) return true;
             Tile liquid = Main.tile[back.X, back.Y];
             if (shaft && liquid.LiquidType == LiquidID.Water && liquid.LiquidAmount > 32 &&
                 RetreatForSeal(m, face, forward.Y)) return true;
@@ -152,9 +237,9 @@ public sealed partial class MiningStation
     private bool RetreatForSeal(Miner m, Point face, int step)
     {
         Route r = m.Job!;
-        if (!Automation.Rope || m.BackSteps >= Interval || (r.VerticalStep == 0 && r.Auxiliary)) return false;
+        if (r.Detour != null || !Automation.Rope || m.BackSteps >= Interval || (r.VerticalStep == 0 && r.Auxiliary)) return false;
         int row = face.Y - Mouth.Y - step;
-        if (row < 2 || row >= ShaftCursor) return false;
+        if (row < 2 || row >= (r.Auxiliary ? SideLimit : ShaftCursor)) return false;
         int stand = r.Auxiliary ? r.StandDepth - step : row;
         Point cell = PassageCell(new(r.Offset, stand));
         if (!WorldGen.InWorld(cell.X, cell.Y, 12) || !ClearForMiner(cell.X, cell.Y) ||
@@ -205,7 +290,8 @@ public sealed partial class MiningStation
 
     // The one-cell margin is only for permanent seals, never general excavation.
     private static bool SealDecoration(int type) => type is TileID.SmallPiles or TileID.Stalactite
-        or TileID.Cattail or TileID.Seaweed or TileID.LongMoss or TileID.Plants or TileID.Plants2;
+        or TileID.Cattail or TileID.Seaweed or TileID.LongMoss or TileID.Plants or TileID.Plants2
+        or TileID.VineFlowers or TileID.Bamboo;
 
     private bool CanSealMargin(Point p)
     {
@@ -219,13 +305,17 @@ public sealed partial class MiningStation
 
     private bool BuildSeal(Miner m, Point target, Point p, string kind)
     {
+        if (WaitForLava(m, p)) return true;
+        SiteWork(m, "seal", p);
         bool margin = !InBounds(p);
         if (margin && (kind is not ("cap" or "wall") || !CanSealMargin(p)))
             return WaterStop(m, target, p, "protected-seal");
         Tile t = Main.tile[p.X, p.Y];
         Rectangle box = new(p.X * 16, p.Y * 16, 16, 16);
-        bool lava = ExposedLava(p);
-        if (ProtectionAt(p, out _, sealingLava: lava) != null)
+        int liquid = t.LiquidType;
+        bool hazardous = ExposedHazard(p);
+        string fluid = liquid switch { LiquidID.Honey => "honey", LiquidID.Lava => "lava", _ => "water" };
+        if (ProtectionAt(p, out _, sealingLiquid: hazardous) != null)
             return WaterStop(m, target, p, "protected-seal");
         if (Main.LocalPlayer.Hitbox.Intersects(box)) return WaterStop(m, target, p, "player-at-seal");
         if (Fleet.Any(other => new Rectangle((int)other.Position.X - 16, (int)other.Position.Y - 16, 32, 32)
@@ -233,7 +323,7 @@ public sealed partial class MiningStation
         bool rope = t.HasTile && RopeTile(t.TileType) && m.Job!.Side == 0 &&
             p.X == Mouth.X + m.Job.Offset && p.Y >= Mouth.Y && p.Y < Mouth.Y + Depth && kind != "wall";
         if (rope && !Automation.Rope) return WaterStop(m, target, p, "rope-disabled");
-        bool stoneOnly = lava || margin || kind != "wall";
+        bool stoneOnly = liquid == LiquidID.Lava || margin || kind != "wall";
         Item? stack = BuildingMaterial(m, stoneOnly);
         if (stack == null)
         {
@@ -242,18 +332,18 @@ public sealed partial class MiningStation
         }
         if (t.HasTile && Salvageable(t.TileType))
         {
-            Salvage(m, p, sealingLava: lava);
+            Salvage(m, p, sealingLiquid: hazardous);
             return true;
         }
-        bool platform = t.HasTile && t.TileType == TileID.Platforms;
+        bool platform = t.HasTile && PlatformTile(t.TileType);
         if (t.HasTile && !rope && !platform && !Decoration(t.TileType)) return WaterStop(m, target, p, "occupied-seal");
-        if (ClearAttachments(m, p, sealingLava: lava)) return true;
+        if (ClearAttachments(m, p, sealingLiquid: hazardous)) return true;
 
         m.WaterCheckAt = tick + WaterWorkTicks;
         m.DrillTarget = null;
         if (platform)
         {
-            Salvage(m, p, allowPlatform: true, sealingLava: lava);
+            Salvage(m, p, allowPlatform: true, sealingLiquid: hazardous);
             return true;
         }
         if (rope)
@@ -276,12 +366,12 @@ public sealed partial class MiningStation
         if (t.HasTile)
         {
             Trace(m, $"water-clear {WaterSample(p)}");
-            ClearDecoration(m, p, sealingLava: lava);
+            ClearDecoration(m, p, sealingLiquid: hazardous);
             return true;
         }
 
         int type = stack.createTile, material = stack.type;
-        Place(m, p, stack, sealingLava: lava);
+        Place(m, p, stack, sealingLiquid: hazardous);
         Tile placed = Main.tile[p.X, p.Y];
         if (m.Job == null || !placed.HasTile || placed.TileType != type || !WorldGen.SolidTile(p.X, p.Y))
         {
@@ -290,13 +380,13 @@ public sealed partial class MiningStation
         }
         // Terraria can retain liquid inside a forced placement. Only the newly
         // occupied cell is displaced, and only after Place consumed a real block.
-        if (placed.LiquidType == LiquidID.Water || (lava && placed.LiquidType == LiquidID.Lava))
+        if (placed.LiquidType == liquid && (liquid == LiquidID.Water || hazardous))
             placed.LiquidAmount = 0;
         Liquid.AddWater(p.X - 1, p.Y);
         Liquid.AddWater(p.X + 1, p.Y);
         Liquid.AddWater(p.X, p.Y - 1);
         Liquid.AddWater(p.X, p.Y + 1);
-        Trace(m, $"{(lava ? "lava" : "water")}-seal mode={kind} tile={p} material={material} delay={WaterWorkTicks} margin={margin}");
+        Trace(m, $"{fluid}-seal mode={kind} tile={p} material={material} delay={WaterWorkTicks} margin={margin}");
         return true;
     }
 

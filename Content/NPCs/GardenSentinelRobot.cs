@@ -7,16 +7,114 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Common;
+using VeejaRobotAssistant.Common.Navigation;
 using VeejaRobotAssistant.Content.Items;
 
 namespace VeejaRobotAssistant.Content.NPCs;
 
 public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.FarmJob>
 {
-    // A robot stands beside a pot rather than inside its herb tile.  Keep this separate from
-    // movement's horizontal stop distance so an adjacent row does not create a deadlock.
-    private const float GardenWorkReachVerticalDistance = 48f;
+    private readonly GardenNavigator flight = new();
+    private ulong mapExpiry;
+    private readonly List<(Rectangle Tiles, bool? Accessible)> preview = new();
+    private bool previewDirty = true;
+
+    internal IReadOnlyList<(Rectangle Tiles, bool? Accessible)> Preview()
+    {
+        RefreshMap();
+        if (!previewDirty) return preview;
+        preview.Clear();
+        // Combine adjacent inaccessible air cells into strips. Keep each planter distinct.
+        for (int y = workCenter.Y - WorkHeight; y <= workCenter.Y + WorkHeight; y++)
+        {
+            int start = -1;
+            int right = workCenter.X + WorkRadius;
+            for (int x = workCenter.X - WorkRadius; x <= right; x++)
+            {
+                Tile tile = Framing.GetTileSafely(x, y);
+                bool pot = IsPlanterBase(tile);
+                bool blocked = !pot && !flight.Covers(x, y) && !WorldGen.SolidTile(x, y);
+                if (blocked && start < 0) start = x;
+                if (start >= 0 && (!blocked || x == right))
+                {
+                    preview.Add((new Rectangle(start, y, x - start + (blocked ? 1 : 0), 1), null));
+                    start = -1;
+                }
+                if (pot)
+                    preview.Add((new Rectangle(x, y, 1, 1), Accessible(PlantTarget(new Point16(x, y)))));
+            }
+        }
+        previewDirty = false;
+        return preview;
+    }
+    private (Point16 Center, int Radius, int Height) mappedArea;
+    protected override bool Flies => true;
+    public override bool? CanFallThroughPlatforms() => true;
+
+    private void RefreshMap(bool force = false)
+    {
+        var area = (workCenter, WorkRadius, WorkHeight);
+        if (!force && mappedArea.Equals(area) && Main.GameUpdateCount < mapExpiry) return;
+        flight.Map(NPC, new Point(workCenter.X, workCenter.Y), WorkRadius, WorkHeight);
+        previewDirty = true;
+        mappedArea = area;
+        mapExpiry = Main.GameUpdateCount + 45;
+    }
+
+    // Planting and harvesting use the same cell, immediately above the planter base.
+    private static Vector2 PlantTarget(Point16 pot) => pot.ToWorldCoordinates() - new Vector2(0, 16);
+    private bool Accessible(Vector2 target) =>
+        GardenNavigator.InReach(NPC.Center, target) || flight.TryStand(target, out _);
+
+    private readonly Dictionary<Point16, int> pendingStyles = new();
+    internal bool ReplantInPlace { get; private set; }
+
+    internal void SetReplantInPlace(bool value)
+    {
+        if (ReplantInPlace == value)
+            return;
+        ReplantInPlace = value;
+        pendingStyles.Clear();
+        NPC.netUpdate = true;
+    }
+
+    public override void SaveData(TagCompound tag)
+    {
+        base.SaveData(tag);
+        tag["replantInPlace"] = ReplantInPlace;
+        tag["pendingHerbs"] = pendingStyles.Select(pair => new TagCompound
+        {
+            ["anchor"] = pair.Key, ["style"] = pair.Value
+        }).ToList();
+    }
+
+    public override void LoadData(TagCompound tag)
+    {
+        base.LoadData(tag);
+        ReplantInPlace = tag.GetBool("replantInPlace");
+        pendingStyles.Clear();
+        foreach (TagCompound entry in tag.GetList<TagCompound>("pendingHerbs"))
+        {
+            int style = entry.GetInt("style");
+            if (ReplantInPlace && Herbs.Any(h => h.PlantStyle == style))
+                pendingStyles[entry.Get<Point16>("anchor")] = style;
+        }
+    }
+
+    public override void SendExtraAI(BinaryWriter writer)
+    {
+        base.SendExtraAI(writer);
+        writer.Write(ReplantInPlace);
+    }
+
+    public override void ReceiveExtraAI(BinaryReader reader)
+    {
+        base.ReceiveExtraAI(reader);
+        ReplantInPlace = reader.ReadBoolean();
+    }
+
     private bool workApplied;
     private bool workCompleted;
 
@@ -56,6 +154,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         NPC.width = 28;
         NPC.height = 30;
         NPC.aiStyle = -1;
+        NPC.noGravity = true;
         NPC.damage = 0;
         NPC.defense = 12;
         NPC.lifeMax = 250;
@@ -74,6 +173,11 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
 
     protected override void DiscoverJobs()
     {
+        RefreshMap(true);
+        foreach (Point16 anchor in pendingStyles.Keys.ToArray())
+            if (!WorldGen.InWorld(anchor.X, anchor.Y, 1) ||
+                (!IsEmptyPlanter(anchor) && !IsUnwantedPlanterPlant(anchor)))
+                pendingStyles.Remove(anchor);
         if (DebugLogging)
             LogFarmSnapshot();
         int added = 0;
@@ -83,7 +187,23 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             if (DebugLogging && IsPlanterBase(tile))
                 LogPlanterDecision(point);
 
-            if (IsSupportedMatureHerb(tile) && !HasQueuedJob(JobType.Harvest, point))
+            // Include the herb above a pot on the top boundary, even outside the scan rectangle.
+            if (IsPlanterBase(tile))
+            {
+                if (!Accessible(PlantTarget(point))) continue;
+                if (point.Y == workCenter.Y - WorkHeight)
+                {
+                    Point16 above = new(point.X, point.Y - 1);
+                    if (IsSupportedMatureHerb(Framing.GetTileSafely(above.X, above.Y)) &&
+                        !HasQueuedJob(JobType.Harvest, above))
+                    {
+                        jobs.Add(new FarmJob(JobType.Harvest, above));
+                        added++;
+                    }
+                }
+            }
+
+            if (IsSupportedMatureHerb(tile) && Accessible(point.ToWorldCoordinates()) && !HasQueuedJob(JobType.Harvest, point))
             {
                 jobs.Add(new FarmJob(JobType.Harvest, point));
                 added++;
@@ -99,7 +219,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
                 continue;
             }
 
-            if (IsEmptyPlanter(point) && HasAnySeed() && !HasQueuedJob(JobType.Plant, point))
+            if (IsEmptyPlanter(point) && CanPlant(point) && !HasQueuedJob(JobType.Plant, point))
             {
                 jobs.Add(new FarmJob(JobType.Plant, point));
                 added++;
@@ -122,6 +242,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
                 continue;
             }
 
+            if (!Accessible(item.Center)) continue;
             jobs.Add(new FarmJob(JobType.Pickup, item.Center.ToTileCoordinates16(), itemIndex));
             added++;
             Log($"Found pickup item #{itemIndex} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}: {item.stack}x {Lang.GetItemNameValue(item.type)}.");
@@ -178,7 +299,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         string decision;
         if (!plant.HasTile)
         {
-            decision = HasAnySeed() ? "Plant (empty planter; seed available)" : "Wait (empty planter; no supported seed)";
+            decision = CanPlant(anchor) ? "Plant (empty planter; seed available)" : "Wait (empty planter; no suitable seed)";
         }
         else if (plant.TileType is TileID.Plants or TileID.Plants2)
         {
@@ -251,14 +372,21 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
 
         Vector2 target = job.IsPickup && IsValidPickupIndex(job.ItemIndex)
             ? Main.item[job.ItemIndex].Center
-            : job.Position.ToWorldCoordinates();
-        if (!IsWithinGardenWorkReach(target))
+            : job.Type == JobType.Harvest ? job.Position.ToWorldCoordinates() : PlantTarget(job.Position);
+        if (!GardenNavigator.InReach(NPC.Center, target))
         {
-            MoveToward(target.X);
+            ResetWorkAnimation();
+            RefreshMap();
+            if (!FlyTo(target))
+            {
+                // A new wall may have split the component since the last overlay refresh.
+                RefreshMap(true);
+                if (!FlyTo(target)) FinishJob(job, false);
+            }
             return;
         }
 
-        NPC.velocity.X = 0f;
+        NPC.velocity = Vector2.Zero;
         if (job.IsPickup)
         {
             AnimatePickup(job);
@@ -295,10 +423,16 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         workApplied = workCompleted = false;
     }
 
-    private bool IsWithinGardenWorkReach(Vector2 target)
+    private bool FlyTo(Vector2 target)
     {
-        return System.Math.Abs(NPC.Center.X - target.X) <= TaskReachHorizontalDistance
-            && System.Math.Abs(NPC.Center.Y - target.Y) <= GardenWorkReachVerticalDistance;
+        if (!flight.TryStand(target, out Point goal) || !flight.Step(NPC, goal, out Vector2 waypoint))
+            return false;
+        Vector2 delta = waypoint - NPC.Center;
+        NPC.velocity = delta.LengthSquared() <= TravelSpeed * TravelSpeed
+            ? delta : Vector2.Normalize(delta) * TravelSpeed;
+        if (System.Math.Abs(delta.X) > .1f)
+            NPC.direction = NPC.spriteDirection = System.Math.Sign(delta.X);
+        return true;
     }
 
     private bool TryHarvest(Point16 point)
@@ -306,7 +440,11 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         if (!IsSupportedMatureHerb(Framing.GetTileSafely(point.X, point.Y)))
             return false;
 
+        int style = Framing.GetTileSafely(point.X, point.Y).TileFrameX / 18;
         WorldGen.KillTile(point.X, point.Y);
+        Point16 anchor = new(point.X, point.Y + 1);
+        if (ReplantInPlace && IsEmptyPlanter(anchor))
+            pendingStyles[anchor] = style;
         NetMessage.SendTileSquare(-1, point.X, point.Y, 1);
         return true;
     }
@@ -321,7 +459,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         WorldGen.KillTile(anchor.X, plantY, noItem: true);
         NetMessage.SendTileSquare(-1, anchor.X, plantY, 1);
         Log($"Cleared unwanted planter growth at {anchor.X},{plantY}: tile {Framing.GetTileSafely(anchor.X, plantY).TileType}.");
-        if (HasAnySeed() && !HasQueuedJob(JobType.Plant, anchor))
+        if (CanPlant(anchor) && !HasQueuedJob(JobType.Plant, anchor))
         {
             jobs.Add(new FarmJob(JobType.Plant, anchor));
             Log($"Queued a follow-up planting job at {anchor.X},{anchor.Y} after cleanup.");
@@ -347,7 +485,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             return false;
         }
 
-        HerbDefinition? herb = FirstAvailableHerb();
+        HerbDefinition? herb = SelectHerb(anchor);
         if (herb is null)
             return false;
 
@@ -366,6 +504,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             return false;
         }
 
+        pendingStyles.Remove(anchor);
         RemoveOne(herb.Value.SeedType);
         NetMessage.SendTileSquare(-1, anchor.X, plantY, 1);
         Log($"Planted {Lang.GetItemNameValue(herb.Value.SeedType)} at {anchor.X},{plantY} (tile {planted.TileType}, herb style {herb.Value.PlantStyle}); seed stock is now {SeedCount()}.");
@@ -458,14 +597,54 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             or ItemID.Deathweed or ItemID.Waterleaf or ItemID.Fireblossom or ItemID.Shiverthorn;
     }
 
-    private bool HasAnySeed() => FirstAvailableHerb() is not null;
+    private bool HasSeed(HerbDefinition herb) =>
+        inventory.Any(item => !item.IsAir && item.type == herb.SeedType && item.stack > 0);
 
-    private HerbDefinition? FirstAvailableHerb()
+    private bool CanPlant(Point16 anchor) =>
+        pendingStyles.TryGetValue(anchor, out int style)
+            ? Herbs.Any(h => h.PlantStyle == style && HasSeed(h))
+            : Herbs.Any(HasSeed);
+
+    private HerbDefinition? SelectHerb(Point16 anchor)
     {
+        if (pendingStyles.TryGetValue(anchor, out int style))
+        {
+            HerbDefinition original = Herbs.First(h => h.PlantStyle == style);
+            return HasSeed(original) ? original : null;
+        }
+
+        // Count live seedlings and mature herbs at planting time, including earlier jobs.
+        int[] counts = new int[Herbs.Length];
+        foreach (Point16 pot in FarmTiles())
+        {
+            if (!IsPlanterBase(Framing.GetTileSafely(pot.X, pot.Y)))
+                continue;
+            Tile plant = Framing.GetTileSafely(pot.X, pot.Y - 1);
+            if (plant.HasTile && Main.tileAlch[plant.TileType])
+            {
+                int plantedStyle = plant.TileFrameX / 18;
+                if ((uint)plantedStyle < counts.Length)
+                    counts[plantedStyle]++;
+            }
+        }
+
+        HerbDefinition? choice = null;
+        int minimum = int.MaxValue;
+        int ties = 0;
         foreach (HerbDefinition herb in Herbs)
-            if (inventory.Any(item => !item.IsAir && item.type == herb.SeedType && item.stack > 0))
-                return herb;
-        return null;
+        {
+            int count = counts[herb.PlantStyle];
+            if (count > minimum || !HasSeed(herb))
+                continue;
+            if (count < minimum)
+            {
+                minimum = count;
+                ties = 0;
+            }
+            if (Main.rand.Next(++ties) == 0)
+                choice = herb;
+        }
+        return choice;
     }
 
     protected override string GetActivityStatusText()
@@ -481,7 +660,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
 
     protected override string GetInventoryStatusText() => Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.SeedInventory", SeedCount());
 
-    protected override void DropPackedRemote(IEntitySource source)
+    protected override bool TryDropPackedRemote(IEntitySource source)
     {
         int index = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<GardenSentinelRemote>(), noBroadcast: true);
         if (index >= 0 && index < Main.maxItems && Main.item[index].ModItem is GardenSentinelRemote packed)
@@ -489,7 +668,9 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             packed.StoreRobot(this);
             if (Main.netMode == NetmodeID.Server)
                 NetMessage.SendData(MessageID.SyncItem, number: index);
+            return true;
         }
+        return false;
     }
 
     protected override FarmJob ReadJobExtraAI(BinaryReader reader)

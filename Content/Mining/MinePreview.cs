@@ -14,20 +14,27 @@ internal static class MinePreview
 
     internal static Point Underfoot => (Main.LocalPlayer.Bottom + Vector2.UnitY * 2).ToTileCoordinates();
 
-    internal static void DrawWorld(SpriteBatch batch, MiningStation mine, Point origin, bool invalid)
+    internal static void DrawWorld(SpriteBatch batch, MiningStation mine, Layout plan, bool invalid)
     {
-
-        int depth = Math.Min(Math.Min(mine.Depth, MaxDepth(origin)), Floors * Interval);
+        Point origin = plan.Site;
+        int depth = Math.Min(plan.Depth, Floors * Interval);
         if (depth > 0) DrawArea(batch, mine, new Rectangle(origin.X, origin.Y, ShaftWidth, depth));
         if (Automation.Rope && depth > Interval)
-            for (int d = RopeSpacing; d <= mine.Reach; d += RopeSpacing)
+            for (int d = RopeSpacing; d <= plan.Reach; d += RopeSpacing)
                 foreach (int side in new[] { -1, 1 })
                     DrawArea(batch, mine, new Rectangle(origin.X + d * side, origin.Y + Interval, ShaftWidth, depth - Interval));
+        if (Automation.Rope && origin == mine.Mouth)
+        {
+            foreach (Route link in mine.Routes)
+                if (link.ShortShaft && link.Level < depth)
+                    DrawArea(batch, mine, new Rectangle(origin.X + link.Offset, origin.Y + link.Level,
+                        ShaftWidth, Math.Min(link.LinkEnd - link.Level, depth - link.Level)));
+        }
         for (int level = Interval; level <= depth; level += Interval)
         {
             int top = origin.Y + level - TunnelHeight;
-            DrawArea(batch, mine, new Rectangle(origin.X - mine.Reach, top, mine.Reach, TunnelHeight));
-            DrawArea(batch, mine, new Rectangle(origin.X + ShaftWidth, top, mine.Reach, TunnelHeight));
+            DrawArea(batch, mine, new Rectangle(origin.X - plan.Reach, top, plan.Reach, TunnelHeight));
+            DrawArea(batch, mine, new Rectangle(origin.X + ShaftWidth, top, plan.Reach, TunnelHeight));
         }
 
         Vector2 center = origin.ToWorldCoordinates(ShaftWidth * 8, 8) - Main.screenPosition;

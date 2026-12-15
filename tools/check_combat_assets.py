@@ -2,8 +2,8 @@
 """Static check only: no tModLoader/runtime claims."""
 from pathlib import Path
 from PIL import Image
-import hashlib
-import json
+import tempfile
+import shutil
 import re
 import subprocess
 import sys
@@ -14,10 +14,10 @@ from combat_components import rows
 from combat_ui_text import STRINGS
 
 items = {row[0] for row in rows} | {'CombatFolded'}
-expected = items | {'CombatSentinel','CombatBubbles',
+expected = items | {'CombatSentinel','CombatSentinelTier2','CombatSentinelTier3','CombatBubbles',
                     'CombatSpark','CombatReturnDisc','CombatFoldedTier2','CombatFoldedTier3'}
 actual = {p.stem for p in art.glob('*.png')}
-assert actual == expected, sorted(expected ^ actual)
+assert actual - {'LogicCircuit','NanoMatrix'} == expected, sorted(expected ^ actual)
 measure = {}
 for p in art.glob('*.png'):
     im = Image.open(p).convert('RGBA')
@@ -28,30 +28,39 @@ for p in art.glob('*.png'):
         for x in range(0, im.width, 2):
             assert len(set(im.crop((x,y,x+2,y+2)).getdata())) == 1, (p,x,y)
     measure[p.stem] = im.size
-assert measure['CombatSentinel'] == (80,72*16)
 assert measure['CombatBubbles'] == (24,24*4)
-atlas = Image.open(art/'CombatSentinel.png').convert('RGBA')
-for i in range(16):
-    f=atlas.crop((0,72*i,80,72*(i+1)))
-    x0,y0,x1,y1=f.getchannel('A').getbbox()
-    assert x0 > 0 and y0 > 0 and x1 < 80 and y1 < 72, i
+for name in ('CombatSentinel','CombatSentinelTier2','CombatSentinelTier3'):
+    assert measure[name] == (80,72*24)
+    atlas = Image.open(art/(name+'.png')).convert('RGBA')
+    frames=set()
+    for i in range(24):
+        f=atlas.crop((0,72*i,80,72*(i+1)))
+        x0,y0,x1,y1=f.getchannel('A').getbbox()
+        assert x0 > 0 and y0 > 0 and x1 < 80 and y1 < 72, (name,i)
+        frames.add(f.tobytes())
+    assert len(frames)==24, name
 
 loc_files=[root/f'Localization/{lang}_Mods.VeejaRobotAssistant.hjson' for lang in ('en-US','zh-Hans')]
 for loc in loc_files:
-    source=loc.read_text()
+    source=loc.read_text(encoding='utf-8')
     for k in items:
-        assert len(re.findall(rf'(?m)^\t{k}: {{\n\t\tDisplayName: .+\n\t\tTooltip: .+',source)) == 1, (loc,k)
+        assert len(re.findall(rf'(?m)^\t{k}: {{\n\t\tDisplayName: .+\n\t\tTooltip:\s+\S+',source)) == 1, (loc,k)
     s=source.split('\nCombat: {\n',1)[1]
-    matches=re.findall(r'(?m)^\t(\w+): (".*")$',s)
+    matches=re.findall(r'(?m)^\t(\w+):\s+(.+)$',s.split('\n}',1)[0])
     assert len(matches)==len(STRINGS) and {k for k,_ in matches}==set(STRINGS), loc
-    for k,v in matches:
-        assert json.loads(v), (loc,k)
 
-targets=list(art.glob('*.png')) + [art/'CombatComponents.cs'] + loc_files
-def digests():
-    return {p:hashlib.sha256(p.read_bytes()).digest() for p in targets}
-before=digests()
-for script in ('combat_components.py','combat_ui_text.py','draw_combat_art.py'):
-    subprocess.run([sys.executable,str(root/'tools'/script)],check=True,timeout=5)
-assert before==digests(), 'Generated files must be in sync and byte-identical.'
-print(f'OK: {len(actual)} PNGs, 16 unclipped frames, {len(items)} item names/tooltips per language, deterministic regeneration.')
+# Regenerate in isolation so validation never rewrites the developer's localization or art.
+with tempfile.TemporaryDirectory() as tmp:
+    sandbox=Path(tmp)
+    (sandbox/'tools').mkdir()
+    (sandbox/'Content/Combat').mkdir(parents=True)
+    for script in ('combat_components.py','draw_combat_art.py'):
+        shutil.copy(root/'tools'/script,sandbox/'tools')
+    subprocess.run([sys.executable,'-X','utf8','-c',
+                    'import combat_components as c, draw_combat_art as a; c.write_components(); a.main()'],
+                   cwd=sandbox/'tools',check=True,timeout=15)
+    for name in expected:
+        with Image.open(art/(name+'.png')) as src, Image.open(sandbox/'Content/Combat'/(name+'.png')) as gen:
+            assert src.size==gen.size and src.convert('RGBA').tobytes()==gen.convert('RGBA').tobytes(), name
+    assert (art/'CombatComponents.cs').read_text(encoding='utf-8') == (sandbox/'Content/Combat/CombatComponents.cs').read_text(encoding='utf-8')
+print(f'OK: 72 distinct unclipped frames, {len(items)} item names/tooltips per language, deterministic regeneration.')

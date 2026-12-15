@@ -13,13 +13,13 @@ namespace VeejaRobotAssistant.Content.Mining;
 
 internal sealed class MiningSupplyPanel : MineSection
 {
-    private static readonly string[] Labels = ["SupplyTorches", "SupplyRopes", "SupplyStone", "SupplyWood", "SupplyKeys"];
-    private const int Pitch = 44;
+    private static readonly string[] Labels = ["SupplyTorches", "SupplyRopes", "SupplyStone", "SupplyWood", "SupplyKeys", "SupplyPlatforms"];
+    private const int Pitch = 41;
     private string message = string.Empty;
     private ulong messageUntil;
-    internal MiningSupplyPanel() : base(0, 0, 576, 318, "SupplyTitle", "SupplyPriority")
+    internal MiningSupplyPanel() : base(0, 0, 576, 318, "SupplyTitle")
     {
-        Append(new MineLabel(106, 6, 248, () => Text("SupplyTransfer"), "SupplyPriority"));
+        Append(new MineLabel(106, 6, 248, () => Text("SupplyTransfer")));
         var import = new RobotButton(() => Text("ImportSupplies"), () =>
         {
             int count = Current.ImportSupplies();
@@ -51,7 +51,6 @@ internal sealed class MiningSupplyPanel : MineSection
                 Append(slot);
             }
         }
-        Append(new MineLabel(8, 264, 560, Current.StockSummary, "SupplyPriority"));
         Append(new MineLabel(8, 290, 560, () =>
             Main.GameUpdateCount < messageUntil ? message : Current.StorageSummary()));
     }

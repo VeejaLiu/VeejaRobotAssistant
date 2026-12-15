@@ -29,7 +29,7 @@ public sealed partial class MiningStation
             int type = item.type, before = item.stack;
             Stow(m, item);
             int left = item.IsAir ? 0 : item.stack;
-            if (left != before)
+            if (left != before && (left > 0 || Sample("ground-loot")))
                 Trace(m, $"ground-loot tile={tile} type={type} stored={before - left} remaining={left}");
             if (left > 0 && !m.Returning && m.Job != null && Automation.FullReturn)
             {
@@ -39,14 +39,14 @@ public sealed partial class MiningStation
         }
     }
 
-    private bool ClearAttachments(Miner m, Point p, bool sealingLava = false)
+    private bool ClearAttachments(Miner m, Point p, bool sealingLiquid = false)
     {
         Tile t = Main.tile[p.X, p.Y];
         if ((!Wired(t) && !t.HasActuator) || !InBounds(p)) return false;
         // Validate storage and furniture before
         // touching their wiring, then revisit the cleared cell on the next step.
         if (t.HasTile && (NeedsClearing(t) || !WorldGen.CanKillTile(p.X, p.Y))) return false;
-        if (ProtectionAt(p, out _, sealingLava) != null) { Block(m, p); return true; }
+        if (ProtectionAt(p, out _, sealingLiquid) != null) { Block(m, p); return true; }
         Span<bool> occupied = stackalloc bool[Main.maxItems];
         for (int i = 0; i < occupied.Length; i++) occupied[i] = Main.item[i].active;
         if (t.RedWire) WorldGen.KillWire(p.X, p.Y);
@@ -113,7 +113,7 @@ public sealed partial class MiningStation
             int before = item.stack;
             Stow(m, item);
             int left = item.IsAir ? 0 : item.stack;
-            if (before != left || m.Status != "Full")
+            if ((before != left || m.Status != "Full") && (left > 0 || Sample("loot")))
                 Trace(m, $"{drop.Source}-loot tile={drop.Tile} type={drop.Type} stored={before - left} remaining={left}");
             if (left != 0) continue;
             item.TurnToAir();

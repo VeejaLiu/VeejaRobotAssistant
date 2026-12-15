@@ -16,14 +16,21 @@ namespace VeejaRobotAssistant.Common.UI;
 [Autoload(Side = ModSide.Client)]
 public sealed class RobotMapLayer : ModMapLayer
 {
-    private enum Portrait : byte { Garden, Woodland, Mining, Combat }
+    private enum Portrait : byte { Garden, Woodland, Mining, Combat, Fishing }
     private Asset<Texture2D> heads = null!;
+    private Asset<Texture2D> fishingHead = null!;
 
-    public override void Load() =>
+    public override void Load()
+    {
         heads = ModContent.Request<Texture2D>($"{Mod.Name}/Content/RobotMapHeads", AssetRequestMode.ImmediateLoad);
+        fishingHead = ModContent.Request<Texture2D>($"{Mod.Name}/Content/FishingMapHead", AssetRequestMode.ImmediateLoad);
+    }
 
     private bool DrawHead(ref MapOverlayDrawContext context, Portrait portrait, Vector2 center)
     {
+        if (portrait == Portrait.Fishing)
+            return context.Draw(fishingHead.Value, center / 16f, Color.White, new SpriteFrame(1, 1, 0, 0)
+                { PaddingX = 0, PaddingY = 0 }, 1f, 1.2f, Alignment.Center).IsMouseOver;
         SpriteFrame frame = new(4, 1, (byte)portrait, 0) { PaddingX = 0, PaddingY = 0 };
         return context.Draw(heads.Value, center / 16f, Color.White, frame, 1f, 1.2f, Alignment.Center).IsMouseOver;
     }
@@ -38,6 +45,7 @@ public sealed class RobotMapLayer : ModMapLayer
             Portrait? portrait = npc.ModNPC switch
             {
                 GardenSentinelRobot => Portrait.Garden,
+                FishingSentinelRobot => Portrait.Fishing,
                 WoodlandSentinelRobot => Portrait.Woodland,
                 CombatSentinel => Portrait.Combat,
                 _ => null

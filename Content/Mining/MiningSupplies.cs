@@ -8,16 +8,55 @@ namespace VeejaRobotAssistant.Content.Mining;
 public sealed partial class MiningStation
 {
     private const int KeyRow = 4;
+    private const int PlatformRow = 5;
     internal const int SupplyColumns = 8;
     internal Item[][] Supplies { get; private set; } = NewSupplies();
     private static Item[][] NewSupplies() =>
-        [Empty(SupplyColumns), Empty(SupplyColumns), Empty(SupplyColumns), Empty(SupplyColumns), Empty(SupplyColumns)];
+        [Empty(SupplyColumns), Empty(SupplyColumns), Empty(SupplyColumns),
+         Empty(SupplyColumns), Empty(SupplyColumns), Empty(SupplyColumns)];
 
-    // Row order is also the on-disk order. Unload and drill upgrades only see Storage().
+    // Append new rows so existing worlds keep their original slot assignments.
     internal static int SupplyRow(Item item) => item.IsAir ? -1 :
         item.type is ItemID.GoldenKey or ItemID.ShadowKey ? KeyRow : !item.consumable ? -1 :
         TorchSupply(item) ? 0 : RopeSupply(item) ? 1 :
-        StoneTile(item.createTile) ? 2 : WoodTile(item.createTile) ? 3 : -1;
+        StoneTile(item.createTile) ? 2 : WoodTile(item.createTile) ? 3 :
+        PlatformTile(item.createTile) ? PlatformRow : -1;
+
+    private static bool PlatformTile(int type) => type == TileID.Platforms ||
+        (type >= TileID.Count && type < TileID.Sets.Platforms.Length && TileID.Sets.Platforms[type]);
+
+    // Reuse placement templates across dispatch scans. They never enter a saved inventory.
+    private readonly Dictionary<int, Item> testSupplies = new();
+
+    private Item TestSupply(int type)
+    {
+        if (!testSupplies.TryGetValue(type, out Item? item))
+            testSupplies[type] = item = new Item(type);
+        return item;
+    }
+
+    private bool IsTestSupply(Item stack) =>
+        testSupplies.TryGetValue(stack.type, out Item? item) && ReferenceEquals(item, stack);
+
+    // For walkways, search every platform source before spending even carried stone.
+    private Item? FindPlatform(Miner m)
+    {
+        if (Automation.FastMiningTest) return TestSupply(ItemID.WoodPlatform);
+
+        static Item? Scan(Item[] slots)
+        {
+            foreach (Item item in slots)
+                if (!item.favorited && SupplyRow(item) == PlatformRow) return item;
+            return null;
+        }
+
+        if (Scan(m.Cargo) is Item carried) return carried;
+        if (!Connected || room?.Valid != true) return null;
+        if (Scan(Supplies[PlatformRow]) is Item reserved) return reserved;
+        foreach (var slots in Storage())
+            if (Scan(slots) is Item platform) return platform;
+        return null;
+    }
 
     // Only inert, non-falling blocks that can be dug back out of a temporary seal.
     private static bool StoneTile(int tile) => tile is TileID.Stone or TileID.GrayBrick or TileID.StoneSlab
@@ -104,6 +143,9 @@ public sealed partial class MiningStation
     private Item? FindSupply(Miner m, bool rope, bool underwater = false)
     {
         int preferred = rope ? ItemID.Rope : ItemID.Torch;
+        if (Automation.FastMiningTest)
+            return TestSupply(!rope && underwater ? ItemID.CoralTorch : preferred);
+
         Item? other = null;
         Item? Scan(Item[] slots)
         {

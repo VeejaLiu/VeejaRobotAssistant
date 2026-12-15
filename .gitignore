@@ -17,3 +17,6 @@ tModLoader.targets
 
 # Local editor backup copies
 *.bak*
+
+# Python tool caches
+__pycache__/

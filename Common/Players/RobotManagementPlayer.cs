@@ -22,13 +22,12 @@ public sealed class RobotManagementPlayer : ModPlayer
             return true;
         if (Main.netMode == NetmodeID.SinglePlayer && ModContent.GetInstance<CombatManagementSystem>().HandleShiftDeposit(ref item))
             return true;
-        if (!RobotManagementSystem.IsOpen() || item.IsAir || item.favorited)
+        if (!RobotManagementSystem.IsWarehouseOpen() || item.IsAir || item.favorited)
             return false;
 
-        if (!ModContent.GetInstance<RobotManagementSystem>().TryDeposit(ref item))
-            return false;
-
-        SoundEngine.PlaySound(SoundID.Grab);
+        // A full robot inventory must not turn a deposit into vanilla quick trash.
+        if (ModContent.GetInstance<RobotManagementSystem>().TryDeposit(ref item))
+            SoundEngine.PlaySound(SoundID.Grab);
         return true;
     }
 }

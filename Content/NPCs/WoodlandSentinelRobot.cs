@@ -281,18 +281,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         // it endlessly reverse on slopes, even though it can work from beside the target.
         if (!IsWithinWorkReach(target))
         {
-            // The robot can only walk horizontally. Once it reaches the correct column, a
-            // distant height is a terrain-access failure, not something it can solve by turning.
-            if (Math.Abs(NPC.Center.X - target.X) <= TaskReachHorizontalDistance
-                && Math.Abs(NPC.Center.Y - target.Y) > TaskReachVerticalDistance)
-            {
-                Log($"Discarded unreachable {DescribeJob(job)}: vertical gap is {Math.Abs(NPC.Center.Y - target.Y):0}px.");
-                DebugChat(Text("Logs.Woodland.Unreachable", DescribeJob(job)));
-                FinishJob(job, false);
-                return;
-            }
-
-            MoveToward(target.X);
+            MoveToward(target, TaskReachVerticalDistance);
             return;
         }
         NPC.velocity.X = 0f;
@@ -520,7 +509,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             : Text(key, value.Position.X, value.Position.Y);
     }
 
-    protected override void DropPackedRemote(IEntitySource source)
+    protected override bool TryDropPackedRemote(IEntitySource source)
     {
         int index = Item.NewItem(source, NPC.Hitbox, ModContent.ItemType<WoodlandSentinelRemote>(), noBroadcast: true);
         if (index >= 0 && index < Main.maxItems && Main.item[index].ModItem is WoodlandSentinelRemote packed)
@@ -528,7 +517,9 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             packed.StoreRobot(this);
             if (Main.netMode == NetmodeID.Server)
                 NetMessage.SendData(MessageID.SyncItem, number: index);
+            return true;
         }
+        return false;
     }
 
     protected override Job ReadJobExtraAI(BinaryReader reader)

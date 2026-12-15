@@ -91,13 +91,34 @@ internal static class CombatWeapon
         ProjectileID.NanoBullet or ProjectileID.GoldenBullet or
         ProjectileID.PoisonDart or ProjectileID.PoisonDartBlowgun or ProjectileID.CrystalDart or ProjectileID.IchorDart or ProjectileID.RocketI or ProjectileID.RocketIII;
 
-    public static int AmmoSlot(CombatLoadout kit, Item weapon)
+    public static int AmmoSlot(CombatLoadout kit, Item weapon) => AmmoSlot(kit, weapon, out _);
+
+    // Target selection and cadence checks must never move or consume inventory.
+    public static int AmmoSlot(CombatLoadout kit, Item weapon, out int reloadInto)
     {
+        reloadInto = -1;
+        int empty = -1;
         for (int slot = CombatLoadout.AmmoStart; slot < CombatLoadout.AmmoStart + kit.AmmoCount; slot++)
         {
             Item ammo = kit.Items[slot];
-            if (!ammo.IsAir && ammo.ammo == weapon.useAmmo && SupportsAmmo(ammo))
+            if (ammo.IsAir)
+            {
+                if (empty < 0) empty = slot;
+            }
+            else if (ammo.ammo == weapon.useAmmo && SupportsAmmo(ammo))
                 return slot;
+        }
+
+        int supply = kit.Level(ChipBranch.Supply);
+        if (supply < 2 || (empty < 0 && supply < 3))
+            return -1;
+        for (int slot = CombatLoadout.BackpackStart; slot < CombatLoadout.Slots; slot++)
+        {
+            Item ammo = kit.Items[slot];
+            if (ammo.IsAir || ammo.favorited || ammo.ammo != weapon.useAmmo || !SupportsAmmo(ammo))
+                continue;
+            reloadInto = empty; // Spatial Supply can also fire in place when all slots are occupied.
+            return slot;
         }
         return -1;
     }

@@ -56,6 +56,9 @@ def read_png(path):
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     expected = {
+        "Content/NPCs/FishingSentinelRobot.png": ((80, 36 * 72), 12),
+        "Content/Items/FishingSentinelRemote.png": ((44, 40), 12),
+        "Content/FishingMapHead.png": ((34, 34), 12),
         "Content/NPCs/GardenSentinelRobot.png": ((80, 36 * 72), 12),
         "Content/NPCs/WoodlandSentinelRobot.png": ((80, 32 * 72), 11),
         "Content/Items/GardenSentinelRemote.png": ((46, 44), 12),

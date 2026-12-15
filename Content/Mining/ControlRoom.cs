@@ -34,7 +34,8 @@ internal sealed class ControlRoom
     internal bool Valid => Closed && Walls && Chest && Exit;
     internal bool Contains(Point cell) => interior.Contains(cell);
 
-    internal bool Protects(Point p) => interior.Contains(p) ||
+    internal bool Protects(Point p) => interior.Contains(p) || entrances.Contains(p) ||
+        entrances.Contains(new Point(p.X, p.Y - 1)) ||
         interior.Contains(new Point(p.X - 1, p.Y)) || interior.Contains(new Point(p.X + 1, p.Y)) ||
         interior.Contains(new Point(p.X, p.Y - 1)) || interior.Contains(new Point(p.X, p.Y + 1));
 

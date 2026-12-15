@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Common.UI;
+using VeejaRobotAssistant.Common.Navigation;
 
 namespace VeejaRobotAssistant.Content.Combat;
 
@@ -19,13 +20,18 @@ public sealed partial class CombatSentinel : ModNPC
     internal CombatStatus Status { get; private set; }
     internal Vector2 Anchor { get; private set; }
     private readonly int[] cooldown = new int[2];
-    private Vector2 aim = Vector2.UnitX;
+    private int leadHand;
+    private readonly int[] mountSides = [1, 1];
+    private readonly int[] targets = [-1, -1];
+    private readonly Vector2[] aims = [Vector2.UnitX, Vector2.UnitX];
+    private readonly int[] swings = new int[2];
     private static readonly Vector2[] EscortOffsets =
         [new(-48, -8), new(-32, -8), new(40, -8), new(0, -40), new(0, 40), Vector2.Zero];
+    private readonly FlightNavigator flight = new();
     private int blockedTicks, phaseTicks;
     private int escortDirection, turnTicks;
     private Vector2 phaseExit;
-    private int tick, target = -1, facing = 1, patrol = 1, firing, lastCombat, hurtCooldown;
+    private int tick, facing = 1, patrol = 1, lastCombat, hurtCooldown;
     private float repairCredit;
     private bool initialized;
 
@@ -34,7 +40,7 @@ public sealed partial class CombatSentinel : ModNPC
 
     public override void SetStaticDefaults()
     {
-        Main.npcFrameCount[Type] = 16;
+        Main.npcFrameCount[Type] = ChassisFrames;
         NPCID.Sets.NoTownNPCHappiness[Type] = true;
     }
 
@@ -165,12 +171,14 @@ public sealed partial class CombatSentinel : ModNPC
 
         Player player = Main.LocalPlayer;
         tick = tick == int.MaxValue ? 0 : tick + 1;
-        if (firing > 0) firing--;
         if (pulseTicks > 0) pulseTicks--;
         if (lastCombat > 0) lastCombat--;
         if (hurtCooldown > 0) hurtCooldown--;
         for (int i = 0; i < cooldown.Length; i++)
+        {
             if (cooldown[i] > 0) cooldown[i]--;
+            if (swings[i] > 0) swings[i]--;
+        }
 
         // Repair runs during dialogue and management, even if enemies stay nearby.
         if (Kit.Disabled)
@@ -195,13 +203,23 @@ public sealed partial class CombatSentinel : ModNPC
         Vector2 home = escort ? formationHome ?? EscortHome(player) : Anchor;
         bool catchingUp = CatchUp(player, home, escort);
         if (!catchingUp && tick % ScanCadence == 1)
-            target = SelectTarget(home);
-        else if (!ValidTarget(target))
-            target = -1;
-        NPC? enemy = ValidTarget(target) ? Main.npc[target] : null;
+            SelectTargets(home);
+        NPC? main = TargetFor(0), off = Kit.WeaponCount > 1 ? TargetFor(1) : null;
+        int driver = (leadHand == 0 ? main : off) != null ? leadHand : 1 - leadHand;
+        NPC? enemy = driver == 0 ? main : off;
         if (!catchingUp)
         {
-            Move(player, home, enemy);
+            Move(player, home, enemy, enemy != null && CombatWeapon.For(Kit.Items[driver]).IsCloseRange());
+            for (int hand = 0; hand < Kit.WeaponCount; hand++)
+            {
+                if (swings[hand] > 0) continue;
+                NPC? focus = hand == 0 ? main : off;
+                // Keep the last direction during retraction instead of snapping across the body.
+                if (focus == null && extension[hand] > 0) continue;
+                mountSides[hand] = focus == null ? facing : MountSide(focus);
+                aims[hand] = focus == null ? new Vector2(facing, 0)
+                    : (focus.Center - Muzzle(hand, focus)).SafeNormalize(new Vector2(facing, 0));
+            }
             KeepSpacing();
         }
         if (tick % 6 == 1) CheckHazards();
@@ -269,19 +287,19 @@ public sealed partial class CombatSentinel : ModNPC
         {
             NPC.Center = home;
             EndPhase();
-            target = -1;
+            Array.Fill(targets, -1);
             return true;
         }
         if (phaseTicks == 0)
         {
             bool blocked = !Collision.CanHitLine(NPC.Center, 1, 1, player.Center, 1, 1) ||
                 ((NPC.collideX || NPC.collideY) && distance > 80 * 80);
-            blockedTicks = blocked ? blockedTicks + 1 : 0;
+            blockedTicks = blocked && !flight.Detouring ? blockedTicks + 1 : 0;
             if (blockedTicks < 18 || !ClearAt(home))
                 return false;
             phaseExit = home;
             phaseTicks = 60;
-            target = -1;
+            Array.Fill(targets, -1);
         }
         if (ClearAt(home))
             phaseExit = home;
@@ -302,28 +320,75 @@ public sealed partial class CombatSentinel : ModNPC
         return true;
     }
 
-    private void GlideTo(Vector2 point)
+    private void GlideTo(Vector2 point, float speedLimit = 24f)
     {
-        // Damped spring at 60 ticks/s. Distance drives acceleration, including during falls.
-        Vector2 delta = point - NPC.Center;
-        float catchUp = MathHelper.SmoothStep(0f, 1f, MathHelper.Clamp((delta.Length() - 96f) / 160f, 0f, 1f));
-        float response = MathHelper.Lerp(.09f, .16f, catchUp);
-        Vector2 acceleration = delta * (response * response) - NPC.velocity * (1.9f * response);
-        // Keep enough braking force after a fast descent, even close to the goal.
-        float limit = MathHelper.Lerp(.48f, 1.5f, catchUp);
-        if (Vector2.Dot(acceleration, NPC.velocity) < 0)
-            limit = Math.Max(limit, Math.Min(1.5f, NPC.velocity.Length() * .1f));
-        if (acceleration.LengthSquared() > limit * limit)
-            acceleration = acceleration.SafeNormalize(Vector2.Zero) * limit;
-        NPC.velocity += acceleration;
-        if (NPC.velocity.LengthSquared() > 24f * 24f)
-            NPC.velocity = NPC.velocity.SafeNormalize(Vector2.Zero) * 24f;
+        NPC.velocity = ReturnVelocity(point - NPC.Center, NPC.velocity, speedLimit);
     }
 
-    private int SelectTarget(Vector2 home)
+    // Keep forward momentum only. Brake in the remaining distance, including the last step.
+    private static Vector2 ReturnVelocity(Vector2 delta, Vector2 velocity, float speedLimit)
     {
-        float radius = Kit.Has<Sonar>() ? 560f : 400f;
-        int best = -1;
+        float distance = delta.Length();
+        if (distance <= 1f) return delta;
+        Vector2 direction = delta / distance;
+        float forward = Math.Max(0f, Vector2.Dot(velocity, direction));
+        float acceleration = Math.Clamp(distance / 160f, .48f, 1.5f);
+        float speed = Math.Min(speedLimit, Math.Min(forward + acceleration, MathF.Sqrt(2f * distance)));
+        return direction * Math.Min(distance, speed);
+    }
+
+    private NPC? TargetFor(int hand) => ValidTarget(targets[hand]) ? Main.npc[targets[hand]] : null;
+
+    private float Leash => Kit.Mode == CombatMode.Guard ? 88f :
+        Kit.Mode == CombatMode.Escort ? 180f : Kit.PatrolTiles * 16f;
+
+    private static float DistanceTo(NPC enemy, Vector2 point) =>
+        Vector2.Distance(point, Vector2.Clamp(point, enemy.TopLeft, enemy.BottomRight));
+
+    private float Reach(WeaponKind kind)
+    {
+        float reach = kind switch
+        {
+            WeaponKind.Flail => 120f,
+            WeaponKind.Spear => 82f,
+            WeaponKind.Whip => 98f,
+            _ => 56f
+        };
+        return Kit.Has<MeleeModule>() ? reach * 1.2f : reach;
+    }
+
+    private WeaponKind ReadyKind(int hand)
+    {
+        if (hand >= Kit.WeaponCount) return WeaponKind.Unsupported;
+        Item item = Kit.Items[hand];
+        WeaponKind kind = CombatWeapon.For(item);
+        return kind == WeaponKind.Ranged && CombatWeapon.AmmoSlot(Kit, item) < 0
+            ? WeaponKind.Unsupported : kind;
+    }
+
+    private void SelectTargets(Vector2 home)
+    {
+        WeaponKind a = ReadyKind(0), b = ReadyKind(1);
+        // Give the shorter reach first choice. A dry slot never reserves an enemy.
+        bool preferSecond = a == WeaponKind.Unsupported || (b.IsCloseRange() &&
+            (!a.IsCloseRange() || Reach(b) < Reach(a)));
+        int first = preferSecond && b != WeaponKind.Unsupported ? 1 : 0;
+        leadHand = first;
+        int second = 1 - first;
+        WeaponKind primary = first == 0 ? a : b, secondary = first == 0 ? b : a;
+        targets[first] = SelectTarget(home, first, primary, -1);
+        targets[second] = secondary == WeaponKind.Unsupported ? -1 :
+            SelectTarget(home, second, secondary, targets[first]);
+    }
+
+    private int SelectTarget(Vector2 home, int hand, WeaponKind kind, int reserved)
+    {
+        bool sonar = Kit.Has<Sonar>();
+        float radius = sonar ? 560f : 400f;
+        bool close = kind.IsCloseRange();
+        float reach = close ? Reach(kind) : 0;
+        int type = kind == WeaponKind.Unsupported ? ItemID.None : Kit.Items[hand].type;
+        int best = -1, shared = -1;
         float score = float.MaxValue;
         foreach (NPC enemy in Main.ActiveNPCs)
         {
@@ -333,8 +398,24 @@ public sealed partial class CombatSentinel : ModNPC
             if (distance > radius * radius || Vector2.DistanceSquared(home, enemy.Center) > (radius + 120) * (radius + 120))
                 continue;
             bool clear = Visible(enemy);
-            if (!clear && (!Kit.Has<Sonar>() || !HasIndirectWeapon()))
+            if (!clear && (!sonar || (type != ItemID.DaedalusStormbow &&
+                (type != ItemID.Vilethorn || DistanceTo(enemy, NPC.Center) > 150f))))
                 continue;
+            if (type == ItemID.DaedalusStormbow && !OpenAbove(enemy))
+                continue;
+            if (clear && !close && DualMounts && type != ItemID.DaedalusStormbow &&
+                !Collision.CanHitLine(Muzzle(hand, enemy), 1, 1, enemy.Center, 1, 1))
+                continue;
+            bool inReach = !close || DistanceTo(enemy, NPC.Center) <= reach;
+            if (!inReach && ((reserved >= 0 && enemy.whoAmI != reserved) || DistanceTo(enemy, home) > Leash + reach))
+                continue;
+            // Split only when the alternative can be engaged. Preserve explicit boss focus.
+            if (enemy.whoAmI == reserved)
+            {
+                if (Kit.Priority == TargetPriority.Boss && enemy.boss) return reserved;
+                shared = reserved;
+                continue;
+            }
             float value = distance + (clear ? 0f : 15000f);
             if (Kit.Priority == TargetPriority.Boss && enemy.boss)
                 value -= 1_000_000;
@@ -346,21 +427,20 @@ public sealed partial class CombatSentinel : ModNPC
                 score = value;
             }
         }
-        return best;
+        return best >= 0 ? best : shared;
     }
 
-    private bool HasIndirectWeapon()
+    private static bool OpenAbove(NPC enemy)
     {
-        for (int i = 0; i < Kit.WeaponCount; i++)
-            if (Kit.Items[i].type is ItemID.Vilethorn or ItemID.DaedalusStormbow)
-                return true;
-        return false;
+        Vector2 start = enemy.Center - new Vector2(0, 160);
+        return WorldGen.InWorld((int)start.X / 16, (int)start.Y / 16, 10) &&
+            Collision.CanHitLine(start, 4, 4, enemy.Center, 2, 2);
     }
 
     private bool Visible(NPC enemy) =>
         Collision.CanHitLine(NPC.Center, 1, 1, enemy.Center, 1, 1);
 
-    private void Move(Player player, Vector2 home, NPC? enemy)
+    private void Move(Player player, Vector2 home, NPC? enemy, bool closeWeapon)
     {
         Vector2 goal = home;
         if (Kit.Mode == CombatMode.Patrol)
@@ -371,38 +451,38 @@ public sealed partial class CombatSentinel : ModNPC
         }
         if (enemy is not null)
         {
-            bool closeWeapon = CombatWeapon.For(Kit.Items[0]).IsCloseRange();
             Vector2 offset = NPC.Center - enemy.Center;
             float standoff = closeWeapon ? 38 : 154;
             goal = enemy.Center + offset.SafeNormalize(Vector2.UnitX) * standoff;
-            float leash = Kit.Mode == CombatMode.Guard ? 88f : Kit.Mode == CombatMode.Escort ? 180f : Kit.PatrolTiles * 16f;
+            float leash = Leash;
             Vector2 delta = goal - home;
             if (delta.LengthSquared() > leash * leash)
                 goal = home + delta.SafeNormalize(Vector2.Zero) * leash;
-            aim = (enemy.Center - NPC.Center).SafeNormalize(aim);
-            facing = aim.X < 0 ? -1 : 1;
+            if (Math.Abs(offset.X) > 1f) facing = offset.X > 0 ? -1 : 1;
         }
         else if (Math.Abs(NPC.velocity.X) > .5f)
         {
             facing = NPC.velocity.X < 0 ? -1 : 1;
-            aim = new Vector2(facing, 0);
         }
 
         bool escort = Escorting(player);
         bool following = escort && (enemy is null || player.velocity.Y > 2 ||
             Vector2.DistanceSquared(player.Center, NPC.Center) > 200 * 200);
-        Vector2 bob = new(0, (float)Math.Sin(tick * .07f) * 4);
-        if (following)
-        {
-            GlideTo(Bound(home + bob));
-            return;
-        }
-        goal = Bound(goal + bob);
-        Vector2 velocity = (goal - NPC.Center) * .065f;
-        // Match the farming robots' pace between encounters without slowing pursuit.
+        goal = Bound(following ? home : goal);
         float maxSpeed = Kit.Mode == CombatMode.Patrol && enemy is null
             ? 1.25f
             : Kit.Tier == 3 ? 7.8f : 5.8f;
+        bool routed = flight.TryStep(NPC, goal, out Vector2 waypoint);
+        if (routed && (flight.Detouring || following || enemy is null))
+        {
+            GlideTo(waypoint, following ? 24f : maxSpeed);
+            if (enemy is null && Math.Abs(NPC.velocity.X) > .5f)
+                facing = Math.Sign(NPC.velocity.X);
+            return;
+        }
+        // Keep the existing short obstacle recovery if a moving destination is
+        // inside terrain, or the local search could not reach it within budget.
+        Vector2 velocity = (goal - NPC.Center) * .065f;
         if (velocity.LengthSquared() > maxSpeed * maxSpeed)
             velocity = velocity.SafeNormalize(Vector2.Zero) * maxSpeed;
         if (!escort && NPC.collideX && Math.Abs(goal.X - NPC.Center.X) > 10)
@@ -454,8 +534,8 @@ public sealed partial class CombatSentinel : ModNPC
         if (Kit.Disabled)
             return;
         NPC.velocity = Vector2.Zero;
-        target = -1;
-        firing = 0;
+        Array.Fill(targets, -1);
+        Array.Clear(swings);
         repairCredit = 0;
         Kit.RepairTicks = Kit.RepairDuration;
         Kit.Durability = 0;

@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using VeejaRobotAssistant.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -19,9 +21,6 @@ public abstract class CombatComponent : ModItem
         Item.rare = ItemRarityID.Green;
         Item.value = Item.sellPrice(silver: 30);
     }
-
-    internal static Recipe Station(Recipe recipe, int tier) =>
-        recipe.AddTile(tier <= 2 ? TileID.Anvils : TileID.MythrilAnvil);
 }
 
 public abstract class CombatChip : CombatComponent
@@ -64,6 +63,24 @@ public sealed class CombatFolded : ModItem
     public override void ModifyTooltips(List<TooltipLine> lines)
     {
         lines.Add(new TooltipLine(Mod, "CombatTier", CombatText.Get("Tier", Kit.Tier)));
+        lines.Add(new TooltipLine(Mod, "CombatSettings",
+            CombatText.Get("Mode", CombatText.Get(Kit.Mode.ToString())) + "  ·  " +
+            CombatText.Get("Priority", CombatText.Get(Kit.Priority.ToString()))));
+        if (Kit.Disabled)
+            lines.Add(new TooltipLine(Mod, "RepairTime", RobotTooltip.Text("Rebuilding", (Kit.RepairTicks + 59) / 60)));
+
+        void AddSection(string key, int start, int capacity, bool equipment = true)
+        {
+            var items = Kit.Items.Skip(start).Take(capacity).Where(item => !item.IsAir).ToArray();
+            string label = equipment ? CombatText.Get(key) : RobotTooltip.Text("PackedBag");
+            lines.Add(new TooltipLine(Mod, key, RobotTooltip.Text("PackedSlots", label, items.Length, capacity)));
+            RobotTooltip.AddItems(Mod, lines, key, items, equipment);
+        }
+
+        AddSection("Weapons", 0, Kit.WeaponCount);
+        AddSection("Ammo", CombatLoadout.AmmoStart, Kit.AmmoCount);
+        AddSection("Chips", CombatLoadout.ChipStart, Kit.ChipCount);
+        AddSection("Backpack", CombatLoadout.BackpackStart, CombatLoadout.BackpackSize, false);
     }
 
     public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
@@ -72,7 +89,8 @@ public sealed class CombatFolded : ModItem
         if (Kit.Tier == 1)
             return true;
         Texture2D art = ModContent.Request<Texture2D>($"{Mod.Name}/Content/Combat/CombatFoldedTier{Kit.Tier}").Value;
-        spriteBatch.Draw(art, position, frame, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
+        float fit = System.Math.Min((float)frame.Width / art.Width, (float)frame.Height / art.Height);
+        spriteBatch.Draw(art, position, null, drawColor, 0f, art.Size() * .5f, scale * fit, SpriteEffects.None, 0f);
         return false;
     }
 
@@ -100,9 +118,9 @@ public sealed class CombatFolded : ModItem
     }
 
     public override void AddRecipes() =>
-        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 15)
-            .AddRecipeGroup("VeejaRobotAssistant:BasicMetal", 10)
-            .AddIngredient(ItemID.Lens, 2).AddIngredient(ItemID.FallenStar, 5)
+        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 12)
+            .AddRecipeGroup("VeejaRobotAssistant:BasicMetal", 6)
+            .AddIngredient(ItemID.FallenStar, 2)
             .AddTile(TileID.Anvils).DisableDecraft().Register();
 }
 
@@ -112,8 +130,13 @@ public sealed class CombatRecipeGroups : ModSystem
     {
         RecipeGroup.RegisterGroup("VeejaRobotAssistant:BasicMetal",
             new RecipeGroup(() => CombatText.Get("BasicMetal"), ItemID.CopperBar, ItemID.TinBar));
-        RecipeGroup.RegisterGroup("VeejaRobotAssistant:MechSoul",
-            new RecipeGroup(() => CombatText.Get("MechSoul"), ItemID.SoulofMight, ItemID.SoulofSight, ItemID.SoulofFright));
+        RecipeGroup.RegisterGroup("VeejaRobotAssistant:SilverTier",
+            new RecipeGroup(() => CombatText.Get("SilverTier"), ItemID.SilverBar, ItemID.TungstenBar));
+        RecipeGroup.RegisterGroup("VeejaRobotAssistant:ChipGem",
+            new RecipeGroup(() => CombatText.Get("ChipGem"), ItemID.Diamond, ItemID.Ruby, ItemID.Emerald,
+                ItemID.Sapphire, ItemID.Topaz, ItemID.Amethyst, ItemID.Amber));
+        RecipeGroup.RegisterGroup("VeejaRobotAssistant:GoldTier",
+            new RecipeGroup(() => CombatText.Get("GoldTier"), ItemID.GoldBar, ItemID.PlatinumBar));
     }
 }
 

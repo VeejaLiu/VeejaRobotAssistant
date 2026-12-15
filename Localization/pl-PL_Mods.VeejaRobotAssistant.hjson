@@ -1,4 +1,5 @@
 Mining: {
+	// FleetLevels: World fleet · Drill Lv. {0} · Movement Lv. {1} · Cargo Lv. {2} ({3} slots)
 	// MapMiner: Mining Sentinel #{0} · {1}
 	// ShaftRepair: Repairing the flooded shaft near depth {0}.
 	// WaterProtected: Protected area or world edge at ({0}, {1}).
@@ -8,10 +9,14 @@ Mining: {
 	// NeedTorch: "{0} routes need torches"
 	// NeedWaterTorch: "{0} routes need waterproof torches"
 	// NeedManualLight: Light {0} routes manually or enable automatic lighting
-	// NeedDrillII: Demonite or Crimtane at ({0}, {1}) requires Drill II.
-	// NoLightSite: No torch support near ({0}, {1}). Add a light and retry.
+	// NeedDrillII: Ore at ({0}, {1}) requires Drill II.
+	// NeedDrillIII: Ore at ({0}, {1}) requires Drill III.
+	// NeedDrillIV: Ore at ({0}, {1}) requires Drill IV.
+	// BeyondDrillLimit: Ore at ({0}, {1}) exceeds the strongest drill's power.
+	// NoLightSite: No torch support near ({0}, {1}). Add a light to trigger an automatic retry.
 	// NeedStone: "{0} awaiting stone"
 	// NeedSupport: "{0} awaiting stone or wood"
+	// NeedFloor: "{0} awaiting platforms, stone or wood"
 	// AuxLeft: Left shaft {0} tiles out, depth {1}
 	// AuxRight: Right shaft {0} tiles out, depth {1}
 	// MainDepth: Main shaft, depth {0}
@@ -19,6 +24,14 @@ Mining: {
 	// BranchRight: Level {0} right
 	// WaterLiquid: Unsafe liquid near ({0}, {1}).
 	// WaterFurniture: Protected object or mechanism at ({0}, {1}).
+	// LakeProtected: Large pool preserved at ({0}, {1}). Skipping this section.
+	// BypassUnavailable: No safe rejoin near ({0}, {1}). Checking side shafts.
+	// BypassOutside: The detour is outside the mine. Restore the previous depth and reach.
+	// BypassProgress: Shaft detour {0}/{1} · Rejoining the main shaft at depth {2}
+	// OreReturn: Returning to mine skipped ore near main shaft depth {0}.
+	// OreBypassProgress: Ore detour {0}/{1} · Rejoining the main shaft at depth {2}
+	// BypassNeedsRope: Enable rope placement to continue the detour.
+	// TempleProtected: Jungle Temple protected at ({0}, {1}). Checking alternate shafts.
 	// AltarProtected: Altar protected at ({0}, {1}). Checking alternate shafts.
 	// WaterStone: Supply stone to seal ({0}, {1}) and retry.
 	// WaterOccupied: Move clear of ({0}, {1}) and retry.
@@ -43,7 +56,7 @@ Mining: {
 	// UpgradeIron: Upgrade · {0} Iron/Lead Bars
 	// UpgradeGold: Upgrade · {0} Gold/Platinum Bars
 	// UpgradeHell: Upgrade · {0} Hellstone Bars
-	// NeedBars: Not enough bars in room chests. {0}
+	// NeedBars: Not enough bars. {0}
 	// Upgraded: Fleet upgrade · {0} level {1}
 	// Stalled: Passage blocked, retrying
 	// ClearingFall: Clearing fallen blocks
@@ -57,32 +70,33 @@ Mining: {
 	// Chest: Place at least one unlocked chest in this room for supplies and mined materials.
 	// Reconnect: Place a computer in a valid room and right-click it to reconnect the fleet.
 	// Repair: Complete the control room before deploying miners.
-	// SetMouth: Confirm underfoot
-	// ConfirmMouth: Confirm shaft position
 	// FollowFeet: Follow feet
 	// Following: Following feet ({0}, {1})
-	// Candidate: Preview ({0}, {1})
-	// MouthPosition: Confirmed shaft ({0}, {1})
+	// MouthPosition: Entrance ({0}, {1})
 	// ResetMouth: Below room
-	// Pick: Confirm a reachable shaft before starting.
 	// Edge: Too close to the world edge.
-	// TooHigh: Move down at least {0} more tiles below the floor.
+	// RoomBoundary: Move outside the control room and leave its walls and floor intact.
+	// ConfirmSite: Confirm entrance
+	// SiteConfirmed: Entrance saved
+	// SavedSite: Saved entrance
+	// CanConfirmSite: You can save the entrance before deploying any miners.
+	// QueueStart: Start on deployment
+	// CancelStart: Cancel queued start
+	// WaitingDeployment: Mining will start when you deploy the first miner.
 	// Ground: Stand on solid ground at the shaft.
 	// Headroom: Clear a 2×2 space above the shaft.
 	// NoAccess: No 2×2 route. Check for locked or obstructed doors.
 	// AccessLimit: Route search limit reached. Try a closer site.
-	// SiteReady: Reachable. Confirm to set or replan.
-	// ConfirmFirst: Confirm this shaft before starting.
 	// Nearby: Deploy within 15 tiles of the mining computer.
 	// Limit: All eight miners are deployed.
 	// Computer: Mining control computer online. Set the shaft depth and the length of each side tunnel here.
-	// Robot: This terminal shares the control computer's settings, supply reserve and room chests.
+	// Robot: Mining Sentinel
 	// Manage: Mine controls
-	// Title: Mining   ·   {0} robots   ·   Depth reached {1}   ·   Total width {2}
-	// Depth: Depth {0}
-	// Reach: Per side {0}
+	// SideTitle: Mining   ·   {0} robots   ·   Main shaft {1}   ·   Deepest tunnel {2}
+	// Title: Mining   ·   {0} robots   ·   Depth reached {1}
+	// Depth: Dig depth
+	// Reach: Length per side
 	// Preview: Mine preview
-	// Legend: 3 high, 3 apart · Blue to dig · Red blocked · Buildings and chests salvaged
 	// On: On
 	// Off: Off
 	// Rope: Main and side ropes
@@ -93,19 +107,21 @@ Mining: {
 	// SupplyReturn: Return for supplies
 	// FullReturn: Return when full
 	// Retry: Retry blocked routes ({0})
-	// Stock: Reserve + chests   Torches {3}   Rope {2}   Stone {1}   Wood {0}
+	// TestStock: Unlimited torches, rope and wood platforms   Stone {1}   Wood {0}
+	// Stock: Reserve + chests   Torches {3}   Rope {2}   Platforms {4}   Stone {1}   Wood {0}
 	// PlanSection: Mine plan
 	// ShaftSection: Entrance
 	// FleetSection: Miners
 	// SupplyTitle: Supplies
-	// SupplyTransfer: Shift-click to transfer · Reserved per row
-	// SupplyPriority: Miners use carried supplies first, then this reserve, then room chests.
+	// SupplyTransfer: Shift-click to transfer
 	// SupplyTorches: Torches
 	// SupplyRopes: Rope
 	// SupplyStone: Stone
 	// SupplyWood: Wood
 	// SupplyKeys: Keys
-	// SupplyKeysHint: Deposit manually. Golden Keys are consumed on success. Shadow Keys are reusable.
+	// SupplyPlatforms: Platforms
+	// SupplyPlatformsHint: Bridges and floors use platforms first, then stone or wood.
+	// SupplyKeysHint: Manual deposit. Golden Keys are spent. Shadow Keys are reusable.
 	// SupplyTorchesHint: Directly placeable torches. Underwater sites require waterproof torches.
 	/* SupplyRopesHint:
 		'''
@@ -124,48 +140,59 @@ Mining: {
 		Shadewood, Pearlwood, Ash Wood, Dynasty Wood and Spooky Wood.
 		Used for floors, roof supports and water barriers along the sides.
 		''' */
-	// SupplyHint: Hover a category for details. Loot All leaves shared supplies intact.
-	// ImportSupplies: Move supplies from room chests
-	// SuppliesMoved: Moved {0} supplies. Any overflow stayed in the chests.
-	// NoSuppliesMoved: No eligible supplies in room chests, or their rows are full.
-	// SupplyRejected: Incompatible supply. Hover a category to see accepted materials.
+	// ImportSupplies: Import from chests
+	// SuppliesMoved: Transferred {0} items.
+	// NoSuppliesMoved: No supplies available or storage full.
+	// SupplyRejected: Unsupported item.
 	// SupplyRowOnly: This row only accepts {0}.
-	// SupplyFull: Row full. Remaining supplies stayed in your inventory.
-	// Chests: "{0} linked chests   ·   {1}/{2} slots free   ·   Automatic supply and unloading"
+	// SupplyFull: Row full.
+	// Chests: Chests {0} · Free slots {1}/{2}
 	// Migrating: Make room in the chests for {0} remaining stacks from the old depot.
 	// Blocked: Obstruction at tile ({0}, {1}). Inspect before retrying.
 	// TabSettings: Mining setup
 	// TabWarehouse: Warehouse
 	// TabUpgrades: Upgrades
 	// TabStatus: Live status
-	// PlanSize: Width {0}   ·   Max depth {1}   ·   Bottom buffer {2} tiles
+	// PlanSize: Max depth {0}
+	// TotalWidth: Width {0}
+	// ReplanWarning: Starting here resets route progress.
+	// SavedReplanWarning: Entrance saved. Deploy a miner when ready. Starting here resets the previous mine.
 	// BottomTooClose: Move the entrance up to leave {0} tiles above the bottom and enough space for a shaft.
 	// BottomProtected: The bottom safety buffer prevents work at ({0}, {1}).
-	// FixedSpacing: Shaft width 2 tiles   ·   3 tiles dug, 3 left between levels
-	// Nudge: Move 1 tile per click
-	// ConfirmedSite: Entrance confirmed. Adjust and confirm again to move it.
 	// DrillSection: Drill
 	// MovementSection: Mobility
 	// CargoSection: Cargo
-	// DrillEffect: "{0} ticks/tile"
-	// MoveEffect: "{0}%"
-	// CargoEffect: "{0} slots"
-	// PartLevel: Level {0}   ·   {1}
+	// PartLevel1: Level 1
+	// PartLevel2: Level 2
+	// PartLevel3: Level 3
+	// PartLevel4: Level 4
+	// DrillUnlock: 45% → 65% · Demonite, Crimtane, Meteorite and Hellstone
+	// DrillFaster: 65% → 110% · Cobalt, Palladium, Mythril and Orichalcum
+	// DrillFastest: 110% → 225% · Adamantite, Titanium, Chlorophyte and Luminite
+	// DrillMax: 225% pickaxe power · All vanilla ores unlocked
+	// MovementGain: Faster walking and climbing shorten transfers and return trips.
+	// MovementMax: All miners walk and climb at top speed.
+	// CargoGain: Cargo per miner {0} → {1} slots · Carry more between trips
+	// CargoMax: Each miner can carry {0} slots of items.
+	// DrillUpgradeHint: Upgrades increase speed and pickaxe power. Miners skip veins beyond their power and retry blocked passages when the drill is strong enough.
+	// MovementUpgradeHint: Upgrades let all miners walk and climb faster.
+	// CargoUpgradeHint: Each miner starts with 20 slots and gains 20 per level, up to 80.
 	// MaxPart: Max level
-	// TestUpgradeSource: Test mode overrides speed (8×, 1 tick). Bars come from room chests.
-	// UpgradeSource: Upgrades use bars from linked chests and apply to all miners.
-	// BarsAvailable: Bars in linked chests {0}   ·   Required {1}
+	// TestUpgradeSource: Test speed active · Backpack first, then chests
+	// UpgradeSource: Backpack first, then room chests. Favorites excluded.
+	// BarsAvailable: Available {0} · Need {1}
 	// RouteSection: Obstacles
 	// RoutesClear: No blocked routes.
 	// WorkingNow: Mining in progress
 	// StoppedNow: Mining stopped
-	// Hint: Changing depth or reach pauses work and rechecks routes.
 	// Complete: All planned routes complete.
 	// Pause: Pause and return
 	// Start: Start / resume
 	// Pack: Pack computer
-	// Recall: Pack last robot
-	// Wait: Pause and wait for all robots to return first.
+	// RecallNeedsSlot: Free one inventory slot to pack this miner.
+	// PackedCargo: The folded miner holds {0} stacks. It will try to unload them again on deployment.
+	// CargoNeedsSpace: This miner needs more cargo space. Free some room in the control room chests and deploy again.
+	// Recall: Pack this miner
 	// NoRobots: Deploy a folded miner near the computer.
 	// Status: Robot {0}    {1}    Route progress {2}    Cargo {3}/{4}
 	// Returning: Returning
@@ -179,6 +206,16 @@ Mining: {
 }
 
 Items: {
+	FishingSentinelRemote: {
+		// DisplayName: Folded Fishing Sentinel
+		// TypeName: Folded Fishing Sentinel
+		// Tooltip: Deploy on shore. Equip a pole and bait in Manage → Tackle. Catches go to the warehouse. Single player only.
+		// StateWorking: Automatic fishing enabled
+		// StatePaused: Automatic fishing paused
+		// PackedState: "{0}"
+		// PackedInventory: Storage · {0}/{1} slots, {2} items
+	}
+
 	MiningComputer: {
 		// DisplayName: Mining Control Computer
 		// Tooltip: 3×5 floor terminal. Right-click to check the room enclosure, background walls, entrance and chest. Single player only.
@@ -195,18 +232,8 @@ Items: {
 	}
 
 	BlankBoard: {
-		// DisplayName: Blank Chip Board
-		// Tooltip: Component for tier-one chips.
-	}
-
-	LogicCircuit: {
-		// DisplayName: Advanced Logic Circuit
-		// Tooltip: Component for tier-two chips.
-	}
-
-	NanoMatrix: {
-		// DisplayName: Nano Core Matrix
-		// Tooltip: Component for tier-three chips.
+		// DisplayName: Blank Chip Template
+		// Tooltip: Used to craft and upgrade all chips.
 	}
 
 	UpgradeII: {
@@ -221,17 +248,34 @@ Items: {
 
 	Stabilizer: {
 		// DisplayName: Stabilizer Chip
-		// Tooltip: Removes chassis spread; +5% damage.
+		/* Tooltip:
+			'''
+			Fire Control I
+			Removes chassis spread
+			+5% damage
+			''' */
 	}
 
 	Predictive: {
 		// DisplayName: Predictive Fire Control Chip
-		// Tooltip: Predictive aim; +10% damage and +10 crit chance.
+		/* Tooltip:
+			'''
+			Fire Control II
+			Removes chassis spread and predicts target movement
+			+10% damage, +10 percentage points of critical chance
+			''' */
 	}
 
 	Quantum: {
 		// DisplayName: Quantum Overclock Chip
-		// Tooltip: +25% projectile speed, +15% attack speed and damage, +10 armor penetration.
+		/* Tooltip:
+			'''
+			Fire Control III
+			Removes chassis spread and predicts target movement
+			+15% damage, +10 percentage points of critical chance
+			+15% attack speed, +25% projectile speed
+			+10 armor penetration
+			''' */
 	}
 
 	Sonar: {
@@ -241,17 +285,32 @@ Items: {
 
 	Recycler: {
 		// DisplayName: Ammo Recycling Chip
-		// Tooltip: 20% extra chance to save ammo.
+		/* Tooltip:
+			'''
+			Supply I
+			20% extra chance to conserve ammo
+			''' */
 	}
 
 	PrecisionFeed: {
 		// DisplayName: Precision Feed Chip
-		// Tooltip: 35% extra chance to save ammo; automatically moves to the next compatible slot.
+		/* Tooltip:
+			'''
+			Supply II
+			35% extra chance to conserve ammo
+			Reloads empty slots from the robot’s backpack
+			''' */
 	}
 
 	SpatialSupply: {
 		// DisplayName: Spatial Supply Chip
-		// Tooltip: 50% extra ammo saving.
+		/* Tooltip:
+			'''
+			Supply III
+			50% extra chance to conserve ammo
+			Reloads empty slots from the robot’s backpack
+			Can feed directly from the backpack when slots are full
+			''' */
 	}
 
 	MeleeModule: {
@@ -266,17 +325,35 @@ Items: {
 
 	Alloy: {
 		// DisplayName: Alloy Armor Chip
-		// Tooltip: +40% durability, +12 defense, thermal protection.
+		/* Tooltip:
+			'''
+			Armor I
+			+40% maximum durability, 12 less damage per hit
+			Protects against lava
+			''' */
 	}
 
 	Deflector: {
 		// DisplayName: Deflector Shield Chip
-		// Tooltip: +80% durability, +24 defense, no knockback; 0.5-second hit cooldown.
+		/* Tooltip:
+			'''
+			Armor II
+			+80% maximum durability, 24 less damage per hit
+			Lava and knockback immunity
+			0.5 seconds of protection after a hit
+			''' */
 	}
 
 	Nanorepair: {
 		// DisplayName: Nano Self-Repair Chip
-		// Tooltip: +120% durability, +35 defense, 2% repair per second in combat.
+		/* Tooltip:
+			'''
+			Armor III
+			+120% maximum durability, 35 less damage per hit
+			Lava and knockback immunity
+			0.5 seconds of protection after a hit
+			Repairs 2% of maximum durability per second, even in combat
+			''' */
 	}
 
 	GardenSentinelRemote: {
@@ -300,7 +377,34 @@ Items: {
 	}
 }
 
+Fishing: {
+	// CheckFailed: Fishing check failed. Will retry. See client log.
+	// Power: Current fishing power at float  {0}
+	// Base: Rod {0} + bait {1} = base power {2}
+	// Weather: Rain {0}%    Clouds {1}%    Time {2}%
+	// Moons: Moon phase {0}%    Blood Moon {1}%
+	// Extra: After environment {0}    Other {1}    Chum +{2}
+	// Penalty: Effective pond {0} / {1} tiles    Pond adjustment {2} points
+	// Pond: Effective liquid tiles {0} · Full power requires {1}
+	// Tackle: Rod · {0}    Bait · {1} ×{2}
+	// Small: Pond too small. At least 75 effective tiles required.
+	// Lava: Lava requires a compatible pole or bait.
+	// NoWater: No surface within 20 tiles horizontally and 12 vertically.
+	// Blocked: The cast is blocked. Move closer to an opening.
+	// Last: Last catch this session · {0}
+	// NeedRod: Equip a fishing pole in Tackle.
+	// NeedBait: Add bait in Tackle. Truffle Worms are skipped.
+	// Full: Warehouse full. Free a slot to resume.
+	// Casting: Line cast. Waiting for a bite.
+	// Ready: Preparing to cast.
+	// Reeling: Reeling in a catch!
+	// BaitCount: Active bait ×{0}
+	// Solo: Fishing Sentinels require single player.
+	// Command: /vjra fish grants a Fishing Sentinel, a rod and 50 bait.
+}
+
 NPCs: {
+	// FishingSentinelRobot.DisplayName: Fishing Sentinel
 	// MiningTerminal.DisplayName: Mining Sentinel
 	// CombatSentinel.DisplayName: Combat Sentinel
 	GardenSentinelRobot.DisplayName: Strażnik Ogrodu
@@ -348,6 +452,11 @@ Dialogue: {
 }
 
 Logs: {
+	Fishing: {
+		// Completed: Caught an item at {0}
+		// Discarded: Retrieved float at {0}
+	}
+
 	WorkAreaMoved: Obszar roboczy został przeniesiony. Nowe centrum: {0}, {1}.
 	WorkAreaResized: Zmieniono rozmiar obszaru roboczego. Promień poziomy: {0}; promień pionowy: {1}.
 
@@ -389,15 +498,69 @@ Logs: {
 }
 
 UI: {
+	// PackedBag: Backpack
+	// PackedSlots: "{0}  {1}/{2}"
+	// PackedOverflow: "{0} extra stacks in overflow storage"
+	// ShowContents: Hold Shift to view stored items
 	// Repair: Repair
+	// Rebuilding: Damaged · Repairing ({0}s)
+	// RebuildHint: Spend one unfavorited Iron or Lead Bar to cut repair time by {0}s.
 	// RepairHint: Use one unfavorited Iron or Lead Bar from your inventory to restore 25% HP.
 	// Recovering: Work paused until HP reaches 20%.
 	Storage: Zarządzać
+	// TabArea: Work area
+	// TabWarehouse: Warehouse
+	// TabService: Maintenance
+	// TabPower: Fishing power
+	// TabTackle: Tackle
+	// TacklePole: Pole
+	// TackleBait: Bait · Used from left to right
+	// TackleHint: Drag or Shift-click to equip or remove tackle. Gear uses no cargo slots.
+	// UnequipTackle: Unequip all tackle
+	// TakeAllFish: Take all (all cargo pages)
+	// FishLeftovers: Inventory full. Remaining items stayed in the Fishing Sentinel.
+	// FishCargo: Warehouse Lv.{0} · {1} slots
+	// FishExpand: Expand to {0} slots
+	// FishCost: Unfavorited {0} in inventory (owned / needed) {1} / {2}
+	// FishMax: Maximum capacity · 4 pages of 20 slots each.
+	// WatchFishing: Close bags and resume
+	// TransferFishing: Inventory (auto-pause)
+	// TabStatus: Status
+	// CenterTitle: Center coordinates
+	// SizeTitle: Total size in tiles
+	// CenterX: X position
+	// CenterY: Y position
+	// AreaWidth: Width
+	// AreaHeight: Height
+	// BlueArea: Blue · Work area
+	// GreenPots: Green · Reachable pots
+	// RedBlocked: Red · Unreachable
+	// AcornHint: Supply acorns in the Warehouse to replant suitable ground.
+	// AreaStep: Arrows move one tile. Each size change adds or removes one tile per side.
+	// UsedSlots: Storage · {0} / {1} slots
+	// HealthTitle: Health and repairs
+	// DriveTitle: Movement upgrade
+	// NextSpeed: Next speed {0}% · {1} available {2}/{3}
+	// PendingJobs: Queued jobs · {0}
+	// HealthValue: Health · {0} / {1}
+	// InspectionHint: In single player, work resumes when you close this window.
 	ManagementTitle: Zarządzaj {0}
 	StorageHint: Przeciągnij pasek tytułu; Kliknij z wciśniętym klawiszem Shift, aby szybko dokonać wpłaty lub wypłaty
 	WorkAreaCenter: Środek: {0}, {1} | Zakres: +/-{2} x +/-{3}
+	// RobotSpeed: Speed Lv. {0} · {1}%
+	// SpeedMax: Max
+	// SpeedUpgrade: Upgrade ↑
+	// SpeedBars1: Iron or Lead Bars
+	// SpeedBars2: Gold or Platinum Bars
+	// SpeedBars3: Hellstone Bars
+	// SpeedHint: Click to reach {0}% speed. {1} in inventory · {2}/{3} (excludes favorites).
+	// PlantBalanced: Planting • Balanced
+	// PlantBalancedHint: Plant the least common herb with seeds in stock. Click to replant in place.
+	// PlantOriginal: Planting • Replant in place
+	// PlantOriginalHint: Wait for matching seeds after harvest. Balance new pots. Click to clear reservations and switch to Balanced.
 	Rename: Przemianować
 	Close: Zamknąć
+	// GardenLegend: Blue marks the work area, green marks accessible planters, and red marks unreachable space or planters.
 	ShowWorkArea: Pokaż obszar roboczy
 	HideWorkArea: Ukryj obszar roboczy
 	MoveWorkAreaUp: Przesuń obszar roboczy o jedno pole w górę
@@ -421,12 +584,17 @@ Configs: {
 	MiningAutomationConfig: {
 		FastMiningTest: {
 			// Label: Fast mining test
-			// Tooltip: Drill up to two blocks per tick, seal water every three ticks, walk and climb at eight times normal speed, and log mining diagnostics. Mining pauses on each world load until you start it at the terminal. Turn off after testing.
+			// Tooltip: Teleport along clear paths and perform up to 64 work steps per miner per tick. Torches (including underwater torches), rope and wood platforms are unlimited. Miners still wait for falling blocks and flowing liquids. Mining pauses on each world load until you start it at the terminal. Turn off after testing.
+		}
+
+		MiningLogging: {
+			// Label: Background mining log
+			// Tooltip: Write mining assignments, progress and obstacles to client.log without sending chat messages or changing mining speed. Enabled by default.
 		}
 
 		PreventFlooding: {
-			// Label: Seal water and lava
-			// Tooltip: Seal and reopen passages one block at a time. Lava requires stone. Repair flooded main shaft rows and replace ropes when rope placement is enabled.
+			// Label: Seal water, honey and lava
+			// Tooltip: Seal small pools of water, honey or lava. Avoid pools with more than 32 connected tiles of the same liquid. Lava requires stone. Repair flooded main shaft rows and replace ropes when rope placement is enabled.
 		}
 
 		// DisplayName: Mining Sentinel Automation
@@ -443,12 +611,12 @@ Configs: {
 
 		Bridge: {
 			// Label: Bridge gaps
-			// Tooltip: Use stone or wood to build missing floors.
+			// Tooltip: Use platforms first for missing floors, then stone or wood.
 		}
 
 		Track: {
 			// Label: Follow ore veins
-			// Tooltip: Follow exposed ore in eight directions within the mining bounds. Skip unsafe tiles.
+			// Tooltip: Follow exposed veins within the mine, including mod tiles marked as ore. Skip unsafe tiles and ores beyond the drill's power.
 		}
 
 		CollectTerrain: {
@@ -517,6 +685,21 @@ Messages: {
 }
 
 Combat: {
+	// TabEquipment: Equipment
+	// TabBackpack: Backpack
+	// TabSettings: Combat settings
+	// TabUpgrades: Upgrades
+	// EquipmentHelp: Drag items from your inventory to the matching slots.
+	// SlotHelp: Counts show unlocked slots. Upgrade to unlock slots marked ×.
+	// BagUsed: "{0}/{1} slots"
+	// ModeLabel: Mode
+	// PriorityLabel: Priority
+	// Anchor: Anchor ({0}, {1})
+	// PatrolRadius: Patrol range
+	// Capacity: Weapons {0}   ·   Ammo {1}   ·   Chips {2}
+	// KitReady: Kit ready
+	// KitMissing: Need an unfavorited kit
+	// UpgradeDone: Chassis upgraded
 	// SelectedItemsGranted: Granted: {0}
 	// WoodlandGranted: Granted a Folded Woodland Sentinel.
 	// CommandInventoryFull: Free {0} regular inventory slots before claiming the kit. Nothing was granted.
@@ -538,7 +721,7 @@ Combat: {
 	// Durability: Durability
 	// Weapons: Weapons
 	// Ammo: Ammo
-	// Backpack: Backpack  •  Shift-click to transfer. Equip items above to use them.
+	// Backpack: Backpack  •  Shift-click to transfer
 	// BackpackRejected: Backpack full or folded robot cannot be stored.
 	// Chips: Chips
 	// Mode: Mode: {0}
@@ -551,8 +734,11 @@ Combat: {
 	// Boss: Boss first
 	// Reanchor: Anchor here
 	// Range: Range: ±{0} tiles
-	// Upgrade: Retrofit
-	// UpgradeHint: Needs the next-tier retrofit kit in your inventory.
+	// UpgradeToII: MK-II · +1 chip, +2 ammo slots
+	// UpgradeToIII: MK-III · +1 chip, +1 weapon slot
+	// MaxTier: MK-III · Fully upgraded
+	// KitIIHint: MK-II kit · Anvil · 10 Iron/Lead, 4 Silver/Tungsten, 2 Fallen Stars
+	// KitIIIHint: MK-III kit · Anvil · 8 Iron/Lead, 12 Gold/Platinum, 4 Fallen Stars
 	// SlotRejected: Incompatible item or duplicate chip branch. Nothing was moved.
 	// Ready: Ready
 	// Fighting: Engaging target
@@ -561,7 +747,9 @@ Combat: {
 	// Disabled: Auto-repair in progress — {0}s remaining
 	// Damaged: Chassis damaged
 	// BasicMetal: Any Copper/Tin Bar
-	// MechSoul: Any Mechanical Boss Soul
+	// SilverTier: Any Silver/Tungsten Bar
+	// ChipGem: Any Gem
+	// GoldTier: Any Gold/Platinum Bar
 }
 
 Projectiles: {

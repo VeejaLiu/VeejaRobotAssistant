@@ -16,7 +16,9 @@ public sealed class VeejaRobotAssistant : Mod
 		MoveWorkArea,
 		AdjustWorkAreaSize,
 		RepairRobot,
-		DeployRobot
+		DeployRobot,
+		SetPlantingStrategy,
+		UpgradeMovement
 	}
 
 	// Recall/rename are dialogue interactions; anything beyond normal NPC chat range is rejected.
@@ -48,6 +50,16 @@ public sealed class VeejaRobotAssistant : Mod
 
 		switch (type)
 		{
+			case PacketType.UpgradeMovement:
+				int expectedLevel = reader.ReadByte();
+				if (npc.ModNPC is IStorageRobot mobile)
+					mobile.UpgradeMovement(sender, expectedLevel);
+				break;
+			case PacketType.SetPlantingStrategy:
+				byte mode = reader.ReadByte();
+				if (!sender.dead && mode <= 1 && npc.ModNPC is GardenSentinelRobot gardener)
+					gardener.SetReplantInPlace(mode == 1);
+				break;
 			case PacketType.RepairRobot:
 				if (npc.ModNPC is IStorageRobot damaged)
 					damaged.Repair(sender);
@@ -55,6 +67,8 @@ public sealed class VeejaRobotAssistant : Mod
 			case PacketType.RecallRobot:
 				if (npc.ModNPC is GardenSentinelRobot garden)
 					garden.PackUp(sender.GetSource_GiftOrReward());
+				else if (npc.ModNPC is FishingSentinelRobot fishing)
+					fishing.PackUp(sender.GetSource_GiftOrReward());
 				else if (npc.ModNPC is WoodlandSentinelRobot woodland)
 					woodland.PackUp(sender.GetSource_GiftOrReward());
 				break;
