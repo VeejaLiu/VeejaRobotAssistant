@@ -1,4 +1,4 @@
-# Keep Running 0.1.0
+# Keep Running by Veeja 0.1.0
 
 Keep single-player worlds running when you switch windows or minimize Terraria. Run in background is enabled by default. Change it in Mod Configuration and save at any time. Settings and inventory Auto Pause still work.
 

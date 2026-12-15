@@ -1,4 +1,4 @@
-displayName = Keep Running
+displayName = Keep Running by Veeja
 author = Veeja
 version = 0.1.0
 side = Client

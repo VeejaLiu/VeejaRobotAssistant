@@ -1,6 +1,6 @@
 Configs: {
 	BackgroundConfig: {
-		DisplayName: Keep Running
+		DisplayName: Keep Running by Veeja
 
 		RunInBackground: {
 			Label: 后台运行

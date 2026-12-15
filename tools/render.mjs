@@ -1,5 +1,5 @@
 // Render the in-game icons and both animated Workshop illustrations.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import gifenc from 'gifenc';
 const { GIFEncoder, quantize, applyPalette } = gifenc;
@@ -8,6 +8,15 @@ const save = (name, pic) => writeFileSync(path('../' + name), PNG.sync.write(pic
 const ink = 0x100623, white = 0xfffce4, gold = 0xffcf35, mint = 0x83ffcd;
 const tau = 2 * Math.PI, round = Math.round;
 let pic, unit;
+const trim = PNG.sync.read(readFileSync(new URL('gilt.png', import.meta.url)));
+const mini = PNG.sync.read(readFileSync(new URL('mini.png', import.meta.url)));
+
+function overlay(image, layer) {
+  for (let i = 0; i < layer.data.length; i += 4) {
+    if (layer.data[i+3]) image.data.writeUInt32BE(layer.data.readUInt32BE(i), i);
+  }
+  return image;
+}
 function canvas(w, h, scale = 1) {
   pic = new PNG({width:w, height:h});
   unit = scale;
@@ -77,14 +86,14 @@ const glyph = {
   ' ':['000']
 };
 function title() {
-  const word='Keep Running', colors=[white,white,white,0xcefff1,0x92ffdf,0x57edc3,0x32d4a4,0x24b69b,0x1b9c8c];
+  const word='Keep Running', colors=[white,white,white,0xfff2ad,0xffde59,0xffc82a,0xffae0a,0xff9706,0xe97806];
   const width = [...word].reduce((sum,k)=>sum+glyph[k][0].length+1,-1);
   const step=455/width;
-  for (const [pad,dy,c] of [[7,7,ink],[6,0,ink],[0,4,0x055264],[0,0,null]]) {
+  for (const [pad,dy,c] of [[7,7,ink],[6,0,ink],[0,4,0xa04200],[0,0,null]]) {
     let left=28;
     for (const k of word) {
       glyph[k].forEach((line,row)=>[...line].forEach((v,col)=>{
-        if (v==='1') rect(left+col*step-pad,366+dy+row*10-pad,step+pad*2,10+pad*2,c??colors[row]);
+        if (v==='1') rect(left+col*step-pad,336+dy+row*8-pad,step+pad*2,8+pad*2,c??colors[row]);
       }));
       left+=(glyph[k][0].length+1)*step;
     }
@@ -120,7 +129,7 @@ function logo(i) {
   watch(t);
   unit=1;
   title();
-  return pic;
+  return overlay(pic, trim);
 }
 function scaled(img, w, h, left=0, top=0, size=img.width) {
   const out = new PNG({width:w,height:h});
@@ -146,7 +155,7 @@ canvas(512,512,5);
 rect(0,0,103,103,0x102e4c);
 watch(0,true);
 const tiny=scaled(pic,30,30,105,0,340);
-save('icon_small.png',tiny);
+save('icon_small.png',overlay(tiny, mini));
 render('keep-running',48,80,i=>scaled(logo(i),256,256));
 
 // Side-by-side time lapse. The two clocks diverge when the keys are pressed.
