@@ -1,4 +1,4 @@
-# Multiplayer testing · 联机测试版 0.2.6
+# Multiplayer testing · 联机测试
 
 Use the same Robot Assistant build on the server and all clients. Test with a disposable world and characters. Robots and the mine are shared. Nearby players can transfer items and recall robots. Use this build on a trusted server. The single-player management windows still use their original controls.
 

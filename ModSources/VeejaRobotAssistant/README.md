@@ -16,7 +16,7 @@ Combat robots use the active potions of their deployer. Wrath, Rage, Magic Power
 
 The Mining Potion reduces normal drilling time by 25% without shortening water or falling-block waits. The Fishing Potion adds 15 fishing power and the Crate Potion enables the native crate bonus. Shared stations use the closest living player to the console and fishing robots use the closest living player to the fishing spot. Bonuses from different players never stack. Robots do not consume potions or store their effects.
 
-## Multiplayer test build · 0.2.6
+## Multiplayer
 
 All five robots use server-side actions in multiplayer. See the [multiplayer command guide / 联机操作说明](docs/multiplayer.md) for shared storage, equipment and mining. The window instructions below describe single-player controls.
 

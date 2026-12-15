@@ -31,7 +31,7 @@ All Robot Assistant commands use the `/vjra` prefix. Use `/vjra help` to see the
 
 ## Supported equipment
 
-Version 0.2.6 accepts only vanilla items with a standard Shoot pose and one or more direct native projectiles. The robot aims and extends its own arms. Terraria draws the item texture and handles the projectile's movement, appearance and effects. The robot retains its own cadence, damage scaling and chip bonuses.
+The combat robot accepts only vanilla items with a standard Shoot pose and one or more direct native projectiles. The robot aims and extends its own arms. Terraria draws the item texture and handles the projectile's movement, appearance and effects. The robot retains its own cadence, damage scaling and chip bonuses.
 
 | Group | Accepted items |
 | --- | --- |
@@ -55,7 +55,7 @@ The Bee’s Knees and Hellwing Bow transform wooden arrows, including endless on
 
 Melee, yoyos, flails, thrown items, summoning, scripted attacks and modded equipment are disabled. No generic bolt substitutes for unsupported effects. Sonar increases scan range while requiring line of sight. The built-in emergency pulse remains available when unarmed or out of ammunition.
 
-Older equipment and the retired Melee Specialist Chip stay in saved slots for removal. The chip has no effect or crafting recipe. The 0.2.2 gallery describes the previous experimental implementation.
+Older equipment and the retired Melee Specialist Chip stay in saved slots for removal. The chip has no effect or crafting recipe. The archived development build 0.2.2 gallery describes the previous experimental implementation.
 
 ## Potion effects
 
