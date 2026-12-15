@@ -1,0 +1,7 @@
+Keep your single-player world running when you Alt-Tab or minimize Terraria. Settings and Auto Pause still work. Your character can take damage while you are away.
+
+Enabled by default. Change Keep Running by Veeja → Run in background in Mod Configuration and save to apply immediately.
+
+切换窗口或最小化游戏时，单人世界继续运行。设置菜单和自动暂停仍然有效。离开窗口后角色仍会受伤。
+
+默认开启。在模组配置中选择 Keep Running by Veeja → 后台运行，保存后立即生效。

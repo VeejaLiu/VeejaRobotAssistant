@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running by Veeja
+
+		RunInBackground: {
+			Label: 后台运行
+			Tooltip: 切换窗口或最小化游戏时，单人世界继续运行，角色仍会受伤。保存后立即生效。
+		}
+	}
+}

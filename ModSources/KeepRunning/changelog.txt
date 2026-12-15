@@ -1,0 +1,4 @@
+0.1.0
+- Added background play for single-player worlds and a live client-side toggle.
+- Added English and Simplified Chinese configuration labels.
+- 新增单人后台运行及即时生效的客户端开关，支持中文和英文配置。

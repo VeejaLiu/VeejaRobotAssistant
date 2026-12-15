@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running by Veeja
+
+		RunInBackground: {
+			Label: Run in background
+			Tooltip: Keep single-player worlds running while you switch windows or minimize the game. You can still take damage. Save to apply immediately.
+		}
+	}
+}
