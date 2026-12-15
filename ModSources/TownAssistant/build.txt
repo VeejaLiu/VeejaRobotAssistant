@@ -1,0 +1,5 @@
+displayName = NPC Happiness Display by Veeja
+author = Veeja
+version = 0.1.0
+side = Client
+buildIgnore = .git/*, .github/*, .gitignore, README.md, bin/*, obj/*, *.user, *.log, *.bak*

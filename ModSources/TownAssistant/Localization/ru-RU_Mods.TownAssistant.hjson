@@ -1,0 +1,20 @@
+HappinessPrices: Счастье  ·  Покупка {0}%  ·  Продажа {1}%
+
+HappinessDetails: {
+	Potential: "Возможно {0}"
+	Absent: "Нет в мире"
+	Housing: Нужен дом
+	Distance: "{0} {1} 25 блоков"
+	AnyNeighbor: Любой сосед
+	Counts: "Соседи  ·  <25 блоков: {0}  ·  25 ≤ d < 120: {1}"
+	Love: Обожает {0}
+	Like: Нравится {0}
+	Dislike: Не нравится {0}
+	Hate: Ненавидит {0}
+	Space: "Просторно (рядом ≤2, вдали ≤3)"
+	Crowded: Тесно
+	NoHome: Нет дома · макс. цена
+	FarFromHome: Далеко от дома · макс. цена
+	HateLonely: Одиночество · макс. цена
+	HateBiome: Опасный биом · макс. цена
+}
