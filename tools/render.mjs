@@ -1,12 +1,10 @@
 // Render the in-game icons and both animated Workshop illustrations.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import gifenc from 'gifenc';
 const { GIFEncoder, quantize, applyPalette } = gifenc;
 const path = name => new URL(name, import.meta.url);
-const read = name => PNG.sync.read(readFileSync(path(name)));
 const save = (name, pic) => writeFileSync(path('../' + name), PNG.sync.write(pic));
-const plate = read('series.png'), border = read('veeja_frame.png');
 const ink = 0x100623, white = 0xfffce4, gold = 0xffcf35, mint = 0x83ffcd;
 const tau = 2 * Math.PI, round = Math.round;
 let pic, unit;
@@ -79,23 +77,47 @@ const glyph = {
   ' ':['000']
 };
 function title() {
-  const word='Keep Running', colors=[white,white,white,0xffefae,0xffdb5f,0xffbf16,0xff9811,0xfb8610,0xe56710];
+  const word='Keep Running', colors=[white,white,white,0xcefff1,0x92ffdf,0x57edc3,0x32d4a4,0x24b69b,0x1b9c8c];
   const width = [...word].reduce((sum,k)=>sum+glyph[k][0].length+1,-1);
   const step=455/width;
-  for (const [pad,dy,c] of [[7,7,ink],[6,0,ink],[0,4,0x973908],[0,0,null]]) {
+  for (const [pad,dy,c] of [[7,7,ink],[6,0,ink],[0,4,0x055264],[0,0,null]]) {
     let left=28;
     for (const k of word) {
       glyph[k].forEach((line,row)=>[...line].forEach((v,col)=>{
-        if (v==='1') rect(left+col*step-pad,333+dy+row*9-pad,step+pad*2,9+pad*2,c??colors[row]);
+        if (v==='1') rect(left+col*step-pad,366+dy+row*10-pad,step+pad*2,10+pad*2,c??colors[row]);
       }));
       left+=(glyph[k][0].length+1)*step;
     }
   }
 }
+// A layered twilight sky behind the timer. Keep the lower band dark for lettering.
+function twilight(t) {
+  for (let i=0;i<16;i++) rect(0,5*i,103,5,mix(0x081832,0x3189a0,i/15));
+  for (const [x,y,p] of [[8,10,0],[40,6,2],[87,13,1],[95,39,3],[8,49,4],[79,5,0]])
+    star(x,y,round(1.5+Math.sin(t*2+p)),0xb2f9ff);
+  for (let k=0;k<32;k++) rect((k*47+4)%102,(k*13+8)%48,1,1,0x659ab8);
+  for (let x=0;x<103;x++) {
+    const back=round(55+6*Math.sin(x/5)+3*Math.sin(x/2));
+    const near=round(61+4*Math.sin(x/6)+2*Math.cos(x/3));
+    rect(x,back,1,103-back,0x1a546c);
+    rect(x,near,1,103-near,0x103452);
+  }
+  for (const [x,h] of [[0,29],[6,21],[13,15],[18,12],[29,9],[85,15],[92,20],[99,27]]) {
+    for (let j=0;j<h;j++) {
+      const w=Math.floor(j/5+(j%6)/2);
+      rect(x-w,70-h+j,2*w+1,1,0x091d37);
+    }
+  }
+  for (let x=0;x<103;x++) {
+    const h=round(64+4*Math.sin(Math.PI*x/102)+Math.sin(x/5));
+    rect(x,h,1,103-h,0x091d37);
+  }
+}
 function logo(i) {
   canvas(512,512,5);
-  plate.data.copy(pic.data);
-  watch(i*tau/48);
+  const t=i*tau/48;
+  twilight(t);
+  watch(t);
   unit=1;
   title();
   return pic;
@@ -121,10 +143,9 @@ function render(name, count, delay, frame) {
 save('icon_workshop.png',logo(0));
 save('icon.png',scaled(pic,80,80));
 canvas(512,512,5);
-rect(0,0,103,103,0x200565);
+rect(0,0,103,103,0x102e4c);
 watch(0,true);
 const tiny=scaled(pic,30,30,105,0,340);
-for(let n=0;n<30*30*4;n+=4) if(border.data[n+3]) border.data.copy(tiny.data,n,n,n+4);
 save('icon_small.png',tiny);
 render('keep-running',48,80,i=>scaled(logo(i),256,256));
 

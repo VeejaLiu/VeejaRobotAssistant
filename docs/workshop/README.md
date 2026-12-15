@@ -31,7 +31,7 @@ Both GIFs are illustrations. The day in the comparison is accelerated for the an
 
 ## Regenerate the artwork
 
-The gold frame and author plaque in `tools/series.png` and the small `tools/veeja_frame.png` come from Veeja’s [Robot Assistant](https://github.com/VeejaLiu/VeejaRobotAssistant) artwork. The stopwatch, play button, title lettering and animated landscape are drawn in `tools/render.mjs`. No other checkout is required.
+The renderer draws the stopwatch, play button, lettering and landscape from scratch. The PNG icons and animated logo use the same artwork at different scales.
 
 From the repository root, use Node.js 22+ and pnpm 10.
 
