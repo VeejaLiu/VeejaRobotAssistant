@@ -16,6 +16,10 @@ public sealed class AnglingPlayer : ModPlayer
     private Vector2 aim;
     private int reelBait;
     private bool pressing;
+    // At 60 updates per second, eight ticks leave the dip and recovery visible.
+    private const int PauseTicks = 8;
+    private int biteTicks, recoveredTicks;
+    private int biteIdentity = -1;
     private int ticks;
     internal bool Running => phase != Phase.Idle;
     private static AnglingConfig Config => ModContent.GetInstance<AnglingConfig>();
@@ -25,6 +29,8 @@ public sealed class AnglingPlayer : ModPlayer
         phase = Phase.Idle;
         rod = null;
         reelBait = 0;
+        biteTicks = recoveredTicks = 0;
+        biteIdentity = -1;
         ticks = 0;
         if (reason != null && Config.ShowMessages)
             Main.NewText(Language.GetTextValue("Mods.AutoAngling." + reason), new Color(136, 255, 209));
@@ -72,7 +78,7 @@ public sealed class AnglingPlayer : ModPlayer
     }
 
     // The normal rod-use path handles consumption, accessories, rewards and networking.
-    // Never count inventory slots or move bait out of external storage.
+    // The selected stack stays in its original slot.
     private Item? SelectBait()
     {
         Item? bait = Player.GetFishingConditions().Bait;
@@ -97,7 +103,8 @@ public sealed class AnglingPlayer : ModPlayer
             return true;
         }
 
-        bool any = false, deployed = false, bite = false, wet = false;
+        bool any = false, deployed = false, wet = false;
+        int biting = -1;
         foreach (Projectile p in Main.ActiveProjectiles)
         {
             if (p.owner != Player.whoAmI || !p.bobber)
@@ -107,7 +114,8 @@ public sealed class AnglingPlayer : ModPlayer
                 continue;
             deployed = true;
             wet |= p.wet;
-            bite |= p.ai[1] < 0 && p.localAI[1] != 0;
+            if (biting < 0 && p.ai[1] < 0 && p.localAI[1] != 0)
+                biting = p.identity;
         }
 
         if (phase == Phase.Casting)
@@ -116,6 +124,16 @@ public sealed class AnglingPlayer : ModPlayer
             else if (++ticks > 60) Stop("NoCast");
             return true;
         }
+
+        if (biting != biteIdentity)
+        {
+            biteTicks = 0;
+            biteIdentity = biting;
+        }
+        if (biting >= 0 && biteTicks < PauseTicks)
+            biteTicks++;
+        if (phase == Phase.Returning && !any && recoveredTicks < PauseTicks)
+            recoveredTicks++;
 
         if (Player.controlUseItem || Player.itemAnimation > 0 || Player.itemTime > 0 ||
             Player.noItems || Player.CCed || Player.talkNPC >= 0 || Main.drawingPlayerChat ||
@@ -127,10 +145,12 @@ public sealed class AnglingPlayer : ModPlayer
             if (!deployed) { Stop(); return true; }
             if (!wet && ++ticks > 150) { Stop("NoWater"); return true; }
             if (wet) ticks = 0;
-            if (!bite || SelectBait() is not Item selectedBait)
+            if (biting < 0 || (!Config.FastMode && biteTicks < PauseTicks) ||
+                SelectBait() is not Item selectedBait)
                 return true;
             // Preserve the bait type before the game consumes the last item in a stack.
             reelBait = selectedBait.type;
+            recoveredTicks = 0;
             phase = Phase.Returning;
             ticks = 0;
         }
@@ -149,12 +169,15 @@ public sealed class AnglingPlayer : ModPlayer
                 return true;
             }
 
+            if (phase == Phase.Returning && !Config.FastMode && recoveredTicks < PauseTicks)
+                return true;
+
             Item? bait = SelectBait();
             if (bait == null) return true;
             Item pole = Player.HeldItem;
             bool lava = Player.accLavaFishing || ItemID.Sets.CanFishInLava[pole.type] ||
                 ItemID.Sets.IsLavaBait[bait.type];
-            if (!CastPlanner.TryAim(Player.MountedCenter, pole.shootSpeed, lava, out aim))
+            if (!CastPlanner.TryAim(Player.MountedCenter, pole.shootSpeed, lava, Config.FastMode, out aim))
             {
                 Stop("NoWater");
                 return true;

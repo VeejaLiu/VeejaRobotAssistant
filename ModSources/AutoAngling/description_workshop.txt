@@ -10,7 +10,7 @@ Stand on the bank and press [b]K[/b]. Your rod aims for water, reels in bites an
 [*]Press [b]K[/b] again, reel manually or switch items to stop. A float left in the water can be reeled in by hand.
 [/list]
 
-The mod compares estimated time to water for each cast, accounting for obstacles and the size of the pool. It skips Shimmer and checks your gear before targeting lava. The game handles the animations, bait, fishing power and rewards. Inventory Auto Pause still applies. If bait runs out or a Truffle Worm is selected, automation stops.
+The mod compares estimated time to water for each cast, accounting for obstacles and the size of the pool. It skips Shimmer and checks your gear before targeting lava. Natural timing favors casts at least six tiles away and waits about 0.13 seconds after each bite and return. Enable [b]Fast mode[/b] for the quickest entry with no extra waits. Choose highest bait power (default), lowest power or game order. The game handles animations, consumption and rewards. Inventory Auto Pause still applies. If bait runs out or a Truffle Worm is selected, automation stops.
 
 [h2]Choose what you see[/h2]
 Catch and bait icons are visible only to you by default. In [b]Mod Configuration → Auto Fishing by Veeja[/b], switch to names, show snapped lines, hide common catches or opt into multiplayer chat. Filtering changes notifications only. You still collect the catch.
@@ -29,7 +29,7 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 [*]再按一次 [b]K[/b]、手动收线或切换物品即可停止。留在水里的浮漂可以手动收回。
 [/list]
 
-每次抛竿前都会检查障碍和水量，优先选择预计入水时间最短的方向。会跳过微光，只有装备或鱼饵支持熔岩垂钓时才会考虑熔岩。挥竿和收线动画、选饵、渔力和收获都由游戏处理。原版背包自动暂停仍然有效。鱼饵耗尽或选中松露虫时会自动停止。
+每次抛竿前都会检查障碍和水量，默认优先投到横向至少 6 格外，小池塘仍能近投。咬钩和收回后各停约 0.13 秒。打开[b]极速模式[/b]即可取消额外等待，选择最快入水点。鱼饵默认优先使用饵力最高的，也可选最低优先或沿用游戏顺序。会跳过微光，只有装备或鱼饵支持熔岩垂钓时才会考虑熔岩。挥竿和收线动画、扣饵、渔力和收获都由游戏处理。原版背包自动暂停仍然有效。鱼饵耗尽或选中松露虫时会自动停止。
 
 [h2]按需设置通知[/h2]
 默认用图标显示渔获和鱼饵，只有自己能看到。在 [b]模组配置 → Auto Fishing by Veeja[/b] 中，可换成文字、开启断线跑鱼提示、过滤普通渔获通知或分享至多人聊天。过滤只影响消息，鱼照常收取。

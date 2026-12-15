@@ -1,3 +1,3 @@
-Press K near a fishing spot. Auto Fishing by Veeja aims, casts, reels in bites and casts again. Hold a pole or put one on your hotbar. Press K again to stop. Change the key in Controls. Catch notifications are private by default. Adjust them in Mod Configuration.
+Press K near a fishing spot. Auto Fishing by Veeja aims, casts, reels in bites and casts again. Hold a pole or put one on your hotbar. Press K again to stop. Change the key in Controls. Catch notifications are private by default. Use Mod Configuration to change catch messages, enable Fast mode or select highest bait power (default), lowest power or game order.
 
-站在水边按 K，Auto Fishing by Veeja 会自动选点、抛竿、提竿并重抛。手持鱼竿或将鱼竿放入快捷栏即可。再按 K 停止，可在控制设置中改键。渔获消息默认仅自己可见，可在模组配置中调整。
+站在水边按 K，Auto Fishing by Veeja 会自动选点、抛竿、提竿并重抛。手持鱼竿或将鱼竿放入快捷栏即可。再按 K 停止，可在控制设置中改键。渔获消息默认仅自己可见，可在模组配置中调整消息、开启极速模式，或选择最高饵力优先（默认）、最低饵力优先和沿用游戏顺序。

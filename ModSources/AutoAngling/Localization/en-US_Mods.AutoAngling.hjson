@@ -12,6 +12,16 @@ Configs: {
 			Tooltip: Press the hotkey to aim and cast. Press again, reel manually or switch items to stop.
 		}
 
+		FastMode: {
+			Label: Fast mode
+			Tooltip: Off by default. Prefer casts at least six tiles away and wait about 0.13 s after each bite and return. Enable to skip these waits and aim for the fastest water entry.
+		}
+
+		BaitOrder: {
+			Label: Bait priority
+			Tooltip: Rank bait in ammo slots, inventory and an accessible fishing belt during automatic fishing. Highest power first by default. Ranked modes skip Truffle Worms.
+		}
+
 		ShowMessages: {
 			Label: Show messages
 			Tooltip: Show catches and stop reasons. Turning this off also stops sharing. The status below your character stays visible.
@@ -36,6 +46,25 @@ Configs: {
 			Label: Filter small catches
 			Tooltip: Only announce items above common rarity. You still collect common fish and junk.
 		}
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: Highest power first
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: Lowest power first
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: Game order
+			Tooltip: ""
+		}
+
+		Tooltip: ""
 	}
 }
 

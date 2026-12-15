@@ -23,11 +23,13 @@ Press <kbd>K</kbd> again to take control. A float already in the water stays the
 | Start and stop key | Settings → Controls → Mod Controls → Toggle automatic fishing |
 | Automation and catch notifications | Mod Configuration → Auto Fishing by Veeja |
 
-## Notifications
+## Behavior and notifications
 
 | Setting | Default | Effect |
 | --- | --- | --- |
 | Enable automatic fishing | On | Allow the hotkey to start a session. |
+| Fast mode | Off | Normally wait about 0.13 seconds after each bite and return. Enable to skip both pauses and use the fastest entry into water. |
+| Bait priority | Highest power first | Choose highest power, lowest power or game order. |
 | Show messages | On | Show catches, hooked creatures and stop reasons. Turning this off also stops sharing. |
 | Share in multiplayer chat | Off | Share catches and enabled escape notices with other players. Stop reasons stay private. |
 | Show item icons | On | Display the catch and bait as icons. Turn off for item names. |
@@ -36,11 +38,15 @@ Press <kbd>K</kbd> again to take control. A float already in the water stays the
 
 The status below your character stays visible while automatic fishing is active, even with messages off.
 
+## Bait priority
+
+Automatic fishing ranks bait by power across ammo slots, inventory and an accessible fishing belt. Ranked modes skip Truffle Worms and prefer the game's choice on a tie. Select **Game order** to retain the usual slot and favorite rules. Changes apply on the next bait selection. No stacks are moved. Manual fishing is unaffected.
+
 ## How it picks a spot
 
-Before each cast, the mod compares flight times at your pole’s casting speed. It checks for solid blocks and enough liquid, skips Shimmer and only considers lava if your gear or bait supports it. A pond on your right can win even when your cursor is on the left.
+Before each cast, the mod compares flight times at your pole’s casting speed. By default it prefers the quickest cast at least six tiles away horizontally, with shorter casts available for small ponds. It checks for solid blocks and enough liquid, skips Shimmer and only considers lava if your gear or bait supports it. A pond on your right can win even when your cursor is on the left.
 
-Terraria handles bait selection, bait consumption and catches. The normal cast, bobber flight and reel animations play at game speed. Fishing power, bite chances and loot tables are unchanged. Inventory Auto Pause still pauses the world in single player. It stops if bait runs out or the game selects a Truffle Worm.
+Terraria handles bait consumption and catches. The normal cast, bobber flight and reel animations play at game speed. Fishing power, bite chances and loot tables are unchanged. Inventory Auto Pause still pauses the world in single player. It stops if bait runs out or the game selects a Truffle Worm.
 
 <details>
 <summary>What if the rod stays still?</summary>

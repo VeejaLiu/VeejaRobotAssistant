@@ -27,4 +27,4 @@ pnpm --dir tools render
 
 ## Before publishing
 
-Build a clean copy under `ModSources/AutoAngling`. Check the K binding, cast direction with the cursor behind you, bait selection, catch messages and the six configuration defaults. Verify the English and Chinese listing previews, static cover and source link. Use the title **Auto Fishing by Veeja** and keep the internal ID `AutoAngling`.
+Build a clean copy under `ModSources/AutoAngling`. Check the K binding, cast direction with the cursor behind you, bait selection, catch messages and the eight configuration defaults, both timing modes and all three bait priorities. Verify the English and Chinese listing previews, static cover and source link. Use the title **Auto Fishing by Veeja** and keep the internal ID `AutoAngling`.

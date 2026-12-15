@@ -12,6 +12,16 @@ Configs: {
 			Tooltip: 按快捷键选点并抛竿。再次按键、手动收线或切换物品即可停止。
 		}
 
+		FastMode: {
+			Label: 极速模式
+			Tooltip: 默认关闭。自然模式优先抛到至少 6 格外，咬钩和收回后各等约 0.13 秒。开启后选择最快入水点，取消额外等待。
+		}
+
+		BaitOrder: {
+			Label: 鱼饵优先级
+			Tooltip: 按饵力比较弹药栏、背包和可用钓鱼腰带中的鱼饵。默认最高优先，自动排序跳过松露虫。仅影响自动钓鱼。
+		}
+
 		ShowMessages: {
 			Label: 显示消息
 			Tooltip: 显示渔获和停止原因。关闭后也会停止分享消息，角色脚下的状态仍会显示。
@@ -37,13 +47,32 @@ Configs: {
 			Tooltip: 仅提示稀有度高于普通的物品。普通鱼和垃圾仍会正常收取。
 		}
 	}
+
+	BaitPriority: {
+		Highest: {
+			Label: 最高饵力优先
+			// Tooltip: ""
+		}
+
+		Lowest: {
+			Label: 最低饵力优先
+			// Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: 沿用游戏顺序
+			// Tooltip: ""
+		}
+
+		// Tooltip: ""
+	}
 }
 
 Caught: 用{1}钓到了{0}。
 Hooked: 用{1}钓上了{0}！
 Escaped: 鱼线断了，咬住{0}的鱼跑了。
 NoBait: 钓鱼已暂停，没有可用鱼饵。补充鱼饵后请再按一次快捷键。
-SpecialBait: 已选中松露虫，自动钓鱼暂停。请手动操作。
+SpecialBait: 选中了松露虫，自动钓鱼暂停。请手动操作。
 Conflict: Auto Fishing by Veeja 已暂停，请停用另一个 Auto Fishing（内部 ID 为 AutoFishing），然后重载模组。
 Keybinds.ToggleAngling.DisplayName: 开始或停止自动钓鱼
 Running: 正在自动钓鱼中

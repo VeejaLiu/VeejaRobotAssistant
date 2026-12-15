@@ -15,6 +15,8 @@ public sealed class AutoAngling : Mod
     public override void Unload() => Toggle = null!;
 }
 
+public enum BaitPriority { Highest, Lowest, GameOrder }
+
 public sealed class AnglingConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
@@ -22,6 +24,12 @@ public sealed class AnglingConfig : ModConfig
     [Header("Behavior")]
     [DefaultValue(true)]
     public bool Enabled { get; set; } = true;
+
+    [DefaultValue(false)]
+    public bool FastMode { get; set; }
+
+    [DefaultValue(BaitPriority.Highest)]
+    public BaitPriority BaitOrder { get; set; } = BaitPriority.Highest;
 
     [Header("Messages")]
     [DefaultValue(true)]

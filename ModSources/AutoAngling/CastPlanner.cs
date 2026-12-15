@@ -12,32 +12,47 @@ internal static class CastPlanner
 
     // Sample from straight down out to either side. Compare time to first water
     // contact, not straight-line distance. A fast nearby shot bounds later trials.
-    internal static bool TryAim(Vector2 origin, float speed, bool lava, out Vector2 aim)
+    internal static bool TryAim(Vector2 origin, float speed, bool lava, bool fast, out Vector2 aim)
     {
         aim = Vector2.Zero;
         if (!float.IsFinite(speed) || speed <= 0f || speed > 100f)
             return false;
 
-        float bestTime = MaxTicks;
+        const float preferredReach = 6 * 16f;
+        float bestTime = MaxTicks, nearTime = MaxTicks;
+        Vector2 fallback = Vector2.Zero;
         for (int i = 0; i < 240; i++)
         {
             int step = (i + 1) / 2 * (i % 2 == 0 ? -1 : 1);
             float angle = step * MathHelper.TwoPi / 240f;
             Vector2 shot = speed * new Vector2(MathF.Sin(angle), MathF.Cos(angle));
-            float time = FlightTime(origin, shot, lava, bestTime);
-            if (time < bestTime)
+            float time = FlightTime(origin, shot, lava, bestTime, out float reach);
+            if (time >= bestTime)
+                continue;
+            if (!fast && reach < preferredReach)
+            {
+                // Narrow pools may have no longer cast. Keep the fastest short shot in reserve.
+                if (time < nearTime)
+                {
+                    nearTime = time;
+                    fallback = shot;
+                }
+            }
+            else
             {
                 bestTime = time;
                 aim = shot;
             }
         }
+        if (aim == Vector2.Zero) aim = fallback;
         return aim != Vector2.Zero;
     }
 
     // Match vanilla bobber drag, gravity, terminal velocity and line length.
     // Sweep each tick in short segments so fast rods cannot skip a thin ledge.
-    private static float FlightTime(Vector2 origin, Vector2 velocity, bool lava, float limit)
+    private static float FlightTime(Vector2 origin, Vector2 velocity, bool lava, float limit, out float reach)
     {
+        reach = 0f;
         Vector2 pos = origin;
         for (int tick = 0; tick < limit; tick++)
         {
@@ -63,6 +78,7 @@ internal static class CastPlanner
                     !LargeEnough(x, y, liquid))
                     return limit;
 
+                reach = MathF.Abs(point.X - origin.X);
                 return tick + j / (float)steps;
             }
             pos += velocity;

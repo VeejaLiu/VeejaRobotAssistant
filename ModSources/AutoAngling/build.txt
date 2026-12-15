@@ -1,6 +1,6 @@
 displayName = Auto Fishing by Veeja
 author = Veeja
-version = 0.1.0
+version = 0.2.0
 side = Client
 homepage = https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling
 buildIgnore = .git/*, .gitignore, .gitattributes, .github/*, .vs/*, .vscode/*, bin/*, obj/*, *.md, docs/*, tools/*, Properties/*, description_workshop.txt, changelog.txt, *.log, *.user, *.bak*
