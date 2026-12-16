@@ -7,6 +7,7 @@ import RecipeTree from './RecipeTree.vue'
 const {lang} = useData()
 const l = computed(()=>Number(lang.value === 'en-US'))
 const t = (a,b)=>l.value ? b : a
+const ready = ref(false)
 const target = ref('CombatFolded')
 const speed = ref(3), storage = ref(3), tier = ref(3), qty = ref(1)
 const computer = ref(true), selected = ref([])
@@ -20,19 +21,26 @@ function selectFragment() {
   const id=Object.keys(items).find(key=>key.toLowerCase()===location.hash.replace(/^#(calc-)?/,''))
   if(id) target.value=id
 }
+// VitePress skips hashchange for a repeated link. Keep the current URL
+// aligned with manual picks so returning to an earlier recipe always works.
+function pickItem(event) {
+  target.value = event.target.value
+  history.replaceState(history.state, '', '#calc-' + target.value.toLowerCase())
+}
 onMounted(()=>{
   selectFragment()
   window.addEventListener('hashchange',selectFragment)
+  ready.value = true
 })
 onUnmounted(()=>window.removeEventListener('hashchange',selectFragment))
 </script>
 <template>
-  <section class="bench" id="calculator">
+  <fieldset class="bench" id="calculator" :disabled="!ready" :aria-busy="!ready">
     <span v-for="item in items" :key="item.id" :id="'calc-'+item.id.toLowerCase()" class="jump" aria-hidden="true"></span>
     <div class="picker">
       <img :src="withBase('/'+target+'.png')" alt="" />
       <label>{{ t('选择成品','Item') }}
-        <select v-model="target">
+        <select :value="target" @change="pickItem">
           <option v-for="item in items" :key="item.id" :value="item.id">{{ item.name[l] }}</option>
         </select>
       </label>
@@ -71,11 +79,12 @@ onUnmounted(()=>window.removeEventListener('hashchange',selectFragment))
     </div>
     <small v-if="target==='MiningRemote'">{{ t('所有矿工共用升级，电脑最多算一台。另备一把工作镐。','Fleet upgrades and optional computer count once. Bring a separate working pickaxe.') }}</small>
     <a :href="'#'+target.toLowerCase()">{{ t('查看配方和制作站','See recipe and station') }} ↓</a>
-  </section>
+  </fieldset>
 </template>
 <style scoped>
 .jump {display:block; height:0; scroll-margin-top:110px}
-.bench {background:var(--card); border:1px solid var(--rim); border-radius:10px; padding:16px; box-shadow:0 4px var(--lift)}
+.bench {min-inline-size:0; margin:0; background:var(--card); border:1px solid var(--rim); border-radius:10px; padding:16px; box-shadow:0 4px var(--lift)}
+.bench:disabled {opacity:.7}
 .picker {display:grid; grid-template-columns:54px minmax(0,1fr) 68px; gap:12px; align-items:end}
 .picker img {width:54px; height:54px; object-fit:contain}
 .bench label,.options,.bench small,.bench a {font-size:14px}
@@ -92,5 +101,18 @@ onUnmounted(()=>window.removeEventListener('hashchange',selectFragment))
 .line {justify-content:space-between; padding:4px 0; border-bottom:1px dotted var(--rim); font-size:14px}
 .line img {display:inline-block; width:22px; height:22px; vertical-align:middle; margin-right:5px}
 .line b {color:var(--gold); font-variant-numeric:tabular-nums}
-@media(max-width:650px){.ledger{grid-template-columns:1fr}.picker{grid-template-columns:minmax(0,1fr) 60px}.picker img{display:none}.bench{padding:12px}}
+@media(max-width:650px) {
+  .ledger {grid-template-columns:minmax(0,1fr)}
+  .picker {grid-template-columns:minmax(0,1fr) 68px}
+  .picker img {display:none}
+  .bench {padding:12px}
+  .bench select,.picker input {font-size:16px; min-height:44px}
+  .options label {min-height:44px}
+  .options {gap:4px 12px}
+}
+@media(max-width:440px) {
+  .picker {grid-template-columns:minmax(0,1fr)}
+  .picker label:last-child {display:flex; align-items:center; gap:10px}
+  .picker input {width:84px}
+}
 </style>

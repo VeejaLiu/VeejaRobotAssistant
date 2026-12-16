@@ -1,10 +1,12 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { items } from '../catalog.mjs'
 const props=defineProps({kind:String})
 const {lang}=useData()
 const l=computed(()=>Number(lang.value==='en-US'))
+const ready=ref(false)
+onMounted(()=>{ ready.value=true })
 const step=ref(0)
 const level=ref(1)
 const stored=ref(false)
@@ -38,7 +40,7 @@ const loadout=['Deflector','RepairChipII','Predictive']
   <figure class="walk">
     <figcaption>{{ l?'Interactive diagram · mod sprites':'交互示意 · 模组原图' }}</figcaption>
     <div class="switches">
-      <button v-for="(s,i) in steps[kind]" :key="i" :aria-pressed="step===i" @click="step=i">
+      <button v-for="(s,i) in steps[kind]" :key="i" :disabled="!ready" :aria-pressed="step===i" @click="step=i">
         {{ i+1 }} · {{ s[l+1] }}
       </button>
     </div>
@@ -81,6 +83,12 @@ figcaption {font-size:13px; color:var(--vp-c-text-2)}
 .switches {flex-wrap:wrap; margin:8px 0 16px}
 button {border-bottom:3px solid transparent; padding:6px 4px; font-size:14px; font-weight:600}
 button[aria-pressed=true] {border-color:var(--gold);color:var(--gold)}
+button:disabled {opacity:.6}
+@media(max-width:650px) {
+  button {min-height:44px}
+  .walk .switches {gap:4px 8px}
+  .walk .scene {gap:10px}
+}
 button:focus-visible {outline:2px solid var(--vp-c-brand-1)}
 .scene {min-height:108px; gap:16px; font-size:15px}
 .scene>img {width:78px; height:74px; object-fit:contain; flex:none}
