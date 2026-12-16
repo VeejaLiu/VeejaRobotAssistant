@@ -1,4 +1,4 @@
-0.1.0 (Unreleased / 未发布)
+1.0.0
 
 - Include translations for all nine built-in tModLoader languages.
 - 提供 tModLoader 内置的全部九种语言译文。

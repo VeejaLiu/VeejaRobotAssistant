@@ -3,7 +3,8 @@
 [b]Start with three clay pots. Build a mining fleet.[/b]
 Leave a Garden Sentinel in charge of your herbs and take a Combat Sentinel underground. When you get back, check the catch at the lake and see how far your miners have dug.
 [b]v0.2.0  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/en/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/calc.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/en/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/calc.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
 
 [h1]Your first robot[/h1]
 [b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
@@ -20,27 +21,27 @@ In single player, talk to it and choose Manage to set the work area and add seed
 [h1]Meet the team[/h1]
 [h2]Garden Sentinel[/h2]
 Harvests herbs and replants pots and planter boxes using stored seeds.
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/garden.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/garden.html]Guide[/url]
 
 [h2]Woodland Sentinel[/h2]
 Cuts down trees and plants the acorns you supply.
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/forest.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/woodland.html]Guide[/url]
 
 [h2]Fishing Sentinel[/h2]
 Give it a rod and bait. Come back to collect the catch in bulk.
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/angler.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/angler.html]Guide[/url]
 
 [h2]Mining Sentinel[/h2]
 Build a mining computer and put a spare pickaxe in Upgrades. The whole fleet shares it. Removing it pauses digging.
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/mining.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/mining.html]Guide[/url]
 
 [h2]Combat Sentinel[/h2]
 Guard your base, patrol a route or bring an escort on your next expedition.
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/guard.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/combat.html]Guide[/url]
 
 [h1]Multiplayer[/h1]
@@ -59,7 +60,8 @@ English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian
 [b]从三个粘土盆开始，慢慢组建自己的采矿队。[/b]
 把药草园交给花圃巡卫，带上战斗哨兵下洞探险。回家时，顺路去湖边收鱼，再看看矿队今天挖到了哪儿。
 [b]v0.2.0 · 公开测试版 · 单人和多人 · 九种语言[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/calc.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/robots.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/calc.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
 
 [h1]第一台机器人[/h1]
 [b]1. 制作空白机器人[/b]
@@ -77,27 +79,27 @@ English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian
 [h1]五种机器人[/h1]
 [h2]花圃巡卫[/h2]
 收割药草，用库存里的种子补种空花盆和种植箱。
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/garden.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/garden.html]中文攻略[/url]
 
 [h2]林地巡卫[/h2]
 砍伐树木，给它备好橡实，它还会种下新树苗。
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/forest.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/woodland.html]中文攻略[/url]
 
 [h2]钓鱼哨兵[/h2]
 备好钓竿和鱼饵，让它在岸边钓鱼。回来时可以批量取回鱼获。
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/angler.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/angler.html]中文攻略[/url]
 
 [h2]采矿哨兵[/h2]
 单独制作采矿控制电脑，在「升级」页放入一把工作镐。整支矿队共用这把镐，取下后就会停工。
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/mining.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/mining.html]中文攻略[/url]
 
 [h2]战斗哨兵[/h2]
 驻守基地、在指定区域巡逻，或编队护送你深入地下。
-[img]https://veejaliu.github.io/VeejaTerrariaMods/live/guard.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/combat.html]中文攻略[/url]
 
 [h1]和朋友一起玩[/h1]

@@ -1,7 +1,13 @@
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/en/support.gif[/img]
 [h1]Auto Fishing by Veeja[/h1]
 Stand on the bank and press [b]K[/b]. Your rod aims for water, reels in bites and casts again. The cursor is free to move.
 
-[b]Install on server and clients • No required mods • 9 in-game languages[/b]
+[b]v1.0.0 · Install on server and clients • No required mods • 9 in-game languages[/b]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
+
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/reel.gif[/img]
+In-game frames from one cast and reel.
 
 [h2]Your first cast[/h2]
 [list]
@@ -13,6 +19,10 @@ Stand on the bank and press [b]K[/b]. Your rod aims for water, reels in bites an
 The mod compares estimated time to water for each cast, accounting for obstacles and the size of the pool. It skips Shimmer and checks your gear before targeting lava. Natural timing checks the side you face first, favors casts at least six tiles away, and waits about 0.13 seconds after each bite and return. Enable [b]Fast mode[/b] for the quickest entry with no extra waits. Choose highest bait power (default), lowest power or game order. The game handles animations, consumption and rewards. Inventory Auto Pause still applies. If bait runs out or a Truffle Worm is selected, automation stops.
 
 [h2]Automatic Bug Net[/h2]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/en/guide.png[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/craft.html#automaticbugnet]Recipe and material calculator[/url]
+
 Craft a Bug Net and any gem together by hand or beside a work bench. Carry the result in your inventory to catch visible critters within 12 tiles. You can leave K alone. Watch for a violet trail, a flash above your head and a private catch message.
 
 [b]Bait only[/b] is the default. Switch to all eligible critters, or choose creatures and catch items in Mod Configuration. Exclusions always win. The net skips statue spawns, lava bait and the Mystic Frog.
@@ -25,10 +35,18 @@ Catch and bait icons are visible only to you by default. In [b]Mod Configuration
 
 Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any other automatic reeling before you start.
 
-[h1]中文说明[/h1]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report an issue[/url] — Include your tModLoader version, game mode and steps to reproduce.
+
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/zh/support.gif[/img]
+[h1]自动钓鱼[/h1]
 站到岸边，按一下 [b]K[/b]。鱼竿会自动找水面、抛竿、提竿再重抛。鼠标移到哪里都不影响抛竿方向。
 
-[b]联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
+[b]v1.0.0 · 联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/fishing.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
+
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/reel.gif[/img]
+实机连续画面，展示浮漂入水和收线。
 
 [h2]怎么开始[/h2]
 [list]
@@ -40,6 +58,10 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 每次抛竿前都会检查障碍和水量，默认先找面朝方向的钓点，优先投到横向至少 6 格外，小池塘仍能近投。咬钩和收回后各停约 0.13 秒。打开[b]极速模式[/b]即可取消额外等待，选择最快入水点。鱼饵默认优先使用饵力最高的，也可选最低优先或沿用游戏顺序。会跳过微光，只有装备或鱼饵支持熔岩垂钓时才会考虑熔岩。挥竿和收线动画、扣饵、渔力和收获都由游戏处理。原版背包自动暂停仍然有效。鱼饵耗尽或选中松露虫时会自动停止。
 
 [h2]自动虫网[/h2]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/zh/guide.png[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/craft.html#automaticbugnet]查看配方与材料计算器[/url]
+
 用一张虫网和任意一颗宝石徒手合成，站在工作台旁也能制作。放进随身物品栏即可捕捉 12 格内视线可达的小生物，不用按 K。捕获物带着紫色星光飞向角色，头顶闪过虫网，左下角显示仅自己可见的捕捉提示。
 
 默认[b]仅捕捉鱼饵[/b]。在模组配置中可改成全部可捕捉生物，或按生物和捕获物品自选。排除名单优先。虫网会跳过雕像生成的生物、熔岩鱼饵和神秘青蛙。
@@ -52,6 +74,4 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 
 可在 [b]设置 → 控制 → 模组控制[/b] 中修改快捷键。开始前请关闭其他自动提竿功能。
 
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling]Source code / 源码[/url]  •  [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report a problem / 问题反馈[/url]
-
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html]English Wiki[/url] · [url=https://veejaliu.github.io/VeejaTerrariaMods/fishing.html]中文维基[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]反馈问题[/url]，请附上加载器版本、游戏模式和复现步骤。

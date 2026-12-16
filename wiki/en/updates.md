@@ -14,15 +14,15 @@ All four mods support [nine game languages](./install.md#game-languages). Robot 
 
 Fishing, mining and combat robots join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included.
 
-## Auto Fishing 0.1.0 · Unreleased
+## Auto Fishing 1.0.0 · Unreleased
 
 Automatic casts, reeling, bait priorities and catch filters for the automatic net.
 
-## NPC Happiness Display 0.1.0 · Unreleased
+## NPC Happiness Display 1.0.0 · Unreleased
 
 Dialogue now shows buy and sell prices, nearby neighbors and housing tips.
 
-## Keep Running 0.1.0
+## Keep Running 1.0.0 · Unreleased
 
 Single-player background play with a live configuration toggle.
 

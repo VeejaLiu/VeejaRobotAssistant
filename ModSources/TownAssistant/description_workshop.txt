@@ -1,0 +1,43 @@
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/en/support.gif[/img]
+[h1]NPC Happiness Display by Veeja[/h1]
+[b]Why does the Goblin Tinkerer charge so much?[/b]
+Talk to a housed NPC. A checklist below the dialogue buttons shows what affects the price and which neighbors might help. The mod only reads the game’s prices.
+
+[b]v1.0.0 · Client only · No dependencies · 9 languages[/b]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/town.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/TownAssistant][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
+
+[h2]Read the price before you move a house[/h2]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/en/guide.png[/img]
+[b]Buy[/b] is what you pay. At 79%, an item worth 100 copper costs 79 before other discounts. [b]Sell[/b] is what the NPC pays you. Green checks mark active discounts. Orange crosses show preferences you haven’t met. Red text explains a price increase.
+
+[h2]One tile changes the price[/h2]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/town.gif[/img]
+We moved the Nurse from 25 to 24 tiles away from the Merchant in a test world. His buy price fell from 89% to 84%. With seven neighbors, crowding pushed it up to 107%.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/crowding.png[/img]
+
+[b]A neighbor at 24 tiles counts. At 25 tiles, they don’t.[/b] Move the housing flag, then close and reopen dialogue to refresh the panel. Once you reach 75%, you can ignore the remaining orange crosses.
+
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report an issue[/url] — Include your tModLoader version, game mode and steps to reproduce.
+
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/zh/support.gif[/img]
+[h1]NPC 幸福度显示[/h1]
+[b]哥布林工匠为什么收得这么贵？[/b]
+与已入住的 NPC 对话，按钮下方就会列出哪些条件让你省了钱、哪些邻居值得搬近一点。模组只显示信息，不改交易价格和住房规则。
+
+[b]v1.0.0 · 仅客户端安装 · 无前置依赖 · 九种语言[/b]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/town.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/TownAssistant][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
+
+[h2]搬家前，先看价格清单[/h2]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/zh/guide.png[/img]
+「买入」是你付给商人的钱。显示 79% 时，原价 100 铜币的商品在其他折扣前只要 79 铜币。「卖出」是商人付给你的钱。绿色对号表示优惠已生效，橙色叉号表示偏好还未满足，红字会说明涨价原因。
+
+[h2]只差一格，价格就变了[/h2]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/town.gif[/img]
+测试世界中，护士和商人的住房间距从 25 格缩短到 24 格，买入价格就从 89% 降到 84%。再看下图，附近挤了七位邻居，价格涨到了 107%。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/crowding.png[/img]
+
+[b]相距 24 格算邻居，25 格就不算了。[/b]移动住房旗帜后，关闭对话再重新交谈即可刷新。价格已经降到 75% 时，不用再为剩下的橙色叉号搬家。
+
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]反馈问题[/url]，请附上加载器版本、游戏模式和复现步骤。
