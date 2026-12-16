@@ -2,10 +2,12 @@
 
 ## Before publishing
 
+- [ ] Follow the [collection media and link checks](../../../VERSIONING.md#工坊素材与链接核对) before and after every upload. Check the separate Steam gallery, including the English recipe slide and videos, against the current Wiki and recipes.
+
 - [ ] Update `build.txt` version and concise in-game description.
 - [ ] Update `description_workshop.txt` with English first and Chinese second.
 - [ ] Verify every supported localization file has all new keys and matching placeholders.
-- [ ] Test both robots: deployment, recall, inventory, rename, management, `Esc`, area movement and resizing, work overlay, pickups, and normal automation.
+- [ ] Test all five professions: deployment, recall, inventory, rename, management, `Esc`, area movement and resizing, work overlay, pickups, and normal automation.
 - [ ] Check `client.log` for new errors.
 - [ ] Build a real `.tmod` package successfully; a DLL-only build is insufficient.
 - [ ] Verify the 80×80 mod icon and prepare a clear square Workshop preview image.
