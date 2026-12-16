@@ -3,7 +3,7 @@
 Stand on the bank and press [b]K[/b]. Your rod aims for water, reels in bites and casts again. The cursor is free to move.
 
 [b]v1.0.0 · Install on server and clients • No required mods • 9 in-game languages[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/fishing/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/reel.gif[/img]
@@ -21,7 +21,7 @@ The mod compares estimated time to water for each cast, accounting for obstacles
 [h2]Automatic Bug Net[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/en/guide.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/craft.html#automaticbugnet]Recipe and material calculator[/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/fishing/#automaticbugnet]Recipe and material calculator[/url]
 
 Craft a Bug Net and any gem together by hand or beside a work bench. Carry the result in your inventory to catch visible critters within 12 tiles. You can leave K alone. Watch for a violet trail, a flash above your head and a private catch message.
 
@@ -42,7 +42,7 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 站到岸边，按一下 [b]K[/b]。鱼竿会自动找水面、抛竿、提竿再重抛。鼠标移到哪里都不影响抛竿方向。
 
 [b]v1.0.0 · 联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/fishing.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/fishing/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/reel.gif[/img]
@@ -60,7 +60,7 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 [h2]自动虫网[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/zh/guide.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/craft.html#automaticbugnet]查看配方与材料计算器[/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/fishing/#automaticbugnet]查看配方与材料计算器[/url]
 
 用一张虫网和任意一颗宝石徒手合成，站在工作台旁也能制作。放进随身物品栏即可捕捉 12 格内视线可达的小生物，不用按 K。捕获物带着紫色星光飞向角色，头顶闪过虫网，左下角显示仅自己可见的捕捉提示。
 
