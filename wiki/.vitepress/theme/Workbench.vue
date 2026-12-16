@@ -4,11 +4,13 @@ import { useData, withBase } from 'vitepress'
 import { chips, items, materials, plan, shoppingList, tracks } from '../catalog.mjs'
 import RecipeTree from './RecipeTree.vue'
 
+const props = defineProps({ mod: { type: String, default: 'VeejaRobotAssistant' } })
+const scopedItems = computed(() => Object.fromEntries(Object.entries(items).filter(([, item]) => item.mod === props.mod)))
 const {lang} = useData()
 const l = computed(()=>Number(lang.value === 'en-US'))
 const t = (a,b)=>l.value ? b : a
 const ready = ref(false)
-const target = ref('CombatFolded')
+const target = ref(Object.keys(scopedItems.value).includes('CombatFolded') ? 'CombatFolded' : Object.keys(scopedItems.value)[0])
 const speed = ref(3), storage = ref(3), tier = ref(3), qty = ref(1)
 const computer = ref(true), selected = ref([])
 const count = computed(()=>Math.max(1,Math.min(99,Math.trunc(Number(qty.value)||1))))
@@ -18,7 +20,7 @@ const parts = computed(()=>plan(target.value,{
 }))
 const bill = computed(()=>shoppingList(parts.value,count.value))
 function selectFragment() {
-  const id=Object.keys(items).find(key=>key.toLowerCase()===location.hash.replace(/^#(calc-)?/,''))
+  const id=Object.keys(scopedItems.value).find(key=>key.toLowerCase()===location.hash.replace(/^#(calc-)?/,''))
   if(id) target.value=id
 }
 // VitePress skips hashchange for a repeated link. Keep the current URL
@@ -36,12 +38,12 @@ onUnmounted(()=>window.removeEventListener('hashchange',selectFragment))
 </script>
 <template>
   <fieldset class="bench" id="calculator" :disabled="!ready" :aria-busy="!ready">
-    <span v-for="item in items" :key="item.id" :id="'calc-'+item.id.toLowerCase()" class="jump" aria-hidden="true"></span>
+    <span v-for="item in scopedItems" :key="item.id" :id="'calc-'+item.id.toLowerCase()" class="jump" aria-hidden="true"></span>
     <div class="picker">
       <img :src="withBase('/'+target+'.png')" alt="" />
       <label>{{ t('选择成品','Item') }}
         <select :value="target" @change="pickItem">
-          <option v-for="item in items" :key="item.id" :value="item.id">{{ item.name[l] }}</option>
+          <option v-for="item in scopedItems" :key="item.id" :value="item.id">{{ item.name[l] }}</option>
         </select>
       </label>
       <label>{{ t('数量','Count') }}

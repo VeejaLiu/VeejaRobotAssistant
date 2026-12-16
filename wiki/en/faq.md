@@ -1,36 +1,36 @@
 ---
 title: "Terraria mod FAQ and troubleshooting"
-description: "Troubleshoot casting, idle robots, housing discounts, background play and mismatched client and server installations."
+description: "Troubleshoot Robot Assistant, Auto Fishing, NPC Happiness Display, Keep Running and multiplayer installations."
 ---
 # Terraria mod FAQ and troubleshooting
 
-## Why does pressing K do nothing?
+## Robot Assistant: Do destroyed sentinels keep their inventory? {#robots-destroyed-inventory}
 
-Enable [Auto Fishing](./fishing.md), bring a pole and bait, close the map and dialogue and put down any dragged item. Check for key conflicts. A [Fishing Sentinel](./angler.md) uses its own Tackle tab instead.
+[Garden](./robots/garden.md) and [Woodland](./robots/woodland.md) Sentinels rebuild in place for 60 seconds, retaining inventory and area. An unfavorited Iron or Lead Bar saves 15 seconds.
 
-## Do destroyed robots keep their inventory?
+## Robot Assistant: Why is my Mining Sentinel fleet idle after updating? {#robots-mining-pickaxe}
 
-[Garden](./garden.md) and [Woodland](./woodland.md) Sentinels rebuild in place for 60 seconds, retaining inventory and area. An unfavorited Iron or Lead Bar saves 15 seconds.
+Open **Upgrades** on the [Mining Control Computer](./robots/mining.md), insert one unfavorited pickaxe, then press Start. The entire fleet uses that tool. A Mining Potion does not increase its speed.
 
-## Why did moving an NPC have no effect?
+## Robot Assistant: Can I mix gems to upgrade a Combat Sentinel chip? {#robots-combat-gems}
 
-Check that [housing coordinates](./town.md) are less than 25 tiles apart and reopen dialogue. Once Buy reaches 75%, extra neighbors cannot lower it further.
+Yes. Combine a level I chip, 5 Gold or Platinum Bars and 3 matching gems at an anvil. Diamonds can replace any or all three gems. See the [Combat Sentinel chip recipes](./robots/combat.md#chips) for each family.
 
-## How do I pause when switching apps?
+## Auto Fishing: Why does pressing K do nothing? {#fishing-hotkey}
 
-With [Keep Running](./running.md) enabled, open Settings in single player before switching windows.
+Enable [Auto Fishing](./fishing/index.md), bring a pole and bait, close the map and dialogue, put down any dragged item and check for key conflicts. A [Fishing Sentinel](./robots/angler.md) uses its own Tackle tab instead.
 
-## Do friends need to install the mods too?
+## NPC Happiness Display: Why did moving an NPC have no effect? {#town-prices}
 
-Robot Assistant and Auto Fishing require matching builds on server and clients. See [multiplayer requirements](./online.md) and [installation](./install.md).
+Check that [housing coordinates](./town/index.md) are less than 25 tiles apart and reopen dialogue. Once Buy reaches 75%, extra neighbors cannot lower it further.
 
-## Why is my mining fleet idle after updating?
+## Keep Running: How do I pause when switching apps? {#running-pause}
 
-Open **Upgrades** on the [Mining Control Computer](./mining.md), insert one unfavorited pickaxe, then press Start. The entire fleet uses that tool. A Mining Potion does not increase its speed.
+With [Keep Running](./running/index.md) enabled, open Settings in single player before switching windows.
 
-## Can I mix gems to upgrade a combat chip?
+## Multiplayer: Do friends need to install the mods too? {#multiplayer-install}
 
-Yes. Combine a level I chip, 5 Gold or Platinum Bars and 3 matching gems at an anvil. Diamonds can replace any or all three gems. See the [chip recipes](./combat.md) for each family.
+Robot Assistant and Auto Fishing require matching builds on server and clients. See [Robot Assistant multiplayer](./robots/online.md), [Auto Fishing multiplayer](./fishing/index.md#multiplayer) and [installation](./install.md).
 
 ---
 

@@ -1,32 +1,34 @@
 ---
 title: "Veeja Terraria mod changelog and version history"
-description: "Compare source versions, pending releases and changes to Robot Assistant, Auto Fishing, NPC Happiness Display and Keep Running."
+description: "Compare source versions, Steam Workshop status and changes to Robot Assistant, Auto Fishing, NPC Happiness Display and Keep Running."
 ---
 # Updates
 
-These are source versions. Check individual Workshop listings for availability.
+Source versions and Steam Workshop status for each mod. Each mod is versioned and released independently and supports [nine game languages](./install.md#languages).
 
-All four mods support [nine game languages](./install.md#game-languages). Robot messages follow each client’s language. Returning players should equip a shared pickaxe in Upgrades. See [mining](./mining.md) and [combat chip migration](./combat.md).
+## Robot Assistant 0.2.0 · 2026-12-16 {#robots}
 
-## Robot Assistant 0.2.0 · 2026-12-16
+<ReleaseBadge mod="robots" />
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [Gameplay video](https://youtu.be/OYOBNlyNP2w)
+Fishing, Mining and Combat Sentinels join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included. [Changelog and migration](./robots/updates.md).
 
-Fishing, mining and combat robots join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included.
+## Auto Fishing 1.0.0 · 2026-12-16 {#fishing}
 
-## Auto Fishing 1.0.0 · Submitted for review · 2026-12-16
+<ReleaseBadge mod="fishing" />
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725)
+Automatic casts, reeling, bait priorities and catch filters for the automatic net. [Changelog](./fishing/updates.md).
 
-Automatic casts, reeling, bait priorities and catch filters for the automatic net.
+## NPC Happiness Display 1.0.0 {#town}
 
-## NPC Happiness Display 1.0.0 · Unreleased
+<ReleaseBadge mod="town" />
 
-Dialogue now shows buy and sell prices, nearby neighbors and housing tips.
+Dialogue now shows buy and sell prices, nearby neighbors and housing tips. [Changelog](./town/updates.md).
 
-## Keep Running 1.0.0 · Unreleased
+## Keep Running 1.0.0 {#running}
 
-Single-player background play with a live configuration toggle.
+<ReleaseBadge mod="running" />
+
+Single-player background play with a live configuration toggle. [Changelog](./running/updates.md).
 
 ---
 

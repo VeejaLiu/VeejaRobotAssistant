@@ -13,7 +13,7 @@ const stored=ref(false)
 const steps={
   robots:[
     ['GardenSentinelRemote','管理','Manage','和已部署的机器人对话，选择管理。','Talk to a deployed sentinel and open Manage.'],
-    ['WoodlandSentinelRemote','仓库','Warehouse','按住 Shift 点击存取。给伐木机器人留橡实和空格。','Shift-click to transfer. Leave acorns and free slots for a Woodland Sentinel.'],
+    ['WoodlandSentinelRemote','仓库','Warehouse','按住 Shift 点击存取。给林地巡卫留橡实和空格。','Shift-click to transfer. Leave acorns and free slots for a Woodland Sentinel.'],
     ['WoodlandSentinelRemote','升级与维护','Upgrades','移速和仓库分开升级。试着扩容，再返回仓库查看容量。','Speed and storage are separate. Expand, then check the Warehouse tab.']
   ],
   mining:[
@@ -77,10 +77,10 @@ const loadout=['Deflector','RepairChipII','Predictive']
   </figure>
 </template>
 <style scoped>
-.walk {margin:18px 0; background:var(--card); border:1px solid var(--rim); border-radius:8px; padding:14px}
+.walk {margin:14px 0; background:var(--card); border:1px solid var(--rim); border-radius:8px; padding:10px 14px}
 figcaption {font-size:13px; color:var(--vp-c-text-2)}
 .switches,.scene,.sockets {display:flex; align-items:center; gap:10px}
-.switches {flex-wrap:wrap; margin:8px 0 16px}
+.switches {flex-wrap:wrap; margin:6px 0 10px}
 button {border-bottom:3px solid transparent; padding:6px 4px; font-size:14px; font-weight:600}
 button[aria-pressed=true] {border-color:var(--gold);color:var(--gold)}
 button:disabled {opacity:.6}
@@ -90,8 +90,8 @@ button:disabled {opacity:.6}
   .walk .scene {gap:10px}
 }
 button:focus-visible {outline:2px solid var(--vp-c-brand-1)}
-.scene {min-height:108px; gap:16px; font-size:15px}
-.scene>img {width:78px; height:74px; object-fit:contain; flex:none}
+.scene {min-height:72px; gap:14px; font-size:15px}
+.scene>img {width:60px; height:56px; object-fit:contain; flex:none}
 .example {display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px}
 .example button {border:1px solid var(--rim); color:var(--vp-c-brand-1); padding:5px 8px}
 .example img {display:inline-block; width:20px; height:20px; vertical-align:middle}

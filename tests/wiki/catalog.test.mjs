@@ -1,8 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { items, materials, totals, plan, tracks, chips, shoppingList } from '../../wiki/.vitepress/catalog.mjs'
+import { items, materials, totals, plan, tracks, chips, shoppingList, sentinels, upgradeTiers, combatChassis, combatChips, releases, configs, releaseLabel } from '../../wiki/.vitepress/catalog.mjs'
 import { recipes } from '../../wiki/.vitepress/recipes.mjs'
+import { replaceSpecs } from '../../wiki/.vitepress/specs.mjs'
 
 const root = new URL('../../', import.meta.url)
 const read = path => readFileSync(new URL(path,root),'utf8')
@@ -54,12 +55,13 @@ test('Every concrete item and registered recipe has a bilingual catalog entry',(
 test('Published recipes match both locales and every material resolves',()=>{
   for(const l of [0,1]) {
     const dir='wiki/'+(l?'en/':'')
-    assert(read(dir+'craft.md').includes(recipes(l)),dir+'craft.md is stale')
-    for(const {id,name,page} of Object.values(items)) {
-      const mod=id==='AutomaticBugNet'?'AutoAngling':'VeejaRobotAssistant'
+    assert(read(dir+'robots/craft.md').includes(recipes(l,'VeejaRobotAssistant')),dir+'robots/craft.md is stale')
+    assert(!read(dir+'robots/craft.md').includes('AutomaticBugNet'),dir+'robots/craft.md must not include AutomaticBugNet')
+    assert(read(dir+'fishing/index.md').includes('#automaticbugnet'),dir+'fishing/index.md missing #automaticbugnet')
+    for(const {id,mod,name,page} of Object.values(items)) {
       const locale=read('ModSources/'+mod+'/Localization/'+(l?'en-US':'zh-Hans')+'_Mods.'+mod+'.hjson')
       assert(locale.includes('DisplayName: '+name[l]),name[l])
-      assert(read(dir+page+'.md').includes('./craft.md'),page)
+      if (mod==='VeejaRobotAssistant') assert(read(dir+page+'.md').includes('./craft.md'),page)
       for(const key of Object.keys(totals({[id]:1}))) assert(materials[key]?.[l],key)
     }
   }
@@ -77,16 +79,42 @@ test('Upgrade amounts, capacity, chassis and chip limits',()=>{
   assert(code.includes('AmmoCount => Tier == 1 ? 2 : 4'))
   assert(code.includes('ChipCount => Tier;'))
   assert(code.includes('PageSize = 20;'))
+  assert.deepEqual(upgradeTiers.map(r => r.slots), [20, 40, 60])
+  assert.deepEqual(upgradeTiers.map(r => r.speed), [100, 150, 200])
+  assert.deepEqual(combatChassis.map(c => c.hp), [600, 1000, 1600])
+  assert.deepEqual(combatChassis.map(c => c.weapons), [1, 1, 2])
+  assert.deepEqual(combatChassis.map(c => c.ammo), [2, 4, 4])
+  assert.deepEqual(combatChassis.map(c => c.chips), [1, 2, 3])
+  assert.equal(combatChips.length, 4)
   for(const [id,cost] of Object.entries(tracks)){
     assert.equal(cost,id==='MiningRemote'?15:8)
+    const entry = Object.values(sentinels).find(s => s.itemId === id)
+    assert(entry, id)
+    assert.equal(entry.costPerStep, cost, id)
     for(const l of [0,1]){
       const doc=read('wiki/'+(l?'en/':'')+items[id].page+'.md')
-      for(const [tier,n] of [['II',40],['III',60]]) {
-        const row=doc.split('\n').find(line=>line.startsWith('| '+tier+' |'))
-        assert(row?.includes(String(cost)) && row.includes(String(n)),id+' '+tier)
-      }
+      assert(doc.includes('<!-- specs:'+entry.slug+'-upgrades -->'), id+' missing upgrade spec marker')
     }
   }
+  for (const l of [0, 1]) {
+    const dir = 'wiki/' + (l ? 'en/' : '')
+    assert(read(dir + 'robots/index.md').includes('<!-- specs:overview -->'))
+    assert(read(dir + 'robots/mining.md').includes('<!-- specs:mining-settings -->'))
+    assert(read(dir + 'fishing/index.md').includes('<!-- specs:fishing-settings -->'))
+    assert(read(dir + 'running/index.md').includes('<!-- specs:running-settings -->'))
+    const combatDoc = read(dir + 'robots/combat.md')
+    for (const mode of ['combat-chassis', 'combat-chip-effects'])
+      assert(combatDoc.includes('<!-- specs:' + mode + ' -->'), dir + 'robots/combat.md missing ' + mode)
+  }
+  for (const modKey of ['robots', 'fishing', 'town', 'running']) {
+    assert(releaseLabel(modKey, 0) && releaseLabel(modKey, 1), modKey + ' release metadata')
+  }
+  const mineCfg = read(robot + 'Common/Configs/MiningAutomationConfig.cs')
+  for (const opt of configs.mining) assert(mineCfg.includes('public bool ' + opt.key), 'MiningAutomationConfig missing ' + opt.key)
+  const fishCfg = read('ModSources/AutoAngling/AutoAngling.cs')
+  for (const opt of configs.fishing) assert(fishCfg.includes(opt.key + ' { get; set; }'), 'AnglingConfig missing ' + opt.key)
+  const runCfg = read('ModSources/KeepRunning/BackgroundConfig.cs')
+  for (const opt of configs.running) assert(runCfg.includes(opt.key + ' { get; set; }'), 'BackgroundConfig missing ' + opt.key)
   assert.deepEqual(plan('FishingSentinelRemote',{speed:3,storage:2}),{FishingSentinelRemote:1,IronBar:8})
   assert.deepEqual(plan('WoodlandSentinelRemote',{speed:3,storage:3}),{WoodlandSentinelRemote:1,IronBar:16,GoldTier:16})
   assert.deepEqual(totals(plan('CombatFolded',{tier:3})),{
@@ -104,4 +132,23 @@ test('Three miners share one computer and one pair of fleet upgrades',()=>{
   assert.deepEqual(shoppingList(plan('FishingSentinelRemote',{storage:3}),2),{
     IronBar:36,BasicMetal:20,Wood:20,FallenStar:2,WoodFishingPole:2,Worm:6,GoldTier:16
   })
+})
+
+test('Wiki terminology consistency, generated specs, and forbidden terms',()=>{
+  const wikiFiles = readdirSync(new URL('wiki/', root), {recursive:true})
+    .map(p => p.replaceAll('\\', '/'))
+    .filter(p => p.endsWith('.md') && !p.startsWith('.vitepress/') && !p.startsWith('node_modules/'))
+  const forbiddenZh = ['粘土盆', '花圃机器人', '伐木机器人', '钓鱼机器人', '采矿机器人', '战斗机器人', 'GitHub · Veeja']
+  const forbiddenEn = ['Garden Robot', 'Woodland Robot', 'Fishing Robot', 'Mining Robot', 'Combat Robot', 'GitHub · Veeja']
+  for (const file of wikiFiles) {
+    const text = read('wiki/' + file)
+    const lang = file.startsWith('en/') ? 1 : 0
+    if (text.includes('<!-- specs:')) {
+      assert.equal(text, replaceSpecs(text, lang), file + ': generated spec block is stale; run npm run sync')
+    }
+    const forbidden = lang ? forbiddenEn : forbiddenZh
+    for (const word of forbidden) {
+      assert(!text.includes(word), file + ': forbidden term "' + word + '"')
+    }
+  }
 })

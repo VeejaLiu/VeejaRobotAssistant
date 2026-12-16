@@ -27,21 +27,40 @@ for (const kind of ['Garden','Woodland','Fishing'])
 function locale(en) {
   const prefix = en ? '/en/' : '/'
   const page = (slug,zh,english) => ({text: en ? english : zh, link: prefix + slug})
-  const guides = [page('install','安装指南','Installation'),page('craft','合成配方','Crafting'),page('online','多人游戏','Multiplayer'),page('updates','更新日志','Updates'),page('faq','常见问题','FAQ')]
-  const robots = [
-    page('garden','花圃机器人','Garden Sentinel'),
-    page('woodland','伐木机器人','Woodland Sentinel'),
-    page('angler','钓鱼机器人','Fishing Sentinel'),
-    page('mining','采矿机器人','Mining Sentinel'),
-    page('combat','战斗机器人','Combat Sentinel')
+  const modHome = (slug,zh,english) => ({text: en ? english : zh, link: prefix + slug + '/'})
+  const hubGuides = [page('install','安装指南','Installation'),page('updates','更新日志','Updates'),page('faq','常见问题','FAQ')]
+  const catalog = mods.map(([,slug,zh,name])=>modHome(slug,zh,name))
+  const robotOverview = [page('robots/','总览与入门','Overview')]
+  const robotMeta = [
+    page('robots/craft','合成配方与计算器','Crafting & Calculator'),
+    page('robots/online','多人联机与命令','Multiplayer'),
+    page('robots/updates','更新日志','Updates')
   ]
-  const catalog = mods.map(([,slug,zh,name])=>page(slug,zh,name))
+  const sentinels = [
+    page('robots/garden','花圃巡卫','Garden Sentinel'),
+    page('robots/woodland','林地巡卫','Woodland Sentinel'),
+    page('robots/angler','钓鱼哨兵','Fishing Sentinel'),
+    page('robots/mining','采矿哨兵','Mining Sentinel'),
+    page('robots/combat','战斗哨兵','Combat Sentinel')
+  ]
+  const globalGroup = {text:en?'Wiki Guides':'全站指南',items:hubGuides}
   return {
     label: en ? 'English' : '简体中文', lang: en ? 'en-US' : 'zh-CN',
     themeConfig: {
       lastUpdated:{text:en?'Last updated':'最后更新'},
-      nav:[page('','首页','Home'),{text:en?'Mods':'模组百科', items:catalog},...guides.slice(0,2),guides[3],guides[4]],
-      sidebar:[{text:en?'Mods':'模组百科',items:catalog},{text:en?'Sentinels':'机器人图鉴',items:robots},{text:en?'Guides':'玩家指南',items:guides}],
+      nav:[page('','首页','Home'),{text:en?'Mods':'模组百科', items:catalog},...hubGuides],
+      sidebar:{
+        [prefix+'robots/']:[
+          {text:en?'Robot Assistant':'机器人助手',items:robotOverview},
+          {text:en?'Sentinels':'五种机器人',items:sentinels},
+          {text:en?'Reference':'配方与联机',items:robotMeta},
+          globalGroup
+        ],
+        [prefix+'fishing/']:[{text:en?'Auto Fishing':'自动钓鱼',items:[page('fishing/','使用指南与自动虫网','Guide & Bug Net'),page('fishing/updates','更新日志','Updates')]},globalGroup],
+        [prefix+'town/']:[{text:en?'NPC Happiness Display':'NPC 幸福度显示',items:[page('town/','使用指南','Guide'),page('town/updates','更新日志','Updates')]},globalGroup],
+        [prefix+'running/']:[{text:en?'Keep Running':'后台运行',items:[page('running/','使用指南','Guide'),page('running/updates','更新日志','Updates')]},globalGroup],
+        [prefix]:[{text:en?'Mods':'模组百科',items:catalog},{text:en?'Guides':'玩家指南',items:hubGuides}]
+      },
       outline:{label:en?'On this page':'本页目录'},
       docFooter:{prev:en?'Previous':'上一篇',next:en?'Next':'下一篇'},
       sidebarMenuLabel:en?'Menu':'目录', returnToTopLabel:en?'Top':'回到顶部'
@@ -50,7 +69,12 @@ function locale(en) {
 }
 export default defineConfig({
   lastUpdated:true,
-  transformPageData(page) { metadata(page, mods, versions) },
+  transformPageData(page) {
+    metadata(page, mods, versions)
+    const slug = page.relativePath.replace(/^en\//, '').replace(/\.md$/, '')
+    if (/^(robots|fishing|town|running)\/index$/.test(slug)) page.frontmatter.prev = false
+    if (/^(robots|fishing|town|running)\/updates$/.test(slug)) page.frontmatter.next = false
+  },
   base:'/VeejaTerrariaMods/', title:'Veeja Mods Wiki', appearance:'dark',
   head:[['link',{rel:'icon',href:'/VeejaTerrariaMods/robots.png'}]],
   description:'Veeja 的泰拉瑞亚模组百科 · Terraria mod guides for tModLoader',

@@ -51,8 +51,8 @@
 }
 .tiles a:hover {transform:translateY(-3px);border-color:var(--gold)}
 .item,.wiki h3,.wiki footer {justify-content:space-between}
-.item {align-items:flex-start}
-.item small {font:13px monospace;color:var(--vp-c-text-2)}
+.item {align-items:flex-start; flex-wrap:wrap; gap:6px}
+.item small {font:12px monospace;color:var(--vp-c-text-2);text-align:right;margin-left:auto}
 .wiki h3 {margin:16px 0 9px; font-size:20px; font-weight:700}
 .mod p,.wiki footer {font-size:14px;color:var(--vp-c-text-2)}
 .guide {font-weight:600}
@@ -60,7 +60,41 @@
 .wiki footer {margin-top:40px; border-top:1px solid var(--rim);padding-top:18px; flex-wrap:wrap}
 .wiki footer a {color:var(--vp-c-brand-1)}
 .vp-doc img {max-width:100%;border-radius:5px}
-.vp-doc td img {width:40px; min-width:32px}
+.vp-doc td img {display:inline-block; width:32px; height:32px; object-fit:contain; vertical-align:middle; margin-right:4px}
+.vp-doc table {display:block; overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%}
+.vp-doc th, .vp-doc td:first-child {white-space:nowrap}
+.vp-doc th:nth-child(n+3), .vp-doc td:nth-child(n+3) {min-width:130px}
+@media(max-width:640px){
+  .vp-doc .sentinel-overview table,
+  .vp-doc .sentinel-overview tbody,
+  .vp-doc .sentinel-overview tr,
+  .vp-doc .sentinel-overview td {display:block; width:100%; min-width:0}
+  .vp-doc .sentinel-overview thead {display:none}
+  .vp-doc .sentinel-overview table {overflow-x:visible; border:none; margin:14px 0}
+  .vp-doc .sentinel-overview tr {background:var(--card); border:1px solid var(--rim); border-radius:8px; padding:12px 14px; margin:0 0 12px}
+  .vp-doc .sentinel-overview td {border:none; padding:4px 0; text-align:left; font-size:14px; line-height:1.55; white-space:normal}
+  .vp-doc .sentinel-overview td:first-child {font-size:16px; font-weight:700; padding-bottom:8px; margin-bottom:6px; border-bottom:1px solid var(--vp-c-divider)}
+  html[lang="zh-CN"] .vp-doc .sentinel-overview td:nth-child(2)::before {content:"用途："; font-weight:600; color:var(--vp-c-text-2)}
+  html[lang="zh-CN"] .vp-doc .sentinel-overview td:nth-child(3)::before {content:"材料："; font-weight:600; color:var(--vp-c-text-2)}
+  html[lang="zh-CN"] .vp-doc .sentinel-overview td:nth-child(4)::before {content:"升级："; font-weight:600; color:var(--vp-c-text-2)}
+  html[lang="zh-CN"] .vp-doc .sentinel-overview td:nth-child(5)::before {content:"前置："; font-weight:600; color:var(--vp-c-text-2)}
+  html[lang="en-US"] .vp-doc .sentinel-overview td:nth-child(2)::before {content:"Role: "; font-weight:600; color:var(--vp-c-text-2)}
+  html[lang="en-US"] .vp-doc .sentinel-overview td:nth-child(3)::before {content:"Materials: "; font-weight:600; color:var(--vp-c-text-2)}
+  html[lang="en-US"] .vp-doc .sentinel-overview td:nth-child(4)::before {content:"Upgrades: "; font-weight:600; color:var(--vp-c-text-2)}
+  html[lang="en-US"] .vp-doc .sentinel-overview td:nth-child(5)::before {content:"Prerequisites: "; font-weight:600; color:var(--vp-c-text-2)}
+}
+.vp-doc .recipe-card {
+  padding:12px 14px; margin:14px 0;
+  background:var(--card); border:1px solid var(--rim); border-radius:8px;
+}
+.vp-doc .recipe-card p {
+  margin:0; position:relative; padding-left:60px; min-height:48px;
+  display:block; align-content:center; line-height:1.55;
+}
+.vp-doc .recipe-card p > img:first-child {
+  position:absolute; left:0; top:50%; transform:translateY(-50%);
+  width:48px; height:48px; object-fit:contain; margin:0;
+}
 @media(max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
   .valley {min-height:286px;background-position:77% center}
@@ -80,7 +114,7 @@
 }
 @media(max-width:355px){.tiles{grid-template-columns:1fr}}
 
-.vp-doc p > img[src$=".png"]:not([src*="combat-chips"]) {
+.vp-doc p > img[src$=".png"]:not([src*="combat-chips"]):not([src*="/live/"]) {
   display:inline-block;
   width:52px;
   height:48px;

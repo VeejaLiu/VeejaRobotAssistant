@@ -1,4 +1,4 @@
-import { cpSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync } from 'node:fs'
 import { items } from './catalog.mjs'
 
 export function copySprites() {
@@ -9,4 +9,9 @@ export function copySprites() {
   }
   for (const name of ['Combat/CombatFoldedTier2','Combat/CombatFoldedTier3','Fishing/FishingSentinelRobot'])
     cpSync(robots + name + '.png','public/' + name.split('/')[1] + '.png')
+  mkdirSync('public/live', { recursive: true })
+  const gallery = '../ModSources/VeejaRobotAssistant/docs/workshop/gallery/'
+  for (const shot of ['area','equipment','patrol','pickaxe','supplies','tackle','upgrade','warehouse']) {
+    if (existsSync(gallery + shot + '.png')) cpSync(gallery + shot + '.png', 'public/live/' + shot + '.png')
+  }
 }

@@ -3,15 +3,17 @@ on:
   push:
     branches: [main]
     paths: ['wiki/**', 'ModSources/**', '.github/workflows/wiki.yml']
+  pull_request:
+    branches: [main]
+    paths: ['wiki/**', 'ModSources/**', '.github/workflows/wiki.yml']
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: wiki-pages
+  group: wiki-pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,19 +29,24 @@ jobs:
           GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
           BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
       - name: Record the source commit
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: echo "$GITHUB_SHA" > wiki/.vitepress/dist/revision.txt
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: wiki/.vitepress/dist
       - name: Snapshot the published sitemap before deployment
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: python3 wiki/indexnow.py prepare wiki/.vitepress/dist manifest
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           name: indexnow
           path: manifest
           retention-days: 1
   deploy:
     needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       pages: write

@@ -12,6 +12,7 @@ const pages = []
 const anchors = new Map()
 const references = []
 const illustrations = new Map()
+const structure = new Map()
 const full = ['# Veeja Mods Wiki', '', 'Terraria / tModLoader · Source builds may differ from Steam Workshop releases.', '']
 function visible(node) {
   if (node.nodeName === '#text') return node.value
@@ -83,6 +84,23 @@ for (const file of [...files].sort()) {
     full.push(body.split('\n')[0], '', url, graph[0].dateModified || '', '', body.slice(body.indexOf('\n')).trim(), '')
   }
   anchors.set(file,new Set(nodes.map(node=>attribute(node,'id')).filter(Boolean)))
+  const mainEl = tags('main')[0]
+  if (mainEl) {
+    const mainNodes = [...elements(mainEl)]
+    const h2 = mainNodes.filter(node => node.tagName === 'h2')
+    const h3 = mainNodes.filter(node => node.tagName === 'h3')
+    const explicitIds = [...h2, ...h3].map(node => attribute(node, 'id')).filter(id => id && /^[a-z0-9-]+$/.test(id))
+    structure.set(file, { h2: h2.length, h3: h3.length, explicitIds })
+  }
+  const modMatch = localPath.match(/^(robots|fishing|town|running)\//)
+  if (modMatch) {
+    const modPrefix = new URL(root).pathname + (file.startsWith('en/') ? 'en/' : '') + modMatch[1] + '/'
+    const pagers = tags('a').filter(node => (attribute(node, 'class') || '').includes('pager-link'))
+    for (const pager of pagers) {
+      const href = attribute(pager, 'href') || ''
+      assert(href.startsWith(modPrefix), file + ': pager link crosses mod boundary -> ' + href)
+    }
+  }
   const sprites = tags('img').map(node=>attribute(node,'src')).filter(src=>src && !src.startsWith('data:'))
   illustrations.set(file,sprites.sort())
   const resources = [meta('og:image'), ...tags('img').map(img => attribute(img,'src')),
@@ -106,6 +124,16 @@ for (const [file,dest,id] of references)
 for (const [file,images] of illustrations) {
   if (!file.startsWith('en/')) assert.deepEqual(images,illustrations.get('en/'+file),file + ': translation image mismatch')
 }
+for (const [file,zhStruct] of structure) {
+  if (file.startsWith('en/')) continue
+  const enStruct = structure.get('en/' + file)
+  assert(enStruct, file + ': missing English structure')
+  assert.equal(zhStruct.h2, enStruct.h2, file + ': h2 count mismatch with en/' + file)
+  assert.equal(zhStruct.h3, enStruct.h3, file + ': h3 count mismatch with en/' + file)
+  for (const id of zhStruct.explicitIds) {
+    assert(enStruct.explicitIds.includes(id), file + ': explicit anchor #' + id + ' missing in en/' + file)
+  }
+}
 assert(pages.length, 'No wiki pages')
 const entries = pages.map(({url,date}) => {
   const modified = date ? '<lastmod>' + date + '</lastmod>' : ''
@@ -120,7 +148,11 @@ writeFileSync(new URL('sitemap.xml',dist), [
 const lines = ['# Veeja Mods Wiki', '',
   '> Terraria mods by Veeja for tModLoader. Source versions can differ from Steam Workshop releases.', '']
 lines.push('## Guides', '', '- [Full bilingual guides](' + root + 'llms-full.txt)', '')
-writeFileSync(new URL('llms-full.txt', dist), full.join('\n'))
+const llmsFull = full.join('\n')
+for (const token of ['1600', '60 格', '60 slots', '防洪绕行', 'Prevent flooding']) {
+  assert(llmsFull.includes(token), 'llms-full.txt missing spec data: ' + token)
+}
+writeFileSync(new URL('llms-full.txt', dist), llmsFull)
 for (const [lang,heading] of [['zh-CN','简体中文'],['en-US','English']]) {
   lines.push('## ' + heading,'')
   for (const page of pages.filter(page => page.lang === lang))
@@ -128,4 +160,40 @@ for (const [lang,heading] of [['zh-CN','简体中文'],['en-US','English']]) {
   lines.push('')
 }
 writeFileSync(new URL('llms.txt',dist), lines.join('\n'))
+
+const legacyRedirects = [
+  ['robots.html', './robots/'],
+  ['garden.html', './robots/garden.html'],
+  ['woodland.html', './robots/woodland.html'],
+  ['angler.html', './robots/angler.html'],
+  ['mining.html', './robots/mining.html'],
+  ['combat.html', './robots/combat.html'],
+  ['online.html', './robots/online.html'],
+  ['fishing.html', './fishing/'],
+  ['town.html', './town/'],
+  ['running.html', './running/'],
+  ['craft.html', './robots/craft.html']
+]
+for (const prefix of ['', 'en/']) {
+  for (const [oldFile, relPath] of legacyRedirects) {
+    assert(!/^https?:\/\//.test(relPath), oldFile + ': redirect must be relative')
+    const targetUrl = root + prefix + relPath.replace(/^\.\//, '')
+    const bugNetRel = './fishing/#automaticbugnet'
+    const script = oldFile === 'craft.html'
+      ? `var h=location.hash||'';location.replace((h==='#automaticbugnet'||h==='#calc-automaticbugnet')?'${bugNetRel}':'${relPath}'+h);`
+      : `location.replace('${relPath}'+(location.hash||''));`
+    writeFileSync(new URL(prefix + oldFile, dist), [
+      '<!DOCTYPE html>',
+      '<html><head>',
+      '<meta charset="utf-8">',
+      `<link rel="canonical" href="${targetUrl}">`,
+      `<meta http-equiv="refresh" content="0; url=${relPath}">`,
+      `<script>${script}</script>`,
+      `<title>Redirecting…</title>`,
+      '</head><body>',
+      `<p>Moved to <a href="${relPath}">${relPath}</a>.</p>`,
+      '</body></html>'
+    ].join('\n'))
+  }
+}
 console.log('Verified and indexed ' + pages.length + ' pages')

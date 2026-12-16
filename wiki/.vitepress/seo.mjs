@@ -9,13 +9,13 @@ export function metadata(page, mods, versions) {
   const en = page.relativePath.startsWith('en/')
   const lang = en ? 'en-US' : 'zh-CN'
   const slug = page.relativePath.replace(/^en\//, '').replace(/\.md$/, '')
-  const path = slug === 'index' ? '' : slug + '.html'
+  const path = slug === 'index' ? '' : slug.endsWith('/index') ? slug.slice(0, -5) : slug + '.html'
   const home = root + languages[lang]
   const url = home + path
   const title = page.title + ' | Veeja Mods Wiki'
   const description = page.description
-  const mod = mods.find(([, key]) => key === slug)
-  const image = root + (mod ? slug : 'valley') + '.png'
+  const mod = mods.find(([, key]) => slug === key + '/index' || slug.startsWith(key + '/'))
+  const image = root + (mod ? mod[1] : 'valley') + '.png'
   const author = {'@type':'Person', name:'Veeja', url:'https://github.com/VeejaLiu'}
   const graph = [{
     '@type': path ? 'WebPage' : 'WebSite',
@@ -29,23 +29,28 @@ export function metadata(page, mods, versions) {
       graph[0]['@type'] = 'FAQPage'
       graph[0].mainEntity = questions(page.relativePath, url)
     }
-    graph.push({
-      '@type':'BreadcrumbList',
-      itemListElement: [
-        {'@type':'ListItem', position:1, name:'Veeja Mods Wiki', item:home},
-        {'@type':'ListItem', position:2, name:page.title, item:url}
-      ]
-    })
+    const crumbs = [{'@type':'ListItem', position:1, name:'Veeja Mods Wiki', item:home}]
+    if (mod && slug !== mod[1] + '/index') {
+      crumbs.push({'@type':'ListItem', position:2, name:mod[en ? 3 : 2], item:home + mod[1] + '/'})
+      crumbs.push({'@type':'ListItem', position:3, name:page.title, item:url})
+    } else {
+      crumbs.push({'@type':'ListItem', position:2, name:page.title, item:url})
+    }
+    graph.push({'@type':'BreadcrumbList', itemListElement:crumbs})
   }
   if (mod) {
-    const [id,,,name] = mod
-    const appId = root + slug + '.html#mod'
-    graph[0].mainEntity = {'@id':appId}
-    graph.push({
-      '@type':'SoftwareApplication', '@id':appId, name, author, description,
-      applicationCategory:'GameApplication', softwareRequirements:'Terraria, tModLoader',
-      softwareVersion:versions[slug], url:repo + '/tree/main/ModSources/' + id, image
-    })
+    const [id, key, zhName, enName] = mod
+    const appId = root + key + '/#mod'
+    if (slug === key + '/index') {
+      graph[0].mainEntity = {'@id':appId}
+      graph.push({
+        '@type':'SoftwareApplication', '@id':appId, name:en ? enName : zhName, author, description,
+        applicationCategory:'GameApplication', softwareRequirements:'Terraria, tModLoader',
+        softwareVersion:versions[key], url:repo + '/tree/main/ModSources/' + id, image
+      })
+    } else {
+      graph[0].about = {'@id':appId}
+    }
   }
   const social = {
     'og:title':title, 'og:description':description, 'og:site_name':'Veeja Mods Wiki',
