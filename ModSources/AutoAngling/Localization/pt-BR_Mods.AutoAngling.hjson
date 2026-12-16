@@ -1,0 +1,154 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: Auto Fishing by Veeja
+
+		Headers: {
+			AutomaticNet: Rede automática de insetos
+			Behavior: Comportamento
+			Messages: Mensagens
+		}
+
+		Enabled: {
+			Label: Ativar pesca automática
+			Tooltip: Pressione o atalho para mirar e lançar. Para parar, pressione de novo, recolha a linha manualmente ou troque de item.
+		}
+
+		FastMode: {
+			Label: Modo rápido
+			Tooltip: Desativado por padrão. Prioriza pontos a pelo menos seis blocos à frente e espera cerca de 0,13 s após cada fisgada e recolhimento. Ative para eliminar as pausas e escolher o lançamento mais rápido entre os dois lados.
+		}
+
+		BaitOrder: {
+			Label: Prioridade da isca
+			Tooltip: Compara iscas nos espaços de munição, no inventário e nas bolsas compatíveis que você carrega. Por padrão, usa a mais forte primeiro. Ambas as ordens por poder ignoram minhocas trufadas.
+		}
+
+		ShowMessages: {
+			Label: Mostrar mensagens
+			Tooltip: Mostrar as capturas e parar razões. Desligar isto também para de partilhar. O estado abaixo do seu carácter permanece visível.
+		}
+
+		SharedMessages: {
+			Label: Compartilhar no chat multijogador
+			Tooltip: Compartilha as capturas e os avisos ativados sobre peixes que escaparam. Só você vê os motivos da interrupção.
+		}
+
+		ShowItemIcons: {
+			Label: Mostrar ícones dos itens
+			Tooltip: Use ícones para capturas e isca no lugar de seus nomes.
+		}
+
+		ShowEscaped: {
+			Label: Avisar quando um peixe escapar
+			Tooltip: Mostrar um aviso quando a linha snap durante o movimento cambaleante automático.
+		}
+
+		FilterSmallCatch: {
+			Label: Filtrar capturas pequenas
+			Tooltip: Só anuncia itens acima da raridade comum. Peixes comuns e lixo ainda são coletados.
+		}
+
+		NetEnabled: {
+			Label: Ativar rede automática
+			Tooltip: Captura criaturas em um raio de 12 blocos com a rede no inventário. Não é preciso pescar nem segurar a rede.
+		}
+
+		CatchMode: {
+			Label: Filtro de captura
+			Tooltip: O modo de iscas verifica o poder do item obtido. Na seleção, basta corresponder a uma das listas. Se ambas estiverem vazias, nada será capturado.
+		}
+
+		Creatures: {
+			Label: Criaturas selecionadas
+			Tooltip: No modo Selecionado, corresponde a estes tipos de NPC, como um Bunny.
+		}
+
+		CatchItems: {
+			Label: Itens de captura selecionados
+			Tooltip: Coincidir com o item obtido capturando uma criatura, como um Worm. Não coleta itens soltos.
+		}
+
+		ExcludedCreatures: {
+			Label: Criaturas excluídas
+			Tooltip: Nunca apanhes estas criaturas, de forma alguma.
+		}
+
+		ExcludedItems: {
+			Label: Itens de captura excluídos
+			Tooltip: Nunca apanhar criaturas que produzem estes itens, em qualquer modo.
+		}
+
+		NetMessages: {
+			Label: Mostrar avisos de captura
+			Tooltip: Mostra o ícone e nome do item capturado na conversa local. Somente você verá o aviso.
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: Só iscas
+			Tooltip: ""
+		}
+
+		All: {
+			Label: Todas as criaturas capturáveis
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: Criaturas ou itens selecionados
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: Maior poder primeiro
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: Menor poder primeiro
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: Ordem do jogo
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
+
+Caught: Você pescou {0} com {1}.
+Hooked: Fisgou {0} com {1}!
+Escaped: A linha arrebentou e o peixe escapou. Isca: {0}.
+NoBait: Sem isca. Reponha as iscas e pressione o atalho de novo.
+SpecialBait: Minhoca trufada selecionada. Recolha a linha manualmente para continuar.
+Conflict: Auto Fishing by Veeja é inativo. Desativar o outro Auto Pesca (ID AutoFishing) e recarga mods.
+Keybinds.ToggleAngling.DisplayName: Alternar a pesca automática
+Running: Pesca automática
+NoRod: Segure uma vara de pesca ou coloque-a na barra de atalhos.
+Busy: Pouse qualquer item arrastado, feche a janela e o mapa em tela cheia, e termine sua ação atual.
+Disabled: Activar a pesca automática na configuração Auto Fishing by Veeja primeiro.
+NoWater: Nenhum ponto de pesca ao alcance. Aproxime-se da água ou remova os obstáculos.
+NoCast: Falha ao lançar ou recolher a linha. Pesca automática interrompida.
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: Rede automática de insetos
+		Tooltip:
+			'''
+			Funciona no inventário, sem precisar segurar
+			Captura criaturas visíveis em até 12 blocos. Por padrão, apenas iscas
+			Escolha criaturas, itens e exclusões nas configurações do mod
+			Um clarão violeta, um bater de asas no bolso.
+			'''
+	}
+}
+
+AnyGem: Qualquer gema
+NetCaught: A rede automática capturou {0} {1}!

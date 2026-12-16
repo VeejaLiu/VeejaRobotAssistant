@@ -1,0 +1,144 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: "Auto Fishing by Veeja"
+
+		Headers: {
+			AutomaticNet: "자동 잠자리채"
+			Behavior: "동작"
+			Messages: "메시지"
+		}
+
+		Enabled: {
+			Label: "자동 낚시 활성화"
+			Tooltip: "단축키를 누르면 조준하여 찌를 던집니다. 다시 누르거나 직접 줄을 감거나 아이템을 바꾸면 멈춥니다."
+		}
+
+		FastMode: {
+			Label: "고속 모드"
+			Tooltip: "기본값은 꺼짐입니다. 앞쪽 6칸 이상의 지점을 우선하며 입질과 회수 후 각각 약 0.13초 기다립니다. 켜면 대기 없이 양쪽에서 가장 빨리 물에 닿는 지점을 선택합니다."
+		}
+
+		BaitOrder: {
+			Label: "미끼 우선순위"
+			Tooltip: "탄약 칸, 인벤토리 및 소지한 호환 가방의 미끼를 비교합니다. 기본 설정은 강한 미끼부터 사용합니다. 위력순으로 정렬하면 송로버섯 지렁이를 제외합니다."
+		}
+
+		ShowMessages: {
+			Label: "메시지 표시"
+			Tooltip: "검색 결과를 찾을 수 없음 한국어 사전에 온라인 구직 사이트."
+		}
+
+		SharedMessages: {
+			Label: "멀티플레이 채팅에 공유"
+			Tooltip: "낚시 결과와 활성화한 물고기 도주 알림을 모두에게 보냅니다. 중단 사유는 자신에게만 표시됩니다."
+		}
+
+		ShowItemIcons: {
+			Label: "아이템 아이콘 표시"
+			Tooltip: "자신의 이름의 장소에 잡기와 미끼를 위한 아이콘을 사용합니다."
+		}
+
+		ShowEscaped: {
+			Label: "물고기를 놓치면 알림"
+			Tooltip: "자동적인 권선 도중 선 스냅이 때 고시를 보여주십시오."
+		}
+
+		FilterSmallCatch: {
+			Label: "작은 어획물 필터링"
+			Tooltip: "일반 등급보다 높은 아이템만 알립니다. 일반 물고기와 쓰레기도 계속 획득합니다."
+		}
+
+		NetEnabled: {
+			Label: "자동 잠자리채 활성화"
+			Tooltip: "인벤토리에 잠자리채가 있으면 12칸 이내의 동물을 포획합니다. 낚시하거나 잠자리채를 손에 들 필요가 없습니다."
+		}
+
+		CatchMode: {
+			Label: "포획 필터"
+			Tooltip: "미끼 모드는 포획한 아이템의 미끼 위력을 확인합니다. 선택 모드에서는 두 목록 중 하나에만 있어도 포획하며 둘 다 비어 있으면 포획하지 않습니다."
+		}
+
+		Creatures: {
+			Label: "선택한 생물"
+			Tooltip: "선택한 모드에서는 버니와 같은 NPC 유형과 일치합니다."
+		}
+
+		CatchItems: {
+			Label: "선택한 포획 아이템"
+			Tooltip: "Worm와 같은 위기를 잡는 것에 의해 얻은 항목을 일치합니다. 느슨한 아이템을 수집하지 않습니다."
+		}
+
+		ExcludedCreatures: {
+			Label: "제외할 생물"
+			Tooltip: "이 생물을 잡지 마십시오. 어떤 모드에서."
+		}
+
+		ExcludedItems: {
+			Label: "제외할 포획 아이템"
+			Tooltip: "이 아이템을 생산하는 위기를 잡지 마십시오. 모든 모드에서."
+		}
+
+		NetMessages: {
+			Label: "포획 알림 표시"
+			Tooltip: "캡처 된 항목 아이콘과 로컬 채팅의 이름을 표시합니다. 단지 통지를 참조하십시오."
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: "미끼만"
+			Tooltip: ""
+		}
+
+		All: {
+			Label: "포획 가능한 모든 생물"
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: "선택한 생물 또는 아이템"
+			Tooltip: ""
+		}
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: "강한 미끼부터"
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: "약한 미끼부터"
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: "게임 기본 순서"
+			Tooltip: ""
+		}
+		Tooltip: ""
+	}
+}
+Caught: "{1} 미끼로 {0} 낚시 성공!"
+Hooked: "{1} 미끼에 {0} 입질!"
+Escaped: "낚싯줄이 끊어져 물고기가 달아났습니다. 미끼: {0}."
+NoBait: "미끼가 없어 낚시를 중단했습니다. 미끼를 보충하고 단축키를 다시 누르세요."
+SpecialBait: "송로버섯 지렁이가 선택되었습니다. 직접 줄을 감아 주세요."
+Conflict: "Auto Fishing by Veeja은 비활성입니다. 다른 자동 낚시 (ID AutoFishing) 및 재로드 모드를 비활성화합니다."
+Keybinds.ToggleAngling.DisplayName: "자동 낚시 전환"
+Running: "자동 낚시 중"
+NoRod: "낚싯대를 손에 들거나 단축바에 놓으세요."
+Busy: "모든 걸출한 아이템, 닫기 대화 및 전체 화면 맵을 넣고 현재 작업을 완료하십시오."
+Disabled: "Auto Fishing by Veeja config의 자동 낚시를 먼저 사용하세요."
+NoWater: "낚시할 곳이 없습니다. 물가로 다가가거나 찌를 던지는 경로의 장애물을 치우세요."
+NoCast: "찌를 던지거나 회수하지 못해 자동 낚시를 중단했습니다."
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: "자동 잠자리채"
+		Tooltip: "인벤토리에 넣어 두면 작동합니다\n12칸 이내에 보이는 동물을 잡습니다. 기본 설정은 미끼만 포획합니다\n모드 설정에서 동물, 아이템 및 제외 목록을 선택하세요\n보랏빛이 번쩍이고 주머니 안에서 날갯짓이 느껴집니다."
+	}
+}
+AnyGem: "아무 보석"
+NetCaught: "자동 잠자리채로 {0} {1} 포획!"

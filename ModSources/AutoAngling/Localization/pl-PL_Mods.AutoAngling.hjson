@@ -1,0 +1,154 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: Auto Fishing by Veeja
+
+		Headers: {
+			AutomaticNet: Automatyczna siatka na owady
+			Behavior: Zachowanie
+			Messages: Wiadomości
+		}
+
+		Enabled: {
+			Label: Włącz automatyczne łowienie
+			Tooltip: Naciśnij klawisz, aby wycelować i zarzucić wędkę. Naciśnij ponownie, zwiń żyłkę ręcznie lub zmień przedmiot, aby zakończyć.
+		}
+
+		FastMode: {
+			Label: Tryb szybki
+			Tooltip: Domyślnie wyłączony. Preferuje miejsca co najmniej sześć bloków przed tobą i czeka około 0,13 s po braniu oraz po zwinięciu żyłki. Włącz, aby pominąć przerwy i wybrać szybszy rzut z obu stron.
+		}
+
+		BaitOrder: {
+			Label: Priorytet przynęty
+			Tooltip: Porównuje przynęty w miejscach na amunicję, ekwipunku i noszonych zgodnych torbach. Domyślnie wybiera najsilniejszą. Oba tryby sortowania według mocy pomijają robaki truflowe.
+		}
+
+		ShowMessages: {
+			Label: Pokaż wiadomości
+			Tooltip: Pokaż połów i zatrzymaj powody. Wyłączenie tego również przestaje się dzielić. Status poniżej Twojego znaku pozostaje widoczny.
+		}
+
+		SharedMessages: {
+			Label: Udostępnij na czacie gry wieloosobowej
+			Tooltip: Udostępnia wszystkim połowy i włączone komunikaty o ucieczkach ryb. Powody zatrzymania widzisz tylko ty.
+		}
+
+		ShowItemIcons: {
+			Label: Pokaż ikony przedmiotów
+			Tooltip: Użyj ikon do połowu i przynęty zamiast ich nazw.
+		}
+
+		ShowEscaped: {
+			Label: Powiadamiaj o zerwaniu ryby
+			Tooltip: Pokaż, kiedy linia zatrzaska się podczas automatycznego zwijania.
+		}
+
+		FilterSmallCatch: {
+			Label: Filtruj drobne połowy
+			Tooltip: Pokazuje tylko przedmioty o rzadkości wyższej niż zwykła. Nadal zbierasz zwykłe ryby i śmieci.
+		}
+
+		NetEnabled: {
+			Label: Włącz automatyczną siatkę
+			Tooltip: Łapie stworzenia w promieniu 12 bloków, gdy masz siatkę w ekwipunku. Nie musisz łowić ani trzymać siatki w dłoni.
+		}
+
+		CatchMode: {
+			Label: Filtr łapania
+			Tooltip: Tryb przynęt sprawdza moc zdobytego przedmiotu. W trybie wyboru wystarczy zgodność z jedną z list. Gdy obie są puste, nic nie zostanie złapane.
+		}
+
+		Creatures: {
+			Label: Wybrane stworzenia
+			Tooltip: W wybranym trybie dopasować te typy NPC, takie jak Bunny.
+		}
+
+		CatchItems: {
+			Label: Wybrane przedmioty z połowu
+			Tooltip: Dopasuj element otrzymany przez złapanie stworzenia, takiego jak Robak. Nie zbiera luźne przedmioty.
+		}
+
+		ExcludedCreatures: {
+			Label: Wykluczone stworzenia
+			Tooltip: Nigdy nie łap tych stworzeń w żaden sposób.
+		}
+
+		ExcludedItems: {
+			Label: Wykluczone przedmioty z połowu
+			Tooltip: Nigdy nie łap stworzeń, które dają te przedmioty, w żadnym trybie.
+		}
+
+		NetMessages: {
+			Label: Pokaż powiadomienia o złapaniu
+			Tooltip: Pokaż zapisaną ikonę i nazwę w lokalnym czacie. Tylko ty widzisz ogłoszenie.
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: Tylko przynęty
+			Tooltip: ""
+		}
+
+		All: {
+			Label: Wszystkie stworzenia, które można złapać
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: Wybrane stworzenia lub przedmioty
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: Najpierw najsilniejsze
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: Najpierw najsłabsze
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: Kolejność gry
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
+
+Caught: Złowiono {0} na {1}.
+Hooked: Na haczyku: {0}. Przynęta: {1}!
+Escaped: Żyłka pękła i ryba uciekła. Przynęta: {0}.
+NoBait: Brak przynęty. Uzupełnij zapas i ponownie naciśnij klawisz.
+SpecialBait: Wybrano robaka truflowego. Zwiń żyłkę ręcznie, aby kontynuować.
+Conflict: Auto Fishing by Veeja jest nieaktywny. Wyłącz inne automatyczne wędkowanie (ID AutoFishing) i przeładuj mody.
+Keybinds.ToggleAngling.DisplayName: Przełączanie automatycznego połowu
+Running: Automatyczne łowienie
+NoRod: Weź wędkę do ręki lub umieść ją na pasku szybkiego dostępu.
+Busy: Umieść dowolny przeciągnięty element, ściśnij dialog i pełną mapę ekranu i zakończ bieżącą akcję.
+Disabled: Włącz automatyczne połowy w konfiguracji Auto Fishing by Veeja najpierw.
+NoWater: Brak dostępnego łowiska. Podejdź do wody lub usuń przeszkody na drodze rzutu.
+NoCast: Nie udało się zarzucić lub zwinąć żyłki. Automatyczne łowienie zatrzymane.
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: Automatyczna siatka na owady
+		Tooltip:
+			'''
+			Działa w ekwipunku bez trzymania w dłoni
+			Łapie widoczne stworzenia w promieniu 12 bloków, domyślnie tylko przynęty
+			Wybierz stworzenia, przedmioty i wykluczenia w ustawieniach moda
+			Fioletowy błysk i trzepot w kieszeni.
+			'''
+	}
+}
+
+AnyGem: Dowolny klejnot
+NetCaught: Automatyczna siatka złapała {0} {1}!

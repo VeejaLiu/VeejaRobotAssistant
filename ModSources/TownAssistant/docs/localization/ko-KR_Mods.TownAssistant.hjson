@@ -1,0 +1,20 @@
+HappinessPrices: "행복도 · 구매 {0}% · 판매 {1}%"
+
+HappinessDetails: {
+	Potential: "조건 충족 시 {0}"
+	Absent: "마을에 없음"
+	Housing: "집 필요"
+	Distance: "{0} {1} 25칸"
+	AnyNeighbor: "아무 이웃"
+	Counts: "이웃 · 25칸 미만: {0} · 25칸 이상 120칸 미만: {1}"
+	Love: "매우 좋아함: {0}"
+	Like: "좋아함: {0}"
+	Dislike: "싫어함: {0}"
+	Hate: "매우 싫어함: {0}"
+	Space: "여유로움 (근처 2명 이하, 주변 3명 이하)"
+	Crowded: "혼잡함"
+	NoHome: "집 없음 · 최고 가격"
+	FarFromHome: "집에서 멀리 떨어짐 · 최고 가격"
+	HateLonely: "외로움 · 최고 가격"
+	HateBiome: "위험한 지형 · 최고 가격"
+}

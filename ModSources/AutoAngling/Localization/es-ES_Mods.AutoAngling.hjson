@@ -1,0 +1,154 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: Auto Fishing by Veeja
+
+		Headers: {
+			AutomaticNet: Red automática para insectos
+			Behavior: Comportamiento
+			Messages: Mensajes
+		}
+
+		Enabled: {
+			Label: Activar la pesca automática
+			Tooltip: Pulsa la tecla para apuntar y lanzar. Para parar, vuelve a pulsarla, recoge el sedal a mano o cambia de objeto.
+		}
+
+		FastMode: {
+			Label: Modo rápido
+			Tooltip: Desactivado por defecto. Da prioridad al agua situada al menos a seis bloques por delante y espera unos 0,13 s tras cada picada y recogida. Actívalo para omitir las pausas y elegir el lanzamiento más rápido a cada lado.
+		}
+
+		BaitOrder: {
+			Label: Prioridad del cebo
+			Tooltip: Compara el cebo de las ranuras de munición, el inventario y las bolsas compatibles que lleves. Por defecto usa primero el más potente. Ambos órdenes por potencia omiten los gusanos trufa.
+		}
+
+		ShowMessages: {
+			Label: Mostrar mensajes
+			Tooltip: Mostrar capturas y dejar las razones. Apagar esto también deja de compartir. El estado debajo de su personaje se mantiene visible.
+		}
+
+		SharedMessages: {
+			Label: Compartir en el chat multijugador
+			Tooltip: Comparte las capturas y los avisos de peces escapados que actives. Solo tú ves los motivos de la interrupción.
+		}
+
+		ShowItemIcons: {
+			Label: Mostrar iconos de objetos
+			Tooltip: Utilice iconos para capturas y cebo en lugar de sus nombres.
+		}
+
+		ShowEscaped: {
+			Label: Avisar si se escapa un pez
+			Tooltip: Mostrar un aviso cuando la línea se rompe durante el carrete automático.
+		}
+
+		FilterSmallCatch: {
+			Label: Filtrar capturas pequeñas
+			Tooltip: Solo anuncia objetos por encima de la rareza común. Los peces comunes y la basura se siguen recogiendo.
+		}
+
+		NetEnabled: {
+			Label: Activar la red automática
+			Tooltip: Atrapa criaturas a 12 bloques o menos si llevas la red en el inventario. No hace falta pescar ni tenerla en la mano.
+		}
+
+		CatchMode: {
+			Label: Filtro de captura
+			Tooltip: El modo de cebo comprueba el poder del objeto obtenido. En el modo de selección basta con que coincida una de las dos listas. Si ambas están vacías, no se captura nada.
+		}
+
+		Creatures: {
+			Label: Criaturas seleccionadas
+			Tooltip: En modo seleccionado, coincida con estos tipos de NPC, como un conejo.
+		}
+
+		CatchItems: {
+			Label: Objetos de captura seleccionados
+			Tooltip: Coincide con el artículo obtenido al capturar un critter, como un Worm. No recoge elementos sueltos.
+		}
+
+		ExcludedCreatures: {
+			Label: Criaturas excluidas
+			Tooltip: Nunca atrapar a estas criaturas, en ningún modo.
+		}
+
+		ExcludedItems: {
+			Label: Objetos de captura excluidos
+			Tooltip: Nunca atrapar a los critters que rinden estos artículos, en cualquier modo.
+		}
+
+		NetMessages: {
+			Label: Mostrar avisos de captura
+			Tooltip: Mostrar el icono del elemento capturado y el nombre en la charla local. Sólo usted ve el aviso.
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: Solo cebo
+			Tooltip: ""
+		}
+
+		All: {
+			Label: Todas las criaturas que se puedan atrapar
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: Criaturas u objetos seleccionados
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: Mayor potencia primero
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: Menor potencia primero
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: Orden del juego
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
+
+Caught: Has pescado {0} con {1}.
+Hooked: ¡Has enganchado {0} con {1}!
+Escaped: Se rompió el sedal y escapó el pez. Cebo: {0}.
+NoBait: Sin cebo. Consigue más y vuelve a pulsar la tecla de pesca automática.
+SpecialBait: Has seleccionado un gusano trufa. Recoge el sedal manualmente para continuar.
+Conflict: Auto Fishing by Veeja es inactivo. Desactivar el otro Auto Fishing (ID AutoFishing) y recarga mods.
+Keybinds.ToggleAngling.DisplayName: Activar o desactivar la pesca automática
+Running: Pesca automática
+NoRod: Equipa una caña o ponla en la barra de acceso rápido.
+Busy: Dejar cualquier elemento arrastrado, cerrar el diálogo y el mapa de pantalla completa, y terminar su acción actual.
+Disabled: Permitir la pesca automática en el config Auto Fishing by Veeja primero.
+NoWater: No hay agua al alcance. Acércate a la orilla o despeja el camino para lanzar.
+NoCast: No se pudo lanzar o recoger el sedal. Se detuvo la pesca automática.
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: Red automática para insectos
+		Tooltip:
+			'''
+			Funciona desde el inventario
+			Atrapa criaturas visibles a 12 bloques o menos. Por defecto, solo cebo
+			Configura las listas de criaturas, objetos y exclusiones en los ajustes del mod
+			Un destello violeta, un aleteo en el bolsillo.
+			'''
+	}
+}
+
+AnyGem: Cualquier gema
+NetCaught: ¡La red automática atrapó {0} {1}!

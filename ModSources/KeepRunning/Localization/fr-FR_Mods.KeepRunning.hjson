@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running – No Pause on Focus Loss by Veeja
+
+		RunInBackground: {
+			Label: Continuer en arrière-plan
+			Tooltip: En solo, le monde reste actif si vous changez de fenêtre ou réduisez le jeu. Vous pouvez toujours subir des dégâts. Enregistrez pour appliquer ce réglage immédiatement.
+		}
+	}
+}

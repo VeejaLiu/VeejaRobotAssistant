@@ -1,0 +1,154 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: Auto Fishing by Veeja
+
+		Headers: {
+			AutomaticNet: Filet à insectes automatique
+			Behavior: Comportement
+			Messages: Messages
+		}
+
+		Enabled: {
+			Label: Activer la pêche automatique
+			Tooltip: Appuyez sur la touche pour viser et lancer. Pour arrêter, appuyez de nouveau, ramenez la ligne à la main ou changez d’objet.
+		}
+
+		FastMode: {
+			Label: Mode rapide
+			Tooltip: Désactivé par défaut. Privilégie les points à au moins six blocs devant vous et attend environ 0,13 s après chaque touche et chaque retour. Activez ce mode pour supprimer ces pauses et choisir le lancer le plus rapide des deux côtés.
+		}
+
+		BaitOrder: {
+			Label: Priorité des appâts
+			Tooltip: Compare les appâts des emplacements de munitions, de l’inventaire et des sacs compatibles transportés. Le plus puissant passe en premier par défaut. Les deux tris par puissance ignorent les vers truffiers.
+		}
+
+		ShowMessages: {
+			Label: Afficher les messages
+			Tooltip: Afficher les captures et les raisons d'arrêt. Éteindre cela cesse également de partager. Le statut sous votre personnage reste visible.
+		}
+
+		SharedMessages: {
+			Label: Partager dans le chat multijoueur
+			Tooltip: Partage vos prises et les alertes activées pour les poissons échappés. Les raisons de l’arrêt restent privées.
+		}
+
+		ShowItemIcons: {
+			Label: Afficher les icônes des objets
+			Tooltip: Utilisez des icônes pour les captures et les appâts à la place de leur nom.
+		}
+
+		ShowEscaped: {
+			Label: Signaler les poissons échappés
+			Tooltip: Afficher un avis lorsque la ligne s'enclenche lors d'un repli automatique.
+		}
+
+		FilterSmallCatch: {
+			Label: Filtrer les petites prises
+			Tooltip: Annonce uniquement les objets de rareté supérieure à commune. Les poissons communs et les déchets restent dans votre butin.
+		}
+
+		NetEnabled: {
+			Label: Activer le filet automatique
+			Tooltip: Capture les petites créatures à 12 blocs ou moins si le filet est dans votre inventaire. Inutile de pêcher ou de le tenir en main.
+		}
+
+		CatchMode: {
+			Label: Filtre de capture
+			Tooltip: Le mode appâts vérifie la puissance de l’objet obtenu. En mode sélection, une seule correspondance dans l’une des deux listes suffit. Si les deux sont vides, rien n’est capturé.
+		}
+
+		Creatures: {
+			Label: Créatures sélectionnées
+			Tooltip: En mode sélectionné, correspondez à ces types de NPC, comme un Bunny.
+		}
+
+		CatchItems: {
+			Label: Objets de capture sélectionnés
+			Tooltip: Correspond à l'objet obtenu par la capture d'un animal, comme un ver. Ne collecte pas d'objets lâches.
+		}
+
+		ExcludedCreatures: {
+			Label: Créatures exclues
+			Tooltip: Ne jamais attraper ces créatures, en aucun mode.
+		}
+
+		ExcludedItems: {
+			Label: Objets de capture exclus
+			Tooltip: Ne jamais attraper des créatures qui produisent ces éléments, en aucun mode.
+		}
+
+		NetMessages: {
+			Label: Afficher les avis de capture
+			Tooltip: Afficher l'icône et le nom de l'élément capturé dans le chat local. Seulement vous voyez l'avis.
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: Appâts uniquement
+			Tooltip: ""
+		}
+
+		All: {
+			Label: Toutes les créatures capturables
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: Créatures ou objets sélectionnés
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: Les plus puissants d’abord
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: Les moins puissants d’abord
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: Ordre du jeu
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
+
+Caught: Prise : {0}. Appât : {1}.
+Hooked: "{0} a mordu à l’appât {1} !"
+Escaped: La ligne a cassé et le poisson s’est échappé. Appât : {0}.
+NoBait: Plus d’appâts. Faites le plein et appuyez de nouveau sur la touche.
+SpecialBait: Ver truffier sélectionné. Ramenez la ligne à la main pour continuer.
+Conflict: Auto Fishing by Veeja est inactif. Désactiver l'autre Auto Fishing (ID AutoFishing) et recharger les mods.
+Keybinds.ToggleAngling.DisplayName: Couper la pêche automatique
+Running: Pêche automatique
+NoRod: Prenez une canne à pêche en main ou placez-la dans la barre de raccourcis.
+Busy: Posez n'importe quel élément traîné, fermez le dialogue et la carte en plein écran, et terminez votre action actuelle.
+Disabled: Activer la pêche automatique dans la Auto Fishing by Veeja config d'abord.
+NoWater: Aucun point de pêche accessible. Approchez-vous de l’eau ou dégagez la trajectoire du lancer.
+NoCast: Impossible de lancer ou de ramener la ligne. Pêche automatique arrêtée.
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: Filet à insectes automatique
+		Tooltip:
+			'''
+			Fonctionne directement dans l’inventaire
+			Capture les créatures visibles à 12 blocs ou moins. Par défaut, seulement les appâts
+			Choisissez les créatures, les objets et les exclusions dans les réglages du mod
+			Un éclair violet, un battement d’ailes dans la poche.
+			'''
+	}
+}
+
+AnyGem: N’importe quelle gemme
+NetCaught: Le filet automatique a capturé {0} {1} !

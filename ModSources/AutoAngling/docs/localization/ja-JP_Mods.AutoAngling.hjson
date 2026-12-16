@@ -1,0 +1,144 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: "Auto Fishing by Veeja"
+
+		Headers: {
+			AutomaticNet: "自動虫取り網"
+			Behavior: "動作"
+			Messages: "メッセージ"
+		}
+
+		Enabled: {
+			Label: "自動釣りを有効にする"
+			Tooltip: "キーを押すと自動で狙って投げます。もう一度押すか、手動で巻き取るか、アイテムを切り替えると停止します。"
+		}
+
+		FastMode: {
+			Label: "高速モード"
+			Tooltip: "初期設定はオフ。前方6マス以上先を優先し、食いつきと回収の後にそれぞれ約0.13秒待ちます。オンにすると待ち時間を省き、左右で最も早く着水する場所を選びます。"
+		}
+
+		BaitOrder: {
+			Label: "エサの優先順位"
+			Tooltip: "弾薬欄、持ち物、携帯中の対応バッグのエサを比較します。初期設定は強い順。強さで選ぶ場合はトリュフワームを除外します。"
+		}
+
+		ShowMessages: {
+			Label: "メッセージを表示"
+			Tooltip: "キャッチを表示し、理由を止めます。このオフをオフにすると、共有を停止します。あなたのキャラクターの下のステータスが見えるままです。"
+		}
+
+		SharedMessages: {
+			Label: "マルチプレイのチャットで共有"
+			Tooltip: "釣果と、有効な場合は魚を逃した通知を全員に送ります。停止理由は自分にだけ表示されます。"
+		}
+
+		ShowItemIcons: {
+			Label: "アイテムのアイコンを表示"
+			Tooltip: "自分の名前の代わりにキャッチや餌のためのアイコンを使用してください。"
+		}
+
+		ShowEscaped: {
+			Label: "魚を逃したときに通知"
+			Tooltip: "ラインが自動巻き枠の間にスナップしたときに通知を表示します。"
+		}
+
+		FilterSmallCatch: {
+			Label: "小さな釣果を除外"
+			Tooltip: "通常よりレアなアイテムだけ通知します。普通の魚やゴミも回収します。"
+		}
+
+		NetEnabled: {
+			Label: "自動虫取り網を有効にする"
+			Tooltip: "持ち物に網があると12マス以内の小動物を捕まえます。釣りをしたり網を手に持ったりする必要はありません。"
+		}
+
+		CatchMode: {
+			Label: "捕獲フィルター"
+			Tooltip: "エサのみの場合は捕獲後のアイテムのエサとしての強さで判定します。指定モードではどちらかのリストに一致すれば捕獲し、両方が空なら何も捕まえません。"
+		}
+
+		Creatures: {
+			Label: "選択した生き物"
+			Tooltip: "選択されたモードでは、BannyなどのNPCタイプにマッチします。"
+		}
+
+		CatchItems: {
+			Label: "選択した捕獲アイテム"
+			Tooltip: "ワームなどのクレーターをキャッチすることで得られるアイテムにマッチします。緩いアイテムは収集しません。"
+		}
+
+		ExcludedCreatures: {
+			Label: "除外する生き物"
+			Tooltip: "どんなモードでも、これらの生き物をキャッチしないでください。"
+		}
+
+		ExcludedItems: {
+			Label: "除外する捕獲アイテム"
+			Tooltip: "これらのアイテムを任意のモードで収穫するクレーターをキャッチしないでください。"
+		}
+
+		NetMessages: {
+			Label: "捕獲を通知"
+			Tooltip: "キャプチャされたアイテムのアイコンと名前をローカルチャットで表示します。通知のみが表示されます。"
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: "エサのみ"
+			Tooltip: ""
+		}
+
+		All: {
+			Label: "捕獲できるすべての生き物"
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: "選択した生き物またはアイテム"
+			Tooltip: ""
+		}
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: "強いエサから"
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: "弱いエサから"
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: "ゲーム標準の順序"
+			Tooltip: ""
+		}
+		Tooltip: ""
+	}
+}
+Caught: "{1}で{0}を釣り上げた。"
+Hooked: "{1}に{0}が食いついた！"
+Escaped: "糸が切れて魚が逃げました。エサ：{0}。"
+NoBait: "エサ切れで釣りを停止しました。補充してもう一度キーを押してください。"
+SpecialBait: "トリュフワームが選択されました。手動で糸を巻き取ってください。"
+Conflict: "Auto Fishing by Veejaは非アクティブです。他の自動釣り(ID AutoFishing)を無効にし、modsをリロードします。"
+Keybinds.ToggleAngling.DisplayName: "自動釣りの切り替え"
+Running: "自動釣り中"
+NoRod: "釣り竿を手に持つか、ホットバーに入れてください。"
+Busy: "ドラッグされたアイテム、クローズド・ダイアログ、フルスクリーンのマップを下に置き、現在のアクションを終了します。"
+Disabled: "Auto Fishing by Veeja config で自動釣りを有効にします。"
+NoWater: "届く範囲に釣り場がありません。水辺に近づくか、障害物を取り除いてください。"
+NoCast: "投げるか巻き取る操作に失敗したため、自動釣りを停止しました。"
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: "自動虫取り網"
+		Tooltip: "持ち物に入れておくだけで作動\n12マス以内の見える小動物を捕獲。初期設定ではエサのみ\n対象の生き物、アイテム、除外リストはMod設定で変更可能\n紫の光が瞬き、ポケットで羽音がする。"
+	}
+}
+AnyGem: "任意の宝石"
+NetCaught: "自動虫取り網で{0} {1}を捕まえた！"

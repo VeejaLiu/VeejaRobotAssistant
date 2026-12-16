@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: "Keep Running – No Pause on Focus Loss by Veeja"
+
+		RunInBackground: {
+			Label: "後臺執行"
+			Tooltip: "切換視窗或最小化遊戲時，單人世界繼續執行，角色仍會受傷。儲存後立即生效。"
+		}
+	}
+}

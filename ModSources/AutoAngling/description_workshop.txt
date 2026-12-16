@@ -1,7 +1,7 @@
 [h1]Auto Fishing by Veeja[/h1]
 Stand on the bank and press [b]K[/b]. Your rod aims for water, reels in bites and casts again. The cursor is free to move.
 
-[b]Install on server and clients • No required mods • English and Simplified Chinese[/b]
+[b]Install on server and clients • No required mods • 9 in-game languages[/b]
 
 [h2]Your first cast[/h2]
 [list]
@@ -28,7 +28,7 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 [h1]中文说明[/h1]
 站到岸边，按一下 [b]K[/b]。鱼竿会自动找水面、抛竿、提竿再重抛。鼠标移到哪里都不影响抛竿方向。
 
-[b]联机时服务端与客户端均需安装 • 无需前置模组 • 支持简体中文和英文[/b]
+[b]联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
 
 [h2]怎么开始[/h2]
 [list]

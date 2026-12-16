@@ -10,7 +10,7 @@
 
 Stand by a pond and press <kbd>K</kbd>. The rod aims for reachable water, reels in each bite and casts again. Move the cursor wherever you like.
 
-**Multiplayer requires the same version on the server and clients** · **No required mods** · **English and Simplified Chinese**
+**Multiplayer requires the same version on the server and clients** · **No required mods** · **9 in-game languages**
 
 ## Your first cast
 

@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running – No Pause on Focus Loss by Veeja
+
+		RunInBackground: {
+			Label: Работать в фоне
+			Tooltip: В одиночной игре мир продолжает жить при смене окна или сворачивании игры. Персонаж по-прежнему может получить урон. Изменение вступает в силу сразу после сохранения.
+		}
+	}
+}

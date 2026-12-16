@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: "Keep Running – No Pause on Focus Loss by Veeja"
+
+		RunInBackground: {
+			Label: "バックグラウンドで実行"
+			Tooltip: "シングルプレイ中にウィンドウを切り替えたりゲームを最小化したりしても、時間が進みます。ダメージも受けます。保存するとすぐに反映されます。"
+		}
+	}
+}

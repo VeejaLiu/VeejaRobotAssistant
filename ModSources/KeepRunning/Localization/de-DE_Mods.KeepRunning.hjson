@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running – No Pause on Focus Loss by Veeja
+
+		RunInBackground: {
+			Label: Im Hintergrund weiterlaufen
+			Tooltip: Im Einzelspieler läuft die Welt beim Fensterwechsel oder Minimieren weiter. Du kannst weiterhin Schaden nehmen. Wirkt sofort nach dem Speichern.
+		}
+	}
+}

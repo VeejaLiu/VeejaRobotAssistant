@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running – No Pause on Focus Loss by Veeja
+
+		RunInBackground: {
+			Label: Działaj w tle
+			Tooltip: W trybie jednoosobowym świat działa dalej po zmianie okna lub zminimalizowaniu gry. Nadal możesz otrzymywać obrażenia. Zmiana działa od razu po zapisaniu.
+		}
+	}
+}

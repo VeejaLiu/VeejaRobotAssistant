@@ -87,39 +87,39 @@ Configs: {
 	CatchFilter: {
 		BaitOnly: {
 			Label: 仅捕捉鱼饵
-			// Tooltip: ""
+			Tooltip: ""
 		}
 
 		All: {
 			Label: 全部可捕捉生物
-			// Tooltip: ""
+			Tooltip: ""
 		}
 
 		Selected: {
 			Label: 自选生物或物品
-			// Tooltip: ""
+			Tooltip: ""
 		}
 
-		// Tooltip: ""
+		Tooltip: ""
 	}
 
 	BaitPriority: {
 		Highest: {
 			Label: 最高饵力优先
-			// Tooltip: ""
+			Tooltip: ""
 		}
 
 		Lowest: {
 			Label: 最低饵力优先
-			// Tooltip: ""
+			Tooltip: ""
 		}
 
 		GameOrder: {
 			Label: 沿用游戏顺序
-			// Tooltip: ""
+			Tooltip: ""
 		}
 
-		// Tooltip: ""
+		Tooltip: ""
 	}
 }
 

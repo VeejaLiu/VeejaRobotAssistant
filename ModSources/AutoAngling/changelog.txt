@@ -1,5 +1,7 @@
 0.1.0 (Unreleased / 未发布)
 
+- Include translations for all nine built-in tModLoader languages.
+- 提供 tModLoader 内置的全部九种语言译文。
 - First release candidate with automatic casting, reeling, bait selection and a configurable automatic bug net.
 - Install the same version on the server and clients. Each player controls their own fishing and catch filters.
 - 首发候选版包含自动抛竿、提竿、选饵和可配置的自动虫网。

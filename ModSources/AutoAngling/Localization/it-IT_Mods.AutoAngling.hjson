@@ -1,0 +1,154 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: Auto Fishing by Veeja
+
+		Headers: {
+			AutomaticNet: Retino automatico
+			Behavior: Comportamento
+			Messages: Messaggi
+		}
+
+		Enabled: {
+			Label: Attiva la pesca automatica
+			Tooltip: Premi il tasto per mirare e lanciare. Per fermarti, premilo di nuovo, recupera la lenza a mano o cambia oggetto.
+		}
+
+		FastMode: {
+			Label: Modalità rapida
+			Tooltip: Di base è disattivata. Preferisce punti ad almeno sei blocchi davanti a te e attende circa 0,13 s dopo ogni abboccata e recupero. Attivala per saltare le pause e scegliere il lancio più rapido tra i due lati.
+		}
+
+		BaitOrder: {
+			Label: Priorità delle esche
+			Tooltip: Confronta le esche negli spazi munizioni, nell’inventario e nelle borse compatibili che porti con te. Di base usa prima le più potenti. Entrambi gli ordini per potenza ignorano i vermi tartufo.
+		}
+
+		ShowMessages: {
+			Label: Mostra messaggi
+			Tooltip: Mostrare le ragioni di cattura e arresto. Spegnere questo disattiva anche la condivisione. Lo stato sotto il vostro personaggio rimane visibile.
+		}
+
+		SharedMessages: {
+			Label: Condividi nella chat multigiocatore
+			Tooltip: Condivide le catture e gli avvisi attivi sui pesci scappati. Solo tu vedi i motivi dell’interruzione.
+		}
+
+		ShowItemIcons: {
+			Label: Mostra icone degli oggetti
+			Tooltip: Utilizzare le icone per le catture e l'esca al posto dei loro nomi.
+		}
+
+		ShowEscaped: {
+			Label: Segnala i pesci sfuggiti
+			Tooltip: Mostra un avviso quando la linea scatta durante il reeling automatico.
+		}
+
+		FilterSmallCatch: {
+			Label: Filtra le piccole catture
+			Tooltip: Annuncia solo oggetti di rarità superiore a comune. Continui a raccogliere pesci comuni e spazzatura.
+		}
+
+		NetEnabled: {
+			Label: Attiva il retino automatico
+			Tooltip: Cattura animaletti entro 12 blocchi se il retino è nell’inventario. Non devi pescare né impugnarlo.
+		}
+
+		CatchMode: {
+			Label: Filtro di cattura
+			Tooltip: La modalità esche controlla la potenza dell’oggetto ottenuto. Con la selezione basta una corrispondenza in uno dei due elenchi. Se sono entrambi vuoti non catturi nulla.
+		}
+
+		Creatures: {
+			Label: Creature selezionate
+			Tooltip: In modalità selezionata, abbinare questi tipi NPC, come un Coniglietto.
+		}
+
+		CatchItems: {
+			Label: Oggetti di cattura selezionati
+			Tooltip: Abbina l'oggetto ottenuto catturando un critter, come un Worm. Non raccoglie oggetti sciolti.
+		}
+
+		ExcludedCreatures: {
+			Label: Creature escluse
+			Tooltip: Mai prendere queste creature, in qualsiasi modo.
+		}
+
+		ExcludedItems: {
+			Label: Oggetti di cattura esclusi
+			Tooltip: Mai prendere critters che producono questi elementi, in qualsiasi modo.
+		}
+
+		NetMessages: {
+			Label: Mostra avvisi di cattura
+			Tooltip: Mostra l'icona e il nome dell'oggetto catturato nella chat locale. Solo si vede l'avviso.
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: Solo esche
+			Tooltip: ""
+		}
+
+		All: {
+			Label: Tutte le creature catturabili
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: Creature o oggetti selezionati
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: Prima le esche più potenti
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: Prima le esche più deboli
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: Ordine del gioco
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
+
+Caught: Hai pescato {0} con {1}.
+Hooked: "{0} ha abboccato a {1}!"
+Escaped: La lenza si è spezzata e il pesce è scappato. Esca: {0}.
+NoBait: Esche esaurite. Procurati altre esche e premi di nuovo il tasto.
+SpecialBait: Hai selezionato un verme tartufo. Recupera la lenza a mano per continuare.
+Conflict: Auto Fishing by Veeja è inattivo. Disattivare l'altra Auto Fishing (ID AutoFishing) e ricaricare mods.
+Keybinds.ToggleAngling.DisplayName: Toggle pesca automatica
+Running: Pesca automatica
+NoRod: Impugna una canna da pesca o mettila nella barra rapida.
+Busy: Metti giù qualsiasi elemento trascinato, dialogo ravvicinato e la mappa a schermo intero, e finisci l'azione corrente.
+Disabled: Abilitare la pesca automatica nella configurazione Auto Fishing by Veeja prima.
+NoWater: Nessun punto di pesca raggiungibile. Avvicinati all’acqua o libera la traiettoria del lancio.
+NoCast: Lancio o recupero non riuscito. Pesca automatica interrotta.
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: Retino automatico
+		Tooltip:
+			'''
+			Funziona direttamente dall’inventario
+			Cattura animaletti visibili entro 12 blocchi. Di base cattura solo esche
+			Scegli creature, oggetti ed esclusioni nelle impostazioni della mod
+			Un lampo viola, un frullo in tasca.
+			'''
+	}
+}
+
+AnyGem: Qualsiasi gemma
+NetCaught: Il retino automatico ha catturato {0} {1}!

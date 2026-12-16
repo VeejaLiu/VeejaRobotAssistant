@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running – No Pause on Focus Loss by Veeja
+
+		RunInBackground: {
+			Label: Esegui in background
+			Tooltip: In giocatore singolo il mondo resta attivo quando cambi finestra o riduci il gioco a icona. Puoi ancora subire danni. Salva per applicare subito.
+		}
+	}
+}

@@ -1,0 +1,10 @@
+Configs: {
+	BackgroundConfig: {
+		DisplayName: Keep Running – No Pause on Focus Loss by Veeja
+
+		RunInBackground: {
+			Label: Ejecutar en segundo plano
+			Tooltip: En un jugador, el mundo sigue activo al cambiar de ventana o minimizar el juego. Aún puedes sufrir daño. Se aplica al guardar.
+		}
+	}
+}

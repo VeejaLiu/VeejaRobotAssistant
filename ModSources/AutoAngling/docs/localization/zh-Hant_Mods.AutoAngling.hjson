@@ -1,0 +1,144 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: "Auto Fishing by Veeja"
+
+		Headers: {
+			AutomaticNet: "自動蟲網"
+			Behavior: "行為"
+			Messages: "訊息"
+		}
+
+		Enabled: {
+			Label: "啟用自動釣魚"
+			Tooltip: "按快捷鍵選點並拋竿。再次按鍵、手動收線或切換物品即可停止。"
+		}
+
+		FastMode: {
+			Label: "極速模式"
+			Tooltip: "預設關閉。自然模式先找面朝方向的釣點，優先拋到至少 6 格外，咬鉤和收回後各等約 0.13 秒。開啟後比較兩側的入水時間，選擇最快釣點，取消額外等待。"
+		}
+
+		BaitOrder: {
+			Label: "魚餌優先順序"
+			Tooltip: "按餌力比較彈藥欄、揹包和相容隨身揹包中的魚餌。預設最高優先，自動排序跳過鬆露蟲。僅影響自動釣魚。"
+		}
+
+		ShowMessages: {
+			Label: "顯示訊息"
+			Tooltip: "顯示漁獲和停止原因。關閉後也會停止分享訊息，角色腳下的狀態仍會顯示。"
+		}
+
+		SharedMessages: {
+			Label: "聊天訊息"
+			Tooltip: "將漁獲和已開啟的跑魚提示傳送到多人聊天。關閉時僅自己可見。停止原因始終僅自己可見。"
+		}
+
+		ShowItemIcons: {
+			Label: "顯示物品圖示"
+			Tooltip: "用物品圖示代替漁獲和魚餌的名稱。"
+		}
+
+		ShowEscaped: {
+			Label: "提示跑掉的魚"
+			Tooltip: "自動提竿時如果斷線跑魚，顯示一條提示。"
+		}
+
+		FilterSmallCatch: {
+			Label: "過濾小漁獲"
+			Tooltip: "僅提示稀有度高於普通的物品。普通魚和垃圾仍會正常收取。"
+		}
+
+		NetEnabled: {
+			Label: "啟用自動蟲網"
+			Tooltip: "隨身攜帶自動蟲網時捕捉周圍 12 格內的生物。無需手持，不依賴自動釣魚。"
+		}
+
+		CatchMode: {
+			Label: "捕捉型別"
+			Tooltip: "僅魚餌按捕獲物品的餌力判斷。自選模式匹配下方任一生物或物品，空名單不捕捉。"
+		}
+
+		Creatures: {
+			Label: "自選生物"
+			Tooltip: "自選模式下按生物種類匹配，例如兔兔。"
+		}
+
+		CatchItems: {
+			Label: "自選捕獲物品"
+			Tooltip: "自選模式下按捕獲後得到的物品匹配，例如蠕蟲。不會拾取地上的散落物品。"
+		}
+
+		ExcludedCreatures: {
+			Label: "排除生物"
+			Tooltip: "所有模式下均跳過這些生物。"
+		}
+
+		ExcludedItems: {
+			Label: "排除捕獲物品"
+			Tooltip: "所有模式下均跳過會產出這些物品的生物。"
+		}
+
+		NetMessages: {
+			Label: "顯示捕捉提示"
+			Tooltip: "在左下角顯示捕獲物品的圖示和名稱。僅自己可見。"
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: "僅捕捉魚餌"
+			Tooltip: ""
+		}
+
+		All: {
+			Label: "全部可捕捉生物"
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: "自選生物或物品"
+			Tooltip: ""
+		}
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: "最高餌力優先"
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: "最低餌力優先"
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: "沿用遊戲順序"
+			Tooltip: ""
+		}
+		Tooltip: ""
+	}
+}
+Caught: "用{1}釣到了{0}。"
+Hooked: "用{1}釣上了{0}！"
+Escaped: "魚線斷了，咬住{0}的魚跑了。"
+NoBait: "釣魚已暫停，沒有可用魚餌。補充魚餌後請再按一次快捷鍵。"
+SpecialBait: "選中了松露蟲，自動釣魚暫停。請手動操作。"
+Conflict: "Auto Fishing by Veeja 已暫停，請停用另一個 Auto Fishing（內部 ID 為 AutoFishing），然後過載模組。"
+Keybinds.ToggleAngling.DisplayName: "開始或停止自動釣魚"
+Running: "正在自動釣魚中"
+NoRod: "請手持魚竿，或將魚竿放進快捷欄。"
+Busy: "請先放下滑鼠上拖著的物品，關閉對話和全屏地圖，等當前動作結束後再試。"
+Disabled: "請先在 Auto Fishing by Veeja 模組配置中開啟自動釣魚。"
+NoWater: "附近沒有找到能拋到的釣點，請靠近水邊或避開障礙。"
+NoCast: "拋竿或收線未完成，自動釣魚已停止。"
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: "自動蟲網"
+		Tooltip: "放在隨身物品欄即可生效，無需手持\n自動捕捉 12 格內視線可達的小生物，預設僅捕捉魚餌\n可在模組配置中指定生物、捕獲物品和排除名單\n紫光一閃，小傢伙就進了口袋。"
+	}
+}
+AnyGem: "任意寶石"
+NetCaught: "自動蟲網捕捉到了 {0} {1}！"

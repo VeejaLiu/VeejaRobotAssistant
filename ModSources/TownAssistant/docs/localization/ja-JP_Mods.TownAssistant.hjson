@@ -1,0 +1,20 @@
+HappinessPrices: "幸福度 · 購入 {0}% · 売却 {1}%"
+
+HappinessDetails: {
+	Potential: "条件達成で {0}"
+	Absent: "未入居"
+	Housing: "住居が必要"
+	Distance: "{0} {1} 25マス"
+	AnyNeighbor: "任意の住人"
+	Counts: "隣人 · 25マス未満：{0} · 25マス以上120マス未満：{1}"
+	Love: "大好き：{0}"
+	Like: "好き：{0}"
+	Dislike: "苦手：{0}"
+	Hate: "大嫌い：{0}"
+	Space: "ゆとりあり（近くに2人以下、周囲に3人以下）"
+	Crowded: "混雑"
+	NoHome: "家がない · 最高価格"
+	FarFromHome: "家から遠い · 最高価格"
+	HateLonely: "孤独 · 最高価格"
+	HateBiome: "危険な環境 · 最高価格"
+}

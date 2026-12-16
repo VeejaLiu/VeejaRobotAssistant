@@ -1,0 +1,20 @@
+HappinessPrices: "幸福度影響  ·  買入 {0}%  ·  賣出 {1}%"
+
+HappinessDetails: {
+	Potential: "可享 {0}"
+	Absent: "尚未入住"
+	Housing: "需分配住房"
+	Distance: "{0} {1} 25 格"
+	AnyNeighbor: "任意鄰居"
+	Counts: "鄰居數  ·  不足 25 格：{0}  ·  25 至不足 120 格：{1}"
+	Love: "最愛 {0}"
+	Like: "喜歡 {0}"
+	Dislike: "不喜歡 {0}"
+	Hate: "討厭 {0}"
+	Space: "居住寬敞（近鄰 ≤2，外圍 ≤3）"
+	Crowded: "過於擁擠"
+	NoHome: "無住房 · 最高價"
+	FarFromHome: "離家太遠 · 最高價"
+	HateLonely: "太孤單 · 最高價"
+	HateBiome: "危險群系 · 最高價"
+}

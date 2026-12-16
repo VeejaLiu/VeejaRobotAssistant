@@ -1,0 +1,154 @@
+Configs: {
+	AnglingConfig: {
+		DisplayName: Auto Fishing by Veeja
+
+		Headers: {
+			AutomaticNet: Automatischer Kescher
+			Behavior: Verhalten
+			Messages: Nachrichten
+		}
+
+		Enabled: {
+			Label: Automatisches Angeln aktivieren
+			Tooltip: Drücke die Taste zum Zielen und Auswerfen. Zum Beenden erneut drücken, von Hand einholen oder den Gegenstand wechseln.
+		}
+
+		FastMode: {
+			Label: Schnellmodus
+			Tooltip: Standardmäßig aus. Bevorzugt Ziele mindestens sechs Blöcke vor dir und wartet nach Biss und Einholen jeweils etwa 0,13 s. Im Schnellmodus entfallen diese Pausen und die schnellere Seite wird gewählt.
+		}
+
+		BaitOrder: {
+			Label: Köderpriorität
+			Tooltip: Vergleicht Köder in Munitionsplätzen, Inventar und mitgeführten kompatiblen Taschen. Standardmäßig stärkste zuerst. Beide Sortierungen nach Stärke überspringen Trüffelwürmer.
+		}
+
+		ShowMessages: {
+			Label: Nachrichten anzeigen
+			Tooltip: Zeigen Sie Fänge und Stop-Gründe. Wenn Sie dies ausschalten, hört auch das Teilen auf. Der Status unter Ihrem Charakter bleibt sichtbar.
+		}
+
+		SharedMessages: {
+			Label: Im Mehrspielerchat teilen
+			Tooltip: Teilt Fänge und aktivierte Meldungen über entkommene Fische mit allen Spielern. Abbruchgründe bleiben privat.
+		}
+
+		ShowItemIcons: {
+			Label: Gegenstandssymbole anzeigen
+			Tooltip: Verwenden Sie Symbole für Fänge und Köder anstelle ihrer Namen.
+		}
+
+		ShowEscaped: {
+			Label: Entkommene Fische melden
+			Tooltip: Zeigen sie eine nachricht, wenn die linie während des automatischen rollens schnappt.
+		}
+
+		FilterSmallCatch: {
+			Label: Kleine Fänge filtern
+			Tooltip: Meldet nur Fänge über der gewöhnlichen Seltenheit. Gewöhnliche Fische und Müll werden weiterhin eingesammelt.
+		}
+
+		NetEnabled: {
+			Label: Automatischen Kescher aktivieren
+			Tooltip: Fängt Kleintiere im Umkreis von 12 Blöcken, solange du den Kescher im Inventar hast. Du musst weder angeln noch den Kescher halten.
+		}
+
+		CatchMode: {
+			Label: Fangfilter
+			Tooltip: Im Ködermodus zählt die Köderstärke des Fangs. Bei eigener Auswahl genügt ein Treffer in einer der beiden Listen. Sind beide leer, wird nichts gefangen.
+		}
+
+		Creatures: {
+			Label: Ausgewählte Tiere
+			Tooltip: Im Ausgewählten Modus passen Sie diese NPC-Typen an, z. B. einen Bunny.
+		}
+
+		CatchItems: {
+			Label: Ausgewählte Fanggegenstände
+			Tooltip: Passen Sie den Gegenstand an, der durch das Fangen eines Tiers wie eines Wurms gewonnen wurde. Sammelt keine losen Gegenstände ein.
+		}
+
+		ExcludedCreatures: {
+			Label: Ausgeschlossene Tiere
+			Tooltip: Fange niemals diese Kreaturen, in irgendeinem Modus.
+		}
+
+		ExcludedItems: {
+			Label: Ausgeschlossene Fanggegenstände
+			Tooltip: Fangen Sie niemals Kreaturen, die diese Gegenstände liefern, in irgendeinem Modus.
+		}
+
+		NetMessages: {
+			Label: Fangmeldungen anzeigen
+			Tooltip: Zeigen Sie das aufgezeichnete Element-Symbol und den Namen im lokalen Chat.
+		}
+	}
+
+	CatchFilter: {
+		BaitOnly: {
+			Label: Nur Köder
+			Tooltip: ""
+		}
+
+		All: {
+			Label: Alle fangbaren Tiere
+			Tooltip: ""
+		}
+
+		Selected: {
+			Label: Ausgewählte Tiere oder Gegenstände
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+
+	BaitPriority: {
+		Highest: {
+			Label: Stärkste Köder zuerst
+			Tooltip: ""
+		}
+
+		Lowest: {
+			Label: Schwächste Köder zuerst
+			Tooltip: ""
+		}
+
+		GameOrder: {
+			Label: Spielreihenfolge
+			Tooltip: ""
+		}
+
+		Tooltip: ""
+	}
+}
+
+Caught: "{0} mit {1} gefangen."
+Hooked: "{0} mit {1} am Haken!"
+Escaped: Die Leine ist gerissen. Der Fisch ist entkommen. Köder: {0}.
+NoBait: Keine Köder mehr. Besorge neue Köder und drücke die Taste erneut.
+SpecialBait: Trüffelwurm ausgewählt. Hole die Leine von Hand ein, um fortzufahren.
+Conflict: Auto Fishing by Veeja ist inaktiv. Deaktivieren Sie die anderen Auto Fishing (ID AutoFishing) und laden Sie Mods neu.
+Keybinds.ToggleAngling.DisplayName: Automatisches Fischen umschalten
+Running: Automatisches Angeln
+NoRod: Halte eine Angel oder lege sie in die Schnellleiste.
+Busy: Legen Sie ein gezogenes Element, einen engen Dialog und die Vollbildkarte nieder und beenden Sie Ihre aktuelle Aktion.
+Disabled: Automatisches Fischen in der Auto Fishing by Veeja-Konfiguration zuerst ermöglichen.
+NoWater: Kein Angelplatz erreichbar. Geh näher ans Wasser oder räume Hindernisse aus dem Weg.
+NoCast: Auswerfen oder Einholen fehlgeschlagen. Automatisches Angeln beendet.
+
+Items: {
+	AutomaticBugNet: {
+		DisplayName: Automatischer Kescher
+		Tooltip:
+			'''
+			Funktioniert direkt im Inventar
+			Fängt sichtbare Kleintiere im Umkreis von 12 Blöcken, standardmäßig nur Köder
+			Fanglisten und Ausnahmen sind einstellbar
+			Ein violetter Blitz, ein Flattern in der Tasche.
+			'''
+	}
+}
+
+AnyGem: Beliebiger Edelstein
+NetCaught: Automatischer Kescher: {0} {1} gefangen!
