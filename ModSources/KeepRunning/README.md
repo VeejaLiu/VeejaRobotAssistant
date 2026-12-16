@@ -4,6 +4,8 @@
 
 <h1 align="center">Keep Running – No Pause on Focus Loss by Veeja</h1>
 
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/running.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/running.html)
+
 <p align="center">Switch windows without pausing your single-player Terraria world.</p>
 <p align="center">
   <a href="#getting-started">Getting started</a> · <a href="#when-does-the-game-pause">Pause rules</a> · <a href="#简体中文">简体中文</a> · <a href="#build-from-source">Build</a>

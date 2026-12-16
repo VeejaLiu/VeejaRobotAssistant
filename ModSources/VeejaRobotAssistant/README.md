@@ -4,6 +4,8 @@
 
 <h1 align="center">Robot Assistant by Veeja</h1>
 
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/robots.html)
+
 <p align="center">Automate herb gardens, manage woodlands, fish, dig tunnels and bring a companion into combat.</p>
 
 <p align="center">

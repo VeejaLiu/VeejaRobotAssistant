@@ -53,3 +53,5 @@ Change the hotkey in [b]Settings → Controls → Mod Controls[/b]. Disable any 
 可在 [b]设置 → 控制 → 模组控制[/b] 中修改快捷键。开始前请关闭其他自动提竿功能。
 
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling]Source code / 源码[/url]  •  [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report a problem / 问题反馈[/url]
+
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html]English Wiki[/url] · [url=https://veejaliu.github.io/VeejaTerrariaMods/fishing.html]中文维基[/url]

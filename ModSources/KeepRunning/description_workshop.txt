@@ -27,3 +27,5 @@ Alt-Tab to check a recipe, answer a message or work in another window. When you 
 [b]角色在后台仍可能受伤或死亡。[/b] 需要暂停时，请先打开游戏内设置。开启原版自动暂停后，打开背包也能暂停。模组不会加快游戏时间，也不改变多人游戏规则。
 
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]Source code / 源码[/url]  •  [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report a problem / 问题反馈[/url]
+
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/running.html]English Wiki[/url] · [url=https://veejaliu.github.io/VeejaTerrariaMods/running.html]中文维基[/url]

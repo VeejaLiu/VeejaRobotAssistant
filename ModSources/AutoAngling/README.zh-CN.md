@@ -4,6 +4,8 @@
 
 # Auto Fishing by Veeja
 
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/fishing.html)
+
 [English](README.md) · [从源码构建](#从源码构建) · [反馈问题](https://github.com/VeejaLiu/VeejaTerrariaMods/issues)
 
 站在水边按一下 <kbd>K</kbd>，鱼竿会自动选点、抛竿，等鱼咬钩后提竿再抛。鼠标可以随意移动，不用一直指着水面。

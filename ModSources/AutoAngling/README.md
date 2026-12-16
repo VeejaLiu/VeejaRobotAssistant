@@ -4,6 +4,8 @@
 
 # Auto Fishing by Veeja
 
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/fishing.html)
+
 [简体中文](README.zh-CN.md) · [Build from source](#build-from-source) · [Report a problem](https://github.com/VeejaLiu/VeejaTerrariaMods/issues)
 
 Stand by a pond and press <kbd>K</kbd>. The rod aims for reachable water, reels in each bite and casts again. Move the cursor wherever you like.

@@ -4,6 +4,8 @@
 
 <h1 align="center">NPC Happiness Display by Veeja</h1>
 
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/town.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/town.html)
+
 <p align="center">See what affects NPC prices and which neighbors to move closer.</p>
 
 <p align="center">
