@@ -1,0 +1,18 @@
+# Installation
+
+The four mods work independently. Launch tModLoader once from Steam.
+
+## Local packages
+
+Open the Mods directory from Workshop → Manage Mods. Copy your `.tmod` file into it, enable the mod and reload. Check the active version if you also subscribe to a Workshop copy.
+
+## From source
+
+1. Extract the [source archive](https://github.com/VeejaLiu/VeejaTerrariaMods/archive/refs/heads/main.zip) and install .NET 8 SDK.
+2. Choose Workshop → Develop Mods → Open Sources.
+3. Copy the individual directory you need from ModSources, such as AutoAngling. Keep the generated tModLoader.targets.
+4. Select Build + Reload and confirm the mod is enabled. Check [multiplayer requirements](./online.md).
+
+## Missing mod?
+
+Look for build.txt directly inside the mod folder. Temporarily unsubscribe from a newer Workshop copy if it takes precedence over your local build.

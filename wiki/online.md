@@ -1,0 +1,17 @@
+# 多人游戏
+
+机器人助手和自动钓鱼需要服务器和所有玩家安装同一版本。NPC 幸福度只需客户端安装。后台运行只影响单人世界。
+
+## 共享机器人
+
+附近玩家可以取物、召回机器人，请在可信好友间使用。先输入 `/robot status` 查看 20 格内最近的工作或战斗机器人。将下表中的 5 换成实际编号，重新进服后要再确认。
+
+| 命令 | 作用 |
+|---|---|
+| `/robot 5 area` | 切换本机工作区显示 |
+| `/robot 5 put` | 存入手持物品 |
+| `/robot 5 take 1` | 整组取出第 1 格，预留空位 |
+| `/robot 5 repair` | 消耗材料维修 |
+| `/robot 5 recall` | 召回 |
+
+[矿站与战斗命令表](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)

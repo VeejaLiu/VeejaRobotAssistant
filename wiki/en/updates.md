@@ -1,0 +1,19 @@
+# Updates
+
+These are source versions. Check individual Workshop listings for availability.
+
+## Robot Assistant 0.2.0 · Unreleased
+
+Fishing, mining and combat robots join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included.
+
+## Auto Fishing 0.1.0 · Unreleased
+
+Automatic casts, reeling, bait priorities and catch filters for the automatic net.
+
+## NPC Happiness Display 0.1.0 · Unreleased
+
+Dialogue now shows buy and sell prices, nearby neighbors and housing tips.
+
+## Keep Running 0.1.0
+
+Single-player background play with a live configuration toggle.

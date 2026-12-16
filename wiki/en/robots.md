@@ -1,0 +1,31 @@
+# Robot Assistant
+
+## Garden and Woodland Sentinels
+
+[Craft a folded robot](./craft.md) at an anvil. Use it at the center of the desired area. Talk to it and select **Manage**. Adjust the area with the arrows and Shift-click supplies into the Warehouse.
+
+![Harvesting and replanting](/garden.gif)
+
+Provide herb seeds and place clay pots or planter boxes for the gardener. Supply acorns to the Woodland Sentinel so it can replant after felling trees and gathering drops.
+
+![Woodland work](/woodland.gif)
+
+## Maintenance
+
+Garden and Woodland Sentinels recover 1% per second after 10 seconds without damage. Work pauses below 20% health. Click the health bar under **Manage → Maintenance** to spend one unfavorited Iron or Lead Bar for 25% HP.
+
+Lethal damage starts a 60-second rebuild in place. Inventory and area survive. Each bar saves 15 seconds. Recall pauses the timer and redeployment resets the work center.
+
+## Fishing Sentinel
+
+Deploy on shore. Under **Manage → Tackle**, add a pole and up to five bait stacks. Leave one cargo slot free. Check for a reachable surface within 20 tiles horizontally and 12 vertically and at least 75 effective liquid tiles. For player casting see [Auto Fishing](./fishing.md).
+
+## Mining and combat
+
+Place the Mining Control Computer on three flat blocks, connect it and deploy a miner nearby. Preview the shaft in Mine controls before starting.
+
+![Mining illustration](/mining.gif)
+
+Choose Guard, Escort or Patrol and target the nearest, strongest or boss enemy. The Combat Sentinel uses a fallback laser without a usable weapon. See [multiplayer commands](./online.md).
+
+![Combat illustration](/combat.gif)

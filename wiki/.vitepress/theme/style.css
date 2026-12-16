@@ -1,0 +1,81 @@
+:root {
+  --vp-c-brand-1:#20658d; --vp-c-brand-2:#306395; --vp-c-brand-3:#255883;
+  --vp-font-family-base:Inter,system-ui,"Microsoft YaHei",sans-serif;
+  --gold:#996010; --rim:#b5c6df; --card:#fff; --lift:#d6deed;
+  --vp-c-bg:#edf3fc; --vp-c-bg-alt:#e2ebfa;
+}
+.dark {
+  --vp-c-bg:#10172c; --vp-c-bg-alt:#0d1428; --vp-c-bg-soft:#1b2845;
+  --vp-c-text-1:#f3f6ff; --vp-c-text-2:#b6c5e0; --vp-c-brand-1:#98daff;
+  --vp-c-brand-2:#6cbce9; --vp-c-brand-3:#3176b4; --vp-c-divider:#314262;
+  --gold:#ffd477; --rim:#3c5076; --card:#1b2948; --lift:#090e1d;
+}
+.VPNavBar .title {font:26px 'Jersey 10',sans-serif}
+.VPNavBar .logo,.wiki img,.vp-doc img {image-rendering:pixelated}
+.VPNavBar .logo {height:32px}
+.valley {
+  background: url('/valley.png') center 55% /cover;
+  image-rendering:pixelated; position:relative; isolation:isolate;
+  min-height:clamp(330px,27vw,480px); display:grid; justify-items:center;
+  align-content:center; padding:28px 20px; color:white; text-align:center;
+  border-bottom:4px solid #253661; box-shadow:0 3px #08122b;
+}
+.valley:before {
+  content:""; position:absolute; inset:0; z-index:-1;
+  background:radial-gradient(ellipse at 50% 52%,#0d113c96,transparent 63%),linear-gradient(transparent 75%,#06153488);
+}
+.valley h1 {
+  font:400 clamp(52px,7.7vw,122px)/.95 "Jersey 10",monospace;
+  color:#fff8e1; text-shadow:0 5px #132044,3px 3px #132044,-3px 3px #132044,0 8px #070e27;
+  -webkit-text-stroke: .045em #132044; paint-order:stroke fill;
+}
+.valley span {color:#ffda71}
+.valley p {font-weight:650; letter-spacing:2px; margin:14px 0 26px; text-shadow:0 2px 3px #101332}
+.find {
+  display:flex; gap:12px; align-items:center; text-align:left;
+  width:min(522px,100%); padding:13px 17px; background:#101c39f5; color:#c8d6f0;
+  border:2px solid #91abd5; border-radius:8px; box-shadow:0 0 0 3px #101932,0 6px #0b1029;
+}
+.find:hover {border-color:#ffdc77}
+.find kbd {font:12px system-ui; margin-left:auto; border:1px solid #526993; padding:4px 7px; border-radius:4px}
+.shelf {width:min(1100px,92%); margin:auto; padding:0 0 32px}
+.wiki h2,.wiki h3,.item,.guide, .wiki footer {display:flex; align-items:center; gap:12px}
+.wiki h2 {margin:36px 0 20px; font-size:23px; font-weight:700}
+.wiki h2:after {content:"";height:1px;background:var(--rim);flex:1;margin-left:8px}
+.wiki h2 svg,.guide svg:first-child,.mod:hover h3 {color:var(--gold)}
+.tiles {display:grid; grid-template-columns:repeat(4,1fr);gap:18px}
+.tiles a {
+  border:2px solid var(--rim); background:var(--card); border-radius:8px;
+  box-shadow:inset 0 2px #ffffff0b,0 4px var(--lift); padding:20px;
+  transition:transform .15s,border-color .15s;
+}
+.tiles a:hover {transform:translateY(-3px);border-color:var(--gold)}
+.item,.wiki h3,.wiki footer {justify-content:space-between}
+.item {align-items:flex-start}
+.item small {font:13px monospace;color:var(--vp-c-text-2)}
+.wiki h3 {margin:16px 0 9px; font-size:20px; font-weight:700}
+.mod p,.wiki footer {font-size:14px;color:var(--vp-c-text-2)}
+.guide {font-weight:600}
+.guide svg:last-child {margin-left:auto}
+.wiki footer {margin-top:40px; border-top:1px solid var(--rim);padding-top:18px; flex-wrap:wrap}
+.wiki footer a {color:var(--vp-c-brand-1)}
+.vp-doc img {max-width:100%;border-radius:5px}
+.vp-doc td img {width:40px; min-width:32px}
+@media(max-width:960px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){
+  .valley {min-height:286px;background-position:77% center}
+  .valley h1{font-size:13vw}
+  .valley p{font-size:14px}
+  .find {font-size:14px; width:90%}
+  .find kbd{display:none}
+  .tiles {gap:12px}
+  .tiles a{padding:13px}
+  .item img {width:48px;height:48px}
+  .item small {font-size:11px}
+  .wiki h3 {font-size:16px;gap:2px;line-height:1.25}
+  .mod p{font-size:13px;line-height:1.65}
+  .guide {gap:6px;font-size:14px}
+  .guide svg:last-child{display:none}
+  .wiki h2{font-size:20px;margin:26px 0 14px}
+}
+@media(max-width:355px){.tiles{grid-template-columns:1fr}}

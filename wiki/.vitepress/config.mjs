@@ -1,0 +1,49 @@
+import { defineConfig } from 'vitepress'
+import { cpSync, readFileSync } from 'node:fs'
+
+const repo = 'https://github.com/VeejaLiu/VeejaTerrariaMods'
+const mods = [
+  ['VeejaRobotAssistant','robots','机器人助手','Robot Assistant','garden woodland mining combat'],
+  ['AutoAngling','fishing','自动钓鱼','Auto Fishing','bobber'],
+  ['TownAssistant','town','NPC 幸福度','NPC Happiness','neighbors'],
+  ['KeepRunning','running','后台运行','Keep Running','alt-tab']
+]
+const versions = {}
+for (const [id, slug,,, gifs] of mods) {
+  const src = '../ModSources/' + id
+  versions[slug] = readFileSync(src + '/build.txt','utf8').match(/^version\s*=\s*(\S+)/m)[1]
+  cpSync(src + '/icon.png', 'public/' + slug + '.png')
+  for (const gif of gifs.split(' '))
+    cpSync(src + '/docs/workshop/' + gif + '.gif', 'public/' + gif + '.gif')
+}
+for (const kind of ['Garden','Woodland','Fishing'])
+  cpSync('../ModSources/VeejaRobotAssistant/Content/Items/'+kind+'SentinelRemote.png','public/'+kind+'Remote.png')
+
+function locale(en) {
+  const prefix = en ? '/en/' : '/'
+  const page = (slug,zh,english) => ({text: en ? english : zh, link: prefix + slug})
+  const guides = [page('install','安装指南','Installation'),page('craft','合成配方','Crafting'),page('online','多人游戏','Multiplayer'),page('updates','更新日志','Updates')]
+  const catalog = mods.map(([,slug,zh,name])=>page(slug,zh,name))
+  return {
+    label: en ? 'English' : '简体中文', lang: en ? 'en-US' : 'zh-CN',
+    themeConfig: {
+      nav:[page('','首页','Home'),{text:en?'Mods':'模组百科', items:catalog},...guides.slice(0,1),guides[3]],
+      sidebar:[{text:en?'Mods':'模组百科',items:catalog},{text:en?'Guides':'玩家指南',items:guides}],
+      outline:{label:en?'On this page':'本页目录'},
+      docFooter:{prev:en?'Previous':'上一篇',next:en?'Next':'下一篇'},
+      sidebarMenuLabel:en?'Menu':'目录', returnToTopLabel:en?'Top':'回到顶部'
+    }
+  }
+}
+export default defineConfig({
+  base:'/VeejaTerrariaMods/', title:'Veeja Mods Wiki', appearance:'dark',
+  description:'Veeja 的泰拉瑞亚模组百科 · Terraria mod guides for tModLoader',
+  locales:{root:locale(false),en:locale(true)},
+  themeConfig:{
+    versions,logo:'/robots.png',socialLinks:[{icon:'github',link:repo}],
+    search:{provider:'local',options:{locales:{root:{translations:{
+      button:{buttonText:'搜索',buttonAriaLabel:'搜索百科'},
+      modal:{noResultsText:'没有匹配的条目',resetButtonTitle:'清空',footer:{selectText:'打开',navigateText:'切换',closeText:'关闭'}}
+    }}}}}
+  }
+})
