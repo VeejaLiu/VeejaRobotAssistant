@@ -9,15 +9,16 @@ namespace VeejaRobotAssistant.Common.Upgrades;
 // after the player's inventory and owns its own station and storage checks.
 internal static class UpgradeBars
 {
-    internal const int MaxLevel = 4;
-    internal static int Cost(int level) => level == 1 ? 8 : 10;
+    internal const int MaxLevel = 3;
+    // Retain the fourth page and travel speed earned in earlier worlds.
+    internal const int LegacyMaxLevel = 4;
+    internal static int Cost(int level, bool fleet = false) => level is 1 or 2 ? (fleet ? 15 : 8) : 0;
 
     internal static bool Accepts(Item item, int level) =>
         !item.IsAir && !item.favorited && (level switch
         {
             1 => item.type is ItemID.IronBar or ItemID.LeadBar,
             2 => item.type is ItemID.GoldBar or ItemID.PlatinumBar,
-            3 => item.type == ItemID.HellstoneBar,
             _ => false
         });
 
@@ -36,10 +37,10 @@ internal static class UpgradeBars
             if (Main.netMode == NetmodeID.Server) Network.SyncSlot(player, slot);
         });
 
-    internal static bool TrySpend(int level, IEnumerable<Item> source, System.Action<int>? sync = null)
+    internal static bool TrySpend(int level, IEnumerable<Item> source, System.Action<int>? sync = null, bool fleet = false)
     {
         if (level is < 1 or >= MaxLevel || Main.netMode == NetmodeID.MultiplayerClient) return false;
-        int remaining = Cost(level);
+        int remaining = Cost(level, fleet);
         var selected = new List<(Item Item, int Slot)>();
         int slot = -1;
         foreach (Item item in source)
@@ -52,7 +53,7 @@ internal static class UpgradeBars
         }
         if (remaining > 0) return false;
 
-        remaining = Cost(level);
+        remaining = Cost(level, fleet);
         foreach (var stack in selected)
         {
             remaining = Spend(stack.Item, remaining);

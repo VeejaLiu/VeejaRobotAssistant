@@ -1,5 +1,5 @@
 Mining: {
-	// FleetLevels: World fleet · Drill Lv. {0} · Movement Lv. {1} · Cargo Lv. {2} ({3} slots)
+	// FleetLevels: World fleet · Pickaxe {0}% · Movement Lv. {1} · Cargo Lv. {2} ({3} slots)
 	// MapMiner: Mining Sentinel #{0} · {1}
 	// ShaftRepair: Repairing the flooded shaft near depth {0}.
 	// WaterProtected: Protected area or world edge at ({0}, {1}).
@@ -9,10 +9,10 @@ Mining: {
 	// NeedTorch: "{0} routes need torches"
 	// NeedWaterTorch: "{0} routes need waterproof torches"
 	// NeedManualLight: Light {0} routes manually or enable automatic lighting
-	// NeedDrillII: Ore at ({0}, {1}) requires Drill II.
-	// NeedDrillIII: Ore at ({0}, {1}) requires Drill III.
-	// NeedDrillIV: Ore at ({0}, {1}) requires Drill IV.
-	// BeyondDrillLimit: Ore at ({0}, {1}) exceeds the strongest drill's power.
+	NeedDrillII: Potencia insuficiente ({0}, {1})
+	NeedDrillIII: Potencia insuficiente ({0}, {1})
+	NeedDrillIV: Potencia insuficiente ({0}, {1})
+	BeyondDrillLimit: Potencia insuficiente ({0}, {1})
 	// NoLightSite: No torch support near ({0}, {1}). Add a light to trigger an automatic retry.
 	// NeedStone: "{0} awaiting stone"
 	// NeedSupport: "{0} awaiting stone or wood"
@@ -55,7 +55,6 @@ Mining: {
 	// WaterBehind: Liquid behind ({0}, {1}). Isolate it to keep the return path open.
 	// UpgradeIron: Upgrade · {0} Iron/Lead Bars
 	// UpgradeGold: Upgrade · {0} Gold/Platinum Bars
-	// UpgradeHell: Upgrade · {0} Hellstone Bars
 	// NeedBars: Not enough bars. {0}
 	// Upgraded: Fleet upgrade · {0} level {1}
 	// Stalled: Passage blocked, retrying
@@ -159,24 +158,23 @@ Mining: {
 	// SavedReplanWarning: Entrance saved. Deploy a miner when ready. Starting here resets the previous mine.
 	// BottomTooClose: Move the entrance up to leave {0} tiles above the bottom and enough space for a shaft.
 	// BottomProtected: The bottom safety buffer prevents work at ({0}, {1}).
-	// DrillSection: Drill
+	PickSlot: Pico
+	NeedPickaxe: Coloca un pico en Mejoras.
+	PickHint: Toda la flota usa el mismo pico. Retíralo para pausar.
+	PickStats: {0} · {1}% · {2} ticks/golpe
+	NeedPower: Potencia insuficiente ({0}, {1})
 	// MovementSection: Mobility
 	// CargoSection: Cargo
 	// PartLevel1: Level 1
 	// PartLevel2: Level 2
 	// PartLevel3: Level 3
 	// PartLevel4: Level 4
-	// DrillUnlock: 45% → 65% · Demonite, Crimtane, Meteorite and Hellstone
-	// DrillFaster: 65% → 110% · Cobalt, Palladium, Mythril and Orichalcum
-	// DrillFastest: 110% → 225% · Adamantite, Titanium, Chlorophyte and Luminite
-	// DrillMax: 225% pickaxe power · All vanilla ores unlocked
 	// MovementGain: Faster walking and climbing shorten transfers and return trips.
 	// MovementMax: All miners walk and climb at top speed.
 	// CargoGain: Cargo per miner {0} → {1} slots · Carry more between trips
 	// CargoMax: Each miner can carry {0} slots of items.
-	// DrillUpgradeHint: Upgrades increase speed and pickaxe power. Miners skip veins beyond their power and retry blocked passages when the drill is strong enough.
 	// MovementUpgradeHint: Upgrades let all miners walk and climb faster.
-	// CargoUpgradeHint: Each miner starts with 20 slots and gains 20 per level, up to 80.
+	// CargoUpgradeHint: Each miner starts with 20 slots and gains 20 per level, up to 60.
 	// MaxPart: Max level
 	// TestUpgradeSource: Test speed active · Backpack first, then chests
 	// UpgradeSource: Backpack first, then room chests. Favorites excluded.
@@ -529,7 +527,7 @@ UI: {
 	// FishCargo: Warehouse Lv.{0} · {1} slots
 	// FishExpand: Expand to {0} slots
 	// FishCost: Unfavorited {0} in inventory (owned / needed) {1} / {2}
-	// FishMax: Maximum capacity · 4 pages of 20 slots each.
+	FishMax: Capacidad máxima
 	// WatchFishing: Close bags and resume
 	// TransferFishing: Inventory (auto-pause)
 	// TabStatus: Status
@@ -559,7 +557,6 @@ UI: {
 	// SpeedUpgrade: Upgrade ↑
 	// SpeedBars1: Iron or Lead Bars
 	// SpeedBars2: Gold or Platinum Bars
-	// SpeedBars3: Hellstone Bars
 	// SpeedHint: Click to reach {0}% speed. {1} in inventory · {2}/{3} (excludes favorites).
 	// PlantBalanced: Planting • Balanced
 	// PlantBalancedHint: Plant the least common herb with seeds in stock. Click to replant in place.
@@ -623,7 +620,7 @@ Configs: {
 
 		Track: {
 			// Label: Follow ore veins
-			// Tooltip: Follow exposed veins within the mine, including mod tiles marked as ore. Skip unsafe tiles and ores beyond the drill's power.
+			// Tooltip: Follow exposed veins within the mine, including mod tiles marked as ore. Skip unsafe tiles and ores beyond the equipped pickaxe's power.
 		}
 
 		CollectTerrain: {
@@ -744,8 +741,9 @@ Combat: {
 	// UpgradeToII: MK-II · +1 chip, +2 ammo slots
 	// UpgradeToIII: MK-III · +1 chip, +1 weapon slot
 	// MaxTier: MK-III · Fully upgraded
-	// KitIIHint: MK-II kit · Anvil · 10 Iron/Lead, 4 Silver/Tungsten, 2 Fallen Stars
-	// KitIIIHint: MK-III kit · Anvil · 8 Iron/Lead, 12 Gold/Platinum, 4 Fallen Stars
+	BaseVitals: Vida base {0} · ＋{1}%/s · 🛠 {2} s
+	KitIIHint: MK-II · Hierro/Plomo ×10 · Plata/Tungsteno ×5
+	KitIIIHint: MK-III · Oro/Platino ×10 · gemas ×3
 	// WeaponRejected: Unsupported weapon. Try a vanilla repeater, Molten Fury, Phoenix Blaster or Laser Rifle.
 	// SlotRejected: Incompatible item or duplicate chip branch. Nothing was moved.
 	// Ready: Ready

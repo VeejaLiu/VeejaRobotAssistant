@@ -48,7 +48,7 @@ public sealed partial class CombatSentinel
             float potion = HasPotion(player, BuffID.Wrath) ? 1.10f : 1f;
             if (kind == WeaponKind.Magic && HasPotion(player, BuffID.MagicPower)) potion += .20f;
             boost *= archery ? potion * 1.1f : potion;
-            int damage = Math.Max(1, (int)Math.Round((weapon.damage + (ammo?.damage ?? 0)) * Kit.DamageScale * boost));
+            int damage = Math.Max(1, (int)Math.Round((weapon.damage + (ammo?.damage ?? 0)) * CombatLoadout.DamageScale * boost));
             int crit = Math.Clamp(weapon.crit + (HasPotion(player, BuffID.Rage) ? 10 : 0) + (fire >= 2 ? 10 : 0), 0, 100);
             int armor = weapon.ArmorPenetration + (fire == 3 ? 10 : 0);
             float knockback = weapon.knockBack + (ammo?.knockBack ?? 0);
@@ -76,11 +76,9 @@ public sealed partial class CombatSentinel
             if (ammo is not null && CombatWeapon.ShouldConsume(weapon, ammo, Kit.Level(ChipBranch.Supply),
                 HasPotion(player, BuffID.AmmoReservation)))
                 Spend(ammo);
-            // Preserve the normal single-weapon floor after upgrading. Only two usable
-            // ranged weapons share the tighter rate cap; a dry offhand does not slow fire.
-            int minimum = kind == WeaponKind.Ranged && HasDualRangedLoadout() ? 16 : 12;
-            float effectiveTime = Math.Max(weapon.useTime, weapon.useAnimation) * Kit.Cadence / (fire == 3 ? 1.15f : 1f);
-            cooldown[hand] = Math.Max(minimum, (int)Math.Ceiling(effectiveTime));
+            // Both mounts share one action. Fall back to the second if the first cannot engage.
+            float effectiveTime = Math.Max(weapon.useTime, weapon.useAnimation) / (fire == 3 ? 1.15f : 1f);
+            cooldown[0] = cooldown[1] = Math.Max(12, (int)Math.Ceiling(effectiveTime));
             mountSides[hand] = MountSide(enemy);
             aims[hand] = direction;
             swings[hand] = 10;
@@ -88,6 +86,7 @@ public sealed partial class CombatSentinel
             lastCombat = 180;
             fired = true;
             SoundEngine.PlaySound(weapon.UseSound ?? SoundID.Item1, NPC.Center);
+            break;
         }
         if (fired)
             return;
@@ -101,22 +100,13 @@ public sealed partial class CombatSentinel
                     ModContent.ProjectileType<CombatSpark>(), 4, 0, 0, 0, pulse: true))
             {
                 SoundEngine.PlaySound(SoundID.Item12 with { Volume = .45f, Pitch = .35f }, NPC.Center);
-                cooldown[0] = 70;
+                cooldown[0] = cooldown[1] = 70;
                 swings[0] = 8;
                 lastCombat = 180;
             }
         }
         else if (!compatible)
             Status = CombatStatus.Unsupported;
-    }
-
-    private bool HasDualRangedLoadout()
-    {
-        if (Kit.WeaponCount < 2)
-            return false;
-        Item first = Kit.Items[0], second = Kit.Items[1];
-        return CombatWeapon.For(first) == WeaponKind.Ranged && CombatWeapon.For(second) == WeaponKind.Ranged &&
-            CombatWeapon.AmmoSlot(Kit, first) >= 0 && CombatWeapon.AmmoSlot(Kit, second) >= 0;
     }
 
     private bool DualMounts => Kit.WeaponCount == 2 &&

@@ -8,7 +8,7 @@ A **tModLoader mod for Terraria** (C#, .NET). It adds garden, woodland, fishing,
 
 - **Garden Sentinel** — the gardening robot variant. It patrols a configurable work area, stores nearby item drops, harvests mature vanilla potion herbs, and replants empty clay pots / planter boxes from its own seed stock.
 - **Woodland Sentinel** — the forestry robot variant (tree-cutting), sharing the same storage infrastructure.
-- Each farming robot has a 20–80 slot inventory accessible through the right-click "Manage" window, can be renamed, and can be recalled into a folded item that preserves its name and inventory.
+- Each farming robot has a 20–60 slot inventory (80 in legacy saves) accessible through the right-click "Manage" window, can be renamed, and can be recalled into a folded item that preserves its name and inventory.
 
 Mod metadata lives in `build.txt` (displayName, author, version). Long-form usage and gameplay details are documented in `README.md` — keep it in sync when behavior changes.
 

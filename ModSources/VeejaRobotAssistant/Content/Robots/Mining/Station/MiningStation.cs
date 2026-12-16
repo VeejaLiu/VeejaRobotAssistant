@@ -135,7 +135,7 @@ internal sealed class Miner : IRobotStatus
     internal Point? ReturnLiquid;
     internal int ReturnLiquidUntil;
     internal bool WorkAdvanced;
-    internal float MoveCredit, DrillCredit;
+    internal float MoveCredit;
     internal int LastMoveTick = -1;
     internal Point? SandFace;
     internal int SandChecks, SettleUntil;
@@ -265,6 +265,7 @@ public sealed partial class MiningStation : ModSystem
         if (Running) Running = false;
         else
         {
+            if (!HasPickaxe) { Main.NewText(Text("NeedPickaxe")); return; }
             if (!ConfirmMouth(layout)) return;
             if (Fleet.Count == 0)
             {
@@ -285,8 +286,8 @@ public sealed partial class MiningStation : ModSystem
         CancelDispatch();
         if (Running && Automation.PreventFlooding) InspectShaft();
         if (Running && Automation.Rope) InspectSideShafts();
-        StationLog($"running={Running} speed={TravelSpeed} fleet={Fleet.Count} depth={Depth} reach={Reach} drive={drive} movement={movement} cargo={CargoSize} " +
-            $"ticksPerTile={DigTicks} workBudget={(Automation.FastMiningTest ? FastWorkLimit : 1)} sealTicks={WaterWorkTicks} interval={Interval} rope={Automation.Rope} lights={Automation.Lights} bridge={Automation.Bridge} " +
+        StationLog($"running={Running} speed={TravelSpeed} fleet={Fleet.Count} depth={Depth} reach={Reach} pick={PickPower} movement={movement} cargo={CargoSize} " +
+            $"ticksPerHit={DigTicks} workBudget={(Automation.FastMiningTest ? FastWorkLimit : 1)} sealTicks={WaterWorkTicks} interval={Interval} rope={Automation.Rope} lights={Automation.Lights} bridge={Automation.Bridge} " +
             $"track={Automation.Track} collect={Automation.CollectTerrain} supplyReturn={Automation.SupplyReturn} " +
             $"fullReturn={Automation.FullReturn} stock={StockSummary()}");
     }
@@ -383,7 +384,9 @@ public sealed partial class MiningStation : ModSystem
         openedDoors.Clear();
         holdForStart = false;
         Running = false;
-        drive = movement = cargoLevel = 1;
+        pickaxe = new();
+        probe = null;
+        movement = cargoLevel = 1;
         Depth = 120;
         Reach = 50;
         tick = 0;
@@ -399,7 +402,7 @@ public sealed partial class MiningStation : ModSystem
     {
         if (movement > 1) tag["miningMovement"] = movement;
         if (cargoLevel > 1) tag["miningCargo"] = cargoLevel;
-        if (drive > 1) tag["miningDrive"] = drive;
+        if (!pickaxe.IsAir) tag["miningPickaxe"] = ItemIO.Save(pickaxe);
         if (!Installed) return;
         RememberProgress();
         var data = new TagCompound {
@@ -443,9 +446,9 @@ public sealed partial class MiningStation : ModSystem
 
     public override void LoadWorldData(TagCompound tag)
     {
-        movement = Math.Clamp(tag.GetInt("miningMovement"), 1, MaxLevel);
-        cargoLevel = Math.Clamp(tag.GetInt("miningCargo"), 1, MaxLevel);
-        drive = tag.ContainsKey("miningDrive") ? Math.Clamp(tag.GetInt("miningDrive"), 1, MaxLevel) : 1;
+        movement = Math.Clamp(tag.GetInt("miningMovement"), 1, Common.Upgrades.UpgradeBars.LegacyMaxLevel);
+        cargoLevel = Math.Clamp(tag.GetInt("miningCargo"), 1, Common.Upgrades.UpgradeBars.LegacyMaxLevel);
+        pickaxe = tag.ContainsKey("miningPickaxe") ? ItemIO.Load(tag.GetCompound("miningPickaxe")) : new();
         if (!tag.ContainsKey("mine")) return;
         var data = tag.GetCompound("mine");
         Mouth = new Point(data.GetInt("x"), data.GetInt("y"));
@@ -453,7 +456,7 @@ public sealed partial class MiningStation : ModSystem
         Desk = legacy ? new Point(Mouth.X - 4, Mouth.Y - 2) : new Point(data.GetInt("deskX"), data.GetInt("deskY"));
         if (!WorldGen.InWorld(Desk.X, Desk.Y, 1)) { Desk = Point.Zero; return; }
         if (!WorldGen.InWorld(Mouth.X, Mouth.Y, 20)) Mouth = Point.Zero;
-        Running = !legacy && Mouth != Point.Zero && data.GetBool("running") && !Automation.FastMiningTest;
+        Running = HasPickaxe && !legacy && Mouth != Point.Zero && data.GetBool("running") && !Automation.FastMiningTest;
         Depth = Math.Clamp(data.GetInt("depth"), 10, 2400);
         Reach = Math.Clamp(data.GetInt("reach"), 5, 500);
 
@@ -503,7 +506,7 @@ public sealed partial class MiningStation : ModSystem
             {
                 pendingLayout = new Layout(site, Math.Clamp(data.GetInt("selectedDepth"), 10, MaxDepth(site)),
                     Math.Clamp(data.GetInt("selectedReach"), 5, 500));
-                AwaitingMiner = data.GetBool("awaitingMiner") && !Automation.FastMiningTest && Fleet.Count == 0 && !Running;
+                AwaitingMiner = HasPickaxe && data.GetBool("awaitingMiner") && !Automation.FastMiningTest && Fleet.Count == 0 && !Running;
             }
         }
         if (legacy || Mouth == Point.Zero) return;
@@ -780,9 +783,10 @@ public sealed partial class MiningStation : ModSystem
             if (!item.IsAir) player.QuickSpawnItem(source, item, item.stack);
         foreach (var item in pending)
             if (!item.IsAir) player.QuickSpawnItem(source, item, item.stack);
-        var upgrades = (drive, movement, cargoLevel);
+        if (!pickaxe.IsAir) player.QuickSpawnItem(source, pickaxe, pickaxe.stack);
+        var upgrades = (movement, cargoLevel);
         ClearWorld();
-        (drive, movement, cargoLevel) = upgrades;
+        (movement, cargoLevel) = upgrades;
     }
 
     private void ReturnHome(Miner m, string reason)
@@ -981,7 +985,7 @@ public sealed partial class MiningStation : ModSystem
                     continue;
                 }
                 m.Switching = m.Trail.Count > 0;
-                Trace(m, $"assign level={next.Level} side={next.Side} done={next.Completed} underground={m.Switching} drive={drive} ticksPerTile={DigTicks} offset={next.Offset}");
+                Trace(m, $"assign level={next.Level} side={next.Side} done={next.Completed} underground={m.Switching} pick={PickPower} ticksPerHit={DigTicks} offset={next.Offset}");
                 m.LastIssue = null;
                 if (next.Waiting != SupplyNeed.None)
                     Trace(m, $"supply-resumed need={next.Waiting} level={next.Level} side={next.Side} offset={next.Offset}");

@@ -11,8 +11,8 @@ namespace VeejaRobotAssistant.Content.Robots.Shared;
 internal static class RobotCargo
 {
     internal const int PageSize = 20;
-    internal const int MaxSlots = PageSize * UpgradeBars.MaxLevel;
-    internal static int Capacity(int level) => PageSize * Math.Clamp(level, 1, UpgradeBars.MaxLevel);
+    internal const int MaxSlots = PageSize * UpgradeBars.LegacyMaxLevel;
+    internal static int Capacity(int level) => PageSize * Math.Clamp(level, 1, UpgradeBars.LegacyMaxLevel);
     internal static int Used(Item[] items) => items.Count(item => !item.IsAir);
 
     internal static Item[] Resize(Item[] items, int slots)

@@ -18,7 +18,7 @@ public sealed class UpgradeII : CombatComponent
 {
     public override void AddRecipes()
     {
-        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 10).AddRecipeGroup("VeejaRobotAssistant:SilverTier", 4).AddIngredient(ItemID.FallenStar, 2).AddTile(TileID.Anvils).Register();
+        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 10).AddRecipeGroup("VeejaRobotAssistant:SilverTier", 5).AddTile(TileID.Anvils).Register();
     }
 }
 
@@ -26,7 +26,7 @@ public sealed class UpgradeIII : CombatComponent
 {
     public override void AddRecipes()
     {
-        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 8).AddRecipeGroup("VeejaRobotAssistant:GoldTier", 12).AddIngredient(ItemID.FallenStar, 4).AddTile(TileID.Anvils).Register();
+        CreateRecipe().AddRecipeGroup("VeejaRobotAssistant:GoldTier", 10).AddRecipeGroup("VeejaRobotAssistant:ChipGem", 3).AddTile(TileID.Anvils).Register();
     }
 }
 

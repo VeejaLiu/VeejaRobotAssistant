@@ -27,15 +27,16 @@ internal sealed class CombatLoadout
     public int PatrolTiles = 18;
     public CombatMode Mode;
     public TargetPriority Priority;
-    public int RepairDuration => Tier switch { 1 => 3600, 2 => 1800, _ => 600 };
+    public int BaseDurability => Tier switch { 1 => 600, 2 => 1000, _ => 1600 };
+    public float RecoveryPercent => Tier * .5f;
+    public int RepairDuration => (Tier switch { 1 => 60, 2 => 30, _ => 15 }) * 60;
     public int RepairTicks;
     public bool Disabled => RepairTicks > 0;
 
     public int WeaponCount => Tier == 3 ? 2 : 1;
     public int AmmoCount => Tier == 1 ? 2 : 4;
     public int ChipCount => Tier;
-    public float DamageScale => Tier == 1 ? .65f : Tier == 2 ? .80f : .90f;
-    public float Cadence => Tier == 1 ? 1.25f : Tier == 2 ? 1.1f : 1f;
+    public const float DamageScale = .80f;
 
     public bool IsUnlocked(int slot) => slot switch
     {

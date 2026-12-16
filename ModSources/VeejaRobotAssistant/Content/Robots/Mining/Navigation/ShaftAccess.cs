@@ -26,7 +26,7 @@ public sealed partial class MiningStation
         {
             Point cell = new(p.X + i, p.Y);
             Tile t = Main.tile[cell.X, cell.Y];
-            if (!Safe(cell) || (NeedsClearing(t) && (!DrillAllows(t.TileType) ||
+            if (!Safe(cell) || (NeedsClearing(t) && (!DrillAllows(cell, t.TileType) ||
                 (!Gatherable(t.TileType) && !TreeTrunk(t.TileType) && t.TileType != TileID.MinecartTrack &&
                     !IsOre(t.TileType) && Yield(t.TileType) == 0 &&
                     !(NativeTerrain(t.TileType) && CanMineTerrain(cell, t.TileType))))))

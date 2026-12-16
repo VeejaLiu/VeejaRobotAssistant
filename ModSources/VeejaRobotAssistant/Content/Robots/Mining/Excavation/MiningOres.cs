@@ -13,28 +13,25 @@ public sealed partial class MiningStation
         TileID.LunarOre or TileID.FossilOre or TileID.Amethyst or TileID.Topaz or
         TileID.Sapphire or TileID.Emerald or TileID.Ruby or TileID.Diamond or TileID.AmberStoneBlock;
 
-    private static int DrillPower(int level) => level switch { 1 => 45, 2 => 65, 3 => 110, _ => 225 };
+    private bool DrillAllows(Point p, int type) => HasPickaxe && (!IsOre(type) || PickDamage(p) > 0);
 
-    private static int OrePower(int type) => type switch
+    // Only resolve the threshold for a blocked route or diagnostic. Native pick checks
+    // can depend on depth as well as tile type (e.g. shallow Demonite).
+    private int OrePower(Point p)
     {
-        TileID.Demonite or TileID.Crimtane or TileID.Meteorite => 50,
-        TileID.Hellstone => 65,
-        TileID.Cobalt or TileID.Palladium => 100,
-        TileID.Mythril or TileID.Orichalcum => 110,
-        TileID.Adamantite or TileID.Titanium => 150,
-        TileID.Chlorophyte => 200,
-        TileID.LunarOre => 225,
-        _ when type >= TileID.Count => TileLoader.GetTile(type)?.MinPick ?? int.MaxValue,
-        _ => 0
-    };
-
-    private bool DrillAllows(int type) => !IsOre(type) || DrillPower(drive) >= OrePower(type);
-
-    private static string DrillProblem(int power)
-    {
-        if (power <= DrillPower(2)) return "NeedDrillII";
-        if (power <= DrillPower(3)) return "NeedDrillIII";
-        return power <= DrillPower(4) ? "NeedDrillIV" : "BeyondDrillLimit";
+        int low = 1, high = 225;
+        if (PickDamage(p, high) <= 0)
+        {
+            int type = Main.tile[p.X, p.Y].TileType;
+            return type >= TileID.Count ? System.Math.Max(226, TileLoader.GetTile(type)?.MinPick ?? 226) : 226;
+        }
+        while (low < high)
+        {
+            int mid = (low + high) / 2;
+            if (PickDamage(p, mid) > 0) high = mid;
+            else low = mid + 1;
+        }
+        return low;
     }
 
     private void LogOreSkip(Miner m, Point p, int type, string reason, bool onRoute)
@@ -43,7 +40,7 @@ public sealed partial class MiningStation
         if (!Logging || (!onRoute && !m.LoggedOreSkips.Add(p))) return;
         string name = type < TileID.Count ? TileID.Search.GetName(type) :
             TileLoader.GetTile(type)?.FullName ?? "unknown";
-        Trace(m, $"ore-skip reason={reason} tile={p} ore={name} id={type} drive={drive} " +
-            $"power={DrillPower(drive)} required={OrePower(type)} onRoute={onRoute}");
+        Trace(m, $"ore-skip reason={reason} tile={p} ore={name} id={type} " +
+            $"power={PickPower} required={OrePower(p)} onRoute={onRoute}");
     }
 }

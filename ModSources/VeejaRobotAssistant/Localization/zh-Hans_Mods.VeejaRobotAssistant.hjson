@@ -1,5 +1,5 @@
 Mining: {
-	FleetLevels: 本世界采矿队 · 钻头 {0} 级 · 移动 {1} 级 · 货仓 {2} 级（{3} 格）
+	FleetLevels: 本世界采矿队 · 镐力 {0}% · 移动 {1} 级 · 货仓 {2} 级（{3} 格）
 	MapMiner: 采矿机器人 {0} 号 · {1}
 	ShaftRepair: 正在修复主井第 {0} 格附近的液体渗漏。
 	WaterProtected: （{0}，{1}）在保护区域或世界边界内。
@@ -9,10 +9,10 @@ Mining: {
 	NeedTorch: "{0} 条矿道缺火把"
 	NeedWaterTorch: "{0} 条矿道缺防水火把"
 	NeedManualLight: "{0} 条矿道未照明，请放火把或开启自动照明"
-	NeedDrillII: （{0}，{1}）的矿石需要 II 级钻头。
-	NeedDrillIII: （{0}，{1}）的矿石需要 III 级钻头。
-	NeedDrillIV: （{0}，{1}）的矿石需要 IV 级钻头。
-	BeyondDrillLimit: （{0}，{1}）的矿石超出最高级钻头的开采能力。
+	NeedDrillII: 镐力不足 ({0}, {1})
+	NeedDrillIII: 镐力不足 ({0}, {1})
+	NeedDrillIV: 镐力不足 ({0}, {1})
+	BeyondDrillLimit: 镐力不足 ({0}, {1})
 	NoLightSite: （{0}，{1}）附近无法固定火把，补光后会自动重试。
 	NeedStone: "{0} 条等石材"
 	NeedSupport: "{0} 条等石材或木材"
@@ -55,7 +55,6 @@ Mining: {
 	WaterBehind: （{0}，{1}）返程通道有液体，请先隔离，避免封死退路。
 	UpgradeIron: 升级 · 铁锭或铅锭 × {0}
 	UpgradeGold: 升级 · 金锭或铂金锭 × {0}
-	UpgradeHell: 升级 · 狱石锭 × {0}
 	NeedBars: 可用材料不足。{0}
 	Upgraded: 全队升级完成 · {0} 已升至 {1} 级
 	Stalled: 通路受阻，等待重试
@@ -159,24 +158,23 @@ Mining: {
 	SavedReplanWarning: 井口已保存，可部署机器人。在新井口开工将重置旧矿道进度。
 	BottomTooClose: 井口太低，预留底部 {0} 格后不足以开井，请将井口上移。
 	BottomProtected: 已到世界底部安全层，无法在（{0}，{1}）施工。
-	DrillSection: 钻头
+	PickSlot: 共享镐
+	NeedPickaxe: 请在升级页放入镐子后开工。
+	PickHint: 全队共用镐力和速度，取下后暂停采矿。
+	PickStats: {0} · {1}% · {2} 刻/击
+	NeedPower: 镐力不足 ({0}, {1})
 	MovementSection: 行走与攀爬
 	CargoSection: 背包
 	PartLevel1: 等级一
 	PartLevel2: 等级二
 	PartLevel3: 等级三
 	PartLevel4: 等级四
-	DrillUnlock: 挖掘力 45% → 65% · 解锁魔矿、猩红矿、陨石和狱石
-	DrillFaster: 挖掘力 65% → 110% · 解锁钴、钯金、秘银和山铜
-	DrillFastest: 挖掘力 110% → 225% · 解锁精金、钛金、叶绿和夜明矿
-	DrillMax: 挖掘力 225% · 已解锁全部原版矿石
 	MovementGain: 升级后全队行走和攀爬更快，缩短转场和返航时间
 	MovementMax: 全队行走和攀爬速度已达到最高等级
 	CargoGain: 每台机器人背包 {0} 格 → {1} 格 · 可携带更多物品再返航
 	CargoMax: 每台机器人可携带 {0} 格物品
-	DrillUpgradeHint: 升级可提高挖掘速度和挖掘力。矿工会跳过能力不足的矿脉，升级后重新尝试被矿石挡住的通道。
 	MovementUpgradeHint: 升级后全队行走和攀爬更快。
-	CargoUpgradeHint: 每台机器人初始有 20 格背包，每升一级增加 20 格，最多 80 格。
+	CargoUpgradeHint: 每台初始 20 格，每级增加 20 格，最高 60 格。
 	MaxPart: 已满级
 	TestUpgradeSource: 调试速度已开启 · 背包优先，箱子补足
 	UpgradeSource: 优先使用背包，其次使用箱子，跳过收藏物品。
@@ -529,7 +527,7 @@ UI: {
 	FishCargo: 仓库 Lv.{0} · {1} 格
 	FishExpand: 扩容至 {0} 格
 	FishCost: 背包中未收藏的{0}（持有 / 需要） {1} / {2}
-	FishMax: 仓库已满级，共 4 页，每页 20 格。
+	FishMax: 仓库已满级
 	WatchFishing: 收起背包，继续钓鱼
 	TransferFishing: 打开背包（自动暂停）
 	TabStatus: 状态
@@ -559,7 +557,6 @@ UI: {
 	SpeedUpgrade: 升级 ↑
 	SpeedBars1: 铁锭或铅锭
 	SpeedBars2: 金锭或铂金锭
-	SpeedBars3: 狱石锭
 	SpeedHint: 点击将移速提升至 {0}%。背包中可用的{1}为 {2}/{3}，不消耗收藏物品。
 	PlantBalanced: 播种策略：均衡
 	PlantBalancedHint: 从库存种子中选出工作区内种得最少的品种，株数相同时随机选择。点击切换为原位种植。
@@ -623,7 +620,7 @@ Configs: {
 
 		Track: {
 			Label: 追踪矿脉
-			Tooltip: 追踪矿区内的裸露矿脉，包括标记为矿石的模组方块。跳过不安全或钻头等级不足的矿石。
+			Tooltip: 追踪矿区内的裸露矿脉，包括标记为矿石的模组方块。跳过不安全或镐力不足的矿石。
 		}
 
 		CollectTerrain: {
@@ -744,8 +741,9 @@ Combat: {
 	UpgradeToII: 升至 MK-II · 芯片槽 +1，弹药槽 +2
 	UpgradeToIII: 升至 MK-III · 芯片槽 +1，武器槽 +1
 	MaxTier: MK-III · 已满级
-	KitIIHint: MK-II 套件 · 铁砧或铅砧 · 铁/铅锭 ×10、银/钨锭 ×4、坠落之星 ×2
-	KitIIIHint: MK-III 套件 · 铁砧或铅砧 · 铁/铅锭 ×8、金/铂金锭 ×12、坠落之星 ×4
+	BaseVitals: 基础生命值 {0} · 脱战恢复 {1}%/秒 · 维修 {2} 秒
+	KitIIHint: MK-II · 铁/铅锭 ×10 · 银/钨锭 ×5
+	KitIIIHint: MK-III · 金/铂金锭 ×10 · 任意宝石 ×3
 	WeaponRejected: 暂不支持这件武器。可尝试原版矿石连弩、熔火之怒、凤凰爆破枪或激光步枪。
 	SlotRejected: 物品不兼容，或同分支芯片已存在；未移动物品。
 	Ready: 已就绪

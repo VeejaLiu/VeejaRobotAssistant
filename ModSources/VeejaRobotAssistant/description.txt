@@ -5,3 +5,7 @@ Deploy garden, woodland, fishing, mining and combat robots. Use Manage in single
 Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed.
 
 在铁砧或铅砧用铁锭或铅锭 ×10、铜锭或锡锭 ×10、任意木材 ×10、坠落之星 ×1 制作空白机器人。再在砧上加入专用材料，职业就固定了。召回保留职业，制作全程不需要电线。
+
+Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power and swing time for every miner. Removing it pauses mining. Mining Potions have no effect.
+
+采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。

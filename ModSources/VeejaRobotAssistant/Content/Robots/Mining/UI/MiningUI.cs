@@ -50,9 +50,15 @@ public sealed class MiningUI : ModSystem
 
     internal bool HandleShiftDeposit(Item item)
     {
-        if (ui?.CurrentState is not MinePanel { InWarehouse: true } panel || !Main.playerInventory ||
+        if (ui?.CurrentState is not MinePanel { UsesInventory: true } panel || !Main.playerInventory ||
             Main.LocalPlayer.chest != -1 || !Current.Connected) return false;
-        panel.Supplies.Deposit(item);
+        if (panel.InUpgrades)
+        {
+            int slot = Array.FindIndex(Main.LocalPlayer.inventory, i => ReferenceEquals(i, item));
+            if (slot >= 0 && Current.Pickaxe.IsAir && !item.IsAir)
+                Current.ExchangePickaxe(ref Main.LocalPlayer.inventory[slot]);
+        }
+        else panel.Supplies.Deposit(item);
         return true; // Never let a rejected transfer fall through to quick trash.
     }
     private void Close()
@@ -87,7 +93,7 @@ public sealed class MiningUI : ModSystem
             clearChat = false;
         }
         if (!Current.Connected || Main.LocalPlayer.dead || Main.LocalPlayer.talkNPC >= 0 ||
-            (ui.CurrentState is MinePanel { InWarehouse: true } && !Main.playerInventory) || Main.LocalPlayer.chest != -1 ||
+            (ui.CurrentState is MinePanel { UsesInventory: true } && !Main.playerInventory) || Main.LocalPlayer.chest != -1 ||
             Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Escape)) Close();
         else ui.Update(gameTime);
     }
@@ -114,7 +120,8 @@ internal sealed class MinePanel(Action close) : UIState
     private readonly UIElement content = new();
     private Page? page;
     private bool openedInventory;
-    internal bool InWarehouse => page == Page.Warehouse;
+    internal bool UsesInventory => page is Page.Warehouse or Page.Upgrades;
+    internal bool InUpgrades => page == Page.Upgrades;
 
     internal void RestoreInventory()
     {
@@ -140,6 +147,8 @@ internal sealed class MinePanel(Action close) : UIState
                 content.Append(Supplies);
                 break;
             case Page.Upgrades:
+                openedInventory = !Main.playerInventory;
+                Main.playerInventory = true;
                 ShowUpgrades();
                 break;
             case Page.Status:
@@ -193,7 +202,7 @@ internal sealed class MinePanel(Action close) : UIState
     private void RefreshSite()
     {
         if (following) Site = MinePreview.Underfoot;
-        Problem = mine.MouthProblem(Site);
+        Problem = mine.HasPickaxe ? mine.MouthProblem(Site) : Text("NeedPickaxe");
         refresh = 15;
     }
 
@@ -333,15 +342,55 @@ internal sealed class MinePanel(Action close) : UIState
                 mine.Fleet.Count == 0 ? Text(IsSelected ? "NoRobots" : "CanConfirmSite") : string.Empty), color: Color.Gold));
     }
 
+    private sealed class PickSlot : UIElement
+    {
+        internal PickSlot()
+        {
+            Left.Set(24, 0);
+            Top.Set(34, 0);
+            Width.Set(52, 0);
+            Height.Set(52, 0);
+        }
+
+        protected override void DrawSelf(SpriteBatch batch)
+        {
+            float scale = Main.inventoryScale;
+            try
+            {
+                Main.inventoryScale = 1f;
+                if (IsMouseHovering && Main.netMode == NetmodeID.SinglePlayer)
+                {
+                    Main.LocalPlayer.mouseInterface = true;
+                    if (Main.mouseLeft && Main.mouseLeftRelease)
+                    {
+                        Main.mouseLeftRelease = false;
+                        if (Current.ExchangePickaxe(ref Main.mouseItem))
+                            Terraria.Audio.SoundEngine.PlaySound(SoundID.Grab);
+                    }
+                    Item hover = Current.Pickaxe;
+                    if (!hover.IsAir) ItemSlot.MouseHover(ref hover, ItemSlot.Context.BankItem);
+                }
+                Item shown = Current.Pickaxe;
+                ItemSlot.Draw(batch, ref shown, ItemSlot.Context.BankItem, GetDimensions().Position());
+            }
+            finally { Main.inventoryScale = scale; }
+        }
+    }
+
     private void ShowUpgrades()
     {
+        var tool = new MineSection(0, 0, 576, 100, "PickSlot", "PickHint");
+        content.Append(tool);
+        tool.Append(new PickSlot());
+        tool.Append(new MineLabel(110, 7, 452, () => mine.ToolSummary, "PickHint", Color.Gold));
+        tool.Append(new MineLabel(92, 47, 470, () => Text("PickHint")));
         foreach (var part in Enum.GetValues<Part>())
         {
             string hint = part + "UpgradeHint";
             var panel = new MineSection(0, (int)part * 109, 576, 100, part + "Section", hint);
             content.Append(panel);
             int level = mine.Level(part);
-            bool max = level == MaxLevel;
+            bool max = level >= MaxLevel;
             string caption = Text("PartLevel" + level);
             if (!max) caption += " → " + Text("PartLevel" + (level + 1));
             panel.Append(new MineLabel(110, 5, 454, () => caption, hint));

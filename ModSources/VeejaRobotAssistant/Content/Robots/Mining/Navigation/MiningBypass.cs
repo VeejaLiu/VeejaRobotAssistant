@@ -64,7 +64,7 @@ public sealed partial class MiningStation
         if (Repairing || shaft.Owner != null || shaft.Detour != null || shaft.ProblemKey == "BypassOutside") return;
         foreach (var path in bypasses)
         {
-            if (!path.Complete || path.OrePower <= 0 || path.OrePower > DrillPower(drive) ||
+            if (!path.Complete || path.OrePower <= 0 || path.OrePower > PickPower ||
                 path.Opened >= path.Bottom - 2 || path.Bottom > shaft.Done || path.Link == null) continue;
             // Never open a flooded gap or one that still contains harder ore.
             bool clear = true;
@@ -78,7 +78,7 @@ public sealed partial class MiningStation
             shaft.FloodRisk = false;
             shaft.Waiting = SupplyNeed.None;
             shaft.RetryPower = int.MaxValue;
-            StationLog($"ore-return-start from={repairAt} rejoin={path.Bottom} depth={shaft.Done} drive={drive}");
+            StationLog($"ore-return-start from={repairAt} rejoin={path.Bottom} depth={shaft.Done} pick={PickPower}");
             return;
         }
     }
@@ -236,7 +236,7 @@ public sealed partial class MiningStation
     private IEnumerable<Route?> PlanBypass()
     {
         Route shaft = Routes[0];
-        bool ore = shaft.ProblemKey is "NeedDrillII" or "NeedDrillIII" or "NeedDrillIV" or "BeyondDrillLimit";
+        bool ore = shaft.ProblemKey is "NeedPower" or "NeedDrillII" or "NeedDrillIII" or "NeedDrillIV" or "BeyondDrillLimit";
         bool temple = shaft.ProblemKey == "TempleProtected";
         if (shaft.Owner != null || shaft.Detour != null || shaft.Obstacle == null ||
             (!ore && !temple && (shaft.ProblemKey != "LakeProtected" || !Automation.PreventFlooding))) yield break;
@@ -276,7 +276,7 @@ public sealed partial class MiningStation
                 yield return null;
                 if (shaft.Obstacle == null || ShaftCursor != start || shaft.ProblemLocation != origin) yield break;
             }
-            if (ore) power = Math.Max(power, OrePower(Main.tile[cell.X, cell.Y].TileType));
+            if (ore) power = Math.Max(power, OrePower(cell));
             left = Math.Min(left, cell.X);
             right = Math.Max(right, cell.X);
             floor = Math.Max(floor, cell.Y);
@@ -335,7 +335,7 @@ public sealed partial class MiningStation
     }
 
     private bool HardOre(Point p) => WorldGen.InWorld(p.X, p.Y, 1) &&
-        Main.tile[p.X, p.Y] is { HasTile: true, IsActuated: false } t && !DrillAllows(t.TileType);
+        Main.tile[p.X, p.Y] is { HasTile: true, IsActuated: false } t && HasPickaxe && !DrillAllows(p, t.TileType);
 
     private void BypassUnavailable(Route shaft)
     {

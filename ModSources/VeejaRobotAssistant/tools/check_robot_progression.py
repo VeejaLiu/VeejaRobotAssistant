@@ -12,6 +12,7 @@ test = """
 using Terraria;
 using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Content.Robots.Shared;
+using VeejaRobotAssistant.Content.Robots.Mining;
 using VeejaRobotAssistant.Common.Upgrades;
 
 void Check(bool condition, string name)
@@ -19,10 +20,10 @@ void Check(bool condition, string name)
     if (!condition) throw new Exception(name);
 }
 
-for (int level = 1; level <= 3; level++)
+for (int level = 1; level <= 2; level++)
 {
-    int first = level * 2 - 1, second = level == 3 ? 5 : first + 1;
-    int cost = level == 1 ? 8 : 10;
+    int first = level * 2 - 1, second = first + 1;
+    int cost = 8;
     Player p = new();
     p.inventory[0] = new() { type = first, stack = 4 };
     p.inventory[1] = new() { type = second, stack = cost - 5 };
@@ -37,9 +38,17 @@ for (int level = 1; level <= 3; level++)
     Terraria.Main.netMode = 2;
     Check(UpgradeBars.TrySpend(p, level) && p.inventory[0].IsAir && p.inventory[1].stack == 2 &&
         p.inventory[2].stack == 20 && p.inventory[50].stack == 20, "mixed metals or favorites");
-    Check(!UpgradeBars.TrySpend(p, 4), "max level");
+    Item chest = new() { type = second, stack = 14 };
+    Check(!UpgradeBars.TrySpend(level, [chest], fleet: true) && chest.stack == 14, "fleet shortage");
+    Check(UpgradeBars.TrySpend(level, [chest, p.inventory[1]], fleet: true) &&
+        chest.IsAir && p.inventory[1].stack == 1, "fleet price");
 }
-Check(Network.Synced == 6, "payment sync");
+Check(UpgradeBars.MaxLevel == 3 && !UpgradeBars.TrySpend(3,
+    [new Item { type = 5, stack = 50 }], fleet: true), "legacy only");
+Check(Network.Synced == 4, "payment sync");
+Check(MiningTiming.BreakTicks(12, 40) == 36 && MiningTiming.BreakTicks(6, 40) == 18 &&
+    MiningTiming.BreakTicks(8, 50) == 16 && MiningTiming.BreakTicks(5, 110) == 5 &&
+    MiningTiming.BreakTicks(5, 0) == int.MaxValue, "pick speed, resistance or blocked tile");
 List<Item> overflow = new();
 Item[] slots = RobotCargo.Load(new(), overflow, "extra");
 Check(slots.Length == 20, "legacy empty");
@@ -107,6 +116,7 @@ with TemporaryDirectory() as directory:
     temp = Path(directory)
     (temp / "Progression.csproj").write_text(project)
     (temp / "Program.cs").write_text(test)
-    for path in (root / "Common/Upgrades/UpgradeBars.cs", shared / "RobotCargo.cs", shared / "RobotMovement.cs"):
+    for path in (root / "Common/Upgrades/UpgradeBars.cs", shared / "RobotCargo.cs", shared / "RobotMovement.cs",
+                 shared.parent / "Mining/Station/MiningTiming.cs"):
         (temp / path.name).write_bytes(path.read_bytes())
     subprocess.run(["dotnet", "run"], cwd=temp, check=True)

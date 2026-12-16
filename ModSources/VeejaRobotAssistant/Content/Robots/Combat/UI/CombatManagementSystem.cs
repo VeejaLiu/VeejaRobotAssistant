@@ -275,8 +275,10 @@ public sealed class CombatManagementSystem : ModSystem
         private void Upgrades()
         {
             Section(0, 0, 576, 90);
-            content.Append(new RobotLabel(10, 10, 556, () => Text("Tier", kit.Tier), color: Accent));
-            content.Append(new RobotLabel(10, 49, 556, () => Text("Capacity", kit.WeaponCount, kit.AmmoCount, kit.ChipCount)));
+            content.Append(new RobotLabel(10, 1, 556, () => Text("Tier", kit.Tier), color: Accent));
+            content.Append(new RobotLabel(10, 29, 556, () => Text("BaseVitals", kit.BaseDurability,
+                kit.RecoveryPercent, kit.RepairDuration / 60), color: Color.LightGreen));
+            content.Append(new RobotLabel(10, 56, 556, () => Text("Capacity", kit.WeaponCount, kit.AmmoCount, kit.ChipCount)));
             if (kit.Tier >= 3)
             {
                 content.Append(new RobotLabel(10, 125, 556, () => Text("MaxTier"), color: Color.Gold));

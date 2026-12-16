@@ -116,7 +116,7 @@ public sealed partial class MiningStation
         !RopeTile(tile.TileType) && !TorchTile(tile.TileType) && !PlatformTile(tile.TileType) && tile.TileType != TileID.Bubble;
 
     // Avoid invoking other mods' CanKillTile hooks on every frame. Dig revalidates on use.
-    internal bool CanPreviewDig(Point p, Tile tile) => Safe(p) && DrillAllows(tile.TileType) &&
+    internal bool CanPreviewDig(Point p, Tile tile) => Safe(p) && DrillAllows(p, tile.TileType) &&
         (Decoration(tile.TileType) || Salvageable(tile.TileType) ||
             ((IsOre(tile.TileType) || Yield(tile.TileType) != 0 || NativeTerrain(tile.TileType)) && !WouldFlood(p)));
 
@@ -149,8 +149,8 @@ public sealed partial class MiningStation
             if (reason == "no-light-site") r.ProblemKey = "NoLightSite";
             if (reason == "drill-tier")
             {
-                int power = OrePower(Main.tile[p.X, p.Y].TileType);
-                r.ProblemKey = DrillProblem(power);
+                int power = OrePower(p);
+                r.ProblemKey = "NeedPower";
                 r.RetryPower = Math.Min(r.RetryPower, power);
             }
             if (r.ProblemKey != null)
@@ -234,9 +234,10 @@ public sealed partial class MiningStation
 
     private bool DrillReady(Miner m, Point p, int type)
     {
-        float duration = DigTicks;
-        if (duration > 1 && RobotPotions.Nearest(Desk.ToWorldCoordinates())?.HasBuff(BuffID.Mining) == true)
-            duration *= .75f;
+        if (!HasPickaxe) return false;
+        int damage = PickDamage(p);
+        if (damage <= 0) { Block(m, p, "drill-tier"); return false; }
+        int duration = Automation.FastMiningTest ? 1 : MiningTiming.BreakTicks(DigTicks, damage);
         if (m.DrillTarget != p)
         {
             m.DrillTarget = p;
@@ -248,10 +249,7 @@ public sealed partial class MiningStation
         m.Facing = offset.X < 0 ? -1 : 1;
         m.Motion = offset.Y > Math.Abs(offset.X) ? 4 : 3;
         if (m.DrillTime % 12 == 0 && IsOre(type) && !Main.dedServ) EmitDrillDebris(contact);
-        // Carry only the fractional tick between blocks (e.g. 8 then 7 ticks at tier IV).
-        float elapsed = ++m.DrillTime + m.DrillCredit;
-        if (elapsed < duration) return false;
-        m.DrillCredit = (elapsed - duration) % 1f;
+        if (++m.DrillTime < duration) return false;
         m.DrillTarget = null;
         return true;
     }
@@ -272,7 +270,7 @@ public sealed partial class MiningStation
     {
         Tile t = Main.tile[p.X, p.Y];
         int drop = Yield(t.TileType);
-        if (!DrillAllows(t.TileType))
+        if (!DrillAllows(p, t.TileType))
         {
             LogOreSkip(m, p, t.TileType, "drill-tier", onRoute: true);
             Block(m, p, "drill-tier");
@@ -387,7 +385,7 @@ public sealed partial class MiningStation
             Tile t = Main.tile[x, y];
             if (!t.HasTile || !IsOre(t.TileType) || !Safe(p)) continue;
             if (!extending && !WithinToolReach(m, p)) continue;
-            if (!DrillAllows(t.TileType))
+            if (!DrillAllows(p, t.TileType))
             {
                 LogOreSkip(m, p, t.TileType, "drill-tier", onRoute: false);
                 continue;
@@ -555,7 +553,7 @@ public sealed partial class MiningStation
                 reservedOre.Remove(m.Vein.Dequeue());
                 return;
             }
-            bool allowed = DrillAllows(ore.TileType);
+            bool allowed = DrillAllows(target, ore.TileType);
             if (!allowed || !WorldGen.CanKillTile(target.X, target.Y))
             {
                 LogOreSkip(m, target, ore.TileType, allowed ? "break-denied" : "drill-tier", onRoute: false);

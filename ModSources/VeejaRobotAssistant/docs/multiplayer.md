@@ -27,7 +27,9 @@ Right-click a computer in an enclosed control room with walls, a door and an unl
 
 - `/robot mine start 20 8 10 5` sets depth 20, side reach 8, and a shaft 10 tiles right and 5 down from the top left of the console. 后两个参数是相对电脑左上角的偏移，井口须可达，留出两格净空。坐标为测试示例。
 - `/robot mine stop` pauses work. Resume with `/robot mine start` to keep the saved depth and reach. 首次省略参数时使用深度 30、单侧长度 20。已有矿井沿用原参数。
-- `/robot mine supply` deposits held supplies. `/robot mine upgrade drill` consumes bars from closed storage. 可改为 movement 或 cargo。
+- `/robot mine pick` installs the held unfavorited pickaxe and returns the old tool to the same slot. `/robot mine unpick` needs an empty slot and pauses mining. 手持未收藏的镐换装，旧镐回到手持栏。卸下需要一个空位，矿队会暂停。
+- `/robot mine status` shows the shared tool, power and ticks per hit. 查看共享镐、镐力和每击间隔。
+- `/robot mine supply` deposits held supplies. `/robot mine upgrade movement` and `/robot mine upgrade cargo` consume 15 Iron/Lead or 15 Gold/Platinum Bars from closed storage. 全队移速和仓库分别升至三级，依次消耗 15 铁/铅锭、15 金/铂金锭。
 - `/robot mine recall` recalls the last miner. Use `/robot mine recall 1` to recall the first miner. 省略序号时取回最后一台。
 - `/robot mine stock` lists supply rows. `/robot mine take 1 2` withdraws row 1, column 2. 查询补给后按行和列取回整组物品，序号从 1 开始。
 - `/robot mine import` moves eligible supplies from closed storage, excluding keys. 从已关闭的箱子导入补给，保留钥匙。

@@ -7,12 +7,12 @@
 | Garden Sentinel | Manages potion-herb planters | Potion-herb seeds |
 | Fishing Sentinel | Fishes from shore | Fishing pole and bait |
 | Woodland Sentinel | Manages trees in its assigned area | Acorns |
-| Mining Sentinel | Excavates assigned areas | Mining Control Computer |
+| Mining Sentinel | Excavates assigned areas | Mining Control Computer and shared pickaxe |
 | Combat Sentinel | Patrols or escorts | Weapons and matching ammunition |
 
 Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed. See the [recipe table](../README.md).
 
-Garden and Woodland Sentinels upgrade speed and storage independently. Fishing Sentinels upgrade storage only. Each storage level adds 20 slots (20 → 40 → 60 → 80). Each track costs 8 Iron or Lead Bars, then 10 Gold or Platinum Bars, then 10 Hellstone Bars.
+Garden and Woodland Sentinels upgrade speed and storage independently. Fishing Sentinels upgrade storage only. Each storage level adds 20 slots (20 → 40 → 60). Each track costs 8 Iron or Lead Bars, then 8 Gold or Platinum Bars.
 
 ## Deploying and managing
 

@@ -22,7 +22,7 @@ public sealed class RobotCommand : ModCommand
 {
     public override CommandType Type => CommandType.Chat;
     public override string Command => "robot";
-    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|cargo|repair|name|move|size|plant; /robot mine start|stop|status|stock|supply|take|import|upgrade|retry|recall";
+    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|cargo|repair|name|move|size|plant; /robot mine start|stop|pick|unpick|status|stock|supply|take|import|upgrade|retry|recall";
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         if (Main.netMode != NetmodeID.MultiplayerClient || args.Length == 0)
@@ -159,6 +159,16 @@ internal static class Network
         {
             if (!station.Installed || !p.WithinRange(station.Home, 240)) return;
             string action = args.ElementAtOrDefault(1) ?? "";
+            if (action == "pick" && sameStack && !p.HeldItem.IsAir &&
+                station.ExchangePickaxe(ref p.inventory[selected]))
+                SyncSlot(p, selected);
+            if (action == "unpick" && !station.Pickaxe.IsAir)
+            {
+                int free = Array.FindIndex(p.inventory, 0, 50, item => item.IsAir);
+                if (free < 0) { Reply(p, MiningStation.Text("RecallNeedsSlot")); return; }
+                if (station.ExchangePickaxe(ref p.inventory[free])) SyncSlot(p, free);
+            }
+            if (action == "start" && !station.HasPickaxe) { Reply(p, station.ToolSummary); return; }
             if (action == "start" && !station.Running && !station.AwaitingMiner && station.CheckRoom(false))
             {
                 int depth = args.Length > 2 && int.TryParse(args[2], out int d) ? Math.Clamp(d, 10, 2400) : station.Mouth == Point.Zero ? 30 : station.Depth;
@@ -200,7 +210,7 @@ internal static class Network
                 if (args.Length > 2 && !int.TryParse(args[2], out miner)) return;
                 if (miner > 0 && miner <= station.Fleet.Count) station.Recall(p, station.Fleet[miner - 1]);
             }
-            Reply(p, $"Mining × {station.Fleet.Count} · {station.Running} · {station.Selected}");
+            Reply(p, $"Mining × {station.Fleet.Count} · {station.Running} · {station.Selected} · {station.ToolSummary}");
             return;
         }
 

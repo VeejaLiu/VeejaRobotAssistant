@@ -37,10 +37,7 @@ public sealed partial class MiningStation
         !TileID.Sets.IsATrigger[type] && (Main.tileSolid[type] || Main.tileBrick[type] || Main.tileMoss[type] ||
         type is TileID.WoodenBeam or TileID.BorealBeam or TileID.RichMahoganyBeam or TileID.MushroomBeam);
 
-    private static bool CanMineTerrain(Point p, int type) => Main.tileMoss[type] || StoneTile(type) || WoodTile(type) ||
-        type is TileID.WoodenBeam or TileID.BorealBeam or TileID.RichMahoganyBeam or
-            TileID.MushroomBeam or TileID.Sand or TileID.Silt or TileID.Slush or TileID.HardenedSand ||
-        (!Main.dedServ && Main.LocalPlayer.HasEnoughPickPowerToHurtTile(p.X, p.Y));
+    private bool CanMineTerrain(Point p, int type) => HasPickaxe && PickDamage(p) > 0;
 
     private bool StabilizeSand(Miner m, Point face)
     {

@@ -1,16 +1,18 @@
 0.2.0 (Unreleased / 未发布)
 
-- Craft one blank chassis, then specialize permanently. Fishing gear starts equipped. Garden and Woodland storage now expands to 80 slots. Mining uses the same speed percentages as farming.
-- 五种机器人统一由空白机器人定型，移除基础配方电线，钓鱼机器人自带制作时的渔具。花圃和伐木仓库可扩至 80 格，采矿移速倍率与农林统一。
+- Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power and swing time for every miner. Removing it pauses mining. Mining Potions have no effect. Old drill levels retire. Existing level IV cargo and movement remain. Rebalance chassis recovery and retrofit recipes. Both mounts share a cooldown.
+- 采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。 旧钻头等级停用，保留已获得的四级货仓和移速。调整战斗机体自修与改装配方，两个武器槽共享冷却。
+- Craft one blank chassis, then specialize permanently. Fishing gear starts equipped. Garden and Woodland storage now expands to 60 slots. Mining uses the same speed percentages as farming.
+- 五种机器人统一由空白机器人定型，移除基础配方电线，钓鱼机器人自带制作时的渔具。花圃和伐木仓库可扩至 60 格，采矿移速倍率与农林统一。
 
 - Add fishing, mining and combat robots alongside the garden and woodland robots.
 - Manage shared robots and mining stations in multiplayer with /robot. Use the same build on the server and clients.
 - Add multiplayer escort formations, patrol range control, local work area overlays, robot map exploration, bulk fishing withdrawals and mining supply commands.
-- Add potion bonuses for fishing, mining and combat robots. See the README for which player supplies each bonus.
+- Add potion bonuses for fishing and combat robots. See the README for which player supplies each bonus.
 - 在花圃和伐木机器人之外新增钓鱼、采矿与战斗机器人。
 - 联机通过 /robot 管理共享机器人和采矿站。服务端与客户端请使用同一份安装包。
 - 联机新增护卫编队、巡逻范围设置、本机工作区显示、机器人探图、批量取回鱼获和矿站补给命令。
-- 钓鱼、采矿和战斗机器人可获得玩家药水加成，生效对象详见 README。
+- 钓鱼和战斗机器人可获得玩家药水加成，生效对象详见 README。
 
 Veeja Robot Assistant v0.1.1
 

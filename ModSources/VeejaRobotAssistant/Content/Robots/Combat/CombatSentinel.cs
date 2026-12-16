@@ -45,7 +45,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
     private float repairCredit;
     private bool initialized;
 
-    internal int MaxDurability => (Kit.Tier switch { 1 => 600, 2 => 1040, _ => 1600 }) *
+    internal int MaxDurability => Kit.BaseDurability *
         (100 + 40 * Kit.Level(ChipBranch.Armor)) / 100;
 
     public override void SetStaticDefaults()
@@ -543,7 +543,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
             return;
         if (HasPotion(player, BuffID.Regeneration)) repairCredit += 2f / 60f;
         if (armor >= 3 || lastCombat <= 0)
-            repairCredit += MaxDurability * (armor == 3 ? .02f / 60f : Kit.Tier >= 2 ? .01f / 60f : .004f / 60f);
+            repairCredit += MaxDurability * (armor == 3 ? 2f : Kit.RecoveryPercent) / 6000f;
         int amount = (int)repairCredit;
         Kit.Durability = Math.Min(MaxDurability, Kit.Durability + amount);
         repairCredit -= amount;

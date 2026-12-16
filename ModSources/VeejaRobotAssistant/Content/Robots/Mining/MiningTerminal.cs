@@ -230,7 +230,7 @@ public sealed class MiningRemote : MiningKit
         if (Main.netMode != NetmodeID.SinglePlayer) return;
         MiningStation mine = Current;
         tooltips.Add(new TooltipLine(Mod, "FleetLevels", Text("FleetLevels",
-            mine.Level(Part.Drill), mine.Level(Part.Movement), mine.Level(Part.Cargo), mine.CargoSize)));
+            mine.PickPower, mine.Level(Part.Movement), mine.Level(Part.Cargo), mine.CargoSize)));
     }
 
     public override void AddRecipes()

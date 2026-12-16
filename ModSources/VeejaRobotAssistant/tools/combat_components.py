@@ -6,8 +6,8 @@ import re
 root = Path(__file__).resolve().parents[1]
 rows = [
     ('BlankBoard', 'Blank Chip Template', '空白芯片模板', '', 1, ['g:BasicMetal:3', 'Glass:2'], 'Used to craft and upgrade all chips.', '用于制作和升级所有芯片。'),
-    ('UpgradeII', 'MK-II Retrofit', 'MK-II 改装套件', '', 2, ['g:IronBar:10', 'g:SilverTier:4', 'FallenStar:2'], 'Fit to a deployed MK-I in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-I，保留全部装备。'),
-    ('UpgradeIII', 'MK-III Retrofit', 'MK-III 改装套件', '', 3, ['g:IronBar:8', 'g:GoldTier:12', 'FallenStar:4'], 'Fit to a deployed MK-II in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-II，保留全部装备。'),
+    ('UpgradeII', 'MK-II Retrofit', 'MK-II 改装套件', '', 2, ['g:IronBar:10', 'g:SilverTier:5'], 'Fit to a deployed MK-I in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-I，保留全部装备。'),
+    ('UpgradeIII', 'MK-III Retrofit', 'MK-III 改装套件', '', 3, ['g:GoldTier:10', 'g:ChipGem:3'], 'Fit to a deployed MK-II in its management panel. Keeps all equipment.', '在管理面板升级已部署的 MK-II，保留全部装备。'),
     ('Stabilizer', 'Stabilizer Chip', '稳定器芯片', 'Fire', 1, ['m:BlankBoard', 'Lens'], 'Fire Control I\nRemoves chassis spread\n+5% damage', '火控 I\n消除机体散布\n伤害 +5%'),
     ('Predictive', 'Predictive Fire Control Chip', '预判火控芯片', 'Fire', 2, ['m:Stabilizer', 'm:BlankBoard', 'g:SilverTier:10', 'g:ChipGem:2'], 'Fire Control II\nRemoves chassis spread and predicts target movement\n+10% damage, +10 percentage points of critical chance', '火控 II\n消除机体散布，预判目标移动\n伤害 +10%，暴击率 +10 个百分点'),
     ('Quantum', 'Quantum Overclock Chip', '量子超频芯片', 'Fire', 3, ['m:Predictive', 'm:BlankBoard', 'g:GoldTier:20', 'g:ChipGem:4'], 'Fire Control III\nRemoves chassis spread and predicts target movement\n+15% damage, +10 percentage points of critical chance\n+15% attack speed, +25% projectile speed\n+10 armor penetration', '火控 III\n消除机体散布，预判目标移动\n伤害 +15%，暴击率 +10 个百分点\n攻速 +15%，射弹速度 +25%\n护甲穿透 +10'),

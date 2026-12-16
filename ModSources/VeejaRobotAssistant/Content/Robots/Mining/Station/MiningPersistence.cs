@@ -17,7 +17,6 @@ public sealed partial class MiningStation
             ["cargo"] = m.Cargo.Select(ItemIO.Save).ToList(),
             ["position"] = m.Position, ["facing"] = m.Facing,
             ["returning"] = m.Returning, ["switching"] = m.Switching,
-            ["drillCredit"] = m.DrillCredit,
             ["accessStep"] = m.AccessStep, ["trail"] = m.Trail.Reverse().ToList()
         };
         if (m.AccessPath != null) entry["access"] = m.AccessPath.ToList();
@@ -115,7 +114,6 @@ public sealed partial class MiningStation
         }
 
         m.Position = pos;
-        m.DrillCredit = entry.GetFloat("drillCredit") == .5f ? .5f : 0f;
         m.Facing = entry.GetInt("facing") < 0 ? -1 : 1;
         m.Returning = entry.GetBool("returning");
         return true;
@@ -194,7 +192,7 @@ public sealed partial class MiningStation
             Main.tile[drill.X, drill.Y] is { HasTile: true } tile && tile.TileType == entry.GetInt("drillType"))
         {
             m.DrillTarget = drill;
-            m.DrillTime = Math.Clamp(entry.GetInt("drillTime"), 0, (int)Math.Ceiling(DigTicks) - 1);
+            m.DrillTime = Math.Clamp(entry.GetInt("drillTime"), 0, DigTicks * 100 - 1);
         }
         if (entry.ContainsKey("water") && entry.Get<Point>("water") == Face(m.Job!))
         {
