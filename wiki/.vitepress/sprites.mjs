@@ -11,7 +11,7 @@ export function copySprites() {
     cpSync(robots + name + '.png','public/' + name.split('/')[1] + '.png')
   mkdirSync('public/live', { recursive: true })
   const gallery = '../ModSources/VeejaRobotAssistant/docs/workshop/gallery/'
-  for (const shot of ['area','equipment','patrol','pickaxe','supplies','tackle','upgrade','warehouse']) {
+  for (const shot of ['area','catch','equipment','patrol','pickaxe','power','service','supplies','tackle','upgrade','warehouse']) {
     if (existsSync(gallery + shot + '.png')) cpSync(gallery + shot + '.png', 'public/live/' + shot + '.png')
   }
 }

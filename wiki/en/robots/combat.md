@@ -32,7 +32,7 @@ The Combat Sentinel equips weapons, ammo and chips to guard your base, escort yo
 2. Slots marked `×` unlock as you upgrade the chassis.
 3. Both weapon mounts share a cooldown, and the second takes over when the first cannot fire; without a usable weapon, the sentinel fires a fallback laser.
 
-![Combat Sentinel management UI: weapons, ammo and chip slots](/live/equipment.png)
+![Combat Sentinel management UI: Equipment tab and weapon, ammo and chip slots highlighted](/ui/equipment.png)
 
 ![Combat Sentinel escort and patrol diagram (animated illustration)](/combat.gif)
 
@@ -48,13 +48,15 @@ Combat Sentinels start in **Guard** mode. Open **Manage → Combat settings** to
 
 Target priority can be set to **nearest**, **strongest** or **boss**.
 
-![Combat Sentinel management UI: patrol range and target priority](/live/patrol.png)
+![Combat Sentinel management UI: Combat settings tab, mode/priority buttons and patrol anchor/range controls highlighted](/ui/patrol.png)
 
 ## Upgrades {#upgrades}
 
 ### Chassis upgrades and slots {#chassis}
 
 Craft [retrofits](./craft.md#upgradeii) at an Iron or Lead Anvil and keep them [unfavorited](./index.md#terms). Deploy the sentinel and apply MK-II, then MK-III under **Manage → Upgrades**. Durability and repair progress carry over proportionally, and every chassis starts at **80%** base damage.
+
+![Combat Sentinel management UI: Upgrades tab and chassis retrofit button highlighted](/ui/upgrade.png)
 
 <!-- specs:combat-chassis -->
 | Chassis | Weapons / Ammo / Chips | Base HP | Recovery / s | Repair time | Retrofit at an anvil |

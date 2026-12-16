@@ -114,7 +114,7 @@
 }
 @media(max-width:355px){.tiles{grid-template-columns:1fr}}
 
-.vp-doc p > img[src$=".png"]:not([src*="combat-chips"]):not([src*="/live/"]) {
+.vp-doc p > img[src$=".png"]:not([src*="combat-chips"]):not([src*="/live/"]):not([src*="/ui/"]) {
   display:inline-block;
   width:52px;
   height:48px;

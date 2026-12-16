@@ -24,6 +24,8 @@ The Garden Sentinel harvests mature potion herbs inside its work area and uses s
 2. Hold `Shift` and click herb seeds in your inventory to deposit them.
 3. Mature herbs are harvested into the warehouse and replanted automatically.
 
+![Garden Sentinel management UI: Warehouse tab and herb seed slots highlighted](/ui/warehouse.png)
+
 ![Garden Sentinel harvesting and replanting diagram (animated illustration)](/garden.gif)
 
 ## Settings {#settings}
@@ -38,7 +40,7 @@ Open **Manage → Work area**, adjust the bounds with the arrows, and click the 
 - Switching strategies or recalling clears existing pot reservations.
 - The folded item remembers your selected strategy.
 
-![Garden Sentinel management UI: Work area and bounds](/live/area.png)
+![Garden Sentinel management UI: Work area tab, size controls and planting strategy button highlighted](/ui/area.png)
 
 ## Upgrades {#upgrades}
 
@@ -55,7 +57,7 @@ Open **Manage → Upgrades** to upgrade speed and storage separately. Maxing bot
 - Upgrades consume only [unfavorited](./index.md#terms) bars in your inventory.
 - Speed upgrades only increase movement speed; harvesting and planting animation timing stays the same.
 
-![Garden Sentinel management UI: Upgrades tab](/live/upgrade.png)
+![Garden Sentinel management UI: Upgrades tab, health repair bar and storage/speed upgrade buttons highlighted](/ui/service.png)
 
 ## Repair and downtime {#repair}
 

@@ -24,7 +24,7 @@ The Woodland Sentinel harvests forest and Hallow trees, collects Wood, Pearlwood
 2. The sentinel fells trees, gathers wood and acorns, and replants valid ground automatically.
 3. Only weeds on the exact planting tile are cleared; nearby grass and Hallowed Grass are preserved.
 
-![Woodland Sentinel management UI: Warehouse and acorn stock](/live/warehouse.png)
+![Woodland Sentinel management UI: Warehouse tab and cargo slots highlighted](/ui/warehouse.png)
 
 ![Woodland Sentinel logging and replanting diagram (animated illustration)](/woodland.gif)
 
@@ -42,7 +42,7 @@ Open **Manage → Upgrades** to upgrade speed and storage separately. Maxing bot
 
 - Upgrades consume only [unfavorited](./index.md#terms) bars in your inventory.
 
-![Woodland Sentinel management UI: Upgrades tab](/live/upgrade.png)
+![Woodland Sentinel management UI: Upgrades tab, health repair bar and storage/speed upgrade buttons highlighted](/ui/service.png)
 
 ## Repair and downtime {#repair}
 

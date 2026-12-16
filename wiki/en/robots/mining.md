@@ -32,7 +32,7 @@ Rules and exceptions:
 - No speed buffs: Player equipment and Mining Potions do not accelerate the fleet.
 - Packing the computer: Breaking or packing the computer returns the shared pickaxe.
 
-![Mining Control Computer UI: shared pickaxe and fleet upgrades](/live/pickaxe.png)
+![Mining Control Computer UI: Upgrades tab, shared pickaxe slot and fleet upgrade buttons highlighted](/ui/pickaxe.png)
 
 ![Mining Sentinel digging shafts diagram (animated illustration)](/mining.gif)
 
@@ -54,7 +54,7 @@ Configure dig depth, length per side and the automation switches below in Mine c
 | **Return when full** | On | Returns to unload into room chests when full | Keep on for normal operation |
 <!-- /specs -->
 
-![Mining Control Computer UI: shared supply reserve](/live/supplies.png)
+![Mining Control Computer UI: Warehouse tab and Import from chests button highlighted](/ui/supplies.png)
 
 ## Upgrades {#upgrades}
 

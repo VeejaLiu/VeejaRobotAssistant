@@ -5,3 +5,4 @@ public/*.png
 public/*.gif
 !public/valley.png
 public/mat-*.svg
+public/ui/

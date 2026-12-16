@@ -1,5 +1,6 @@
 import { drawMaterials } from './materials.mjs'
 import { copySprites } from './sprites.mjs'
+import { drawCallouts } from './ui-callouts.mjs'
 import { defineConfig } from 'vitepress'
 import { cpSync, readFileSync } from 'node:fs'
 
@@ -12,6 +13,7 @@ const mods = [
 ]
 copySprites()
 drawMaterials()
+drawCallouts()
 const versions = {}
 for (const [id, slug,,, gifs] of mods) {
   const src = '../ModSources/' + id

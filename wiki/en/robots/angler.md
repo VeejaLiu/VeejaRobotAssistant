@@ -23,17 +23,21 @@ The Fishing Sentinel casts from shore and collects catches automatically. For pl
 2. Bait is consumed left to right; Truffle Worms cannot be equipped.
 3. Open **Manage → Warehouse** and click **Take all** to collect catches across pages while leaving tackle equipped; excess stays in its original slots.
 
-![Fishing Sentinel management UI: Tackle and bait slots](/live/tackle.png)
+![Fishing Sentinel management UI: Tackle tab, pole slot and 5 bait slots highlighted](/ui/tackle.png)
+
+![Fishing Sentinel management UI: Warehouse tab and Take all button highlighted](/ui/catch.png)
 
 <RobotDemo kind="angler" />
 
 ## Status and diagnostics {#status}
 
-Open **Manage → Status** to inspect three live readings:
+Open **Manage → Fishing power** and **Status** to inspect live readings:
 
 - **Effective liquid tiles**: Continuous fishable tiles counted downward from the surface; requires at least **75 tiles**.
 - **Fishing power**: Determined by the sentinel's own pole and bait, independent of your held fishing pole.
-- **Last catch**: Confirms whether casts are completing normally.
+- **Last catch**: Shown under **Status** to confirm casts are completing normally.
+
+![Fishing Sentinel management UI: Fishing power tab, current fishing power and effective pond size highlighted](/ui/power.png)
 
 ![Fishing Sentinel casting in-game](/live/angler.png)
 
