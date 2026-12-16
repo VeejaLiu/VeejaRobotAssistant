@@ -4,7 +4,7 @@ description: "Place a mining station, preview shafts, route around lakes and com
 ---
 # Mining Sentinel – control computer and shaft planning
 
-Fleet movement affects both walking and climbing (100% → 150% → 200% → 250%).
+Fleet movement affects both walking and climbing (100% → 150% → 200%).
 
 Mining Sentinels require a Mining Control Computer. Craft both at an Iron or Lead Anvil. Place the computer on three flat blocks, connect it and deploy a miner nearby.
 
@@ -14,14 +14,19 @@ Preview the shaft in Mine controls before starting. For lake detours, enable flo
 
 ## Fleet upgrades
 
-Drilling, movement and storage are paid separately and saved per world. Upgrades use unfavorited backpack supplies first, then linked room chests.
+Movement and storage are paid separately and saved per world. Upgrades use unfavorited backpack supplies first, then linked room chests.
 
 | Level | Cost per track at this step | Storage per miner on cargo track |
 | --- | --- | --- |
 | I | Starting level | 20 slots |
-| II | 8 Iron or Lead Bars | 40 slots |
-| III | 10 Gold or Platinum Bars | 60 slots |
-| IV | 10 Hellstone Bars | 80 slots |
+| II | 15 Iron or Lead Bars | 40 slots |
+| III | 15 Gold or Platinum Bars | 60 slots |
+
+## Shared pickaxe
+
+Open **Upgrades** and place one unfavorited pickaxe in the slot. All miners use its power and time per hit. Hard blocks can take several hits. Mining Potions and player equipment have no effect. Click the slot with a different pickaxe to swap. Removing the tool pauses work. Reinsert a pickaxe and press Start. Packing the computer returns the tool.
+
+Older worlds keep unlocked movement and cargo, including level IV. Drill levels no longer apply. Insert a pickaxe before restarting an old mine.
 
 ![Mining Sentinel – control computer and shaft planning](/mining.gif)
 

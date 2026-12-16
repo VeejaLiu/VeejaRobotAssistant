@@ -21,6 +21,8 @@ description: "核对四个模组的服务端安装要求，学习查询机器人
 
 [矿站与战斗命令表](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)
 
+手持未收藏的镐，在采矿电脑附近用 `/robot mine pick` 装入或更换，用 `/robot mine unpick` 卸下，用 `/robot mine status` 查看镐力和速度。
+
 ---
 
 [源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods)

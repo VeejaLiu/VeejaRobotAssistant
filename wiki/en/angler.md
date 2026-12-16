@@ -1,6 +1,6 @@
 ---
 title: "Fishing Sentinel – tackle, pond size and cargo"
-description: "Equip a Fishing Sentinel, check liquid range and pool size, then upgrade catch storage from 20 to 80 slots."
+description: "Equip a Fishing Sentinel, check liquid range and pool size, then upgrade catch storage from 20 to 60 slots."
 ---
 # Fishing Sentinel – tackle, pond size and cargo
 
@@ -20,7 +20,7 @@ Deploy on shore. Open Manage → Tackle and swap the pole or restock up to five 
 
 ## How do I collect all catches?
 
-Use Warehouse → Take all to collect cargo across pages while leaving tackle equipped. Excess stays in its original slots. Upgrades upgrades add 20 slots at a time, from 20 to 80.
+Use Warehouse → Take all to collect cargo across pages while leaving tackle equipped. Excess stays in its original slots. Warehouse upgrades add 20 slots at a time, from 20 to 60.
 
 [Crafting](./craft.md) · [Robot Assistant](./robots.md) · [Multiplayer](./online.md)
 

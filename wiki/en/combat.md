@@ -14,6 +14,16 @@ Choose Patrol, move the anchor and select nearest, strongest or boss targeting. 
 
 Check weapons and ammo in Equipment. The fallback laser fires when no usable weapon is available. Slots marked × require chassis upgrades. Equip chips on the same tab and check Upgrades for the next recipe.
 
+## Chassis upgrades
+
+| Chassis | Base HP | Recovery per second | Repair time | Retrofit at an anvil |
+|---|---:|---:|---:|---|
+| MK-I | 600 | 0.5% | 60 s | Initial |
+| MK-II | 1000 | 1% | 30 s | 10 Iron/Lead + 5 Silver/Tungsten Bars |
+| MK-III | 1600 | 1.5% | 15 s | 10 Gold/Platinum Bars + 3 gems |
+
+Base recovery begins three seconds after the last attack or hit. Each chassis starts at 80% damage before bonuses. Both mounts share a cooldown. If the first cannot fire, the second can take over.
+
 ![Combat Sentinel – equipment, escort and patrol](/combat.gif)
 
 [Crafting](./craft.md) · [Robot Assistant](./robots.md) · [Multiplayer](./online.md)
