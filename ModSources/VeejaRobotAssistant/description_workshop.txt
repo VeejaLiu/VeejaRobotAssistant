@@ -1,73 +1,112 @@
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/support.gif[/img]
 [h1]Robot Assistant by Veeja[/h1]
+[b]Start with three clay pots. Build a mining fleet.[/b]
+Leave a Garden Sentinel in charge of your herbs and take a Combat Sentinel underground. When you get back, check the catch at the lake and see how far your miners have dug.
+[b]v0.2.0  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/en/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/calc.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
 
-Deploy resident robot assistants that take care of the routine work, so you can spend more time exploring, building, and fighting.
+[h1]Your first robot[/h1]
+[b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/blank.png[/img]
 
-[b]Multiplayer[/b] Install the same build on the server and clients. Nearby players share robots, cargo and the mining station. Play with people you trust. Use /robot status for robot IDs and /robot mine status for mining. Wait for confirmation before moving inventory items. [url=https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md]Command guide[/url]
+[b]2. Choose a permanent profession at the same anvil.[/b]
+For a Garden Sentinel, add 3 Daybloom Seeds and 3 Clay Pots. No wire needed.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/jobs.png[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/craft.html]Calculate materials for your whole team[/url]
 
-[h2]Features[/h2]
-[list]
-[*][b]Garden Sentinel:[/b] manages potion-herb planters: harvests mature herbs, clears unwanted growth, plants supplied seeds, and collects nearby supplies.
-[*][b]Woodland Sentinel:[/b] manages a woodland: chops eligible trees, clears ground cover when appropriate, plants supplied acorns, and collects nearby supplies.
-[*][b]Fishing Sentinel:[/b] equip a rod and bait to collect catches on shore.
-[*][b]Mining Sentinel:[/b] connect a mining computer and supply a fleet to dig shafts and tunnels.
-[*][b]Combat Sentinel:[/b] equip a companion and choose guard, patrol or escort mode.
-[*][b]Single-player management panel:[/b] rename each robot, inspect its inventory, move its work-area center, resize its horizontal and vertical work area, and show its work-area overlay.
-[*][b]Portable robots:[/b] recall a robot into folded form while preserving its name and inventory; deploy it again wherever you want a new work-area center.
-[*][b]Configurable behavior:[/b] adjust scan frequency, default work radii, debug logging, and default work-area visibility in Mod Configuration.
-[/list]
+[b]3. Deploy it in the middle of your garden.[/b]
+In single player, talk to it and choose Manage to set the work area and add seeds. Recall it to move it without losing its name or inventory.
 
-[h2]Getting started[/h2]
-[list]
-[*]Craft a Folded Garden Sentinel or Folded Woodland Sentinel.
-[*]Use it to deploy the robot where you want it to work.
-[*]In single player, talk to the robot and choose [b]Manage[/b] to configure its work area and inventory.
-[*]Put seeds or acorns in its inventory, or drop them near the robot for it to collect.
-[/list]
+[h1]Meet the team[/h1]
+[h2]Garden Sentinel[/h2]
+Harvests herbs and replants pots and planter boxes using stored seeds.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/garden.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/garden.html]Guide[/url]
 
-[h2]Language support[/h2]
+[h2]Woodland Sentinel[/h2]
+Cuts down trees and plants the acorns you supply.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/woodland.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/woodland.html]Guide[/url]
+
+[h2]Fishing Sentinel[/h2]
+Give it a rod and bait. Come back to collect the catch in bulk.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/fishing.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/angler.html]Guide[/url]
+
+[h2]Mining Sentinel[/h2]
+Build a mining computer and put a spare pickaxe in Upgrades. The whole fleet shares it. Removing it pauses digging.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/mining.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/mining.html]Guide[/url]
+
+[h2]Combat Sentinel[/h2]
+Guard your base, patrol a route or bring an escort on your next expedition.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/combat.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/combat.html]Guide[/url]
+
+[h1]Multiplayer[/h1]
+Install the same build on the server and all clients. [b]Nearby players can take items and recall shared robots.[/b] Play with people you trust. Type [b]/robot status[/b] to find a nearby robot’s ID. Wait for the server’s reply before moving items.
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/online.html]Multiplayer commands[/url]
+
+[h2]Feedback[/h2]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report a bug on GitHub[/url]
+Please include your tModLoader version, game mode and steps to reproduce.
+
+[b]Languages[/b]
 English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese and Russian. Some translations are machine-assisted.
 
-[h2]Early release note[/h2]
-This is an early public release. Please report reproducible issues with your tModLoader version, singleplayer or multiplayer mode, and the relevant section of client.log.
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/support.gif[/img]
+[h1]机器人助手[/h1]
+[b]从三个粘土盆开始，慢慢组建自己的采矿队。[/b]
+把药草园交给花圃巡卫，带上战斗哨兵下洞探险。回家时，顺路去湖边收鱼，再看看矿队今天挖到了哪儿。
+[b]v0.2.0 · 公开测试版 · 单人和多人 · 九种语言[/b]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/robots.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/calc.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
 
-[h1]中文说明[/h1]
+[h1]第一台机器人[/h1]
+[b]1. 制作空白机器人[/b]
+在铁砧或铅砧旁，用铁锭或铅锭 ×10、铜锭或锡锭 ×10、任意木材 ×10、坠落之星 ×1 制作空白机器人。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/blank.png[/img]
 
-部署花圃、伐木、钓鱼、采矿和战斗机器人。钓鱼机器人在岸边收集鱼获，采矿队按设定开挖井道，战斗机器人可以驻守、巡逻或跟随。
+[b]2. 在同一座砧上选择职业[/b]
+空白机器人加 3 颗太阳花种子和 3 个粘土盆，就能做出折叠花圃巡卫。职业选定后无法更换，全程不用电线。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/jobs.png[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/craft.html]按数量计算整队材料[/url]
 
-[b]联机[/b] 服务端与客户端请安装同一份模组。附近玩家可操作共享机器人、库存和矿站，建议与信任的好友游玩。输入 /robot status 查看机器人编号，输入 /robot mine status 查询矿站。请等服务器回复后再移动物品。[url=https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md]联机命令说明[/url]
+[b]3. 部署花圃巡卫[/b]
+站在花圃中央使用折叠花圃巡卫。单人模式下，与它对话，点「管理」调整工作范围，再往仓库里放些种子。收回后，名字、库存和职业都会保留。
 
-[list]
-[*][b]花园哨兵：[/b]管理药草花盆，收割成熟药草、清理杂生植物、种下库存种子，并拾取附近物品。
-[*][b]林地哨兵：[/b]管理林地，砍伐合适的树木、按需清理地表杂草、种下橡实，并拾取附近物品。
-[*][b]管理面板：[/b]可重命名、查看库存、移动工作区中心、调整横向/纵向工作范围，以及显示工作范围。
-[*][b]可收回：[/b]收回后会保留机器人的名字与库存；重新部署时以当前位置作为新的工作区中心。
-[*][b]模组配置：[/b]可调整扫描频率、默认工作范围、调试日志与默认范围显示。
-[/list]
+[h1]五种机器人[/h1]
+[h2]花圃巡卫[/h2]
+收割药草，用库存里的种子补种空花盆和种植箱。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/garden.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/garden.html]中文攻略[/url]
 
-[h2]快速开始[/h2]
-[list]
-[*]合成折叠花园哨兵或折叠林地哨兵。
-[*]在希望工作的地点使用它部署机器人。
-[*]单人模式下与机器人对话，点击“管理”设置工作区和库存。
-[*]把种子或橡实放入库存，或丢在机器人附近让它拾取。
-[/list]
+[h2]林地巡卫[/h2]
+砍伐树木，给它备好橡实，它还会种下新树苗。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/woodland.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/woodland.html]中文攻略[/url]
 
-[h2]早期版本说明[/h2]
-当前为公开测试版。若遇到可复现的问题，请反馈 tModLoader 版本、单人/多人模式，以及 client.log 中相关日志。
+[h2]钓鱼哨兵[/h2]
+备好钓竿和鱼饵，让它在岸边钓鱼。回来时可以批量取回鱼获。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/fishing.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/angler.html]中文攻略[/url]
 
-[h2]语言支持[/h2]
-支持英语、简体中文、德语、西班牙语、法语、意大利语、波兰语、巴西葡萄牙语和俄语。部分译文使用机器辅助翻译。
+[h2]采矿哨兵[/h2]
+单独制作采矿控制电脑，在「升级」页放入一把工作镐。整支矿队共用这把镐，取下后就会停工。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/mining.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/mining.html]中文攻略[/url]
 
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html]English Wiki[/url] · [url=https://veejaliu.github.io/VeejaTerrariaMods/robots.html]中文维基[/url]
+[h2]战斗哨兵[/h2]
+驻守基地、在指定区域巡逻，或编队护送你深入地下。
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/combat.gif[/img]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/combat.html]中文攻略[/url]
 
-Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed.
+[h1]和朋友一起玩[/h1]
+服务器与所有玩家请安装同一版本。[b]附近玩家可以取走仓库物品，也可以召回共享机器人。[/b]建议和信任的朋友一起玩。输入 [b]/robot status[/b] 查询附近的机器人编号，等服务器回复后再移动物品。
+[url=https://veejaliu.github.io/VeejaTerrariaMods/online.html]联机命令速查[/url]
 
-在铁砧或铅砧用铁锭或铅锭 ×10、铜锭或锡锭 ×10、任意木材 ×10、坠落之星 ×1 制作空白机器人。再在砧上加入专用材料，职业就固定了。召回保留职业，制作全程不需要电线。
+[h2]问题反馈[/h2]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]反馈问题[/url]
+请附上 tModLoader 版本、单人或多人模式，以及重现问题的操作步骤。
 
-Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power and swing time for every miner. Removing it pauses mining. Mining Potions have no effect.
-
-采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。
-
-Choose from four two-level chip families. Fire Control improves aim, Supply manages ammunition, Armor raises durability, and Self-Repair reduces downtime. Upgrade a level I chip with 5 Gold or Platinum Bars and 3 matching gems. Diamonds substitute for any of them.
-
-战斗机器人可选火控、供弹、装甲和自修四系芯片，每系两级。一级芯片加 5 个金锭或铂金锭和 3 颗对应宝石即可升级。钻石可替代任意一颗或全部宝石。
+[b]语言支持[/b]
+英语、简体中文、德语、西班牙语、法语、意大利语、波兰语、巴西葡萄牙语和俄语。部分译文使用机器辅助翻译。
