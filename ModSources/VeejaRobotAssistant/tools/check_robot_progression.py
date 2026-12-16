@@ -13,6 +13,7 @@ using Terraria;
 using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Content.Robots.Shared;
 using VeejaRobotAssistant.Content.Robots.Mining;
+using VeejaRobotAssistant.Content.Robots.Combat;
 using VeejaRobotAssistant.Common.Upgrades;
 
 void Check(bool condition, string name)
@@ -75,6 +76,22 @@ for (int size = 0; size <= 255; size++)
     try { Check(RobotCargo.ReadSize(reader) == size && valid, "invalid size accepted"); }
     catch (InvalidDataException) { Check(!valid, "valid size rejected"); }
 }
+foreach (int duration in new[] { 60 * 60, 30 * 60, 15 * 60 })
+for (int level = 0; level <= 2; level++)
+{
+    int work = duration, elapsed = 0;
+    while (work > 0)
+    {
+        int eta = ChipRules.RepairTime(work, level);
+        work = ChipRules.AdvanceRepair(work, level);
+        Check(ChipRules.RepairTime(work, level) == eta - 1, "repair progress");
+        elapsed++;
+    }
+    Check(elapsed == duration * (4 - level) / 4, "repair duration");
+    Check(ChipRules.Recovery(1.5f, level, false) == 1.5f + .75f * level, "idle repair");
+    Check(ChipRules.Recovery(1.5f, level, true) == (level == 2 ? .5f : 0), "combat repair");
+}
+Console.WriteLine("PASS chip recovery and repair times for all tiers");
 Console.WriteLine("PASS robot payments, cargo, save compatibility, network sizes and speed");
 
 namespace Terraria
@@ -117,6 +134,6 @@ with TemporaryDirectory() as directory:
     (temp / "Progression.csproj").write_text(project)
     (temp / "Program.cs").write_text(test)
     for path in (root / "Common/Upgrades/UpgradeBars.cs", shared / "RobotCargo.cs", shared / "RobotMovement.cs",
-                 shared.parent / "Mining/Station/MiningTiming.cs"):
+                 shared.parent / "Mining/Station/MiningTiming.cs", shared.parent / "Combat/Equipment/ChipRules.cs"):
         (temp / path.name).write_bytes(path.read_bytes())
     subprocess.run(["dotnet", "run"], cwd=temp, check=True)

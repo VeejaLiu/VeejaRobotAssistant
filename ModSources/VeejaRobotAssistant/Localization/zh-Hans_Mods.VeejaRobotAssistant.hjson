@@ -238,7 +238,7 @@ Items: {
 
 	BlankBoard: {
 		DisplayName: 空白芯片模板
-		Tooltip: 用于制作和升级所有芯片。
+		Tooltip: 用于制作一级芯片。
 	}
 
 	UpgradeII: {
@@ -252,113 +252,43 @@ Items: {
 	}
 
 	Stabilizer: {
-		DisplayName: 稳定器芯片
-		Tooltip:
-			'''
-			火控 I
-			消除机体散布
-			伤害 +5%
-			'''
+		DisplayName: 火控芯片 I
+		Tooltip: 消除机体散布，预判目标移动，伤害 +5%。
 	}
 
 	Predictive: {
-		DisplayName: 预判火控芯片
-		Tooltip:
-			'''
-			火控 II
-			消除机体散布，预判目标移动
-			伤害 +10%，暴击率 +10 个百分点
-			'''
-	}
-
-	Quantum: {
-		DisplayName: 量子超频芯片
-		Tooltip:
-			'''
-			火控 III
-			消除机体散布，预判目标移动
-			伤害 +15%，暴击率 +10 个百分点
-			攻速 +15%，射弹速度 +25%
-			护甲穿透 +10
-			'''
-	}
-
-	Sonar: {
-		DisplayName: 声呐扫描芯片
-		Tooltip: 扫描距离 +40%。只锁定视线通畅的目标。
+		DisplayName: 火控芯片 II
+		Tooltip: 消除机体散布，预判目标移动，伤害 +10%，暴击率 +10 个百分点。
 	}
 
 	Recycler: {
-		DisplayName: 弹药回收芯片
-		Tooltip:
-			'''
-			供弹 I
-			额外 20% 概率省弹
-			'''
+		DisplayName: 供弹芯片 I
+		Tooltip: 额外 25% 概率省弹，从背包自动补充空弹药槽。
 	}
 
 	PrecisionFeed: {
-		DisplayName: 精密供弹芯片
-		Tooltip:
-			'''
-			供弹 II
-			额外 35% 概率省弹
-			自动从机器人背包补充空弹药槽
-			'''
-	}
-
-	SpatialSupply: {
-		DisplayName: 空间补给芯片
-		Tooltip:
-			'''
-			供弹 III
-			额外 50% 概率省弹
-			自动从机器人背包补充空弹药槽
-			槽满时可直接使用背包中的匹配弹药
-			'''
-	}
-
-	MeleeModule: {
-		DisplayName: 近战特化芯片
-		Tooltip: 旧版芯片。当前不支持近战装备。
-	}
-
-	MagicModule: {
-		DisplayName: 法术特化芯片
-		Tooltip: 魔法攻击伤害 +10%。
+		DisplayName: 供弹芯片 II
+		Tooltip: 额外 50% 概率省弹，自动补充空槽，槽满时可直接使用背包弹药。
 	}
 
 	Alloy: {
-		DisplayName: 合金装甲芯片
-		Tooltip:
-			'''
-			装甲 I
-			耐久上限 +40%，每次受击减伤 12 点
-			免疫熔岩伤害
-			'''
+		DisplayName: 装甲芯片 I
+		Tooltip: 生命上限 +30%，每次受击减伤 10 点。
 	}
 
 	Deflector: {
-		DisplayName: 偏导护盾芯片
-		Tooltip:
-			'''
-			装甲 II
-			耐久上限 +80%，每次受击减伤 24 点
-			免疫熔岩伤害和击退
-			受击后保护 0.5 秒
-			'''
+		DisplayName: 装甲芯片 II
+		Tooltip: 生命上限 +60%，每次受击减伤 20 点，免疫击退。
 	}
 
-	Nanorepair: {
-		DisplayName: 纳米自修芯片
-		Tooltip:
-			'''
-			装甲 III
-			耐久上限 +120%，每次受击减伤 35 点
-			免疫熔岩伤害和击退
-			受击后保护 0.5 秒
-			每秒修复 2% 最大耐久，战斗中也生效
-			'''
+	RepairChipI: {
+		DisplayName: 自修芯片 I
+		Tooltip: 脱战恢复速度 +50%，停机维修时间缩短 25%。
+	}
+
+	RepairChipII: {
+		DisplayName: 自修芯片 II
+		Tooltip: 脱战恢复速度翻倍，维修时间减半。战斗中每秒恢复最大生命值的 0.5%。
 	}
 
 	GardenSentinelRemote: {
@@ -711,9 +641,9 @@ Combat: {
 	CommandUsage: /vjra garden 园艺机器人（默认） | woodland 伐木机器人 | seeds 种子 | init 农林套装
 	CommandGarden: /vjra status (s) 查看第一台园艺机器人 | recall (r) 收回第一台 | name <名字> 重命名 12 格内最近的一台
 	CommandCombat: /vjra combat kit 完整套装（默认，仅单人） | robot 仅领取 MK-I 机体
-	CommandSupplies: /vjra combat weapon 木弓 | ammo 木箭 | chip 稳定器芯片
+	CommandSupplies: /vjra combat weapon 木弓 | ammo 木箭 | chip 火控芯片 I
 	ChassisGranted: 已发放折叠战斗哨兵 MK-I。输入 /vjra combat 可领取整套基础装备。
-	StarterKitGranted: 已发放 MK-I、木弓、200 支木箭、稳定器芯片。部署后右键管理，装入武器和弹药。
+	StarterKitGranted: 已发放 MK-I、木弓、200 支木箭、火控芯片 I。部署后右键管理，装入武器和弹药。
 	Tier: 战斗机体等级：MK-{0}
 	Title: 战斗哨兵  /  MK-{0}
 	Talk: 装配武器、放入匹配弹药，或切换战斗模式。
@@ -741,7 +671,7 @@ Combat: {
 	UpgradeToII: 升至 MK-II · 芯片槽 +1，弹药槽 +2
 	UpgradeToIII: 升至 MK-III · 芯片槽 +1，武器槽 +1
 	MaxTier: MK-III · 已满级
-	BaseVitals: 基础生命值 {0} · 脱战恢复 {1}%/秒 · 维修 {2} 秒
+	BaseVitals: 生命上限 {0} · 脱战恢复 {1}%/秒 · 维修 {2} 秒
 	KitIIHint: MK-II · 铁/铅锭 ×10 · 银/钨锭 ×5
 	KitIIIHint: MK-III · 金/铂金锭 ×10 · 任意宝石 ×3
 	WeaponRejected: 暂不支持这件武器。可尝试原版矿石连弩、熔火之怒、凤凰爆破枪或激光步枪。

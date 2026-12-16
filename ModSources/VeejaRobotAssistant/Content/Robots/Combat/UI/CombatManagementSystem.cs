@@ -276,8 +276,9 @@ public sealed class CombatManagementSystem : ModSystem
         {
             Section(0, 0, 576, 90);
             content.Append(new RobotLabel(10, 1, 556, () => Text("Tier", kit.Tier), color: Accent));
-            content.Append(new RobotLabel(10, 29, 556, () => Text("BaseVitals", kit.BaseDurability,
-                kit.RecoveryPercent, kit.RepairDuration / 60), color: Color.LightGreen));
+            content.Append(new RobotLabel(10, 29, 556, () => Text("BaseVitals", robot.MaxDurability,
+                ChipRules.Recovery(kit.RecoveryPercent, kit.Level(ChipBranch.Repair), false),
+                ChipRules.RepairTime(kit.RepairDuration, kit.Level(ChipBranch.Repair)) / 60f), color: Color.LightGreen));
             content.Append(new RobotLabel(10, 56, 556, () => Text("Capacity", kit.WeaponCount, kit.AmmoCount, kit.ChipCount)));
             if (kit.Tier >= 3)
             {

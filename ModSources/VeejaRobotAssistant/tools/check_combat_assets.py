@@ -18,6 +18,16 @@ expected = items | {'CombatSentinel','CombatSentinelTier2','CombatSentinelTier3'
                     'CombatSpark','CombatReturnDisc','CombatFoldedTier2','CombatFoldedTier3'}
 actual = {p.stem for p in art.glob('*.png')}
 assert actual - {'LogicCircuit','NanoMatrix'} == expected, sorted(expected ^ actual)
+chips = [row for row in rows if row[3]]
+assert len(chips) == 8
+for branch in ("Fire", "Supply", "Armor", "Repair"):
+    low, high = [row for row in chips if row[3] == branch]
+    assert low[4] == 1 and low[5][0] == "m:BlankBoard"
+    assert high[4] == 2 and high[5] == ["m:" + low[0], "g:GoldTier:5", f"g:{branch}Gem:3"]
+for loc in (root / "Localization").glob("*.hjson"):
+    source = loc.read_text(encoding="utf-8")
+    for key, *_ in chips:
+        assert len(re.findall(rf'(?m)^\t{key}: {{\n\t\tDisplayName: .+\n\t\tTooltip: .+', source)) == 1, (loc, key)
 measure = {}
 for p in art.glob('*.png'):
     im = Image.open(p).convert('RGBA')
@@ -28,6 +38,8 @@ for p in art.glob('*.png'):
         for x in range(0, im.width, 2):
             assert len(set(im.crop((x,y,x+2,y+2)).getdata())) == 1, (p,x,y)
     measure[p.stem] = im.size
+assert all(measure[k] == (42, 42) for k, *_ in chips)
+assert len({(art / (k + '.png')).read_bytes() for k, *_ in chips}) == 8
 assert measure['CombatBubbles'] == (24,24*4)
 for name in ('CombatSentinel','CombatSentinelTier2','CombatSentinelTier3'):
     assert measure[name] == (80,72*24)

@@ -42,20 +42,19 @@ public sealed partial class CombatSentinel
             if (!Visible(enemy) || !Collision.CanHitLine(muzzle, 1, 1, enemy.Center, 1, 1))
                 continue;
             int fire = Kit.Level(ChipBranch.Fire);
-            bool magicSpec = kind == WeaponKind.Magic && Kit.Has<MagicModule>();
-            float boost = 1f + .05f * fire + (magicSpec ? .10f : 0f);
+            float boost = 1f + .05f * fire;
             bool archery = (weapon.useAmmo == AmmoID.Arrow || weapon.useAmmo == AmmoID.Stake) && HasPotion(player, BuffID.Archery);
             float potion = HasPotion(player, BuffID.Wrath) ? 1.10f : 1f;
             if (kind == WeaponKind.Magic && HasPotion(player, BuffID.MagicPower)) potion += .20f;
             boost *= archery ? potion * 1.1f : potion;
             int damage = Math.Max(1, (int)Math.Round((weapon.damage + (ammo?.damage ?? 0)) * CombatLoadout.DamageScale * boost));
             int crit = Math.Clamp(weapon.crit + (HasPotion(player, BuffID.Rage) ? 10 : 0) + (fire >= 2 ? 10 : 0), 0, 100);
-            int armor = weapon.ArmorPenetration + (fire == 3 ? 10 : 0);
+            int armor = weapon.ArmorPenetration;
             float knockback = weapon.knockBack + (ammo?.knockBack ?? 0);
-            float speed = Math.Clamp(weapon.shootSpeed + (ammo?.shootSpeed ?? 0), 3f, 32f) * (fire == 3 ? 1.25f : 1f);
+            float speed = Math.Clamp(weapon.shootSpeed + (ammo?.shootSpeed ?? 0), 3f, 32f);
             if (archery && speed < 20f) speed = Math.Min(20f, speed * 1.2f);
             Vector2 position = enemy.Center;
-            if (Kit.Tier > 1 || fire >= 2)
+            if (fire > 0)
             {
                 float leadTicks = Math.Min(Vector2.Distance(muzzle, position) / speed, 24f);
                 position += enemy.velocity * leadTicks;
@@ -77,7 +76,7 @@ public sealed partial class CombatSentinel
                 HasPotion(player, BuffID.AmmoReservation)))
                 Spend(ammo);
             // Both mounts share one action. Fall back to the second if the first cannot engage.
-            float effectiveTime = Math.Max(weapon.useTime, weapon.useAnimation) / (fire == 3 ? 1.15f : 1f);
+            float effectiveTime = Math.Max(weapon.useTime, weapon.useAnimation);
             cooldown[0] = cooldown[1] = Math.Max(12, (int)Math.Ceiling(effectiveTime));
             mountSides[hand] = MountSide(enemy);
             aims[hand] = direction;

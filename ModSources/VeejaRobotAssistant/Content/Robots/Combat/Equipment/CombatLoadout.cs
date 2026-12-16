@@ -11,7 +11,7 @@ namespace VeejaRobotAssistant.Content.Robots.Combat;
 internal enum CombatMode { Guard, Escort, Patrol }
 internal enum TargetPriority { Nearest, Strongest, Boss }
 internal enum CombatStatus { Ready, Fighting, Empty, Unsupported, Disabled, Damaged }
-internal enum ChipBranch { Fire, Supply, Armor, Function }
+internal enum ChipBranch { Fire, Supply, Armor, Repair }
 
 internal sealed class CombatLoadout
 {
@@ -30,7 +30,9 @@ internal sealed class CombatLoadout
     public int BaseDurability => Tier switch { 1 => 600, 2 => 1000, _ => 1600 };
     public float RecoveryPercent => Tier * .5f;
     public int RepairDuration => (Tier switch { 1 => 60, 2 => 30, _ => 15 }) * 60;
+    // Saved and synchronized in base work units. Changing chips never resets progress.
     public int RepairTicks;
+    public int RemainingRepairTicks => ChipRules.RepairTime(RepairTicks, Level(ChipBranch.Repair));
     public bool Disabled => RepairTicks > 0;
 
     public int WeaponCount => Tier == 3 ? 2 : 1;
@@ -59,11 +61,11 @@ internal sealed class CombatLoadout
             return CombatWeapon.For(item) != WeaponKind.Unsupported;
         if (slot < ChipStart)
             return CombatWeapon.SupportsAmmo(item);
-        if (item.ModItem is not CombatChip chip || chip is MeleeModule)
+        if (item.ModItem is not CombatChip chip)
             return false;
         for (int i = ChipStart; i < ChipStart + ChipCount; i++)
             if (i != slot && Items[i].ModItem is CombatChip other &&
-                (other.GetType() == chip.GetType() || (chip.Branch != ChipBranch.Function && chip.Branch == other.Branch)))
+                chip.Branch == other.Branch)
                 return false;
         return true;
     }
@@ -103,9 +105,6 @@ internal sealed class CombatLoadout
                 return chip.Level;
         return 0;
     }
-
-    public bool Has<T>() where T : CombatChip =>
-        Items.Skip(ChipStart).Take(ChipCount).Any(x => x.ModItem is T);
 
     public CombatLoadout Clone()
     {
@@ -160,6 +159,11 @@ internal sealed class CombatLoadout
                 result.Items[i] = ItemIO.Load(saved[i]);
             }
         }
+        // Legacy utility chips deserialize as blank templates. Keep the item accessible
+        // in the original slot if a full backpack prevents moving it.
+        for (int i = ChipStart; i < BackpackStart; i++)
+            if (result.Items[i].ModItem is BlankBoard)
+                result.Deposit(ref result.Items[i]);
         return result;
     }
 }

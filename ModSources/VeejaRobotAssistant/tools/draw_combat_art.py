@@ -294,10 +294,74 @@ def body(frame, tier=1):
             r((12-f,10-f,12-f,10-f),LIGHT)
     return a
 
+# Seven-pixel indicator masks and nine-pixel cut stones share the same socket.
+# Keep silhouettes distinct even when the inventory UI is scaled down.
+CORES = {
+    'Fire': (('#591e40','#b72b49','#ff4655','#ff9c83','#fff2d0'),
+             ['...3...', '.22322.', '.1...1.', '33.4.33', '.1...1.', '.11211.', '...3...'],
+             ['....3....','...343...','..33422..','.3412221.','332222111','.2211110.','..21000..','...101...','....1....']),
+    'Supply': (('#833322','#d56114','#ff9a16','#ffda49','#ffffcb'),
+               ['.3...3.', '343.343', '232.232', '121.121', '121.121', '.......', '333.333'],
+               ['.........','.3444433.','343333322','322222221','333333332','.2222111.','..11100..','...110...','....1....']),
+    'Armor': (('#183578','#2256c1','#2c92ff','#6ee4ff','#ebffff'),
+              ['3334333','3222221','3222221','1222221','.12221.','..121..','...1...'],
+              ['....3....','.3344332.','343322221','332222211','322222211','.3222110.','..32110..','...210...','....1....']),
+    'Repair': (('#08534e','#05916a','#1ed78a','#87ffbc','#edffeb'),
+               ['..343..','..333..','3333333','3322222','1222221','..221..','..111..'],
+               ['..34443..','.3433332.','343222321','332222211','322222211','322222211','122111110','.1111110.','..10000..']),
+}
+
+
+def board(branch, level):
+    image, pen = canvas(21,21)
+    colors, basic, gem = CORES[branch]
+    high = level == 2
+    shade, edge, glint = (('#a3522e','#f2a339','#ffed92') if high else
+                          ('#394062','#7787a0','#c1deea'))
+    def plate(offset, color):
+        x,y = 2+offset, 18-offset
+        pen.polygon([(x+3,x),(y-3,x),(y,x+3),(y,y-3),(y-3,y),(x+3,y),(x,y-3),(x,x+3)],fill=color)
+    for pin in (6,10,14):
+        for x in (0,18):
+            pen.rectangle((x,pin-1,x+2,pin+1),fill=INK)
+            pen.line((x,pin,x+2,pin),fill=GOLD)
+        for y in (0,18):
+            pen.rectangle((pin-1,y,pin+1,y+2),fill=INK)
+            pen.line((pin,y,pin,y+2),fill=GOLD)
+    plate(0,INK)
+    plate(1,shade)
+    pen.line([(3,14),(3,6),(6,3),(14,3),(17,6)],fill=glint)
+    pen.line([(4,14),(4,6),(6,4),(14,4),(16,6),(16,14),(14,16),(6,16),(4,14)],fill=edge)
+    plate(3,'#172039')
+    for x in (5,15):
+        for y in (5,15):
+            pen.point((x,y), fill=glint)
+    for z in (5,15):
+        for pos in (7,10,13):
+            pen.point((pos,z), fill=colors[2] if high else edge)
+            pen.point((z,pos), fill=colors[2] if high else edge)
+    mask=gem if high else basic
+    start=6 if high else 7
+    for y,line in enumerate(mask,start):
+        for x,t in enumerate(line,start):
+            if t != '.':
+                pen.point((x,y),fill=colors[int(t)])
+    if high:
+        # A hot reflection on the upper-left bezel, with a colored rim under the stone.
+        pen.line((4,5,8,5),fill=LIGHT)
+        pen.line((6,3,6,7),fill=LIGHT)
+        pen.point((6,5),fill='white')
+        pen.line((9,15,11,15),fill=colors[2])
+    else:
+        pen.rectangle((9,15,11,15),fill=colors[3])
+    return image
+
+
 def chip_icon(branch, level, key):
+    if branch:
+        return board(branch, level)
     a,d=canvas(18,18)
-    base,upper,glow={'Fire':(RUST,COPPER,SUN),'Supply':('#4f5382',BLUE,'#c2cdff'),
-        'Armor':('#625333','#9d7b4e',PALE),'Function':('#604276','#9765a0','#e5b6f0'),'':(DARK,COPPER,SUN)}[branch]
+    base,upper,glow=DARK,COPPER,SUN
     def r(box,col): d.rectangle(box,fill=col)
     if key.startswith('Upgrade'):
         d.polygon([(3,5),(6,2),(11,2),(14,5),(14,13),(11,16),(6,16),(3,13)],fill=INK)
@@ -311,23 +375,7 @@ def chip_icon(branch, level, key):
     r((6,4,11,4),upper); r((4,6,4,11),upper)
     for pin in (6,9,12):
         r((1,pin,3,pin),INK); r((2,pin,3,pin),GOLD); r((14,pin,16,pin),INK); r((14,pin,15,pin),GOLD)
-    if key == 'BlankBoard':
-        r((6,6,11,11),INK); r((7,7,10,10),base)
-    elif branch=='Armor':
-        d.polygon([(5,6),(12,6),(12,9),(9,12),(8,12),(5,9)],fill=glow)
-        d.line([(7,8),(8,9),(10,7)],fill=INK)
-    elif branch=='Fire':
-        d.line([(9,5),(9,12)],fill=glow); d.line([(5,8),(12,8)],fill=glow); r((8,7,10,9),INK); r((9,8,9,8),LIGHT)
-    elif branch=='Supply':
-        for x in (6,9,12): r((x,8,x,11),glow); r((x,7,x,7),GOLD)
-    elif key=='Sonar':
-        d.line([(5,11),(5,8),(8,5),(12,5)],fill=glow); d.line([(7,11),(7,9),(9,7),(12,7)],fill=glow); r((9,10,10,11),glow)
-    elif key=='MeleeModule':
-        d.line([(6,12),(11,7),(11,6)],fill=LIGHT,width=2); d.line([(5,8),(8,11)],fill=glow)
-    else:
-        r((8,5,9,12),glow); r((5,8,12,9),glow); r((8,8,9,9),LIGHT)
-    if branch and branch!='Function':
-        for i in range(level): r((6+i*2,13,6+i*2,13),LIGHT)
+    r((6,6,11,11),INK); r((7,7,10,10),base)
     return a
 
 def bubble(row):

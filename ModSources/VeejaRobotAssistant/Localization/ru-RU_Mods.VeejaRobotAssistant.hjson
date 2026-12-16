@@ -237,8 +237,8 @@ Items: {
 	}
 
 	BlankBoard: {
-		// DisplayName: Blank Chip Template
-		// Tooltip: Used to craft and upgrade all chips.
+		DisplayName: Заготовка чипа
+		Tooltip: Для создания чипов I уровня.
 	}
 
 	UpgradeII: {
@@ -252,113 +252,43 @@ Items: {
 	}
 
 	Stabilizer: {
-		// DisplayName: Stabilizer Chip
-		/* Tooltip:
-			'''
-			Fire Control I
-			Removes chassis spread
-			+5% damage
-			''' */
+		DisplayName: Чип наведения I
+		Tooltip: Убирает разброс, упреждает движение, +5% урона.
 	}
 
 	Predictive: {
-		// DisplayName: Predictive Fire Control Chip
-		/* Tooltip:
-			'''
-			Fire Control II
-			Removes chassis spread and predicts target movement
-			+10% damage, +10 percentage points of critical chance
-			''' */
-	}
-
-	Quantum: {
-		// DisplayName: Quantum Overclock Chip
-		/* Tooltip:
-			'''
-			Fire Control III
-			Removes chassis spread and predicts target movement
-			+15% damage, +10 percentage points of critical chance
-			+15% attack speed, +25% projectile speed
-			+10 armor penetration
-			''' */
-	}
-
-	Sonar: {
-		// DisplayName: Sonar Scanner Chip
-		// Tooltip: +40% scan radius. Requires clear sight.
+		DisplayName: Чип наведения II
+		Tooltip: Убирает разброс, упреждает движение, +10% урона и +10 п. п. к шансу критического удара.
 	}
 
 	Recycler: {
-		// DisplayName: Ammo Recycling Chip
-		/* Tooltip:
-			'''
-			Supply I
-			20% extra chance to conserve ammo
-			''' */
+		DisplayName: Чип снабжения I
+		Tooltip: 25% шанс сберечь боеприпасы. Пополняет пустые ячейки из рюкзака.
 	}
 
 	PrecisionFeed: {
-		// DisplayName: Precision Feed Chip
-		/* Tooltip:
-			'''
-			Supply II
-			35% extra chance to conserve ammo
-			Reloads empty slots from the robot’s backpack
-			''' */
-	}
-
-	SpatialSupply: {
-		// DisplayName: Spatial Supply Chip
-		/* Tooltip:
-			'''
-			Supply III
-			50% extra chance to conserve ammo
-			Reloads empty slots from the robot’s backpack
-			Can feed directly from the backpack when slots are full
-			''' */
-	}
-
-	MeleeModule: {
-		// DisplayName: Melee Specialist Chip
-		// Tooltip: Legacy chip. Melee equipment is disabled.
-	}
-
-	MagicModule: {
-		// DisplayName: Spell Specialist Chip
-		// Tooltip: Magic attack damage +10%.
+		DisplayName: Чип снабжения II
+		Tooltip: 50% шанс сберечь боеприпасы. Пополняет ячейки или берёт из рюкзака, если они заняты.
 	}
 
 	Alloy: {
-		// DisplayName: Alloy Armor Chip
-		/* Tooltip:
-			'''
-			Armor I
-			+40% maximum durability, 12 less damage per hit
-			Protects against lava
-			''' */
+		DisplayName: Чип брони I
+		Tooltip: +30% здоровья, на 10 меньше урона за удар.
 	}
 
 	Deflector: {
-		// DisplayName: Deflector Shield Chip
-		/* Tooltip:
-			'''
-			Armor II
-			+80% maximum durability, 24 less damage per hit
-			Lava and knockback immunity
-			0.5 seconds of protection after a hit
-			''' */
+		DisplayName: Чип брони II
+		Tooltip: +60% здоровья, на 20 меньше урона за удар, иммунитет к отбрасыванию.
 	}
 
-	Nanorepair: {
-		// DisplayName: Nano Self-Repair Chip
-		/* Tooltip:
-			'''
-			Armor III
-			+120% maximum durability, 35 less damage per hit
-			Lava and knockback immunity
-			0.5 seconds of protection after a hit
-			Repairs 2% of maximum durability per second, even in combat
-			''' */
+	RepairChipI: {
+		DisplayName: Чип ремонта I
+		Tooltip: Восстановление вне боя +50%, время ремонта меньше на 25%.
+	}
+
+	RepairChipII: {
+		DisplayName: Чип ремонта II
+		Tooltip: Удваивает восстановление вне боя и вдвое сокращает ремонт. В бою восстанавливает 0,5% здоровья в секунду.
 	}
 
 	GardenSentinelRemote: {
@@ -711,9 +641,9 @@ Combat: {
 	// CommandUsage: /vjra garden (default) | woodland | seeds | init (both robots and farming supplies)
 	// CommandGarden: /vjra status (s) or recall (r) for the first Garden Sentinel | name <name> for the nearest within 12 tiles
 	// CommandCombat: /vjra combat kit (default, single player only) | robot for MK-I only
-	// CommandSupplies: /vjra combat weapon (bow) | ammo (arrows) | chip (stabilizer)
+	// CommandSupplies: /vjra combat weapon (bow) | ammo (arrows) | chip (Fire Control I)
 	// ChassisGranted: Granted a folded MK-I Combat Sentinel. Use /vjra combat for the full starter kit.
-	// StarterKitGranted: Granted MK-I, a wooden bow, 200 wooden arrows and a stabilizer chip. Deploy it and open Manage to fit the bow and ammo.
+	// StarterKitGranted: Granted MK-I, a wooden bow, 200 wooden arrows and a Fire Control Chip I. Deploy it and open Manage to fit the bow and ammo.
 	// Tier: Combat chassis tier: MK-{0}
 	// Title: Combat Sentinel  /  MK-{0}
 	// Talk: Fit a weapon, load matching ammo, or choose a patrol mode.
@@ -741,7 +671,7 @@ Combat: {
 	// UpgradeToII: MK-II · +1 chip, +2 ammo slots
 	// UpgradeToIII: MK-III · +1 chip, +1 weapon slot
 	// MaxTier: MK-III · Fully upgraded
-	BaseVitals: Базовое здоровье {0} · ＋{1}%/с · 🛠 {2} с
+	BaseVitals: Макс. здоровье {0} · ＋{1}%/с · 🛠 {2} с
 	KitIIHint: MK-II · Железо/Свинец ×10 · Серебро/Вольфрам ×5
 	KitIIIHint: MK-III · Золото/Платина ×10 · самоцветы ×3
 	// WeaponRejected: Unsupported weapon. Try a vanilla repeater, Molten Fury, Phoenix Blaster or Laser Rifle.

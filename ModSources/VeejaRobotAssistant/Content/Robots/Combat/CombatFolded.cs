@@ -31,7 +31,7 @@ public abstract class CombatChip : CombatComponent
     public override void SetDefaults()
     {
         base.SetDefaults();
-        Item.rare = Level >= 3 ? ItemRarityID.Yellow : Level == 2 ? ItemRarityID.Pink : ItemRarityID.Green;
+        Item.rare = Level == 2 ? ItemRarityID.Pink : ItemRarityID.Green;
     }
 }
 
@@ -68,7 +68,7 @@ public sealed class CombatFolded : ModItem
             CombatText.Get("Mode", CombatText.Get(Kit.Mode.ToString())) + "  ·  " +
             CombatText.Get("Priority", CombatText.Get(Kit.Priority.ToString()))));
         if (Kit.Disabled)
-            lines.Add(new TooltipLine(Mod, "RepairTime", RobotTooltip.Text("Rebuilding", RobotRepair.Seconds(Kit.RepairTicks))));
+            lines.Add(new TooltipLine(Mod, "RepairTime", RobotTooltip.Text("Rebuilding", RobotRepair.Seconds(Kit.RemainingRepairTicks))));
 
         void AddSection(string key, int start, int capacity, bool equipment = true)
         {
@@ -142,6 +142,14 @@ public sealed class CombatRecipeGroups : ModSystem
 {
     public override void AddRecipeGroups()
     {
+        static void Gems(string key, params int[] types) =>
+            RecipeGroup.RegisterGroup("VeejaRobotAssistant:" + key,
+                new RecipeGroup(() => string.Join(" / ", types.Select(id => Lang.GetItemNameValue(id))), types));
+
+        Gems("FireGem", ItemID.Ruby, ItemID.Diamond);
+        Gems("SupplyGem", ItemID.Topaz, ItemID.Amber, ItemID.Diamond);
+        Gems("ArmorGem", ItemID.Sapphire, ItemID.Diamond);
+        Gems("RepairGem", ItemID.Emerald, ItemID.Diamond);
         RecipeGroup.RegisterGroup("VeejaRobotAssistant:SilverTier",
             new RecipeGroup(() => CombatText.Get("SilverTier"), ItemID.SilverBar, ItemID.TungstenBar));
         RecipeGroup.RegisterGroup("VeejaRobotAssistant:ChipGem",

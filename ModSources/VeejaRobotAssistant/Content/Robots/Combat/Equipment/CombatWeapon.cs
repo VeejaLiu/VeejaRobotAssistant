@@ -110,14 +110,14 @@ internal static class CombatWeapon
         }
 
         int supply = kit.Level(ChipBranch.Supply);
-        if (supply < 2 || (empty < 0 && supply < 3))
+        if (supply < 1 || (empty < 0 && supply < 2))
             return -1;
         for (int slot = CombatLoadout.BackpackStart; slot < CombatLoadout.Slots; slot++)
         {
             Item ammo = kit.Items[slot];
             if (ammo.IsAir || ammo.favorited || ammo.ammo != weapon.useAmmo || !SupportsAmmo(ammo))
                 continue;
-            reloadInto = empty; // Spatial Supply can also fire in place when all slots are occupied.
+            reloadInto = empty; // Supply II can also fire in place when all slots are occupied.
             return slot;
         }
         return -1;
@@ -134,7 +134,7 @@ internal static class CombatWeapon
             ItemID.SDMG => 2f / 3f,
             _ => 0f
         };
-        float salvage = logistics == 1 ? .20f : logistics == 2 ? .35f : logistics == 3 ? .50f : 0;
+        float salvage = logistics * .25f;
         return Main.rand.NextFloat() >= 1f - (1f - native) * (1f - salvage) * (reservation ? .8f : 1f);
     }
 }

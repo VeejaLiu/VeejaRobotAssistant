@@ -195,11 +195,7 @@ Deploy one folded chassis per sentinel. Multiple units can coexist, each with in
 
 All three models face forward at rest with a scanning visor. They turn through four intermediate angles to face travel or combat, lean into flight and pulse on attack. After losing their target they retract their weapons and turn forward once settled. MK-III shares one cooldown between both slots. The secondary weapon can act when the primary lacks ammunition or a clear target.
 
-Chip upgrades retain earlier abilities. Each tooltip shows the total bonus at its level. Fire Control II and III both remove chassis spread, predict movement and grant 10 percentage points of critical chance. MK-II and MK-III also predict movement by default.
-
-Supply I, II and III grant an extra 20%, 35% and 50% chance to conserve ammo. When equipped ammo runs out, Supply II and III load the first compatible unfavorited stack from the robot’s backpack into an empty unlocked ammo slot on the next successful shot. Supply III also fires directly from the backpack when every unlocked slot holds another ammo type. Neither pulls from players or chests.
-
-Base durability is 600 / 1,000 / 1,600 for MK-I / II / III. Equip one armor chip to increase maximum durability and reduce incoming damage. Alloy, Deflector and Nanorepair add 40%, 80% and 120% durability and subtract 12, 24 and 35 damage per hit respectively, with a minimum of 1 damage. Chassis upgrades alone do not increase damage reduction. After three seconds without attacking or taking damage, base recovery is 0.5% / 1% / 1.5% per second. All tiers use 80% base damage and the same timing rules.
+Choose from four two-level chip families. Fire Control improves aim, Supply manages ammunition, Armor raises durability, and Self-Repair reduces downtime. Upgrade a level I chip with 5 Gold or Platinum Bars and 3 matching gems. Diamonds substitute for any of them. Base durability is 600 / 1,000 / 1,600. After three seconds without attacking or taking damage, base recovery is 0.5% / 1% / 1.5% per second. All tiers use 80% base damage and the same timing rules.
 
 Select **Escort** in **Manage** to follow the player. Guard remains the default. The robot hovers near shoulder height at rest and looks for space in narrow tunnels. Escorts returning to their slot and guards returning to their anchor fly directly toward it and brake on approach. Hover animation is visual only. Moving slots, obstacles and nearby robots can still change the route. It changes sides only after sustained movement in the opposite direction. If blocked for about 0.3 seconds without a usable detour it can briefly cross terrain without attacking. Beyond 30 tiles it teleports to a clear spot near the player when one is available.
 
@@ -216,7 +212,7 @@ The Combat Sentinel draws each equipped weapon over a third of a second. After l
 The Combat Sentinel runs indefinitely without charging. Durability and ammunition still apply. When unarmed or out of usable ammunition with no other usable weapon, the Sentinel automatically fires a brief blue-white laser pulse at nearby visible enemies. Like the Garden and Woodland Sentinels, the Combat Sentinel does not participate in town NPC happiness.
 
 An outfit-ready companion with Guard, Escort and Patrol modes, weapon and ammo slots,
-three chassis tiers, three chip upgrade branches, function chips and non-destructive
+three chassis tiers, four two-level chip families and non-destructive
 shutdown/recall. Use `/vjra help` to list commands in chat.
 
 - Farming supplies: `/vjra garden` (default), `/vjra woodland`, `/vjra seeds` or `/vjra init` for both robots and supplies.
@@ -249,19 +245,30 @@ Each recipe makes one item. A slash separates interchangeable ingredients. The p
 | MK-II Retrofit | 10 Iron/Lead Bars, 5 Silver/Tungsten Bars |
 | MK-III Retrofit | 10 Gold/Platinum Bars, 3 gems |
 | Blank Chip Template | 3 Copper/Tin Bars, 2 Glass |
-| Stabilizer Chip | 1 Blank Chip Template, 1 Lens |
-| Predictive Fire Control Chip | 1 Stabilizer Chip, 1 Blank Chip Template, 10 Silver/Tungsten Bars, 2 gems |
-| Quantum Overclock Chip | 1 Predictive Fire Control Chip, 1 Blank Chip Template, 20 Gold/Platinum Bars, 4 gems |
-| Ammo Recycling Chip | 1 Blank Chip Template, either 25 Musket Balls or 25 Wooden Arrows |
-| Precision Feed Chip | 1 Ammo Recycling Chip, 1 Blank Chip Template, 10 Silver/Tungsten Bars, 2 gems |
-| Spatial Supply Chip | 1 Precision Feed Chip, 1 Blank Chip Template, 20 Gold/Platinum Bars, 4 gems |
-| Alloy Armor Chip | 1 Blank Chip Template, 4 Iron/Lead Bars |
-| Deflector Shield Chip | 1 Alloy Armor Chip, 1 Blank Chip Template, 10 Silver/Tungsten Bars, 2 gems |
-| Nano Self-Repair Chip | 1 Deflector Shield Chip, 1 Blank Chip Template, 20 Gold/Platinum Bars, 4 gems |
-| Sonar Scanner Chip | 1 Blank Chip Template, 5 Glowing Mushrooms |
-| Spell Specialist Chip | 1 Blank Chip Template, 2 Fallen Stars |
 
-All four pairs of basic metals are interchangeable within each pair, including in worlds with alternate ores. Every chip uses one Blank Chip Template. At the anvil combine the previous chip, one template, bars and gems. Mix any combination of Diamond, Ruby, Emerald, Sapphire, Topaz, Amethyst and Amber. Old Advanced Logic Circuits and Nano Core Matrices load as templates. Apply retrofit kits in order through **Manage** on a deployed Combat Sentinel. MK-II adds one chip slot and two ammo slots. MK-III adds one more chip slot and a second weapon slot. The folded icon and deployed chassis share the same silhouette. MK-I has a rounded copper shell, MK-II has a swept silver fin and twin blue jets, and MK-III has black and gold armor and three orange jets. Both upgraded models face their movement or target direction, with the visor at the front and the exhaust trailing behind. Upgrading keeps the current durability percentage including armor bonuses, rounded to the nearest point. A disabled robot keeps its repair progress.
+### Combat chips
+
+| Family | Level I · add to 1 Blank Chip Template | Level II · add gems to level I and 5 Gold/Platinum Bars |
+|---|---|---|
+| Fire Control | 2 Lenses | 3 Rubies |
+| Supply | 25 Wooden Arrows or 25 Musket Balls | 3 Topaz or Amber |
+| Armor | 5 Iron/Lead Bars | 3 Sapphires |
+| Self-Repair | 3 Lesser Healing Potions | 3 Emeralds |
+
+Use an Iron or Lead Anvil. A blank template costs 3 Copper/Tin Bars and 2 Glass. Mix Diamonds into any gem requirement. Upgrade with the previous chip, without another template. MK-I, II and III have 1, 2 and 3 slots respectively. Equip at most one chip per family, at either level.
+
+| Family | I | II (total benefits) |
+|---|---|---|
+| Fire Control | Removes chassis spread, leads moving targets and adds 5% damage | Same aim benefits, +10% damage and +10 percentage points of critical chance |
+| Supply | 25% extra ammo saving chance and auto-refill from the backpack | 50% extra chance, auto-refill and direct backpack use when slots are full |
+| Armor | +30% max HP, 10 less damage per hit | +60% max HP, 20 less damage per hit and knockback immunity |
+| Self-Repair | +50% out-of-combat recovery, 25% shorter downtime | Double out-of-combat recovery, half downtime, 0.5% max HP per second during combat |
+
+Combat recovery replaces ordinary recovery until three seconds after the last attack or hit. Swapping chips preserves repair progress. Armor no longer prevents lava damage. Moving-target prediction requires Fire Control on all chassis.
+
+Old tier III Fire Control, Supply and Armor chips become tier II in the same family. The old Nanorepair chip therefore becomes Armor II. Sonar, Spell Specialist and the retired Melee Specialist become blank templates. Equipped templates move to the robot backpack when possible. If full, remove them from their original slots.
+
+Apply retrofit kits in order through **Manage** on a deployed Combat Sentinel. MK-II adds one chip slot and two ammo slots. MK-III adds one more chip slot and a second weapon slot. The folded icon and deployed chassis share the same silhouette. MK-I has a rounded copper shell, MK-II has a swept silver fin and twin blue jets, and MK-III has black and gold armor and three orange jets. Both upgraded models face their movement or target direction, with the visor at the front and the exhaust trailing behind. Upgrading keeps the current durability percentage including armor bonuses, rounded to the nearest point. A disabled robot keeps its repair progress.
 
 </details>
 

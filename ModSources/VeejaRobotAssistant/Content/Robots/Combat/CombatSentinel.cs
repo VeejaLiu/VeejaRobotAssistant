@@ -25,7 +25,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
             _ => NPC.velocity.LengthSquared() > .01f ? RobotState.Moving : RobotState.Idle
         }, CombatText.Get(Status.ToString()));
 
-    internal string RepairStatus => CombatText.Get("Disabled", RobotRepair.Seconds(Kit.RepairTicks));
+    internal string RepairStatus => CombatText.Get("Disabled", RobotRepair.Seconds(Kit.RemainingRepairTicks));
     internal CombatLoadout Kit { get; private set; } = new();
     internal CombatStatus Status { get; private set; }
     internal Vector2 Anchor { get; private set; }
@@ -46,7 +46,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
     private bool initialized;
 
     internal int MaxDurability => Kit.BaseDurability *
-        (100 + 40 * Kit.Level(ChipBranch.Armor)) / 100;
+        (100 + 30 * Kit.Level(ChipBranch.Armor)) / 100;
 
     public override void SetStaticDefaults()
     {
@@ -211,7 +211,8 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
         if (Kit.Disabled)
         {
             NPC.velocity = Vector2.Zero;
-            if (--Kit.RepairTicks > 0)
+            Kit.RepairTicks = ChipRules.AdvanceRepair(Kit.RepairTicks, Kit.Level(ChipBranch.Repair));
+            if (Kit.RepairTicks > 0)
                 return;
             Kit.Durability = MaxDurability;
             Status = CombatStatus.Ready;
@@ -394,8 +395,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
 
     private int SelectTarget(Vector2 home, int hand, int reserved)
     {
-        bool sonar = Kit.Has<Sonar>();
-        float radius = sonar ? 560f : 400f;
+        const float radius = 400f;
         int best = -1, shared = -1;
         float score = float.MaxValue;
         foreach (NPC enemy in Main.ActiveNPCs)
@@ -485,7 +485,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
     {
         if (hurtCooldown > 0)
             return;
-        if (NPC.lavaWet && Kit.Level(ChipBranch.Armor) == 0 && !HasPotion(player, BuffID.ObsidianSkin))
+        if (NPC.lavaWet && !HasPotion(player, BuffID.ObsidianSkin))
         {
             Hurt(player, 45, 0);
             return;
@@ -509,14 +509,14 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
     private void Hurt(Player player, int damage, int direction)
     {
         int armor = Kit.Level(ChipBranch.Armor);
-        int defense = (armor == 3 ? 35 : armor * 12) + (HasPotion(player, BuffID.Ironskin) ? 8 : 0);
+        int defense = armor * 10 + (HasPotion(player, BuffID.Ironskin) ? 8 : 0);
         int loss = Math.Min(damage, 1000) - defense;
         if (HasPotion(player, BuffID.Endurance)) loss = (int)(loss * .9f);
         Kit.Durability = Math.Max(0, Kit.Durability - Math.Max(1, loss));
         if (armor < 2)
             NPC.velocity.X += direction * 2f;
         lastCombat = 180;
-        hurtCooldown = armor >= 2 ? 30 : 18;
+        hurtCooldown = 18;
         if (Kit.Durability == 0)
             Stop();
     }
@@ -538,12 +538,11 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
 
     private void PassiveRecovery(Player player)
     {
-        int armor = Kit.Level(ChipBranch.Armor);
         if (Kit.Durability >= MaxDurability)
             return;
         if (HasPotion(player, BuffID.Regeneration)) repairCredit += 2f / 60f;
-        if (armor >= 3 || lastCombat <= 0)
-            repairCredit += MaxDurability * (armor == 3 ? 2f : Kit.RecoveryPercent) / 6000f;
+        float percent = ChipRules.Recovery(Kit.RecoveryPercent, Kit.Level(ChipBranch.Repair), lastCombat > 0);
+        repairCredit += MaxDurability * percent / 6000f;
         int amount = (int)repairCredit;
         Kit.Durability = Math.Min(MaxDurability, Kit.Durability + amount);
         repairCredit -= amount;

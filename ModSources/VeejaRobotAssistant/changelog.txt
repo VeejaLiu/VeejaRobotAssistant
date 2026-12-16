@@ -1,5 +1,7 @@
 0.2.0 (Unreleased / 未发布)
 
+- Choose from four two-level chip families. Fire Control improves aim, Supply manages ammunition, Armor raises durability, and Self-Repair reduces downtime. Upgrade a level I chip with 5 Gold or Platinum Bars and 3 matching gems. Diamonds substitute for any of them. Old tier III Fire Control, Supply and Armor chips become tier II in the same family. The old Nanorepair chip therefore becomes Armor II. Sonar, Spell Specialist and the retired Melee Specialist become blank templates. Equipped templates move to the robot backpack when possible. If full, remove them from their original slots.
+- 战斗机器人可选火控、供弹、装甲和自修四系芯片，每系两级。一级芯片加 5 个金锭或铂金锭和 3 颗对应宝石即可升级。钻石可替代任意一颗或全部宝石。旧三级火控、供弹和装甲芯片转为同系二级，原纳米自修芯片归入装甲 II。旧声呐、法术特化和近战特化芯片转为空白模板。已装备的模板优先移入机器人背包，背包满时可从原槽取回。
 - Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power and swing time for every miner. Removing it pauses mining. Mining Potions have no effect. Old drill levels retire. Existing level IV cargo and movement remain. Rebalance chassis recovery and retrofit recipes. Both mounts share a cooldown.
 - 采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。 旧钻头等级停用，保留已获得的四级货仓和移速。调整战斗机体自修与改装配方，两个武器槽共享冷却。
 - Craft one blank chassis, then specialize permanently. Fishing gear starts equipped. Garden and Woodland storage now expands to 60 slots. Mining uses the same speed percentages as farming.

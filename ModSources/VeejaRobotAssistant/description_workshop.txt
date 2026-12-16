@@ -67,3 +67,7 @@ Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars
 Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power and swing time for every miner. Removing it pauses mining. Mining Potions have no effect.
 
 采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。
+
+Choose from four two-level chip families. Fire Control improves aim, Supply manages ammunition, Armor raises durability, and Self-Repair reduces downtime. Upgrade a level I chip with 5 Gold or Platinum Bars and 3 matching gems. Diamonds substitute for any of them.
+
+战斗机器人可选火控、供弹、装甲和自修四系芯片，每系两级。一级芯片加 5 个金锭或铂金锭和 3 颗对应宝石即可升级。钻石可替代任意一颗或全部宝石。
