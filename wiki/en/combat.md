@@ -1,6 +1,6 @@
 ---
 title: "Combat Sentinel – equipment, escort and patrol"
-description: "Equip weapons, ammo and chips, choose a combat mode and set targeting priorities and multiplayer patrol range."
+description: "Compare MK-I to MK-III stats, combat chip recipes, gem substitutions and patrol settings in Robot Assistant for Terraria."
 ---
 # Combat Sentinel – equipment, escort and patrol
 

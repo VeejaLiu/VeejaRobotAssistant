@@ -1,6 +1,6 @@
 ---
 title: "Mining Sentinel – control computer and shaft planning"
-description: "Place a mining station, preview shafts, route around lakes and compare fleet upgrade costs and capacities."
+description: "Set up the Mining Control Computer, equip a shared pickaxe, plan shafts and compare fleet upgrade costs in Terraria Robot Assistant."
 ---
 # Mining Sentinel – control computer and shaft planning
 

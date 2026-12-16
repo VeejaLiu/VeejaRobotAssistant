@@ -1,3 +1,4 @@
+import { guide } from './guides.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { parse } from 'parse5'
@@ -8,6 +9,12 @@ const files = new Set(readdirSync(dist, {recursive:true}).map(file => file.repla
 const titles = new Set()
 const descriptions = new Set()
 const pages = []
+const full = ['# Veeja Mods Wiki', '', 'Terraria / tModLoader · Source builds may differ from Steam Workshop releases.', '']
+function visible(node) {
+  if (node.nodeName === '#text') return node.value
+  if (node.tagName && attribute(node, 'class') === 'header-anchor') return ''
+  return (node.childNodes || []).map(visible).join('')
+}
 
 function* elements(node) {
   if (node.tagName) yield node
@@ -54,6 +61,24 @@ for (const file of [...files].sort()) {
   assert.equal(graph[0].inLanguage, lang, file)
   if (localPath !== 'index.html')
     assert(graph.some(node => node['@type'] === 'BreadcrumbList'), file)
+  assert(links.some(link => attribute(link,'rel') === 'sitemap' && attribute(link,'href') === root + 'sitemap.xml'))
+  if (localPath === 'faq.html') {
+    assert.equal(graph[0]['@type'], 'FAQPage')
+    const faq = graph[0].mainEntity
+    const main = tags('main')[0]
+    const headings = [...elements(main)].filter(node => node.tagName === 'h2')
+    assert.equal(faq.length, headings.length)
+    assert(faq.length > 0)
+    const content = visible(main).replace(/\s+/g,' ')
+    faq.forEach((item, index) => {
+      assert.equal(item.name, visible(headings[index]).trim())
+      assert(content.includes(item.acceptedAnswer.text), item.name)
+    })
+  }
+  if (localPath !== 'index.html') {
+    const body = guide(file.replace(/\.html$/, '.md'), url)
+    full.push(body.split('\n')[0], '', url, graph[0].dateModified || '', '', body.slice(body.indexOf('\n')).trim(), '')
+  }
   const resources = [meta('og:image'), ...tags('img').map(img => attribute(img,'src')),
     ...tags('a').map(link => attribute(link,'href')).filter(Boolean)]
   for (const resource of resources) {
@@ -80,6 +105,8 @@ writeFileSync(new URL('sitemap.xml',dist), [
 
 const lines = ['# Veeja Mods Wiki', '',
   '> Terraria mods by Veeja for tModLoader. Source versions can differ from Steam Workshop releases.', '']
+lines.push('## Guides', '', '- [Full bilingual guides](' + root + 'llms-full.txt)', '')
+writeFileSync(new URL('llms-full.txt', dist), full.join('\n'))
 for (const [lang,heading] of [['zh-CN','简体中文'],['en-US','English']]) {
   lines.push('## ' + heading,'')
   for (const page of pages.filter(page => page.lang === lang))

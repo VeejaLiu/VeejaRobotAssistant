@@ -1,3 +1,5 @@
+import { questions } from './guides.mjs'
+
 export const root = 'https://veejaliu.github.io/VeejaTerrariaMods/'
 export const repo = 'https://github.com/VeejaLiu/VeejaTerrariaMods'
 export const languages = {'zh-CN':'', 'en-US':'en/', 'x-default':''}
@@ -21,6 +23,12 @@ export function metadata(page, mods, versions) {
     dateModified:page.lastUpdated ? new Date(page.lastUpdated).toISOString() : undefined
   }]
   if (path) {
+    graph[0].isPartOf = {'@type':'WebSite', url:home, name:'Veeja Mods Wiki'}
+    graph[0].isBasedOn = repo + '/blob/main/wiki/' + page.relativePath
+    if (slug === 'faq') {
+      graph[0]['@type'] = 'FAQPage'
+      graph[0].mainEntity = questions(page.relativePath, url)
+    }
     graph.push({
       '@type':'BreadcrumbList',
       itemListElement: [
@@ -48,6 +56,11 @@ export function metadata(page, mods, versions) {
   page.frontmatter.head = [
     ...(page.frontmatter.head || []),
     ['link',{rel:'canonical', href:url}],
+    ['link',{rel:'sitemap', type:'application/xml', href:root + 'sitemap.xml'}],
+    ...[['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION],
+        ['msvalidate.01', process.env.BING_SITE_VERIFICATION]]
+      .filter(([,token]) => token && /^[A-Za-z0-9_-]+$/.test(token))
+      .map(([name,content]) => ['meta',{name,content}]),
     ...Object.entries(languages).map(([hreflang,prefix]) =>
       ['link',{rel:'alternate', hreflang, href:root+prefix+path}]),
     ...Object.entries(social).map(([property,content]) => ['meta',{property,content}]),
