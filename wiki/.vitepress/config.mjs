@@ -37,6 +37,7 @@ function locale(en) {
 }
 export default defineConfig({
   base:'/VeejaTerrariaMods/', title:'Veeja Mods Wiki', appearance:'dark',
+  head:[['link',{rel:'icon',href:'/VeejaTerrariaMods/robots.png'}]],
   description:'Veeja 的泰拉瑞亚模组百科 · Terraria mod guides for tModLoader',
   locales:{root:locale(false),en:locale(true)},
   themeConfig:{

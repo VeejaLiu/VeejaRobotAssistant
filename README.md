@@ -1,5 +1,7 @@
 # Veeja的泰拉瑞亚 mod
 
+[Veeja Mods Wiki · 中英文玩家指南](https://veejaliu.github.io/VeejaTerrariaMods/)
+
 四个可单独安装的 tModLoader 模组。点击图标查看使用说明、配置和演示。
 
 <table>
