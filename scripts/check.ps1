@@ -1,6 +1,6 @@
 #Requires -Version 7.0
 [CmdletBinding()]
-param([switch]$Packages)
+param([switch]$Packages, [string]$Targets = $env:TMLTargets)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 function Test-PngSize([string]$Path, [int]$Size) {
@@ -54,6 +54,7 @@ function Get-PackageFiles([string]$Path, [string]$Id, [string]$Title) {
         } finally { $writer.Dispose() }
     } finally { $reader.Dispose() }
 }
+if ($Packages) { & "$PSScriptRoot/check-localization.ps1" -Targets $Targets }
 Test-PngSize "$root/branding/gold-frame.png" 512
 Test-PngSize "$root/branding/mini-frame.png" 30
 $projects = @(Get-ChildItem -LiteralPath "$root/ModSources" -Directory)

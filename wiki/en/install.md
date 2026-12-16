@@ -6,6 +6,10 @@ description: "Install a local .tmod or build from source. Check ModSources paths
 
 The four mods work independently. Launch tModLoader once from Steam.
 
+## Game languages
+
+All four mods follow the game language. Choose English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese or Russian. In multiplayer, each player sees robot status messages and item names in their own language. Keep command words in English, as in `/robot mine status`.
+
 ## Local packages
 
 Open the Mods directory from Workshop → Manage Mods. Copy your `.tmod` file into it, enable the mod and reload. Check the active version if you also subscribe to a Workshop copy.

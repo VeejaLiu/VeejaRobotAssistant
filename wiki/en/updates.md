@@ -6,6 +6,8 @@ description: "Compare source versions, pending releases and changes to Robot Ass
 
 These are source versions. Check individual Workshop listings for availability.
 
+All four mods support [nine game languages](./install.md#game-languages). Robot messages follow each client’s language. Returning players should equip a shared pickaxe in Upgrades. See [mining](./mining.md) and [combat chip migration](./combat.md).
+
 ## Robot Assistant 0.2.0 · Unreleased
 
 Fishing, mining and combat robots join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included.
