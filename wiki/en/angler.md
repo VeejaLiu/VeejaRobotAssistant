@@ -4,6 +4,22 @@ description: "Equip a Fishing Sentinel, check liquid range and pool size, then u
 ---
 # Fishing Sentinel – tackle, pond size and cargo
 
+![Item](/FishingSentinelRemote.png) [Recipe and total cost](./craft.md#fishingsentinelremote)
+
+<RobotDemo kind="angler" />
+
+## Storage upgrades
+
+Only storage can be upgraded. Open Manage → Upgrades and expand twice for 8 Iron/Lead Bars and 8 Gold/Platinum Bars in total.
+
+| Tier | Cost per track | Storage |
+|---|---|---|
+| I | Base | 20 slots |
+| II | 8 Iron or Lead Bars | 40 slots |
+| III | 8 Gold or Platinum Bars | 60 slots |
+
+Keep the bars unfavorited in your inventory.
+
 Crafting equips the pole and three worms.
 
 The Fishing Sentinel uses its own tackle. For player casting with K, use [Auto Fishing](./fishing.md).

@@ -4,6 +4,29 @@ description: "查看泰拉瑞亚战斗机器人 MK-I 至 MK-III 属性、四系�
 ---
 # 战斗机器人装备、护卫与巡逻配置
 
+![物品](/CombatFolded.png) [制作材料与总成本](./craft.md#combatfolded)
+
+<RobotDemo kind="combat" />
+
+## 机体与槽位对照
+
+| 折叠外观 | 武器槽 | 弹药槽 | 芯片槽 |
+|---|---|---|---|
+| ![MK-I](/CombatFolded.png) MK-I | 1 | 2 | 1 |
+| ![MK-II](/CombatFoldedTier2.png) MK-II | 1 | 4 | 2 |
+| ![MK-III](/CombatFoldedTier3.png) MK-III | 2 | 4 | 3 |
+
+在砧上制作[改装套件](./craft.md#upgradeii)，取消收藏后放入背包。部署机体，在管理面板的升级页依次消耗 MK-II、MK-III 套件。升级按比例保留当前耐久和维修进度。
+
+### 芯片装配示例
+
+在装备页把芯片放入已解锁的芯片槽。想减少停机，先装装甲，再配自修。长期巡逻时，可以把其中一颗换成供弹。上方示意可切换机体，查看一种逐级搭配。
+
+- [![I](/Stabilizer.png) 火控 I](./craft.md#stabilizer) → [![II](/Predictive.png) 火控 II](./craft.md#predictive)
+- [![I](/Recycler.png) 供弹 I](./craft.md#recycler) → [![II](/PrecisionFeed.png) 供弹 II](./craft.md#precisionfeed)
+- [![I](/Alloy.png) 装甲 I](./craft.md#alloy) → [![II](/Deflector.png) 装甲 II](./craft.md#deflector)
+- [![I](/RepairChipI.png) 自修 I](./craft.md#repairchipi) → [![II](/RepairChipII.png) 自修 II](./craft.md#repairchipii)
+
 战斗机器人默认驻守。想让它跟着玩家移动，打开「管理 → 战斗设置」选择护卫。右键对话和管理期间它会停在原位，关闭后继续行动。
 
 ## 如何设置巡逻？

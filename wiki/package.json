@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build && node .vitepress/index-pages.mjs",
-    "preview": "vitepress preview"
+    "preview": "vitepress preview",
+    "test": "node --test ../tests/wiki/catalog.test.mjs",
+    "prebuild": "npm test",
+    "sync": "node .vitepress/sync-recipes.mjs"
   },
   "devDependencies": {
     "@fontsource/jersey-10": "^5.3.1",

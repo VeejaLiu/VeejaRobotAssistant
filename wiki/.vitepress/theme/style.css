@@ -79,3 +79,15 @@
   .wiki h2{font-size:20px;margin:26px 0 14px}
 }
 @media(max-width:355px){.tiles{grid-template-columns:1fr}}
+
+.vp-doc p > img[src$=".png"]:not([src*="combat-chips"]) {
+  display:inline-block;
+  width:52px;
+  height:48px;
+  object-fit:contain;
+  vertical-align:middle;
+  margin-right:6px;
+}
+.vp-doc p > img[src*="/mat-"] {display:inline-block; width:24px; height:24px; vertical-align:middle}
+.vp-doc li a img[src$=".png"] {display:inline-block; width:36px; height:36px; object-fit:contain; vertical-align:middle}
+.bench {scroll-margin-top:100px}

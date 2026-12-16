@@ -4,6 +4,10 @@ description: "Deploy five tModLoader sentinels, adjust work areas, manage suppli
 ---
 # Robot Assistant
 
+![Item](/BlankRobot.png) [Recipe and total cost](./craft.md#blankrobot)
+
+<RobotDemo kind="robots" />
+
 Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed.
 
 - [Garden Sentinel – automatic herb farms](./garden.md)

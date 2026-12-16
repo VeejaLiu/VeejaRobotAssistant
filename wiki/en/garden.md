@@ -4,7 +4,19 @@ description: "Set up herb planters, compare Balanced with Replant in place and d
 ---
 # Garden Sentinel – automatic herb farms
 
-Garden and Woodland Sentinels upgrade speed and storage independently. Fishing Sentinels upgrade storage only. Each storage level adds 20 slots (20 → 40 → 60). Each track costs 8 Iron or Lead Bars, then 8 Gold or Platinum Bars.
+![Item](/GardenSentinelRemote.png) [Recipe and total cost](./craft.md#gardensentinelremote)
+
+## Speed and storage
+
+Choose speed or storage in Manage → Upgrades. Each track is paid separately. Maxing both costs 16 Iron/Lead Bars and 16 Gold/Platinum Bars in total.
+
+| Tier | Cost per track | Storage | Speed |
+|---|---|---|---|
+| I | Base | 20 slots | 100% |
+| II | 8 Iron or Lead Bars | 40 slots | 150% |
+| III | 8 Gold or Platinum Bars | 60 slots | 200% |
+
+Keep the bars unfavorited in your inventory.
 
 The Garden Sentinel harvests mature potion herbs and uses stored seeds to replant. Place clay pots or planter boxes inside the work area and add herb seeds through Manage → Warehouse.
 

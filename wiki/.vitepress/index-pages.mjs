@@ -9,6 +9,9 @@ const files = new Set(readdirSync(dist, {recursive:true}).map(file => file.repla
 const titles = new Set()
 const descriptions = new Set()
 const pages = []
+const anchors = new Map()
+const references = []
+const illustrations = new Map()
 const full = ['# Veeja Mods Wiki', '', 'Terraria / tModLoader · Source builds may differ from Steam Workshop releases.', '']
 function visible(node) {
   if (node.nodeName === '#text') return node.value
@@ -79,6 +82,9 @@ for (const file of [...files].sort()) {
     const body = guide(file.replace(/\.html$/, '.md'), url)
     full.push(body.split('\n')[0], '', url, graph[0].dateModified || '', '', body.slice(body.indexOf('\n')).trim(), '')
   }
+  anchors.set(file,new Set(nodes.map(node=>attribute(node,'id')).filter(Boolean)))
+  const sprites = tags('img').map(node=>attribute(node,'src')).filter(src=>src && !src.startsWith('data:'))
+  illustrations.set(file,sprites.sort())
   const resources = [meta('og:image'), ...tags('img').map(img => attribute(img,'src')),
     ...tags('a').map(link => attribute(link,'href')).filter(Boolean)]
   for (const resource of resources) {
@@ -87,11 +93,19 @@ for (const file of [...files].sort()) {
     const path = target.pathname
     assert(path.startsWith(new URL(root).pathname), file + ': invalid base ' + path)
     const relative = decodeURIComponent(path.slice(new URL(root).pathname.length))
-    assert(files.has(relative + (path.endsWith('/') ? 'index.html' : '')), file + ': broken link ' + path)
+    const dest = relative + (path.endsWith('/') ? 'index.html' : '')
+    assert(files.has(dest), file + ': broken link ' + path)
+    if (target.hash.length>1 && dest.endsWith('.html'))
+      references.push([file,dest,decodeURIComponent(target.hash.slice(1))])
   }
   pages.push({url, lang, description, title:title.replace(' | Veeja Mods Wiki',''), date:graph[0].dateModified})
 }
 
+for (const [file,dest,id] of references)
+  assert(anchors.get(dest)?.has(id), file + ': broken anchor ' + dest + '#' + id)
+for (const [file,images] of illustrations) {
+  if (!file.startsWith('en/')) assert.deepEqual(images,illustrations.get('en/'+file),file + ': translation image mismatch')
+}
 assert(pages.length, 'No wiki pages')
 const entries = pages.map(({url,date}) => {
   const modified = date ? '<lastmod>' + date + '</lastmod>' : ''

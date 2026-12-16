@@ -4,6 +4,12 @@ description: "Set up the Mining Control Computer, equip a shared pickaxe, plan s
 ---
 # Mining Sentinel – control computer and shaft planning
 
+![Item](/MiningRemote.png) [Recipe and total cost](./craft.md#miningremote)
+
+<RobotDemo kind="mining" />
+
+The computer takes 3×5 tiles. Check for an enclosed room, back walls, an entrance and a chest. Crafting consumes one pickaxe. Equip a separate pickaxe at the computer. Maxing both fleet tracks costs 30 Iron/Lead and 30 Gold/Platinum Bars once, regardless of crew size.
+
 Fleet movement affects both walking and climbing (100% → 150% → 200%).
 
 Mining Sentinels require a Mining Control Computer. Craft both at an Iron or Lead Anvil. Place the computer on three flat blocks, connect it and deploy a miner nearby.

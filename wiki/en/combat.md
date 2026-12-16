@@ -4,6 +4,29 @@ description: "Compare MK-I to MK-III stats, combat chip recipes, gem substitutio
 ---
 # Combat Sentinel – equipment, escort and patrol
 
+![Item](/CombatFolded.png) [Recipe and total cost](./craft.md#combatfolded)
+
+<RobotDemo kind="combat" />
+
+## Chassis and slots
+
+| Folded chassis | Weapons | Ammo | Chips |
+|---|---|---|---|
+| ![MK-I](/CombatFolded.png) MK-I | 1 | 2 | 1 |
+| ![MK-II](/CombatFoldedTier2.png) MK-II | 1 | 4 | 2 |
+| ![MK-III](/CombatFoldedTier3.png) MK-III | 2 | 4 | 3 |
+
+Craft the [retrofits](./craft.md#upgradeii) at an anvil. Keep them unfavorited in your inventory. Deploy the sentinel and apply MK-II, then MK-III in Manage → Upgrades. Durability and repair progress carry over proportionally.
+
+### Example loadouts
+
+Place chips in unlocked slots under Equipment. For uptime, start with Armor and add Self-Repair. For long patrols, swap one for Supply. Switch chassis in the diagram above to preview a progression.
+
+- [![I](/Stabilizer.png) Fire Control I](./craft.md#stabilizer) → [![II](/Predictive.png) Fire Control II](./craft.md#predictive)
+- [![I](/Recycler.png) Supply I](./craft.md#recycler) → [![II](/PrecisionFeed.png) Supply II](./craft.md#precisionfeed)
+- [![I](/Alloy.png) Armor I](./craft.md#alloy) → [![II](/Deflector.png) Armor II](./craft.md#deflector)
+- [![I](/RepairChipI.png) Self-Repair I](./craft.md#repairchipi) → [![II](/RepairChipII.png) Self-Repair II](./craft.md#repairchipii)
+
 Combat Sentinels start in Guard mode. To follow the player, select Escort under Manage → Combat settings. Dialogue and management hold the robot in place until closed.
 
 ## How do I set patrol range?

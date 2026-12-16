@@ -4,3 +4,4 @@ node_modules/
 public/*.png
 public/*.gif
 !public/valley.png
+public/mat-*.svg

@@ -1,3 +1,5 @@
+import { drawMaterials } from './materials.mjs'
+import { copySprites } from './sprites.mjs'
 import { defineConfig } from 'vitepress'
 import { cpSync, readFileSync } from 'node:fs'
 
@@ -8,6 +10,8 @@ const mods = [
   ['TownAssistant','town','NPC 幸福度','NPC Happiness','neighbors'],
   ['KeepRunning','running','后台运行','Keep Running','alt-tab']
 ]
+copySprites()
+drawMaterials()
 const versions = {}
 for (const [id, slug,,, gifs] of mods) {
   const src = '../ModSources/' + id
@@ -16,8 +20,9 @@ for (const [id, slug,,, gifs] of mods) {
   for (const gif of gifs.split(' '))
     cpSync(src + '/docs/workshop/' + gif + '.gif', 'public/' + gif + '.gif')
 }
+// Keep existing public image URLs valid for external guide links.
 for (const kind of ['Garden','Woodland','Fishing'])
-  cpSync('../ModSources/VeejaRobotAssistant/Content/Robots/'+kind+'/'+kind+'SentinelRemote.png','public/'+kind+'Remote.png')
+  cpSync('public/'+kind+'SentinelRemote.png','public/'+kind+'Remote.png')
 
 function locale(en) {
   const prefix = en ? '/en/' : '/'
@@ -35,7 +40,7 @@ function locale(en) {
     label: en ? 'English' : '简体中文', lang: en ? 'en-US' : 'zh-CN',
     themeConfig: {
       lastUpdated:{text:en?'Last updated':'最后更新'},
-      nav:[page('','首页','Home'),{text:en?'Mods':'模组百科', items:catalog},...guides.slice(0,1),guides[3],guides[4]],
+      nav:[page('','首页','Home'),{text:en?'Mods':'模组百科', items:catalog},...guides.slice(0,2),guides[3],guides[4]],
       sidebar:[{text:en?'Mods':'模组百科',items:catalog},{text:en?'Sentinels':'机器人图鉴',items:robots},{text:en?'Guides':'玩家指南',items:guides}],
       outline:{label:en?'On this page':'本页目录'},
       docFooter:{prev:en?'Previous':'上一篇',next:en?'Next':'下一篇'},

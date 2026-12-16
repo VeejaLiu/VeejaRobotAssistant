@@ -4,7 +4,19 @@ description: "Harvest forest and Hallow trees, stock acorns and check spacing an
 ---
 # Woodland Sentinel – automatic logging and replanting
 
-Garden and Woodland Sentinels upgrade speed and storage independently. Fishing Sentinels upgrade storage only. Each storage level adds 20 slots (20 → 40 → 60). Each track costs 8 Iron or Lead Bars, then 8 Gold or Platinum Bars.
+![Item](/WoodlandSentinelRemote.png) [Recipe and total cost](./craft.md#woodlandsentinelremote)
+
+## Speed and storage
+
+Choose speed or storage in Manage → Upgrades. Each track is paid separately. Maxing both costs 16 Iron/Lead Bars and 16 Gold/Platinum Bars in total.
+
+| Tier | Cost per track | Storage | Speed |
+|---|---|---|---|
+| I | Base | 20 slots | 100% |
+| II | 8 Iron or Lead Bars | 40 slots | 150% |
+| III | 8 Gold or Platinum Bars | 60 slots | 200% |
+
+Keep the bars unfavorited in your inventory.
 
 The Woodland Sentinel harvests forest and Hallow trees and gathers Wood, Pearlwood and acorns. Deploy at the center of the grove, leave storage space and supply acorns.
 

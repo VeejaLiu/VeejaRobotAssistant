@@ -4,6 +4,8 @@ description: "Start casting with K, choose bait priority, enable fast mode and t
 ---
 # Auto Fishing
 
+![Item](/AutomaticBugNet.png) [Recipe and total cost](./craft.md#automaticbugnet)
+
 ## Press K to start
 
 Bring bait and hold a pole on shore. Close dialogue and the fullscreen map, put down any dragged item and press **K**. Without a pole in hand, the strongest hotbar pole wins. Sort your inventory while fishing but leave the rod in its slot.

@@ -4,6 +4,10 @@ description: "学习部署五种机器人、设置工作区、管理仓库、维
 ---
 # 机器人助手 · Robot Assistant
 
+![物品](/BlankRobot.png) [制作材料与总成本](./craft.md#blankrobot)
+
+<RobotDemo kind="robots" />
+
 在铁砧或铅砧用铁锭或铅锭 ×10、铜锭或锡锭 ×10、任意木材 ×10、坠落之星 ×1 制作空白机器人。再在砧上加入专用材料，职业就固定了。召回保留职业，制作全程不需要电线。
 
 - [花圃机器人自动收药与补种策略](./garden.md)
