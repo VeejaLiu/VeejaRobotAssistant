@@ -3,7 +3,7 @@
 Alt-Tab to check a recipe, answer a message or work in another window. When you come back, the sun has moved and your farms have kept working.
 
 [b]v1.0.0 · Single player • Client-side • No dependencies[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/running.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/running/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
@@ -29,7 +29,7 @@ Watch the clock advance from 11:15 to 11:18 AM. These frames were captured in si
 切出去查合成表、回消息，或把游戏最小化。回来时，太阳已经挪了位置，农场也一直在运转。
 
 [b]v1.0.0 · 单人游戏 • 客户端模组 • 无前置依赖[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/running.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/running/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
