@@ -17,7 +17,7 @@ for (const [id, slug,,, gifs] of mods) {
     cpSync(src + '/docs/workshop/' + gif + '.gif', 'public/' + gif + '.gif')
 }
 for (const kind of ['Garden','Woodland','Fishing'])
-  cpSync('../ModSources/VeejaRobotAssistant/Content/Items/'+kind+'SentinelRemote.png','public/'+kind+'Remote.png')
+  cpSync('../ModSources/VeejaRobotAssistant/Content/Robots/'+kind+'/'+kind+'SentinelRemote.png','public/'+kind+'Remote.png')
 
 function locale(en) {
   const prefix = en ? '/en/' : '/'

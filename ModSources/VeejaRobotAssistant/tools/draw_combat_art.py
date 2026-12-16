@@ -6,7 +6,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'Content/Combat'
+OUT = ROOT / 'Content/Robots/Combat'
 INK = '#251d2e'
 DARK = '#46314a'
 SHADE = '#7c4b59'

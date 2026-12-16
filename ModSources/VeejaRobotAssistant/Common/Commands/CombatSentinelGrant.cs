@@ -2,8 +2,8 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using VeejaRobotAssistant.Content.Combat;
-using SentinelText = VeejaRobotAssistant.Content.Combat.CombatText;
+using VeejaRobotAssistant.Content.Robots.Combat;
+using SentinelText = VeejaRobotAssistant.Content.Robots.Combat.CombatText;
 
 namespace VeejaRobotAssistant.Common.Commands;
 

@@ -59,7 +59,7 @@ See [Gameplay guide](docs/gameplay.md) for recipes, controls, and testing notes.
 <details>
 <summary>Robot behavior, storage and repairs</summary>
 
-- Deployed robots appear on the minimap, overlay map and full-screen map. Mobile robots survey visible tiles in loaded sections within an eight-tile radius as they travel. The local player map records the first solid surface along each line of sight and keeps brighter discoveries. Old routes are revealed only when revisited. Hover over a portrait to see the robot's name or the miner's name (single player also shows its number and status). Overlapping portraits list all robots under the pointer. The four portraits in `Content/RobotMapHeads.png` can be rebuilt with `node tools/draw_map_heads.cjs`.
+- Deployed robots appear on the minimap, overlay map and full-screen map. Mobile robots survey visible tiles in loaded sections within an eight-tile radius as they travel. The local player map records the first solid surface along each line of sight and keeps brighter discoveries. Old routes are revealed only when revisited. Hover over a portrait to see the robot's name or the miner's name (single player also shows its number and status). Overlapping portraits list all robots under the pointer. The four portraits in `Content/Robots/Shared/RobotMapHeads.png` can be rebuilt with `node tools/draw_map_heads.cjs`.
 - **Garden Sentinel** harvests mature potion herbs, clears unwanted planter growth, plants supplied seeds, and collects nearby supplies.
 - **Woodland Sentinel** chops forest and Hallow trees, collects Wood, Pearlwood and acorns, and replants supplied acorns on suitable ground. It preserves Hallowed Grass. It clears grass only on the tile where it is about to plant a sapling.
 - The robots have distinct pixel artwork and idle, movement and work animations: Garden uses copper/verdigris with a mint lens, while Woodland uses iron/wood with an amber lens. See [Robot animation](docs/robot-animation.md) for art provenance and timing.
@@ -278,7 +278,7 @@ Translation files cover English, Simplified Chinese, German, Spanish, French, It
 From the [collection root](../../README.md), run `pwsh -File scripts/build.ps1 -Mod VeejaRobotAssistant`. For in-game development, link this folder to `ModSources/VeejaRobotAssistant` and use **Workshop → Develop Mods → Build + Reload** inside tModLoader during normal development.
 
 - [Development setup](docs/development.md)
-- [Architecture](docs/architecture.md)
+- [Five robot folders](Content/Robots/) and [architecture](docs/architecture.md)
 - [Release checklist](docs/release.md)
 
 ## Project status

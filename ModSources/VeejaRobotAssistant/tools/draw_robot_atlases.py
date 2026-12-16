@@ -193,7 +193,7 @@ def main():
             x0,y0,x1,y1=f.getbbox()
             assert x0>0 and y0>0 and x1<CELL[0] and y1<CELL[1], (kind, i, f.getbbox())
             atlas.paste(f.resize((80,72),NN),(0,i*72))
-        file=ROOT/"Content"/"NPCs"/f"{kind}SentinelRobot.png"
+        file=ROOT/"Content"/"Robots"/kind/f"{kind}SentinelRobot.png"
         atlas.save(file,optimize=True)
         print(file.relative_to(ROOT), atlas.size)
 
@@ -209,8 +209,8 @@ def mining():
             assert frame.getbbox()[3] < CELL[1]
             atlas.paste(frame.resize((80,72),NN),(0,72*(group*8+i)))
             if group==i==0:
-                frame.crop(frame.getbbox()).resize((48,36),NN).save(ROOT/"Content/Mining/MiningRemote.png")
-    atlas.save(ROOT/"Content/Mining/MiningTerminal.png",optimize=True)
+                frame.crop(frame.getbbox()).resize((48,36),NN).save(ROOT/"Content/Robots/Mining/MiningRemote.png")
+    atlas.save(ROOT/"Content/Robots/Mining/MiningTerminal.png",optimize=True)
 
 
 if __name__ == "__main__":

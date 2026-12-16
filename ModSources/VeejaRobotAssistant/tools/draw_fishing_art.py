@@ -3,8 +3,8 @@ from pathlib import Path
 import re
 from PIL import Image, ImageDraw
 
-root = Path(__file__).resolve().parents[1] / "Content"
-poses = [(int(x), int(y)) for x, y in re.findall(r"new\((\d+),(\d+)\)", (root/"NPCs/FishingAnimation.cs").read_text())]
+root = Path(__file__).resolve().parents[1] / "Content" / "Robots" / "Fishing"
+poses = [(int(x), int(y)) for x, y in re.findall(r"new\((\d+),(\d+)\)", (root/"FishingAnimation.cs").read_text())]
 assert len(poses) == 36
 ink, navy, blue, sea, foam, ice, white, rust, red, peach, gold, light = (
     "#16172f", "#263960", "#176793", "#10abb7", "#42f3dc", "#a5dbe1",
@@ -90,6 +90,6 @@ def export(im,path):
 
 atlas=Image.new("RGBA",(40,36*len(poses)))
 for i in range(len(poses)): atlas.paste(frame(i),(0,i*36))
-export(atlas,"NPCs/FishingSentinelRobot.png")
-export(frame(0,folded=True).crop((8,6,30,26)),"Items/FishingSentinelRemote.png")
+export(atlas,"FishingSentinelRobot.png")
+export(frame(0,folded=True).crop((8,6,30,26)),"FishingSentinelRemote.png")
 export(frame(0,icon=True).crop((11,9,28,26)),"FishingMapHead.png")

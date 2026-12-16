@@ -3,10 +3,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using VeejaRobotAssistant.Content.Items;
-using VeejaRobotAssistant.Content.Mining;
-using VeejaRobotAssistant.Content.NPCs;
-using SentinelText = VeejaRobotAssistant.Content.Combat.CombatText;
+using VeejaRobotAssistant.Content.Robots.Mining;
+using SentinelText = VeejaRobotAssistant.Content.Robots.Combat.CombatText;
+using VeejaRobotAssistant.Content.Robots.Fishing;
+using VeejaRobotAssistant.Content.Robots.Garden;
+using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant.Common.Commands;
 

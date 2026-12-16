@@ -56,13 +56,13 @@ def read_png(path):
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
     expected = {
-        "Content/NPCs/FishingSentinelRobot.png": ((80, 36 * 72), 12),
-        "Content/Items/FishingSentinelRemote.png": ((44, 40), 12),
-        "Content/FishingMapHead.png": ((34, 34), 12),
-        "Content/NPCs/GardenSentinelRobot.png": ((80, 36 * 72), 12),
-        "Content/NPCs/WoodlandSentinelRobot.png": ((80, 32 * 72), 11),
-        "Content/Items/GardenSentinelRemote.png": ((46, 44), 12),
-        "Content/Items/WoodlandSentinelRemote.png": ((42, 44), 11),
+        "Content/Robots/Fishing/FishingSentinelRobot.png": ((80, 36 * 72), 12),
+        "Content/Robots/Fishing/FishingSentinelRemote.png": ((44, 40), 12),
+        "Content/Robots/Fishing/FishingMapHead.png": ((34, 34), 12),
+        "Content/Robots/Garden/GardenSentinelRobot.png": ((80, 36 * 72), 12),
+        "Content/Robots/Woodland/WoodlandSentinelRobot.png": ((80, 32 * 72), 11),
+        "Content/Robots/Garden/GardenSentinelRemote.png": ((46, 44), 12),
+        "Content/Robots/Woodland/WoodlandSentinelRemote.png": ((42, 44), 11),
         "icon.png": ((80, 80), 9),
     }
     for name, (dimensions, max_colors) in expected.items():
@@ -72,7 +72,7 @@ if __name__ == "__main__":
         assert alphas <= {0, 255}, (name, "Nonbinary alpha", alphas)
         colors = {pixels[i:i+3] for i in range(0, len(pixels), 4) if pixels[i+3]}
         assert len(colors) <= max_colors, (name, "Palette exceeded", len(colors))
-        if name.startswith("Content/NPCs/"):
+        if name.endswith("SentinelRobot.png"):
             width, height = actual
             for y in range(0, height, 2):
                 for x in range(0, width, 2):
@@ -90,6 +90,6 @@ if __name__ == "__main__":
                 assert not any(row[3::4*width]) and not any(row[4*width-1::4*width]), (
                     name, "Frame clips horizontally", start // 72
                 )
-        grid = ", 2x2 grid" if name.startswith("Content/NPCs/") else ""
+        grid = ", 2x2 grid" if name.endswith("SentinelRobot.png") else ""
         print(f"PASS {name}: {actual[0]}x{actual[1]}, binary alpha, {len(colors)} colors{grid}")
 

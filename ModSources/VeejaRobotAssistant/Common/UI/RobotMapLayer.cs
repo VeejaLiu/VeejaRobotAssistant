@@ -7,9 +7,12 @@ using Terraria.ID;
 using Terraria.Map;
 using Terraria.ModLoader;
 using Terraria.UI;
-using VeejaRobotAssistant.Content.Combat;
-using VeejaRobotAssistant.Content.Mining;
-using VeejaRobotAssistant.Content.NPCs;
+using VeejaRobotAssistant.Content.Robots.Combat;
+using VeejaRobotAssistant.Content.Robots.Fishing;
+using VeejaRobotAssistant.Content.Robots.Garden;
+using VeejaRobotAssistant.Content.Robots.Mining;
+using VeejaRobotAssistant.Content.Robots.Shared;
+using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant.Common.UI;
 
@@ -22,8 +25,8 @@ public sealed class RobotMapLayer : ModMapLayer
 
     public override void Load()
     {
-        heads = ModContent.Request<Texture2D>($"{Mod.Name}/Content/RobotMapHeads", AssetRequestMode.ImmediateLoad);
-        fishingHead = ModContent.Request<Texture2D>($"{Mod.Name}/Content/FishingMapHead", AssetRequestMode.ImmediateLoad);
+        heads = ModContent.Request<Texture2D>($"{Mod.Name}/Content/Robots/Shared/RobotMapHeads", AssetRequestMode.ImmediateLoad);
+        fishingHead = ModContent.Request<Texture2D>($"{Mod.Name}/Content/Robots/Fishing/FishingMapHead", AssetRequestMode.ImmediateLoad);
     }
 
     private bool DrawHead(ref MapOverlayDrawContext context, Portrait portrait, Vector2 center)

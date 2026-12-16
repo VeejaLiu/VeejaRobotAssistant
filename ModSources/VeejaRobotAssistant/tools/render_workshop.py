@@ -145,7 +145,7 @@ def plant(d,x,y,age):
 
 def scene(forest):
     kind='Woodland' if forest else 'Garden'
-    atlas=Image.open(ROOT/'Content'/'NPCs'/(kind+'SentinelRobot.png')).convert('RGBA')
+    atlas=Image.open(ROOT/'Content'/'Robots'/kind/(kind+'SentinelRobot.png')).convert('RGBA')
     sprites=[atlas.crop((0,y,80,y+72)).resize((120,108),NEAREST) for y in range(0,atlas.height,72)]
     sky=backdrop(forest)
     frames=[]
@@ -219,7 +219,7 @@ def finish(frames,f,caption):
 
 
 def mining():
-    sheet=Image.open(ROOT/'Content/Mining/MiningTerminal.png').convert('RGBA')
+    sheet=Image.open(ROOT/'Content/Robots/Mining/MiningTerminal.png').convert('RGBA')
     cave=Image.new('RGB',(320,180),'#191638')
     d=ImageDraw.Draw(cave)
     rng=Random(31)
@@ -280,7 +280,7 @@ def mining():
 
 
 def combat():
-    sheet=Image.open(ROOT/'Content/Combat/CombatSentinel.png').convert('RGBA')
+    sheet=Image.open(ROOT/'Content/Robots/Combat/CombatSentinel.png').convert('RGBA')
     night=branded(backdrop(False),'COMBAT')
     frames=[]
     for i in range(60):

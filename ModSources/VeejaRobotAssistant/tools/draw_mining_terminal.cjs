@@ -79,7 +79,7 @@ function png(path, scale, tiled=false, outline=false) {
         chunk('IHDR',Buffer.concat([u32(w),u32(h),Buffer.from([8,6,0,0,0])])),
         chunk('IDAT',deflateSync(bytes)),chunk('IEND',Buffer.alloc(0))]));
 }
-const out=join(__dirname,'..','Content','Mining');
+const out=join(__dirname,'..','Content','Robots','Mining');
 png(join(out,'MiningComputer.png'),2);
 png(join(out,'MiningConsole.png'),2,true);
 png(join(out,'MiningConsole_Highlight.png'),2,true,true);

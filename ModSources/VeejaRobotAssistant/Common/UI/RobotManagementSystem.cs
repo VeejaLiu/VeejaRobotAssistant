@@ -13,7 +13,10 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
-using VeejaRobotAssistant.Content.NPCs;
+using VeejaRobotAssistant.Common.Upgrades;
+using VeejaRobotAssistant.Content.Robots.Fishing;
+using VeejaRobotAssistant.Content.Robots.Garden;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Common.UI;
 
@@ -556,8 +559,8 @@ public sealed class RobotManagementSystem : ModSystem
                 {
                     int level = angler.CargoLevel;
                     return level == FishingSentinelRobot.MaxCargoLevel ? Text("FishMax") :
-                        Text("FishCost", Text("SpeedBars" + level), RobotMovement.Available(Main.LocalPlayer, level),
-                            RobotMovement.Cost(level));
+                        Text("FishCost", Text("SpeedBars" + level), UpgradeBars.Available(Main.LocalPlayer, level),
+                            UpgradeBars.Cost(level));
                 }, Muted, true);
                 return;
             }
@@ -568,7 +571,7 @@ public sealed class RobotManagementSystem : ModSystem
                 int level = robot.MovementLevel;
                 return level >= RobotMovement.MaxLevel ? Text("SpeedMax") :
                     Text("NextSpeed", RobotMovement.Percent(level + 1), Text("SpeedBars" + level),
-                        RobotMovement.Available(Main.LocalPlayer, level), RobotMovement.Cost(level));
+                        UpgradeBars.Available(Main.LocalPlayer, level), UpgradeBars.Cost(level));
             }, Muted, true);
         }
 
@@ -769,7 +772,7 @@ public sealed class RobotManagementSystem : ModSystem
             if (owner.GetRobot() is not IStorageRobot robot)
                 return;
             int level = robot.MovementLevel;
-            if (level >= RobotMovement.MaxLevel || RobotMovement.Available(Main.LocalPlayer, level) < RobotMovement.Cost(level))
+            if (level >= RobotMovement.MaxLevel || UpgradeBars.Available(Main.LocalPlayer, level) < UpgradeBars.Cost(level))
                 return;
             if (Main.netMode == NetmodeID.MultiplayerClient)
             {
@@ -790,8 +793,8 @@ public sealed class RobotManagementSystem : ModSystem
                 return;
             int level = robot.MovementLevel;
             bool max = level >= RobotMovement.MaxLevel;
-            int available = RobotMovement.Available(Main.LocalPlayer, level);
-            int cost = RobotMovement.Cost(level);
+            int available = UpgradeBars.Available(Main.LocalPlayer, level);
+            int cost = UpgradeBars.Cost(level);
             string label = Language.GetTextValue(Keys + "RobotSpeed", level, RobotMovement.Percent(level));
             label += "   " + Language.GetTextValue(Keys + (max ? "SpeedMax" : "SpeedUpgrade"));
             Utils.DrawBorderString(spriteBatch, label, GetDimensions().Position() + new Vector2(139f, 7f),

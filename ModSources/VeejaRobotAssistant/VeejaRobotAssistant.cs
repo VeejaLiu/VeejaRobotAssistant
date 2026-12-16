@@ -3,7 +3,10 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using System.IO;
-using VeejaRobotAssistant.Content.NPCs;
+using VeejaRobotAssistant.Content.Robots.Fishing;
+using VeejaRobotAssistant.Content.Robots.Garden;
+using VeejaRobotAssistant.Content.Robots.Shared;
+using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant;
 

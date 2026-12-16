@@ -53,7 +53,8 @@ namespace Terraria
 }
 
 class Miner {
-    public int AccessStep, RetryAt=0;
+    public int AccessStep, RetryAt=0, TravelRemaining=0;
+    public (RobotSearch Search, Point Start, bool Blocked)? ReturnSearch;
     public List<Point>? AccessPath;
     public Stack<Point> Trail=new();
     public Point Position=new(10,12);
@@ -63,6 +64,12 @@ class Mine {
     int tick=0;
     public bool Running=true;
     const int Interval=6, RopeSpacing=4, Reach=12;
+    const int SideLimit=24, ShaftWidth=2, MainStandDepth=24;
+    bool Repairing=>false;
+    bool InMainGap(int depth)=>false;
+    bool ShaftAt(int x,int depth)=>x%RopeSpacing==0;
+    Dictionary<(int,int),int> progress=new();
+    Dictionary<(int,int),HashSet<int>> stretches=new();
     class Route {public int Done=24;}
     List<Route> Routes=new(){new Route()};
     static bool ClearForMiner(int x,int y)=> !Collision.Wall.Contains(new(x,y));
@@ -98,17 +105,19 @@ class Mine {
         Collision.Wall.Clear();
         Point start=new(22,24);
         Collision.Wall.Add(new Point(20,24));
-        if(!PlanReturn(m,start,true) || m.Trail.Count!=17)throw new Exception("mine return");
+        if(PlanReturn(m,start,true)!=null || m.ReturnSearch==null)throw new Exception("budget pause");
+        returnNodes=16384;
+        if(PlanReturn(m,start,true)!=true || m.Trail.Count!=17)throw new Exception("mine return");
         Point last=start;
         foreach(Point p in m.Trail){
             if(RobotSearch.Manhattan(last,p)>1 || Collision.Wall.Contains(p))throw new Exception("trail");
             last=p;
         }
-        if(last!=new Point(18,12) || PlanReturn(m,start,false)) throw new Exception("trail order");
+        if(last!=new Point(18,12) || PlanReturn(m,start,false)!=false) throw new Exception("trail order");
         Collision.Wall.Add(new Point(22,22));
         Collision.Wall.Add(new Point(22,26));
         Collision.Wall.Add(new Point(24,24));
-        if(PlanReturn(m,start,true) || m.Trail.Count!=17) throw new Exception("blocked fallback");
+        if(PlanReturn(m,start,true)!=false || m.Trail.Count!=17) throw new Exception("blocked fallback");
         Collision.Wall.Clear();
     }
 }
@@ -284,14 +293,14 @@ class Test
 """
 
 # Compile the actual mine route and traversal methods against a small simulated mine.
-mine = root / "Content" / "Mining"
+mine = root / "Content" / "Robots" / "Mining" / "Navigation"
 def section(name, start, end):
     source = (mine / name).read_text(encoding="utf8")
     return source[source.index(start):source.index(end, source.index(start))]
 
 test = test.replace("// PRODUCTION_MINING", "".join([
     section("MiningNavigation.cs", "private Point PassageCell", "private static bool HasClimbingRope"),
-    section("MiningNavigation.cs", "private bool PlanReturn", "private Route? FindTransfer"),
+    section("MiningNavigation.cs", "private int returnNodes", "private IEnumerable<Route?> FindTransfer"),
     section("ShaftAccess.cs", "private static string? AccessRoute", "private bool ValidateMouth"),
     section("MiningDoors.cs", "private bool FollowAccess", "\n}"),
 ]))

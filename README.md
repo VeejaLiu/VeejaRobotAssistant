@@ -36,6 +36,8 @@ Four independent Terraria mods for tModLoader by Veeja · [English Wiki](https:/
 
 ## 本地开发
 
+机器人助手的开发入口是 [ModSources/VeejaRobotAssistant](ModSources/VeejaRobotAssistant/)。五种机器人集中在 [Content/Robots](ModSources/VeejaRobotAssistant/Content/Robots/)，详见[代码目录说明](ModSources/VeejaRobotAssistant/docs/architecture.md)。玩家按键自动钓鱼由独立的 [AutoAngling](ModSources/AutoAngling/) 提供。核对开发版本时请使用合集的 Git 提交号。
+
 开发环境为 .NET 8、tModLoader 和 PowerShell 7。先运行一次 tModLoader 并打开开发模组界面。将仓库克隆到游戏目录以外的位置。
 
 ```powershell

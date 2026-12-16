@@ -2,10 +2,22 @@
 
 ## Content
 
-- `Content/Items/` contains the folded robot items.
-- `Content/NPCs/` contains the deployed robots and shared storage-robot behavior.
-- `Common/UI/` contains the management panel and work-area overlay.
-- `Common/Configs/` contains client configuration.
+All five robots ship in one `VeejaRobotAssistant` package. Start in [Content/Robots](../Content/Robots/).
+
+| Folder | Entry points | Responsibility |
+| --- | --- | --- |
+| [Garden](../Content/Robots/Garden/) | GardenSentinelRobot, GardenSentinelRemote | Herb harvesting, planting and seeds |
+| [Woodland](../Content/Robots/Woodland/) | WoodlandSentinelRobot, WoodlandSentinelRemote | Tree selection, cutting and replanting |
+| [Fishing](../Content/Robots/Fishing/) | FishingSentinelRobot, FishingSentinelRemote, SentinelFishing | The deployed angler, tackle, cargo and animation. Player fishing belongs to the independent AutoAngling mod. |
+| [Mining](../Content/Robots/Mining/) | MiningTerminal.cs, Station/MiningStation.cs | Station, fleet and supplies. Navigation, Excavation and UI contain the other parts of MiningStation. |
+| [Combat](../Content/Robots/Combat/) | CombatSentinel, CombatFolded | Combat behavior, Equipment and UI. Edit tools/combat_components.py to regenerate Equipment/CombatComponents.cs. |
+| [Shared](../Content/Robots/Shared/) | StorageRobotBase, SentinelRemote, RobotRegistry | Garden, woodland and fishing storage, deployment and recovery. Shared map portraits also live here. |
+
+Keep each concrete item's and NPC's namespace aligned with its sprite path. Files for partial classes can live in subfolders while retaining the owning feature namespace. Keep internal content names, save keys and packet IDs stable. The Wiki copies folded item icons from the same feature folders.
+
+`Common/` contains management UI, configuration, commands and navigation utilities. [UpgradeBars](../Common/Upgrades/UpgradeBars.cs) defines production level costs, eligible bars and consumption. The worker inventory path syncs changed slots on the server. Mining checks the station and pays from the backpack followed by linked chests. Each feature owns its upgrade effects and persistence.
+
+From this project directory run `python3 tools/check_robot_art.py`, `python3 tools/check_combat_assets.py` (Pillow) and `python3 tools/check_robot_navigation.py` (.NET 8). Run the collection build and package checks from the repository root.
 
 `StorageRobotBase` owns the shared inventory persistence, work-area state, scanning cadence, queue lifecycle, item attraction, safety boundaries, and network synchronization. Garden and woodland robots implement their own scan rules and task execution.
 
@@ -24,7 +36,7 @@ The management panel must block world interaction while open, close with `Esc`, 
 ## Combat Sentinel (single player)
 
 The combat chassis is separate from `StorageRobotBase`: it does not scan farms, handle
-worker inventory packets, or use the worker HP system. Both worker types intercept lethal hits in CheckDead and retain their NPC through a server-authoritative rebuild. The remaining ticks persist with the deployed NPC or folded item. `CombatLoadout`
+worker inventory packets, or use the worker HP system. Storage workers intercept lethal hits in CheckDead and retain their NPC through a server-authoritative rebuild. The remaining ticks persist with the deployed NPC or folded item. `CombatLoadout`
 owns all nine persisted slots; `CombatSentinel` owns the deployed state machine;
 `CombatWeapon` constrains the item/ammo adapters. Shutdown is a durability transition,
 not NPC death. The retrofit consumes a kit rather than a chassis to avoid ambiguous

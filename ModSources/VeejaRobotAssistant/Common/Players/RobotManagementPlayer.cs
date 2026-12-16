@@ -5,7 +5,8 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
 using VeejaRobotAssistant.Common.UI;
-using VeejaRobotAssistant.Content.Mining;
+using VeejaRobotAssistant.Content.Robots.Combat;
+using VeejaRobotAssistant.Content.Robots.Mining;
 
 namespace VeejaRobotAssistant.Common.Players;
 

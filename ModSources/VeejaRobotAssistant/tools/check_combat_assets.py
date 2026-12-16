@@ -9,7 +9,7 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
-art = root / 'Content/Combat'
+art = root / 'Content/Robots/Combat'
 from combat_components import rows
 from combat_ui_text import STRINGS
 
@@ -53,14 +53,14 @@ for loc in loc_files:
 with tempfile.TemporaryDirectory() as tmp:
     sandbox=Path(tmp)
     (sandbox/'tools').mkdir()
-    (sandbox/'Content/Combat').mkdir(parents=True)
+    (sandbox/'Content/Robots/Combat/Equipment').mkdir(parents=True)
     for script in ('combat_components.py','draw_combat_art.py'):
         shutil.copy(root/'tools'/script,sandbox/'tools')
     subprocess.run([sys.executable,'-X','utf8','-c',
                     'import combat_components as c, draw_combat_art as a; c.write_components(); a.main()'],
                    cwd=sandbox/'tools',check=True,timeout=15)
     for name in expected:
-        with Image.open(art/(name+'.png')) as src, Image.open(sandbox/'Content/Combat'/(name+'.png')) as gen:
+        with Image.open(art/(name+'.png')) as src, Image.open(sandbox/'Content/Robots/Combat'/(name+'.png')) as gen:
             assert src.size==gen.size and src.convert('RGBA').tobytes()==gen.convert('RGBA').tobytes(), name
-    assert (art/'CombatComponents.cs').read_text(encoding='utf-8') == (sandbox/'Content/Combat/CombatComponents.cs').read_text(encoding='utf-8')
+    assert (art/'Equipment/CombatComponents.cs').read_text(encoding='utf-8') == (sandbox/'Content/Robots/Combat/Equipment/CombatComponents.cs').read_text(encoding='utf-8')
 print(f'OK: 72 distinct unclipped frames, {len(items)} item names/tooltips per language, deterministic regeneration.')

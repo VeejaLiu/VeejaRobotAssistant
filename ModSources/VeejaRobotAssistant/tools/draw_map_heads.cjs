@@ -83,7 +83,7 @@ function chunk(type,data) {
     const part=Buffer.concat([Buffer.from(type),data]);
     return Buffer.concat([u32(data.length),part,u32(crc32(part))]);
 }
-writeFileSync(join(__dirname,'..','Content','RobotMapHeads.png'),Buffer.concat([
+writeFileSync(join(__dirname,'..','Content','Robots','Shared','RobotMapHeads.png'),Buffer.concat([
     Buffer.from('89504e470d0a1a0a','hex'),
     chunk('IHDR',Buffer.concat([u32(w),u32(h),Buffer.from([8,6,0,0,0])])),
     chunk('IDAT',deflateSync(bytes)),chunk('IEND',Buffer.alloc(0))]));

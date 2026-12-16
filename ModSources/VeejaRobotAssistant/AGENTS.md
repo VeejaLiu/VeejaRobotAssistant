@@ -20,7 +20,7 @@ Mod metadata lives in `build.txt` (displayName, author, version). Long-form usag
 
 ## Build and run
 
-There is no standalone test suite or CI. Development is done in-game:
+Run the offline checks listed in [architecture](docs/architecture.md#content), then verify in-game:
 
 1. In tModLoader, open **Workshop → Develop Mods** and use **Build + Reload** for this project. (`dotnet build` also works because of the imported targets, but in-game reload is the normal workflow.)
 2. Debug chat commands (see `Common/Commands/RobotAssistantCommand.cs`):
@@ -35,10 +35,9 @@ There is no standalone test suite or CI. Development is done in-game:
 ## Code organization
 
 - `VeejaRobotAssistant.cs` — the `Mod` entry point. Also handles multiplayer packets (`PacketType.RecallRobot`, `PacketType.RenameRobot`, processed server-side only).
-- `Content/NPCs/StorageRobotBase.cs` — abstract `StorageRobotBase<TJob>` holding everything the two robots share (20-slot inventory, job queue, patrol/stuck movement, pickup animation, chat buttons, pack-up, persistence, ExtraAI sync); robot-specific hooks (scan, execution, log wording, tag keys) are abstract members. `ISentinelJob` is the job-payload contract.
-- `Content/Items/SentinelRemote.cs` — abstract `SentinelRemote<TRobot>` base for the folded remotes (deploy/recall persistence, tooltips); the concrete remotes only set their value and recipe.
-- `Content/Items/` — `GardenSentinelRemote.cs`, `WoodlandSentinelRemote.cs` (deploy/recall items).
-- `Content/NPCs/` — the two robot NPCs (`GardenSentinelRobot.cs`, `WoodlandSentinelRobot.cs`: job discovery and job execution only) plus `IStorageRobot.cs`, the shared interface for the storage UI and remotes.
+- `Content/Robots/` — one folder per feature (Garden, Woodland, Fishing, Mining, Combat). Keep each robot's folded item, implementation and sprites together. See [the source map](docs/architecture.md#content).
+- `Content/Robots/Shared/` — storage worker base, folded remote base, registry, movement, repair and common artwork.
+- `Common/Upgrades/UpgradeBars.cs` — shared production upgrade rules. Mining also draws on linked chests. Combat uses its own kits.
 - `Common/InventoryTransfer.cs` — shared stack-merge used by robot pickup and the deposit UI.
 - `Common/UI/RobotManagementSystem.cs` — the robot management window UI (drag/shift-click transfers; robot pauses while dialogue is open).
 - `Common/Players/RobotManagementPlayer.cs` — per-player management interaction state.
@@ -48,7 +47,7 @@ There is no standalone test suite or CI. Development is done in-game:
 
 ## Conventions
 
-- File-scoped namespaces (`namespace VeejaRobotAssistant.Content.NPCs;`), `sealed` classes where applicable.
+- File-scoped namespaces (`namespace VeejaRobotAssistant.Content.Robots.Garden;`), `sealed` classes where applicable.
 - **Localization is mandatory**: all player-facing text goes into the `Localization/*.hjson` files. English (`en-US`) and Simplified Chinese (`zh-Hans`) are both maintained — **new text must be added to both files in the same change**.
 - **Multiplayer safety**: cross-instance actions go through `Mod.HandlePacket` with server-side validation (bounds checks, netmode checks). Follow this pattern for new network actions.
 - Robot jobs are revalidated before execution — a job already handled by a player is discarded, not repeated.
@@ -56,7 +55,7 @@ There is no standalone test suite or CI. Development is done in-game:
 
 ## Known repository hygiene issue
 
-`Content/Items/` may contain local `GardenSentinelRemote.cs.bakNNNN` backup files. They are not referenced by the build (csproj only globs `*.cs`), but they are clutter — confirm with the owner before deleting.
+Older local checkouts may contain local `GardenSentinelRemote.cs.bakNNNN` backup files. They are not referenced by the build (csproj only globs `*.cs`), but they are clutter — confirm with the owner before deleting.
 
 ## Security considerations
 

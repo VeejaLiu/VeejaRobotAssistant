@@ -9,11 +9,13 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Common;
-using VeejaRobotAssistant.Content.Combat;
-using VeejaRobotAssistant.Content.Items;
-using VeejaRobotAssistant.Content.Mining;
-using VeejaRobotAssistant.Content.NPCs;
+using VeejaRobotAssistant.Content.Robots.Combat;
+using VeejaRobotAssistant.Content.Robots.Mining;
 using Op = VeejaRobotAssistant.VeejaRobotAssistant.PacketType;
+using VeejaRobotAssistant.Content.Robots.Fishing;
+using VeejaRobotAssistant.Content.Robots.Garden;
+using VeejaRobotAssistant.Content.Robots.Shared;
+using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant;
 
