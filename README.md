@@ -9,13 +9,13 @@ Four independent Terraria mods for tModLoader by Veeja · [English Wiki](https:/
 <table>
 <tr>
 <td align="center" width="25%"><a href="ModSources/VeejaRobotAssistant/"><img src="ModSources/VeejaRobotAssistant/icon_workshop.png" width="176" alt="Robot Assistant by Veeja"></a></td>
-<td align="center" width="25%"><a href="ModSources/TownAssistant/"><img src="ModSources/TownAssistant/icon_workshop.png" width="176" alt="NPC Happiness Display by Veeja"></a></td>
+<td align="center" width="25%"><a href="ModSources/NPCHappinessDisplay/"><img src="ModSources/NPCHappinessDisplay/icon_workshop.png" width="176" alt="NPC Happiness Display by Veeja"></a></td>
 <td align="center" width="25%"><a href="ModSources/KeepRunning/"><img src="ModSources/KeepRunning/icon_workshop.png" width="176" alt="Keep Running – No Pause on Focus Loss by Veeja"></a></td>
 <td align="center" width="25%"><a href="ModSources/AutoAngling/README.zh-CN.md"><img src="ModSources/AutoAngling/icon_workshop.png" width="176" alt="Auto Fishing by Veeja"></a></td>
 </tr>
 <tr>
 <td align="center"><b>机器人助手</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/robots.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html">English</a><br>种植、伐木、钓鱼、采矿和战斗</td>
-<td align="center"><b>NPC 幸福度</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/town.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/town.html">English</a><br>查看价格倍率和邻居影响</td>
+<td align="center"><b>NPC 幸福度显示</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/town.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/town.html">English</a><br>查看价格倍率和邻居影响</td>
 <td align="center"><b>后台运行</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/running.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/running.html">English</a><br>切换窗口时单人世界继续运行</td>
 <td align="center"><b>自动钓鱼</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/fishing.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html">English</a><br>按 K 自动钓鱼，随身虫网自动抓饵</td>
 </tr>
@@ -24,7 +24,7 @@ Four independent Terraria mods for tModLoader by Veeja · [English Wiki](https:/
 | 模组与说明 | 内部 ID | 安装范围 |
 | --- | --- | --- |
 | [Robot Assistant by Veeja](ModSources/VeejaRobotAssistant/) | `VeejaRobotAssistant` | 单人或多人，联机时服务端与客户端均需安装 |
-| [NPC Happiness Display by Veeja](ModSources/TownAssistant/) | `TownAssistant` | 客户端 |
+| [NPC Happiness Display by Veeja](ModSources/NPCHappinessDisplay/) | `NPCHappinessDisplay` | 客户端 |
 | [Keep Running – No Pause on Focus Loss by Veeja](ModSources/KeepRunning/) | `KeepRunning` | 客户端，仅影响单人世界 |
 | [Auto Fishing by Veeja](ModSources/AutoAngling/) · [中文说明](ModSources/AutoAngling/README.zh-CN.md) | `AutoAngling` | 单人或多人，联机时服务端与客户端均需安装 |
 

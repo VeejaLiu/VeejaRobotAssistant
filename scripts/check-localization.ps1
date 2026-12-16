@@ -47,7 +47,7 @@ function Get-Markers([string]$Text) {
 # Shared spellings are reviewed per locale and key. Brand names and
 # punctuation-only templates may also legitimately match English.
 $shared = @(
-    'TownAssistant fr-FR HappinessDetails.Potential',
+    'NPCHappinessDisplay fr-FR HappinessDetails.Potential',
     'VeejaRobotAssistant de-DE UI.TabStatus',
     'VeejaRobotAssistant es-ES Combat.Chips',
     'VeejaRobotAssistant pt-BR Combat.Chips',

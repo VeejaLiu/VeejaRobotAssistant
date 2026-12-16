@@ -30,10 +30,10 @@ magick compare -metric AE valley.png roundtrip.png null:
 
 ## 封面参考
 
-| 机器人 | NPC 幸福度 | 后台运行 | 自动钓鱼 |
+| 机器人 | NPC 幸福度显示 | 后台运行 | 自动钓鱼 |
 | --- | --- | --- | --- |
-| <img src="../ModSources/VeejaRobotAssistant/icon_workshop.png" width="180" alt="机器人"> | <img src="../ModSources/TownAssistant/icon_workshop.png" width="180" alt="NPC 幸福度"> | <img src="../ModSources/KeepRunning/icon_workshop.png" width="180" alt="后台运行"> | <img src="../ModSources/AutoAngling/icon_workshop.png" width="180" alt="自动钓鱼"> |
-| ![机器人](../ModSources/VeejaRobotAssistant/icon_small.png) | ![NPC 幸福度](../ModSources/TownAssistant/icon_small.png) | ![后台运行](../ModSources/KeepRunning/icon_small.png) | ![自动钓鱼](../ModSources/AutoAngling/icon_small.png) |
+| <img src="../ModSources/VeejaRobotAssistant/icon_workshop.png" width="180" alt="机器人"> | <img src="../ModSources/NPCHappinessDisplay/icon_workshop.png" width="180" alt="NPC 幸福度显示"> | <img src="../ModSources/KeepRunning/icon_workshop.png" width="180" alt="后台运行"> | <img src="../ModSources/AutoAngling/icon_workshop.png" width="180" alt="自动钓鱼"> |
+| ![机器人](../ModSources/VeejaRobotAssistant/icon_small.png) | ![NPC 幸福度显示](../ModSources/NPCHappinessDisplay/icon_small.png) | ![后台运行](../ModSources/KeepRunning/icon_small.png) | ![自动钓鱼](../ModSources/AutoAngling/icon_small.png) |
 
 ## 新图标怎么做
 
@@ -53,4 +53,4 @@ pnpm --dir ModSources/AutoAngling/tools render
 pwsh -File scripts/check.ps1
 ```
 
-在 Windows 上使用 `pwsh -File ModSources/VeejaRobotAssistant/tools/sync_mod_icon.ps1 -Check` 对比机器人小图标与模板。NPC 幸福度的现有成品可直接使用。尺寸检查通过后，仍需手动检查构图和署名。
+在 Windows 上使用 `pwsh -File ModSources/VeejaRobotAssistant/tools/sync_mod_icon.ps1 -Check` 对比机器人小图标与模板。NPC 幸福度显示的现有成品可直接使用。尺寸检查通过后，仍需手动检查构图和署名。

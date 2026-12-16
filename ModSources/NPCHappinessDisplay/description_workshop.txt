@@ -5,7 +5,7 @@ Talk to a housed NPC. A checklist below the dialogue buttons shows what affects 
 
 [b]v1.0.0 · Client only · No dependencies · 9 languages[/b]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/town.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/TownAssistant][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
 
 [h2]Read the price before you move a house[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/en/guide.png[/img]
@@ -27,7 +27,7 @@ We moved the Nurse from 25 to 24 tiles away from the Merchant in a test world. H
 
 [b]v1.0.0 · 仅客户端安装 · 无前置依赖 · 九种语言[/b]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/town.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/TownAssistant][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
 
 [h2]搬家前，先看价格清单[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/zh/guide.png[/img]

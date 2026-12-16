@@ -1,8 +1,8 @@
 ---
-title: "泰拉瑞亚 NPC 幸福度与商店折扣计算"
+title: "泰拉瑞亚 NPC 幸福度显示与商店折扣计算"
 description: "用 NPC Happiness Display 查看房屋间距和邻居偏好，了解哥布林工匠买入价如何降至 75%。"
 ---
-# NPC 幸福度 · NPC Happiness Display
+# NPC 幸福度显示 · NPC Happiness Display
 
 与已入住的 NPC 对话，在对话按钮下查看价格清单。这个客户端模组只显示信息。
 
@@ -18,4 +18,4 @@ description: "用 NPC Happiness Display 查看房屋间距和邻居偏好，了�
 
 ---
 
-[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/TownAssistant)
+[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)

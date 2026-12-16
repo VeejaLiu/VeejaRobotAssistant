@@ -9,12 +9,12 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace TownAssistant.Common.UI;
+namespace NPCHappinessDisplay.Common.UI;
 
 [Autoload(Side = ModSide.Client)]
-public sealed class TownHappinessSystem : ModSystem
+public sealed class NPCHappinessSystem : ModSystem
 {
-    private const string Prefix = "Mods.TownAssistant.HappinessDetails.";
+    private const string Prefix = "Mods.NPCHappinessDisplay.HappinessDetails.";
     private readonly record struct Row(string Text, Color Tint, bool? Applied = null);
     private readonly List<Row> rows = new();
     private readonly Dictionary<string, double> active = new();
@@ -203,7 +203,7 @@ public sealed class TownHappinessSystem : ModSystem
         if (!double.IsFinite(price) || price <= 0)
             return;
 
-        string label = Language.GetTextValue("Mods.TownAssistant.HappinessPrices",
+        string label = Language.GetTextValue("Mods.NPCHappinessDisplay.HappinessPrices",
             Math.Round(price * 100), Math.Round(100 / price));
         Color color = price < 1 ? Color.LightGreen : price > 1 ? Color.LightSalmon : Color.White;
 

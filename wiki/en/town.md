@@ -18,4 +18,4 @@ Housing coordinates must be less than 25 tiles apart. Keep the Mechanic 15 tiles
 
 ---
 
-[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/TownAssistant)
+[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)

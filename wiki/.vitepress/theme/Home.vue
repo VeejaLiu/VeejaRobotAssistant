@@ -10,7 +10,7 @@ const link = slug => withBase((en.value ? '/en/' : '/') + slug + '.html')
 const mods = [
   ['robots','机器人助手','Robot Assistant','部署五种机器人，打理花园、伐木、钓鱼、采矿和战斗。','Deploy five helpers for gardening, forestry, fishing, mining and combat.'],
   ['fishing','自动钓鱼','Auto Fishing','一键抛竿、收线和选饵，用自动虫网补充鱼饵。','Cast, reel and pick bait with one key. Restock with the automatic bug net.'],
-  ['town','NPC 幸福度','NPC Happiness','查看邻居距离与商店折扣，找出最合适的住房安排。','Check housing distances and shop discounts before moving your NPCs.'],
+  ['town','NPC 幸福度显示','NPC Happiness Display','查看邻居距离与商店折扣，找出最合适的住房安排。','Check housing distances and shop discounts before moving your NPCs.'],
   ['running','后台运行','Keep Running','切换窗口时让单人世界继续运转，随时控制暂停。','Keep your world moving while you switch windows in single player.']
 ]
 const guides = [

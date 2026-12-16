@@ -43,13 +43,13 @@ Keep the Mechanic 15 tiles from the Goblin Tinkerer. Move the Dye Trader from **
 Use tModLoader for Terraria 1.4.4.9 and .NET 8.
 
 - Open **Workshop → Develop Mods → Open Sources** in tModLoader.
-- Link or copy only [this mod folder](.) from the [collection](../../README.md) into `ModSources/TownAssistant`. The project imports the parent directory’s `tModLoader.targets`.
+- Link or copy only [this mod folder](.) from the [collection](../../README.md) into `ModSources/NPCHappinessDisplay`. The project imports the parent directory’s `tModLoader.targets`.
 - Select **Build + Reload** and enable **NPC Happiness Display by Veeja** in the Mods menu. You can also run `dotnet build` from the project directory.
 
 ## Project layout
 
-- `TownAssistant.cs` is the mod entry point.
-- `Common/UI/TownHappinessSystem.cs` reads shop events and draws the checklist. The list of inactive preferences uses tModLoader’s internal personality database. Changes to that database or custom pricing rules can affect which details appear.
+- `NPCHappinessDisplay.cs` is the mod entry point.
+- `Common/UI/NPCHappinessSystem.cs` reads shop events and draws the checklist. The list of inactive preferences uses tModLoader’s internal personality database. Changes to that database or custom pricing rules can affect which details appear.
 - `Localization/` contains English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese and Russian translations. Keep keys and numbered placeholders aligned when adding text.
 
 ## NPC 幸福度显示
@@ -60,4 +60,4 @@ Use tModLoader for Terraria 1.4.4.9 and .NET 8.
 
 此客户端模组只显示 NPC 幸福度和价格明细，不改变交易价格或住房规则。无需安装其他模组。
 
-从源码安装时，仅将合集内的 `ModSources/TownAssistant` 目录链接或复制到游戏的 `ModSources/TownAssistant`，在 tModLoader 的「创意工坊 → 开发模组」中生成并重新加载，然后启用模组。
+从源码安装时，仅将合集内的 `ModSources/NPCHappinessDisplay` 目录链接或复制到游戏的 `ModSources/NPCHappinessDisplay`，在 tModLoader 的「创意工坊 → 开发模组」中生成并重新加载，然后启用模组。

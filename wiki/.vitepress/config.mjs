@@ -7,7 +7,7 @@ import { metadata, repo } from './seo.mjs'
 const mods = [
   ['VeejaRobotAssistant','robots','机器人助手','Robot Assistant','garden woodland mining combat'],
   ['AutoAngling','fishing','自动钓鱼','Auto Fishing','bobber'],
-  ['TownAssistant','town','NPC 幸福度','NPC Happiness','neighbors'],
+  ['NPCHappinessDisplay','town','NPC 幸福度显示','NPC Happiness Display','neighbors'],
   ['KeepRunning','running','后台运行','Keep Running','alt-tab']
 ]
 copySprites()
