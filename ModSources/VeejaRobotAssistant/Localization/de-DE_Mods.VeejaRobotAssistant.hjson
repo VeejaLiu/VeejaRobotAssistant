@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: Roboterrohling
+		Tooltip: Verarbeite ihn am Amboss zu einem spezialisierten Roboter. Die Rolle bleibt dauerhaft.
+	}
+
 	FishingSentinelRemote: {
 		// DisplayName: Folded Fishing Sentinel
 		// TypeName: Folded Fishing Sentinel
@@ -506,7 +511,7 @@ UI: {
 	Storage: Verwalten
 	// TabArea: Work area
 	// TabWarehouse: Warehouse
-	// TabService: Maintenance
+	TabService: Upgrades
 	// TabPower: Fishing power
 	// TabTackle: Tackle
 	// TacklePole: Pole

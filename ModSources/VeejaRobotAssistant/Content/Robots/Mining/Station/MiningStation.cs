@@ -8,6 +8,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Common.Navigation;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Mining;
 
@@ -84,7 +85,7 @@ internal sealed class Route(int level, int side, int offset = 0, Route? branch =
     internal int? ObstacleSignature;
 }
 
-internal sealed class Miner
+internal sealed class Miner : IRobotStatus
 {
     internal Vector2 Position;
     internal required Item[] Cargo;
@@ -94,8 +95,18 @@ internal sealed class Miner
     internal bool Returning;
     internal bool Switching;
     internal string Status = "Idle";
-    internal string StatusText => MiningStation.Text(Returning && Status is not
-        ("DepotFull" or "Stalled" or "ClearingFall") ? "Returning" : Status);
+    private string StatusKey => Returning && Status is not
+        ("DepotFull" or "Stalled" or "ClearingFall") ? "Returning" : Status;
+    internal string StatusText => MiningStation.Text(StatusKey);
+    public RobotReport Report => new(StatusKey switch
+    {
+        "DepotFull" or "Stalled" => RobotState.Blocked,
+        "Supply" or "Full" => RobotState.Waiting,
+        "Returning" => RobotState.Returning,
+        "Switching" => RobotState.Moving,
+        "Idle" => RobotState.Idle,
+        _ => RobotState.Working
+    }, StatusText);
     internal readonly Queue<Point> Vein = new();
     internal readonly HashSet<Point> LoggedOreSkips = new();
     internal readonly Queue<(Point Cell, int Type)> GatherQueue = new();

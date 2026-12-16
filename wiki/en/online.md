@@ -16,6 +16,7 @@ Nearby players can withdraw supplies and recall robots. Play with trusted friend
 | `/robot 5 put` | Deposit selected item |
 | `/robot 5 take 1` | Withdraw stack 1 into a free slot |
 | `/robot 5 repair` | Spend materials to repair |
+| `/robot 5 cargo` | Expand garden, woodland or fishing storage |
 | `/robot 5 recall` | Recall |
 
 [Mining and combat commands](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)

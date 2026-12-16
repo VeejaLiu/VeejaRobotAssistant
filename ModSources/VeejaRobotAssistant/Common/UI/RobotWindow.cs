@@ -140,6 +140,7 @@ internal sealed class RobotTab(Func<string> caption, Func<bool> active, Action s
 
 internal class RobotLabel : UIElement
 {
+    internal Func<Content.Robots.Shared.RobotReport>? Status { get; init; }
     private readonly Func<string> caption;
     private readonly Func<string>? hint;
     private readonly Color color;
@@ -157,12 +158,13 @@ internal class RobotLabel : UIElement
     }
     protected override void DrawSelf(SpriteBatch batch)
     {
-        string text = caption();
+        var report = Status?.Invoke();
+        string text = report?.Detail ?? caption();
         var box = GetDimensions();
         float scale = Math.Min(.8f, box.Width / Math.Max(1f, Terraria.GameContent.FontAssets.MouseText.Value.MeasureString(text).X));
         Vector2 position = box.Center();
         if (alignLeft) position.X = box.X;
-        Utils.DrawBorderString(batch, text, position, color, scale, alignLeft ? 0f : .5f, .45f);
+        Utils.DrawBorderString(batch, text, position, report?.Tint ?? color, scale, alignLeft ? 0f : .5f, .45f);
         if (IsMouseHovering && hint != null) Main.instance.MouseText(hint());
     }
 }

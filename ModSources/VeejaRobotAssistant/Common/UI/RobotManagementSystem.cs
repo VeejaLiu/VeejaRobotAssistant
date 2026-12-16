@@ -474,13 +474,8 @@ public sealed class RobotManagementSystem : ModSystem
             Label(8, 205, 560, () => Text("AreaStep"), Muted);
         }
 
-        private static string Capacity(IStorageRobot robot)
-        {
-            int used = 0;
-            foreach (Item item in robot.InventoryItems)
-                if (!item.IsAir) used++;
-            return Text("UsedSlots", used, robot.InventoryItems.Length);
-        }
+        private static string Capacity(IStorageRobot robot) =>
+            Text("UsedSlots", RobotCargo.Used(robot.InventoryItems), robot.InventoryItems.Length);
 
         private void ShowTackle(FishingSentinelRobot fish)
         {
@@ -514,12 +509,12 @@ public sealed class RobotManagementSystem : ModSystem
         private void ShowWarehouse(IStorageRobot robot)
         {
             var grid = new InventoryGrid(owner);
-            if (robot is FishingSentinelRobot { CargoLevel: > 1 } fish)
+            if (robot.CargoLevel > 1)
             {
                 Label(10, 6, 190, () => Capacity(robot), Accent, true);
-                Button(202, 0, 40, () => "‹", () => grid.Page = (grid.Page + fish.CargoLevel - 1) % fish.CargoLevel);
-                Label(245, 6, 78, () => $"{grid.Page + 1} / {fish.CargoLevel}");
-                Button(326, 0, 40, () => "›", () => grid.Page = (grid.Page + 1) % fish.CargoLevel);
+                Button(202, 0, 40, () => "‹", () => grid.Page = (grid.Page + robot.CargoLevel - 1) % robot.CargoLevel);
+                Label(245, 6, 78, () => $"{grid.Page + 1} / {robot.CargoLevel}");
+                Button(326, 0, 40, () => "›", () => grid.Page = (grid.Page + 1) % robot.CargoLevel);
                 Label(372, 6, 198, () => robot.SupplySummary, Color.Gold);
             }
             else
@@ -539,39 +534,49 @@ public sealed class RobotManagementSystem : ModSystem
 
         private void ShowService(IStorageRobot robot)
         {
-            Section(0, 0, 576, 105);
-            Section(0, 116, 576, 112);
-            Label(16, 19, 256, () => robot.RebuildTicks > 0
-                ? Text("Rebuilding", (robot.RebuildTicks + 59) / 60) : Text("HealthTitle"), Accent, true);
-            Place(content, new RepairButton(owner), 290, 15, 270, 30);
-            Label(16, 59, 544, () => robot.RebuildTicks > 0
+            Section(0, 0, 576, 72);
+            Label(14, 12, 258, () => robot.RebuildTicks > 0
+                ? Text("Rebuilding", RobotRepair.Seconds(robot.RebuildTicks)) : Text("HealthTitle"), Accent, true);
+            Place(content, new RepairButton(owner), 290, 6, 270, 30);
+            Label(14, 43, 548, () => robot.RebuildTicks > 0
                 ? Text("RebuildHint", RobotRepair.BarCredit / 60) : Text("RepairHint"), Muted, true);
-            if (robot is FishingSentinelRobot angler)
+            UpgradeRow(robot, 80, cargo: true);
+            if (robot.SupportsMovementUpgrade) UpgradeRow(robot, 160, cargo: false);
+        }
+
+        private void UpgradeRow(IStorageRobot robot, int y, bool cargo)
+        {
+            int Level() => cargo ? robot.CargoLevel : robot.MovementLevel;
+            Section(0, y, 576, 72);
+            Label(14, y + 12, 270, () => cargo
+                ? Text("FishCargo", Level(), robot.InventoryItems.Length)
+                : Text("RobotSpeed", Level(), RobotMovement.Percent(Level())), Accent, true);
+            Button(290, y + 5, 270, () => Level() >= UpgradeBars.MaxLevel ? Text("SpeedMax") :
+                cargo ? Text("FishExpand", RobotCargo.Capacity(Level() + 1)) :
+                $"{Text("SpeedUpgrade")}  {RobotMovement.Percent(Level() + 1)}%", () =>
             {
-                Label(16, 137, 255, () => Text("FishCargo", angler.CargoLevel, angler.InventoryItems.Length), Accent, true);
-                Button(282, 132, 278, () => angler.CargoLevel == FishingSentinelRobot.MaxCargoLevel
-                    ? Text("SpeedMax") : Text("FishExpand", angler.InventoryItems.Length + 20), () =>
+                int level = Level();
+                if (owner.GetRobot() != robot || level >= UpgradeBars.MaxLevel ||
+                    UpgradeBars.Available(Main.LocalPlayer, level) < UpgradeBars.Cost(level)) return;
+                if (Main.netMode == NetmodeID.MultiplayerClient)
                 {
-                    if (owner.GetRobot() != angler || angler.CargoLevel >= FishingSentinelRobot.MaxCargoLevel) return;
-                    SoundEngine.PlaySound(angler.UpgradeCargo() ? SoundID.Item37 : SoundID.MenuClose);
-                });
-                Label(16, 180, 544, () =>
-                {
-                    int level = angler.CargoLevel;
-                    return level == FishingSentinelRobot.MaxCargoLevel ? Text("FishMax") :
-                        Text("FishCost", Text("SpeedBars" + level), UpgradeBars.Available(Main.LocalPlayer, level),
-                            UpgradeBars.Cost(level));
-                }, Muted, true);
-                return;
-            }
-            Label(16, 137, 245, () => Text("DriveTitle"), Accent, true);
-            Place(content, new MovementButton(owner), 282, 132, 278, 30);
-            Label(16, 180, 544, () =>
+                    ModPacket packet = owner.Mod.GetPacket();
+                    packet.Write((byte)(cargo ? VeejaRobotAssistant.PacketType.UpgradeCargo :
+                        VeejaRobotAssistant.PacketType.UpgradeMovement));
+                    packet.Write(owner.robotIndex);
+                    packet.Write((byte)level);
+                    packet.Send();
+                }
+                else if (cargo)
+                    SoundEngine.PlaySound(robot.UpgradeCargo(Main.LocalPlayer, level) ? SoundID.Item37 : SoundID.MenuClose);
+                else robot.UpgradeMovement(Main.LocalPlayer, level);
+            });
+            Label(14, y + 43, 548, () =>
             {
-                int level = robot.MovementLevel;
-                return level >= RobotMovement.MaxLevel ? Text("SpeedMax") :
-                    Text("NextSpeed", RobotMovement.Percent(level + 1), Text("SpeedBars" + level),
-                        UpgradeBars.Available(Main.LocalPlayer, level), UpgradeBars.Cost(level));
+                int level = Level();
+                if (level >= UpgradeBars.MaxLevel) return Text(cargo ? "FishMax" : "SpeedMax");
+                return Text("FishCost", Text("SpeedBars" + level), UpgradeBars.Available(Main.LocalPlayer, level),
+                    UpgradeBars.Cost(level));
             }, Muted, true);
         }
 
@@ -580,8 +585,7 @@ public sealed class RobotManagementSystem : ModSystem
             Section(0, 0, 576, 116);
             Label(14, 13, 392, () => robot.CustomDisplayName, Accent, true);
             Button(423, 8, 138, () => Text("Rename"), rename.Open);
-            Label(14, 49, 548, () => robot.RebuildTicks > 0 ? Text("Rebuilding", (robot.RebuildTicks + 59) / 60)
-                : robot.Recovering ? Text("Recovering") : robot.ActivitySummary, Color.Gold, true);
+            content.Append(new RobotLabel(14, 49, 548, () => "", alignLeft: true) { Status = () => robot.Report });
             if (robot is FishingSentinelRobot angler)
             {
                 Label(14, 81, 548, () => angler.PowerInfo, left: true);
@@ -631,7 +635,7 @@ public sealed class RobotManagementSystem : ModSystem
     private sealed class InventoryGrid : UIElement
     {
         private const int Columns = 10;
-        private const int Slots = 20;
+        private const int Slots = RobotCargo.PageSize;
         internal int Page { get; set; }
         internal bool Equipment { get; init; }
         private const float SlotPitch = 56f;
@@ -750,60 +754,6 @@ public sealed class RobotManagementSystem : ModSystem
                 else if (robot.Recovering)
                     hint += "\n" + Language.GetTextValue("Mods.VeejaRobotAssistant.UI.Recovering");
                 Main.instance.MouseText(hint);
-            }
-        }
-    }
-
-    private sealed class MovementButton : UIPanel
-    {
-        private readonly RobotManagementSystem owner;
-        private const string Keys = "Mods.VeejaRobotAssistant.UI.";
-
-        public MovementButton(RobotManagementSystem owner)
-        {
-            this.owner = owner;
-            Width.Set(278f, 0f);
-            Height.Set(30f, 0f);
-        }
-
-        public override void LeftClick(UIMouseEvent evt)
-        {
-            base.LeftClick(evt);
-            if (owner.GetRobot() is not IStorageRobot robot)
-                return;
-            int level = robot.MovementLevel;
-            if (level >= RobotMovement.MaxLevel || UpgradeBars.Available(Main.LocalPlayer, level) < UpgradeBars.Cost(level))
-                return;
-            if (Main.netMode == NetmodeID.MultiplayerClient)
-            {
-                ModPacket packet = owner.Mod.GetPacket();
-                packet.Write((byte)VeejaRobotAssistant.PacketType.UpgradeMovement);
-                packet.Write(owner.robotIndex);
-                packet.Write((byte)level);
-                packet.Send();
-            }
-            else
-                robot.UpgradeMovement(Main.LocalPlayer, level);
-        }
-
-        protected override void DrawSelf(SpriteBatch spriteBatch)
-        {
-            base.DrawSelf(spriteBatch);
-            if (owner.GetRobot() is not IStorageRobot robot)
-                return;
-            int level = robot.MovementLevel;
-            bool max = level >= RobotMovement.MaxLevel;
-            int available = UpgradeBars.Available(Main.LocalPlayer, level);
-            int cost = UpgradeBars.Cost(level);
-            string label = Language.GetTextValue(Keys + "RobotSpeed", level, RobotMovement.Percent(level));
-            label += "   " + Language.GetTextValue(Keys + (max ? "SpeedMax" : "SpeedUpgrade"));
-            Utils.DrawBorderString(spriteBatch, label, GetDimensions().Position() + new Vector2(139f, 7f),
-                max ? Color.Gold : available >= cost ? Color.LightGreen : Color.Silver, 0.7f, 0.5f);
-            if (IsMouseHovering && !max)
-            {
-                string material = Language.GetTextValue(Keys + "SpeedBars" + level);
-                Main.instance.MouseText(Language.GetTextValue(Keys + "SpeedHint",
-                    RobotMovement.Percent(level + 1), material, available, cost));
             }
         }
     }

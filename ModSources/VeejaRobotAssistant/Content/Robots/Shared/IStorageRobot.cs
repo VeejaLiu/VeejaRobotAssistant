@@ -5,8 +5,9 @@ using Terraria.DataStructures;
 namespace VeejaRobotAssistant.Content.Robots.Shared;
 
 // Common surface for the shared robot storage window and the folded remote items.
-public interface IStorageRobot
+public interface IStorageRobot : IRobotStatus
 {
+    string CenterKey { get; }
     string DeploymentId { get; }
     string CustomDisplayName { get; }
     string CustomName { get; }
@@ -24,6 +25,10 @@ public interface IStorageRobot
     bool Recovering { get; }
     int RebuildTicks { get; }
     System.Collections.Generic.IReadOnlyList<Item> OverflowItems { get; }
+    void PackUp(IEntitySource source);
+    bool SupportsMovementUpgrade { get; }
+    int CargoLevel { get; }
+    bool UpgradeCargo(Player player, int expectedLevel);
     int MovementLevel { get; }
     void UpgradeMovement(Player player, int expectedLevel);
     void Repair(Player player);

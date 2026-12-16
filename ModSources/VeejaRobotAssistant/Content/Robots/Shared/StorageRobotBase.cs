@@ -15,7 +15,6 @@ using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Common.Configs;
 using VeejaRobotAssistant.Common.Navigation;
 using VeejaRobotAssistant.Common.Upgrades;
-using VeejaRobotAssistant.Content.Robots.Fishing;
 
 namespace VeejaRobotAssistant.Content.Robots.Shared;
 
@@ -28,7 +27,7 @@ public interface ISentinelJob
     byte TypeByte { get; }
 }
 
-// Shared implementation for the resident storage robots: 40-slot inventory, job queue,
+// Shared implementation for the resident storage robots: paged inventory, job queue,
 // patrol/stuck movement, pickup animation, dialogue buttons, persistence, and network sync.
 // A subclass supplies its job struct, work scan, and job execution; robot-specific wording
 // and localization keys stay in the subclass through the abstract hooks below.
@@ -36,7 +35,6 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 {
     public string DeploymentId { get; private set; } = Guid.NewGuid().ToString("N");
 
-    protected const int InventorySlots = 20;
     protected const int IdleWalkMinimum = 45;
     private const int IdleWalkMaximum = 210;
     private const int IdleRestMinimum = 180;
@@ -52,13 +50,10 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     private const int MinimumWorkAreaHeight = 3;
     private const int MaximumWorkAreaHeight = 60;
 
-    protected Item[] inventory = Enumerable.Range(0, InventorySlots).Select(_ => new Item()).ToArray();
+    protected Item[] inventory = RobotCargo.Resize([], RobotCargo.PageSize);
+    public int CargoLevel => inventory.Length / RobotCargo.PageSize;
+    public virtual bool SupportsMovementUpgrade => true;
 
-    private void RestoreCapacity(int savedSlots)
-    {
-        if (this is FishingSentinelRobot)
-            inventory = FishingSentinelRobot.ResizeCargo(inventory, savedSlots);
-    }
     private readonly List<Item> pendingOverflowItems = [];
     protected readonly List<TJob> jobs = new();
     protected Point16 workCenter;
@@ -92,6 +87,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     // Robot-specific hooks.
     protected abstract int DefaultWorkRadius { get; }
     protected abstract int DefaultWorkAreaHeight { get; }
+    string IStorageRobot.CenterKey => CenterTagKey;
     protected abstract string CenterTagKey { get; }
     protected abstract string ErrorLogName { get; }
     protected abstract string LogKeyPrefix { get; }
@@ -277,6 +273,11 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         Log($"Renamed to {CustomDisplayName}.");
     }
 
+    public virtual RobotReport Report => Rebuilding ? new(RobotState.Repairing, RepairStatus)
+        : Recovering ? new(RobotState.Waiting, Text("UI.Recovering"))
+        : new(!enabled ? RobotState.Paused : NPC.velocity.LengthSquared() > .01f ? RobotState.Moving
+            : currentJob.HasValue ? RobotState.Working : RobotState.Idle, ActivitySummary);
+
     public string ActivitySummary => GetActivityStatusText();
     public string SupplySummary => GetInventoryStatusText();
     public int PendingJobs => QueuedJobCount;
@@ -390,10 +391,8 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         enabled = packedEnabled;
         MovementLevel = RobotMovement.Clamp(movementLevel);
         RestoreRebuild(rebuildTicks);
-        RestoreCapacity(packedInventory.Length);
+        inventory = packedInventory.Select(item => item.Clone()).ToArray();
         if (Rebuilding) RepairLog("rebuild-redeployed");
-        for (int i = 0; i < inventory.Length && i < packedInventory.Length; i++)
-            inventory[i] = packedInventory[i].Clone();
         if (packedOverflow is not null)
             pendingOverflowItems.AddRange(packedOverflow.Where(item => !item.IsAir).Select(item => item.Clone()));
         NPC.netUpdate = true;
@@ -407,7 +406,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     public IReadOnlyList<Item> OverflowItems => pendingOverflowItems;
     public int RebuildTicks { get; private set; }
     private bool Rebuilding => RebuildTicks > 0;
-    private string RepairStatus => Text("UI.Rebuilding", (RebuildTicks + 59) / 60);
+    private string RepairStatus => Text("UI.Rebuilding", RobotRepair.Seconds(RebuildTicks));
     public bool Recovering => Rebuilding || NPC.life * 5 < NPC.lifeMax;
 
     private void RepairLog(string action) =>
@@ -505,16 +504,30 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
 
     public int MovementLevel { get; private set; } = 1;
 
+    private bool TryPay(Player player, int level, int expectedLevel) =>
+        Main.netMode != NetmodeID.MultiplayerClient && player.active && !player.dead &&
+        NPC.active && NPC.life > 0 && player.WithinRange(NPC.Center, 400f) &&
+        level == expectedLevel && UpgradeBars.TrySpend(player, level);
+
     public void UpgradeMovement(Player player, int expectedLevel)
     {
-        if (Main.netMode == NetmodeID.MultiplayerClient || !player.active || player.dead ||
-            !NPC.active || NPC.life <= 0 || player.Distance(NPC.Center) > 400f ||
-            this is FishingSentinelRobot || expectedLevel != MovementLevel || MovementLevel >= RobotMovement.MaxLevel)
-            return;
-
-        if (!UpgradeBars.TrySpend(player, MovementLevel)) return;
+        if (!SupportsMovementUpgrade || !TryPay(player, MovementLevel, expectedLevel)) return;
         MovementLevel++;
+        UpgradeApplied();
+    }
+
+    public bool UpgradeCargo(Player player, int expectedLevel)
+    {
+        if (!TryPay(player, CargoLevel, expectedLevel)) return false;
+        inventory = RobotCargo.Resize(inventory, RobotCargo.Capacity(CargoLevel + 1));
+        UpgradeApplied();
+        return true;
+    }
+
+    private void UpgradeApplied()
+    {
         NPC.netUpdate = true;
+        ModContent.GetInstance<RobotRegistry>().Track(this);
     }
 
     public void Repair(Player player)
@@ -544,7 +557,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     }
 
     protected virtual bool Flies => false;
-    protected float TravelSpeed => 1.25f * RobotMovement.Percent(MovementLevel) / 100f;
+    protected float TravelSpeed => RobotMovement.Speed(1.25f, MovementLevel);
 
     public override void AI()
     {
@@ -1037,9 +1050,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         tag[CenterTagKey] = workCenter;
         tag["workAreaRadius"] = workAreaRadius;
         tag["workAreaHeight"] = workAreaHeight;
-        tag["inventory"] = inventory.Select(ItemIO.Save).ToList();
-        if (pendingOverflowItems.Count > 0)
-            tag["pendingOverflowItems"] = pendingOverflowItems.Select(ItemIO.Save).ToList();
+        RobotCargo.Save(tag, inventory, pendingOverflowItems, "pendingOverflowItems");
         tag["patrolDirection"] = patrolDirection;
         tag["enabled"] = enabled;
         tag["idleBehaviorTimer"] = idleBehaviorTimer;
@@ -1069,19 +1080,13 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
         idleTargetX = tag.ContainsKey("idleTargetX") ? tag.GetFloat("idleTargetX") : NPC.Center.X;
         customName = tag.ContainsKey("customName") ? tag.GetString("customName") : string.Empty;
         if (Rebuilding) RepairLog("rebuild-loaded");
-        IList<TagCompound> savedInventory = tag.GetList<TagCompound>("inventory");
-        RestoreCapacity(savedInventory.Count);
-        for (int i = 0; i < Math.Min(inventory.Length, savedInventory.Count); i++)
-            inventory[i] = ItemIO.Load(savedInventory[i]);
-        for (int i = inventory.Length; i < savedInventory.Count; i++)
-            pendingOverflowItems.Add(ItemIO.Load(savedInventory[i]));
-        if (tag.ContainsKey("pendingOverflowItems"))
-            pendingOverflowItems.AddRange(tag.GetList<TagCompound>("pendingOverflowItems").Select(ItemIO.Load));
+        inventory = RobotCargo.Load(tag, pendingOverflowItems, "pendingOverflowItems");
     }
 
     public override void SendExtraAI(BinaryWriter writer)
     {
         writer.Write((byte)MovementLevel);
+        writer.Write((byte)inventory.Length);
         writer.Write((ushort)RebuildTicks);
         writer.Write(workCenter.X);
         writer.Write(workCenter.Y);
@@ -1106,6 +1111,7 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     public override void ReceiveExtraAI(BinaryReader reader)
     {
         MovementLevel = RobotMovement.Clamp(reader.ReadByte());
+        inventory = RobotCargo.Resize(inventory, RobotCargo.ReadSize(reader));
         RestoreRebuild(reader.ReadUInt16());
         workCenter = new Point16(reader.ReadInt16(), reader.ReadInt16());
         workAreaRadius = reader.ReadInt32();

@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: Blank Robot
+		Tooltip: Craft a specialized robot at an anvil. Its role is permanent.
+	}
+
 	FishingSentinelRemote: {
 		DisplayName: Folded Fishing Sentinel
 		TypeName: Folded Fishing Sentinel
@@ -512,7 +517,7 @@ UI: {
 	Storage: Manage
 	TabArea: Work area
 	TabWarehouse: Warehouse
-	TabService: Maintenance
+	TabService: Upgrades
 	TabPower: Fishing power
 	TabTackle: Tackle
 	TacklePole: Pole

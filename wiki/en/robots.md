@@ -4,6 +4,8 @@ description: "Deploy five tModLoader sentinels, adjust work areas, manage suppli
 ---
 # Robot Assistant
 
+Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed.
+
 - [Garden Sentinel – automatic herb farms](./garden.md)
 - [Woodland Sentinel – automatic logging and replanting](./woodland.md)
 - [Fishing Sentinel – tackle, pond size and cargo](./angler.md)
@@ -20,15 +22,15 @@ Provide herb seeds and place clay pots or planter boxes for the gardener. Supply
 
 ![Woodland work](/woodland.gif)
 
-## Maintenance
+## Upgrades
 
-Garden and Woodland Sentinels recover 1% per second after 10 seconds without damage. Work pauses below 20% health. Click the health bar under **Manage → Maintenance** to spend one unfavorited Iron or Lead Bar for 25% HP.
+Garden and Woodland Sentinels recover 1% per second after 10 seconds without damage. Work pauses below 20% health. Click the health bar under **Manage → Upgrades** to spend one unfavorited Iron or Lead Bar for 25% HP.
 
 Lethal damage starts a 60-second rebuild in place. Inventory and area survive. Each bar saves 15 seconds. Recall pauses the timer and redeployment resets the work center.
 
 ## Fishing Sentinel
 
-Deploy on shore. Under **Manage → Tackle**, add a pole and up to five bait stacks. Leave one cargo slot free. Check for a reachable surface within 20 tiles horizontally and 12 vertically and at least 75 effective liquid tiles. For player casting see [Auto Fishing](./fishing.md).
+Deploy on shore. Under **Manage → Tackle**, swap the pole or restock up to five bait stacks. Leave one cargo slot free. Check for a reachable surface within 20 tiles horizontally and 12 vertically and at least 75 effective liquid tiles. For player casting see [Auto Fishing](./fishing.md).
 
 ## Mining and combat
 

@@ -16,7 +16,7 @@ Use the same Robot Assistant build on the server and all clients. Test with a di
 | `/robot 5 name Daisy` | Rename a worker. 名称不含空格。 |
 | `/robot 5 move 1 0` / `/robot 5 size 0 -1` | Shift or resize by one tile along one axis. 横纵两个参数中只有一个为 1 或 -1。 |
 | `/robot 5 plant same` / `/robot 5 plant auto` | Toggle replanting strategy. 原地补种或自动选种。 |
-| `/robot 5 repair` / `/robot 5 upgrade` / `/robot 5 cargo` | Worker repair, speed or combat upgrade, fishing cargo upgrade. 按原有规则消耗材料。 |
+| `/robot 5 repair` / `/robot 5 upgrade` / `/robot 5 cargo` | Worker repair, speed or combat upgrade, garden, woodland or fishing cargo upgrade. 按原有规则消耗材料。 |
 | `/robot 5 mode escort` / `guard` / `patrol` | Follow, guard or patrol. 跟随、驻守或巡逻。 |
 | `/robot 5 priority nearest` / `strongest` / `boss` | Combat priority. 选择目标优先级。 |
 | `/robot 5 recall` | Fold a worker or combat robot. 召回前请预留背包空位，工作机器人会掉落折叠物品。 |

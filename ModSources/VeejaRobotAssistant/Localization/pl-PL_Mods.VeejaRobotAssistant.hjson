@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: Robot bazowy
+		Tooltip: Nadaj robotowi specjalizację przy kowadle. Wybór jest trwały.
+	}
+
 	FishingSentinelRemote: {
 		// DisplayName: Folded Fishing Sentinel
 		// TypeName: Folded Fishing Sentinel
@@ -512,7 +517,7 @@ UI: {
 	Storage: Zarządzać
 	// TabArea: Work area
 	// TabWarehouse: Warehouse
-	// TabService: Maintenance
+	TabService: Ulepszenia
 	// TabPower: Fishing power
 	// TabTackle: Tackle
 	// TacklePole: Pole

@@ -4,6 +4,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using VeejaRobotAssistant.Common.Configs;
 using VeejaRobotAssistant.Common.Upgrades;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Mining;
 
@@ -11,12 +12,11 @@ public sealed partial class MiningStation
 {
     internal static MiningAutomationConfig Automation => ModContent.GetInstance<MiningAutomationConfig>();
     internal enum Part { Drill, Movement, Cargo }
-    private const int SlotsPerLevel = 20;
-    internal const int MaxCargoSlots = SlotsPerLevel * MaxLevel;
+    internal const int MaxCargoSlots = RobotCargo.MaxSlots;
     private int drive = 1, movement = 1, cargoLevel = 1;
-    internal int CargoSize => cargoLevel * SlotsPerLevel;
-    private static float MoveSpeed(int level) => level switch { 4 => 4.8f, 3 => 3.6f, 2 => 2.8f, _ => 2f };
-    private string TravelSpeed => Automation.FastMiningTest ? "instant" : $"{MoveSpeed(movement)}x";
+    internal int CargoSize => RobotCargo.Capacity(cargoLevel);
+    private static float MoveSpeed(int level) => RobotMovement.Speed(2f, level);
+    private string TravelSpeed => Automation.FastMiningTest ? "instant" : $"{RobotMovement.Percent(movement)}%";
     private const int FastTravelLimit = 4096;
     private const int FastWorkLimit = 64;
     internal static float BaseDigTicks(int level) => level switch { 4 => 7.5f, 3 => 15f, 2 => 27.5f, _ => 45f };
@@ -29,8 +29,8 @@ public sealed partial class MiningStation
         bool max = level == MaxLevel;
         if (part == Part.Movement) return Text(max ? "MovementMax" : "MovementGain");
         if (part == Part.Cargo)
-            return max ? Text("CargoMax", level * SlotsPerLevel)
-                : Text("CargoGain", level * SlotsPerLevel, (level + 1) * SlotsPerLevel);
+            return max ? Text("CargoMax", RobotCargo.Capacity(level))
+                : Text("CargoGain", RobotCargo.Capacity(level), RobotCargo.Capacity(level + 1));
 
         return Text(level switch { 1 => "DrillUnlock", 2 => "DrillFaster", 3 => "DrillFastest", _ => "DrillMax" });
     }
@@ -48,18 +48,12 @@ public sealed partial class MiningStation
     internal bool Upgrade(Part part)
     {
         int level = Level(part);
-        if (Main.netMode == NetmodeID.MultiplayerClient || level >= MaxLevel || !CheckRoom(true)) return false;
-        var stacks = UpgradeStacks(level).ToArray();
-        int remaining = UpgradeCost(level);
-        if (stacks.Sum(item => item.stack) < remaining)
+        if (part is not (Part.Drill or Part.Movement or Part.Cargo) ||
+            Main.netMode == NetmodeID.MultiplayerClient || level >= MaxLevel || !CheckRoom(true)) return false;
+        if (!UpgradeBars.TrySpend(level, UpgradeStacks(level)))
         {
             Main.NewText(Text("NeedBars", UpgradeLabel(level)));
             return false;
-        }
-        foreach (var item in stacks)
-        {
-            remaining = UpgradeBars.Spend(item, remaining);
-            if (remaining == 0) break;
         }
         switch (part)
         {
@@ -85,9 +79,7 @@ public sealed partial class MiningStation
                 cargoLevel++;
                 foreach (var miner in Fleet)
                 {
-                    var expanded = Empty(CargoSize);
-                    miner.Cargo.CopyTo(expanded, 0);
-                    miner.Cargo = expanded;
+                    miner.Cargo = RobotCargo.Resize(miner.Cargo, CargoSize);
                 }
                 break;
         }

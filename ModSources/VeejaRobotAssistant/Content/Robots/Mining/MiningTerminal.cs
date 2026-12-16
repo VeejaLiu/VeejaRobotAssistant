@@ -65,7 +65,7 @@ public sealed class MiningComputer : ModItem
     }
 
     public override void AddRecipes() => CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 10)
-        .AddIngredient(ItemID.Wire, 5).AddIngredient(ItemID.Glass, 4).AddTile(TileID.Anvils).Register();
+        .AddRecipeGroup(RobotRecipes.BasicMetal, 5).AddIngredient(ItemID.FallenStar).AddIngredient(ItemID.Glass, 4).AddTile(TileID.Anvils).Register();
 }
 
 public abstract class MiningControlTile : ModTile
@@ -237,9 +237,7 @@ public sealed class MiningRemote : MiningKit
     {
         foreach (int pickaxe in new[] { ItemID.IronPickaxe, ItemID.LeadPickaxe })
         {
-            CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 12)
-                .AddIngredient(pickaxe).AddIngredient(ItemID.Wire, 3)
-                .AddTile(TileID.Anvils).Register();
+            CreateRecipe().Specialize().AddIngredient(pickaxe).AddIngredient(ItemID.Torch, 10).Register();
         }
     }
 

@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: Robot vierge
+		Tooltip: Spécialisez ce robot sur une enclume. Son rôle sera définitif.
+	}
+
 	FishingSentinelRemote: {
 		// DisplayName: Folded Fishing Sentinel
 		// TypeName: Folded Fishing Sentinel
@@ -512,7 +517,7 @@ UI: {
 	Storage: Gérer
 	// TabArea: Work area
 	// TabWarehouse: Warehouse
-	// TabService: Maintenance
+	TabService: Améliorations
 	// TabPower: Fishing power
 	// TabTackle: Tackle
 	// TacklePole: Pole

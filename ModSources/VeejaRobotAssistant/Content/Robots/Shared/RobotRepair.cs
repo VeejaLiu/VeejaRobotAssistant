@@ -5,6 +5,7 @@ namespace VeejaRobotAssistant.Content.Robots.Shared;
 
 internal static class RobotRepair
 {
+    internal static int Seconds(int ticks) => (System.Math.Max(0, ticks) + 59) / 60;
     public const int Duration = 60 * 60;
     public const int BarCredit = Duration / 4;
 

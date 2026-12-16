@@ -5,10 +5,14 @@
 | Robot | Purpose | Supply it needs |
 | --- | --- | --- |
 | Garden Sentinel | Manages potion-herb planters | Potion-herb seeds |
-| Fishing Sentinel (single player) | Fishes from shore | Fishing pole and bait |
+| Fishing Sentinel | Fishes from shore | Fishing pole and bait |
 | Woodland Sentinel | Manages trees in its assigned area | Acorns |
+| Mining Sentinel | Excavates assigned areas | Mining Control Computer |
+| Combat Sentinel | Patrols or escorts | Weapons and matching ammunition |
 
-Craft each folded robot at an anvil. The recipes accept either iron or lead bars and any vanilla wood, so worlds with either ore type are supported.
+Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed. See the [recipe table](../README.md).
+
+Garden and Woodland Sentinels upgrade speed and storage independently. Fishing Sentinels upgrade storage only. Each storage level adds 20 slots (20 → 40 → 60 → 80). Each track costs 8 Iron or Lead Bars, then 10 Gold or Platinum Bars, then 10 Hellstone Bars.
 
 ## Deploying and managing
 
@@ -17,8 +21,8 @@ Use a folded robot at the desired work-area center. Talk to the deployed robot a
 | Manage tab | Controls |
 | --- | --- |
 | Work area | Move the center one tile, adjust the full width and height, and toggle the overlay. Garden Sentinels also have a planting strategy selector and a color key. |
-| Warehouse | Drag items or Shift-click to transfer between the 20 robot slots and your inventory. |
-| Maintenance | Repair damage, check material costs and upgrade movement speed. |
+| Warehouse | Drag items or Shift-click to transfer between the current 20-slot page and your inventory. |
+| Upgrades | Repair damage, check material costs and upgrade speed or storage. |
 | Status | Check the current task, queue, supplies and health, or rename the robot. |
 
 Click **Close** or press `Esc` to finish. Closing Manage also hides the work-area overlay. Recalling a robot turns it back into its folded item and keeps its custom name and stored items. Deploying it again deliberately creates a new work-area center at the new location.

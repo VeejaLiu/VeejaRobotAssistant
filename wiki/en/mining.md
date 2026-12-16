@@ -4,6 +4,8 @@ description: "Place a mining station, preview shafts, route around lakes and com
 ---
 # Mining Sentinel – control computer and shaft planning
 
+Fleet movement affects both walking and climbing (100% → 150% → 200% → 250%).
+
 Mining Sentinels require a Mining Control Computer. Craft both at an Iron or Lead Anvil. Place the computer on three flat blocks, connect it and deploy a miner nearby.
 
 ## Planning a shaft

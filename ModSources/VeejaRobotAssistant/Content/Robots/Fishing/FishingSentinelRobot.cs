@@ -8,7 +8,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using VeejaRobotAssistant.Common.Upgrades;
 using VeejaRobotAssistant.Common;
 using VeejaRobotAssistant.Content.Robots.Shared;
 
@@ -73,30 +72,7 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
     private bool tooSmall, needsLava, blocked;
     private string lastCatch = "";
 
-    internal int CargoLevel => inventory.Length / InventorySlots;
-    internal const int MaxCargoLevel = UpgradeBars.MaxLevel;
-
-    // SaveData includes empty slots, so the serialized array length also stores the tier.
-    internal static Item[] ResizeCargo(Item[] items, int slots)
-    {
-        int level = Math.Clamp((slots + InventorySlots - 1) / InventorySlots, 1, MaxCargoLevel);
-        int old = items.Length;
-        Array.Resize(ref items, level * InventorySlots);
-        for (int i = old; i < items.Length; i++) items[i] = new Item();
-        return items;
-    }
-
-    internal bool UpgradeCargo() => UpgradeCargo(Main.LocalPlayer);
-
-    internal bool UpgradeCargo(Player player)
-    {
-        if (Main.netMode == NetmodeID.MultiplayerClient || !NPC.active || !player.active || player.dead ||
-            player.Distance(NPC.Center) > 400f || CargoLevel >= MaxCargoLevel ||
-            !UpgradeBars.TrySpend(player, CargoLevel)) return false;
-        inventory = ResizeCargo(inventory, inventory.Length + InventorySlots);
-        ModContent.GetInstance<RobotRegistry>().Track(this);
-        return true;
-    }
+    public override bool SupportsMovementUpgrade => false;
 
     public override void SetDefaults()
     {
@@ -344,6 +320,18 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
     }
 
     protected override void OnJobFinishing(Cast job) => castTicks = progress = 0;
+    public override RobotReport Report
+    {
+        get
+        {
+            RobotReport report = base.Report;
+            if (report.State is RobotState.Repairing or RobotState.Waiting or RobotState.Paused) return report;
+            if (Reeling) return report with { State = RobotState.Working };
+            if (Rod == null || Bait == null || !HasRoom) return report with { State = RobotState.Waiting };
+            return water == null || hookFailed ? report with { State = RobotState.Blocked } : report;
+        }
+    }
+
     protected override string GetActivityStatusText()
     {
         if (Reeling) return Text("Fishing.Reeling");

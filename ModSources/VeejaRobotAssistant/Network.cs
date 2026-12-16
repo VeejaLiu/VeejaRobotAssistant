@@ -15,7 +15,6 @@ using Op = VeejaRobotAssistant.VeejaRobotAssistant.PacketType;
 using VeejaRobotAssistant.Content.Robots.Fishing;
 using VeejaRobotAssistant.Content.Robots.Garden;
 using VeejaRobotAssistant.Content.Robots.Shared;
-using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant;
 
@@ -23,7 +22,7 @@ public sealed class RobotCommand : ModCommand
 {
     public override CommandType Type => CommandType.Chat;
     public override string Command => "robot";
-    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|repair|name|move|size|plant; /robot mine start|stop|status|stock|supply|take|import|upgrade|retry|recall";
+    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|cargo|repair|name|move|size|plant; /robot mine start|stop|status|stock|supply|take|import|upgrade|retry|recall";
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         if (Main.netMode != NetmodeID.MultiplayerClient || args.Length == 0)
@@ -225,9 +224,7 @@ internal static class Network
         {
             case "recall":
                 if (combat != null) combat.Recall(p);
-                else if (worker is GardenSentinelRobot g) g.PackUp(p.GetSource_GiftOrReward());
-                else if (worker is WoodlandSentinelRobot w) w.PackUp(p.GetSource_GiftOrReward());
-                else fish?.PackUp(p.GetSource_GiftOrReward());
+                else worker?.PackUp(p.GetSource_GiftOrReward());
                 return;
             case "put" when sameStack && !held.IsAir && !held.favorited && held.ModItem is not (IRobotRemote or CombatFolded or MiningRemote):
                 if (fish != null && (held.fishingPole > 0 || held.bait > 0)) fish.Tackle.Deposit(held);
@@ -262,7 +259,7 @@ internal static class Network
                 combat.FollowName = p.name;
                 combat.Reanchor();
                 break;
-            case "cargo" when fish != null: fish.UpgradeCargo(p); break;
+            case "cargo" when worker != null: worker.UpgradeCargo(p, worker.CargoLevel); break;
             case "priority" when combat != null && value is "nearest" or "strongest" or "boss":
                 combat.Kit.Priority = Enum.Parse<TargetPriority>(value, true);
                 break;
@@ -278,7 +275,8 @@ internal static class Network
         }
         npc.netUpdate = true;
         static string List(Item[] bag) => string.Join(", ", bag.Select((item,k) => item.IsAir ? "" : $"{k+1}:{item.Name}×{item.stack}").Where(s => s != ""));
-        string settings = combat == null ? "" : $"{combat.Kit.Mode} · {combat.Kit.Priority} · {combat.Kit.PatrolTiles}";
+        slots = worker?.InventoryItems ?? combat!.Kit.Items;
+        string settings = worker != null ? $"{worker.Report.Detail} · {RobotCargo.Used(slots)}/{slots.Length}" : $"{combat!.Kit.Mode} · {combat.Kit.Priority} · {combat.Kit.PatrolTiles}";
         Reply(p, $"#{npc.whoAmI} {npc.FullName} {settings} {List(slots)}" +
             (fish == null ? "" : $" | gear {List(fish.Tackle.Slots)}"));
     }

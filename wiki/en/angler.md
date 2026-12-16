@@ -4,11 +4,13 @@ description: "Equip a Fishing Sentinel, check liquid range and pool size, then u
 ---
 # Fishing Sentinel – tackle, pond size and cargo
 
+Crafting equips the pole and three worms.
+
 The Fishing Sentinel uses its own tackle. For player casting with K, use [Auto Fishing](./fishing.md).
 
 ## Why is the sentinel not casting?
 
-Deploy on shore. Open Manage → Tackle and add a pole and up to five bait stacks. Bait is consumed left to right. Truffle Worms cannot be equipped. Status shows pool size, fishing power and the last catch.
+Deploy on shore. Open Manage → Tackle and swap the pole or restock up to five bait stacks. Bait is consumed left to right. Truffle Worms cannot be equipped. Status shows pool size, fishing power and the last catch.
 
 | Check | Requirement |
 | --- | --- |
@@ -18,7 +20,7 @@ Deploy on shore. Open Manage → Tackle and add a pole and up to five bait stack
 
 ## How do I collect all catches?
 
-Use Warehouse → Take all to collect cargo across pages while leaving tackle equipped. Excess stays in its original slots. Maintenance upgrades add 20 slots at a time, from 20 to 80.
+Use Warehouse → Take all to collect cargo across pages while leaving tackle equipped. Excess stays in its original slots. Upgrades upgrades add 20 slots at a time, from 20 to 80.
 
 [Crafting](./craft.md) · [Robot Assistant](./robots.md) · [Multiplayer](./online.md)
 

@@ -9,11 +9,7 @@ public sealed class WoodlandSentinelRemote : SentinelRemote<WoodlandSentinelRobo
 
     public override void AddRecipes()
     {
-        CreateRecipe()
-            .AddRecipeGroup(RecipeGroupID.IronBar, 12)
-            .AddRecipeGroup(RecipeGroupID.Wood, 20)
-            .AddIngredient(ItemID.Acorn, 10)
-            .AddTile(TileID.Anvils)
-            .Register();
+        foreach (int axe in new[] { ItemID.CopperAxe, ItemID.TinAxe })
+            CreateRecipe().Specialize().AddIngredient(axe).AddIngredient(ItemID.Acorn, 10).Register();
     }
 }

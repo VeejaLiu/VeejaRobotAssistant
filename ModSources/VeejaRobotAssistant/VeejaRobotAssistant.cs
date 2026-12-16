@@ -3,10 +3,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using System.IO;
-using VeejaRobotAssistant.Content.Robots.Fishing;
 using VeejaRobotAssistant.Content.Robots.Garden;
 using VeejaRobotAssistant.Content.Robots.Shared;
-using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant;
 
@@ -24,7 +22,8 @@ public sealed class VeejaRobotAssistant : Mod
 		UpgradeMovement,
 		Slot,
 		Control,
-		Console
+		Console,
+		UpgradeCargo
 	}
 
 	// Recall/rename are dialogue interactions; anything beyond normal NPC chat range is rejected.
@@ -67,6 +66,11 @@ public sealed class VeejaRobotAssistant : Mod
 
 		switch (type)
 		{
+			case PacketType.UpgradeCargo:
+				int cargoLevel = reader.ReadByte();
+				if (npc.ModNPC is IStorageRobot carrier)
+					carrier.UpgradeCargo(sender, cargoLevel);
+				break;
 			case PacketType.UpgradeMovement:
 				int expectedLevel = reader.ReadByte();
 				if (npc.ModNPC is IStorageRobot mobile)
@@ -82,12 +86,8 @@ public sealed class VeejaRobotAssistant : Mod
 					damaged.Repair(sender);
 				break;
 			case PacketType.RecallRobot:
-				if (npc.ModNPC is GardenSentinelRobot garden)
-					garden.PackUp(sender.GetSource_GiftOrReward());
-				else if (npc.ModNPC is FishingSentinelRobot fishing)
-					fishing.PackUp(sender.GetSource_GiftOrReward());
-				else if (npc.ModNPC is WoodlandSentinelRobot woodland)
-					woodland.PackUp(sender.GetSource_GiftOrReward());
+				if (npc.ModNPC is IStorageRobot worker)
+					worker.PackUp(sender.GetSource_GiftOrReward());
 				break;
 			case PacketType.RenameRobot:
 				string name = reader.ReadString();

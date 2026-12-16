@@ -6,16 +6,17 @@ description: "Find material counts, interchangeable bars and crafting stations f
 
 ## Iron or Lead Anvil
 
-Substitute Lead Bars for Iron Bars. Any wood works.
+Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed. The computer is separate. Crafting equips the pole and worms.
 
 | Result | Ingredients |
 |---|---|
-| ![Garden](/GardenRemote.png) Garden Sentinel | 12 Iron Bars, 20 Wood, 3 Daybloom Seeds |
-| ![Woodland](/WoodlandRemote.png) Woodland Sentinel | 12 Iron Bars, 20 Wood, 10 Acorns |
-| ![Fishing](/FishingRemote.png) Fishing Sentinel | 12 Iron Bars, 20 Wood, 5 Wire |
-| Mining Control Computer | 10 Iron Bars, 5 Wire, 4 Glass |
-| Mining Sentinel | 12 Iron Bars, 1 Iron or Lead Pickaxe, 3 Wire |
-| Combat Sentinel | 12 Iron Bars, 6 Copper or Tin Bars, 2 Fallen Stars |
+| Blank Robot | 10 Iron/Lead Bars, 10 Copper/Tin Bars, 10 Wood, 1 Fallen Star |
+| ![Garden](/GardenRemote.png) Garden Sentinel | 1 Blank Robot, 3 Daybloom Seeds, 3 Clay Pots |
+| ![Woodland](/WoodlandRemote.png) Woodland Sentinel | 1 Blank Robot, 1 Copper/Tin Axe, 10 Acorns |
+| ![Fishing](/FishingRemote.png) Fishing Sentinel | 1 Blank Robot, 1 Wood Fishing Pole, 3 Worms |
+| Mining Control Computer | 10 Iron/Lead Bars, 5 Copper/Tin Bars, 4 Glass, 1 Fallen Star |
+| Mining Sentinel | 1 Blank Robot, 1 Iron/Lead Pickaxe, 10 Torches |
+| Combat Sentinel | 1 Blank Robot, 2 Lenses |
 
 ## By hand
 

@@ -6,9 +6,6 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using VeejaRobotAssistant.Content.Robots.Fishing;
-using VeejaRobotAssistant.Content.Robots.Garden;
-using VeejaRobotAssistant.Content.Robots.Woodland;
 
 namespace VeejaRobotAssistant.Content.Robots.Shared;
 
@@ -62,7 +59,7 @@ public sealed class RobotRegistry : ModSystem
             return;
         if (!records.TryGetValue(robot.DeploymentId, out Entry? entry))
         {
-            entry = new Entry { Kind = robot.GetType().Name };
+            entry = new Entry { Kind = robot.NPC.ModNPC.Name };
             records.Add(robot.DeploymentId, entry);
             Mod.Logger.Info($"[RobotRegistry] Registered {entry.Kind} {robot.DeploymentId}");
         }
@@ -121,7 +118,7 @@ public sealed class RobotRegistry : ModSystem
         {
             TagCompound data = saved.GetCompound("data");
             string kind = saved.GetString("kind");
-            if (kind is not (nameof(GardenSentinelRobot) or nameof(WoodlandSentinelRobot) or nameof(FishingSentinelRobot)) ||
+            if (!Mod.TryFind<ModNPC>(kind, out var model) || model is not IStorageRobot ||
                 !Guid.TryParseExact(data.GetString("deploymentId"), "N", out Guid id))
                 continue;
             records.TryAdd(id.ToString("N"), new Entry
@@ -149,15 +146,14 @@ public sealed class RobotRegistry : ModSystem
             if (entry.Seen || entry.Retry-- > 0)
                 continue;
             entry.Retry = 300;
-            bool garden = entry.Kind == nameof(GardenSentinelRobot);
-            bool fishing = entry.Kind == nameof(FishingSentinelRobot);
+            if (!Mod.TryFind<ModNPC>(entry.Kind, out var model) || model is not IStorageRobot worker)
+                continue;
             Vector2 position = entry.Position;
             if (!WorldGen.InWorld((int)(position.X / 16), (int)(position.Y / 16), 2))
-                position = entry.Data.Get<Point16>(garden ? "farmCenter" : fishing ? "fishingCenter" : "forestCenter").ToWorldCoordinates();
+                position = entry.Data.Get<Point16>(worker.CenterKey).ToWorldCoordinates();
             if (!WorldGen.InWorld((int)(position.X / 16), (int)(position.Y / 16), 2))
                 continue;
-            int type = garden ? ModContent.NPCType<GardenSentinelRobot>() :
-                fishing ? ModContent.NPCType<FishingSentinelRobot>() : ModContent.NPCType<WoodlandSentinelRobot>();
+            int type = model.Type;
             int slot = NPC.NewNPC(new EntitySource_Misc("RobotRegistry"), (int)position.X, (int)position.Y, type);
             if (slot < 0 || slot >= Main.maxNPCs)
                 continue;

@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: Robot en blanco
+		Tooltip: Especializa al robot en un yunque. Su función será permanente.
+	}
+
 	FishingSentinelRemote: {
 		// DisplayName: Folded Fishing Sentinel
 		// TypeName: Folded Fishing Sentinel
@@ -512,7 +517,7 @@ UI: {
 	Storage: Administrar
 	// TabArea: Work area
 	// TabWarehouse: Warehouse
-	// TabService: Maintenance
+	TabService: Mejoras
 	// TabPower: Fishing power
 	// TabTackle: Tackle
 	// TacklePole: Pole

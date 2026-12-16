@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: Заготовка робота
+		Tooltip: Создайте специализированного робота на наковальне. Его назначение нельзя изменить.
+	}
+
 	FishingSentinelRemote: {
 		// DisplayName: Folded Fishing Sentinel
 		// TypeName: Folded Fishing Sentinel
@@ -512,7 +517,7 @@ UI: {
 	Storage: Управлять
 	// TabArea: Work area
 	// TabWarehouse: Warehouse
-	// TabService: Maintenance
+	TabService: Улучшения
 	// TabPower: Fishing power
 	// TabTackle: Tackle
 	// TacklePole: Pole

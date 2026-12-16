@@ -10,6 +10,7 @@ using Terraria.ModLoader;
 using Terraria.UI;
 using VeejaRobotAssistant.Common.UI;
 using static VeejaRobotAssistant.Content.Robots.Mining.MiningStation;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Mining;
 
@@ -446,7 +447,7 @@ internal sealed class MinePanel(Action close) : UIState
     {
         if (i >= mine.Fleet.Count) return string.Empty;
         Miner m = mine.Fleet[i];
-        return Text("Status", i + 1, m.StatusText, m.Job?.Completed ?? 0, m.Cargo.Count(s => !s.IsAir), m.Cargo.Length);
+        return Text("Status", i + 1, m.Report.Detail, m.Job?.Completed ?? 0, RobotCargo.Used(m.Cargo), m.Cargo.Length);
     }
 }
 

@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Combat;
 
@@ -67,7 +68,7 @@ public sealed class CombatFolded : ModItem
             CombatText.Get("Mode", CombatText.Get(Kit.Mode.ToString())) + "  ·  " +
             CombatText.Get("Priority", CombatText.Get(Kit.Priority.ToString()))));
         if (Kit.Disabled)
-            lines.Add(new TooltipLine(Mod, "RepairTime", RobotTooltip.Text("Rebuilding", (Kit.RepairTicks + 59) / 60)));
+            lines.Add(new TooltipLine(Mod, "RepairTime", RobotTooltip.Text("Rebuilding", RobotRepair.Seconds(Kit.RepairTicks))));
 
         void AddSection(string key, int start, int capacity, bool equipment = true)
         {
@@ -134,18 +135,13 @@ public sealed class CombatFolded : ModItem
     }
 
     public override void AddRecipes() =>
-        CreateRecipe().AddRecipeGroup(RecipeGroupID.IronBar, 12)
-            .AddRecipeGroup("VeejaRobotAssistant:BasicMetal", 6)
-            .AddIngredient(ItemID.FallenStar, 2)
-            .AddTile(TileID.Anvils).DisableDecraft().Register();
+        CreateRecipe().Specialize().AddIngredient(ItemID.Lens, 2).Register();
 }
 
 public sealed class CombatRecipeGroups : ModSystem
 {
     public override void AddRecipeGroups()
     {
-        RecipeGroup.RegisterGroup("VeejaRobotAssistant:BasicMetal",
-            new RecipeGroup(() => CombatText.Get("BasicMetal"), ItemID.CopperBar, ItemID.TinBar));
         RecipeGroup.RegisterGroup("VeejaRobotAssistant:SilverTier",
             new RecipeGroup(() => CombatText.Get("SilverTier"), ItemID.SilverBar, ItemID.TungstenBar));
         RecipeGroup.RegisterGroup("VeejaRobotAssistant:ChipGem",

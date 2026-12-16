@@ -1,3 +1,4 @@
+using VeejaRobotAssistant.Content.Robots.Shared;
 using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
@@ -178,8 +179,10 @@ public sealed class CombatManagementSystem : ModSystem
                 Place(window, new RobotTab(() => Text("Tab" + target), () => page == target,
                     () => Select(target)), (int)target * 146, 43, 138, 36);
             Place(window, content, 0, 89, 576, 190);
-            window.Append(new RobotLabel(8, 296, 428, () => owner.noticeTicks > 0 ? owner.notice :
-                kit.Disabled ? robot.RepairStatus : Text(robot.Status.ToString()), color: Color.Gold, alignLeft: true));
+            window.Append(new RobotLabel(8, 296, 428, () => "", alignLeft: true)
+            {
+                Status = () => owner.noticeTicks > 0 ? new(RobotState.Idle, owner.notice) : robot.Report
+            });
             Place(window, new RobotButton(() => Text("Recall"), () => owner.RequestRecall(robot)), 448, 290, 128, 32);
             Select(Page.Equipment);
         }

@@ -9,13 +9,23 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using VeejaRobotAssistant.Common.Navigation;
 using VeejaRobotAssistant.Common.UI;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Combat;
 
-public sealed partial class CombatSentinel : ModNPC
+public sealed partial class CombatSentinel : ModNPC, IRobotStatus
 {
     private const int ScanCadence = 12;
-    internal string RepairStatus => CombatText.Get("Disabled", (Kit.RepairTicks + 59) / 60);
+    public RobotReport Report => Kit.Disabled ? new(RobotState.Repairing, RepairStatus) :
+        new(Status switch
+        {
+            CombatStatus.Fighting => RobotState.Working,
+            CombatStatus.Empty or CombatStatus.Damaged => RobotState.Waiting,
+            CombatStatus.Unsupported => RobotState.Blocked,
+            _ => NPC.velocity.LengthSquared() > .01f ? RobotState.Moving : RobotState.Idle
+        }, CombatText.Get(Status.ToString()));
+
+    internal string RepairStatus => CombatText.Get("Disabled", RobotRepair.Seconds(Kit.RepairTicks));
     internal CombatLoadout Kit { get; private set; } = new();
     internal CombatStatus Status { get; private set; }
     internal Vector2 Anchor { get; private set; }

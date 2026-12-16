@@ -16,6 +16,7 @@ description: "核对四个模组的服务端安装要求，学习查询机器人
 | `/robot 5 put` | 存入手持物品 |
 | `/robot 5 take 1` | 整组取出第 1 格，预留空位 |
 | `/robot 5 repair` | 消耗材料维修 |
+| `/robot 5 cargo` | 花圃、伐木或钓鱼机器人扩容 |
 | `/robot 5 recall` | 召回 |
 
 [矿站与战斗命令表](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)

@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: 空白机器人
+		Tooltip: 在铁砧或铅砧上制成专用机器人，制成后无法转职。
+	}
+
 	FishingSentinelRemote: {
 		DisplayName: 折叠钓鱼哨兵
 		TypeName: 折叠钓鱼哨兵
@@ -512,7 +517,7 @@ UI: {
 	Storage: 管理
 	TabArea: 工作区
 	TabWarehouse: 仓库
-	TabService: 维护与升级
+	TabService: 升级与维护
 	TabPower: 渔力明细
 	TabTackle: 钓鱼装备
 	TacklePole: 钓竿

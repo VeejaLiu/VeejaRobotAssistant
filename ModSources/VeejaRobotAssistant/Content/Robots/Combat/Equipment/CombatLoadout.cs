@@ -19,7 +19,7 @@ internal sealed class CombatLoadout
     public const int ChipStart = 6;
     // Keep the original nine indices stable for existing saves and equipped-item checks.
     public const int BackpackStart = 9;
-    public const int BackpackSize = 20;
+    public const int BackpackSize = RobotCargo.PageSize;
     public const int Slots = BackpackStart + BackpackSize;
     public Item[] Items = Enumerable.Range(0, Slots).Select(_ => new Item()).ToArray();
     public int Tier = 1;

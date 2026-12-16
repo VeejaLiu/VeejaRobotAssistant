@@ -208,6 +208,11 @@ Mining: {
 }
 
 Items: {
+	BlankRobot: {
+		DisplayName: Robô básico
+		Tooltip: Especialize o robô em uma bigorna. A função será permanente.
+	}
+
 	FishingSentinelRemote: {
 		// DisplayName: Folded Fishing Sentinel
 		// TypeName: Folded Fishing Sentinel
@@ -512,7 +517,7 @@ UI: {
 	Storage: Gerenciar
 	// TabArea: Work area
 	// TabWarehouse: Warehouse
-	// TabService: Maintenance
+	TabService: Melhorias
 	// TabPower: Fishing power
 	// TabTackle: Tackle
 	// TacklePole: Pole

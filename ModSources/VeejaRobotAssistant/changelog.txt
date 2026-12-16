@@ -1,5 +1,8 @@
 0.2.0 (Unreleased / 未发布)
 
+- Craft one blank chassis, then specialize permanently. Fishing gear starts equipped. Garden and Woodland storage now expands to 80 slots. Mining uses the same speed percentages as farming.
+- 五种机器人统一由空白机器人定型，移除基础配方电线，钓鱼机器人自带制作时的渔具。花圃和伐木仓库可扩至 80 格，采矿移速倍率与农林统一。
+
 - Add fishing, mining and combat robots alongside the garden and woodland robots.
 - Manage shared robots and mining stations in multiplayer with /robot. Use the same build on the server and clients.
 - Add multiplayer escort formations, patrol range control, local work area overlays, robot map exploration, bulk fishing withdrawals and mining supply commands.

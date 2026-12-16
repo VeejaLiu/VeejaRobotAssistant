@@ -17,7 +17,7 @@ Keep each concrete item's and NPC's namespace aligned with its sprite path. File
 
 `Common/` contains management UI, configuration, commands and navigation utilities. [UpgradeBars](../Common/Upgrades/UpgradeBars.cs) defines production level costs, eligible bars and consumption. The worker inventory path syncs changed slots on the server. Mining checks the station and pays from the backpack followed by linked chests. Each feature owns its upgrade effects and persistence.
 
-From this project directory run `python3 tools/check_robot_art.py`, `python3 tools/check_combat_assets.py` (Pillow) and `python3 tools/check_robot_navigation.py` (.NET 8). Run the collection build and package checks from the repository root.
+From this project directory run `python3 tools/check_robot_art.py`, `python3 tools/check_combat_assets.py` (Pillow) and the two scripts `python3 tools/check_robot_progression.py` and `python3 tools/check_robot_navigation.py` (.NET 8). Run the collection build and package checks from the repository root.
 
 `StorageRobotBase` owns the shared inventory persistence, work-area state, scanning cadence, queue lifecycle, item attraction, safety boundaries, and network synchronization. Garden and woodland robots implement their own scan rules and task execution.
 
@@ -41,3 +41,11 @@ owns all nine persisted slots; `CombatSentinel` owns the deployed state machine;
 `CombatWeapon` constrains the item/ammo adapters. Shutdown is a durability transition,
 not NPC death. The retrofit consumes a kit rather than a chassis to avoid ambiguous
 recipe ingredient selection. The management panel does not use the worker inventory.
+
+## Robot progression
+
+All five folded recipes call `RobotRecipes.Specialize`. A blank chassis is a crafting ingredient only. Disable decrafting of specialized items to protect their stored state. The mining computer has a separate recipe.
+
+`IRobotStatus.Report` supplies a snapshot for management panels. Each profession owns its task selection. Storage workers share repair, deployment and recall through `StorageRobotBase` and `SentinelRemote`. Their specialty hooks preserve garden policy and fishing tackle. Keep existing center keys and NPC names compatible with `RobotRegistry`.
+
+`RobotCargo` saves empty slots too, so old inventory lengths determine capacity. Preserve excess items separately. `RobotMovement` defines speed percentages. `UpgradeBars` checks costs before consuming eligible stacks. Mining supplies its own station storage and persists fleet levels per world. Combat retains its equipment, fixed backpack and retrofit tiers.
