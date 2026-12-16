@@ -10,11 +10,13 @@ All four mods support [nine game languages](./install.md#game-languages). Robot 
 
 ## Robot Assistant 0.2.0 · 2026-12-16
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [Gameplay video](https://youtu.be/OYOBNlyNP2w)
 
 Fishing, mining and combat robots join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included.
 
-## Auto Fishing 1.0.0 · Unreleased
+## Auto Fishing 1.0.0 · Submitted for review · 2026-12-16
+
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725)
 
 Automatic casts, reeling, bait priorities and catch filters for the automatic net.
 

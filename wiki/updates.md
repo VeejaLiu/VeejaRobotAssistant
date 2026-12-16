@@ -10,11 +10,13 @@ description: "按模组核对源码版本、待发布功能与变更记录，了
 
 ## 机器人助手 0.2.0 · 2026-12-16
 
-[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223)
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [五种机器人实机演示](https://youtu.be/OYOBNlyNP2w)
 
 新增钓鱼、采矿和战斗机器人，支持多人共享管理、护卫编队和矿站补给。新增钓鱼和战斗药水加成。
 
-## 自动钓鱼 1.0.0 · 待发布
+## 自动钓鱼 1.0.0 · 已提交审核 · 2026-12-16
+
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725)
 
 自动抛竿、收线、鱼饵排序和自动虫网筛选。
 

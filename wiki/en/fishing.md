@@ -4,6 +4,8 @@ description: "Start casting with K, choose bait priority, enable fast mode and t
 ---
 # Auto Fishing
 
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · 1.0.0 · Submitted for review
+
 ![Item](/AutomaticBugNet.png) [Recipe and total cost](./craft.md#automaticbugnet)
 
 ## Press K to start

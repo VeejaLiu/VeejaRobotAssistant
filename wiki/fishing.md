@@ -4,6 +4,8 @@ description: "按 K 自动抛竿与收线，配置鱼饵优先级、极速模式
 ---
 # 自动钓鱼 · Auto Fishing
 
+[Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · 1.0.0 · 已提交审核
+
 ![物品](/AutomaticBugNet.png) [制作材料与总成本](./craft.md#automaticbugnet)
 
 ## 按 K 开始
