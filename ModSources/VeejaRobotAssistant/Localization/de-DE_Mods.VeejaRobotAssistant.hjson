@@ -343,7 +343,7 @@ NPCs: {
 	MiningTerminal.DisplayName: Bergbauwächter
 	CombatSentinel.DisplayName: Kampfwächter
 	GardenSentinelRobot.DisplayName: Gartensentinel
-	WoodlandSentinelRobot.DisplayName: Waldsentinel-Roboter
+	WoodlandSentinelRobot.DisplayName: Waldsentinel
 }
 
 Dialogue: {

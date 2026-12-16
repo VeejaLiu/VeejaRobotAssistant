@@ -343,7 +343,7 @@ NPCs: {
 	MiningTerminal.DisplayName: Шахтёрский страж
 	CombatSentinel.DisplayName: Боевой страж
 	GardenSentinelRobot.DisplayName: Садовый страж
-	WoodlandSentinelRobot.DisplayName: Робот-сторожевой лес
+	WoodlandSentinelRobot.DisplayName: Лесной страж
 }
 
 Dialogue: {

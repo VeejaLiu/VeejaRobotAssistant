@@ -343,7 +343,7 @@ NPCs: {
 	MiningTerminal.DisplayName: Sentinelle minière
 	CombatSentinel.DisplayName: Sentinelle de combat
 	GardenSentinelRobot.DisplayName: Sentinelle du jardin
-	WoodlandSentinelRobot.DisplayName: Robot sentinelle des bois
+	WoodlandSentinelRobot.DisplayName: Sentinelle des bois
 }
 
 Dialogue: {

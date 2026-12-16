@@ -343,7 +343,7 @@ NPCs: {
 	MiningTerminal.DisplayName: Centinela minero
 	CombatSentinel.DisplayName: Centinela de combate
 	GardenSentinelRobot.DisplayName: Centinela del jardín
-	WoodlandSentinelRobot.DisplayName: Robot centinela del bosque
+	WoodlandSentinelRobot.DisplayName: Centinela del bosque
 }
 
 Dialogue: {

@@ -343,7 +343,7 @@ NPCs: {
 	MiningTerminal.DisplayName: Strażnik kopalni
 	CombatSentinel.DisplayName: Strażnik bojowy
 	GardenSentinelRobot.DisplayName: Strażnik Ogrodu
-	WoodlandSentinelRobot.DisplayName: Robot Strażniczy Lasu
+	WoodlandSentinelRobot.DisplayName: Strażnik Leśny
 }
 
 Dialogue: {

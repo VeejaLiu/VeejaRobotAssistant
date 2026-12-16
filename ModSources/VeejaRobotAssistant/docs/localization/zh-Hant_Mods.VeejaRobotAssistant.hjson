@@ -329,7 +329,7 @@ NPCs: {
 	MiningTerminal.DisplayName: "採礦哨兵"
 	CombatSentinel.DisplayName: "戰鬥哨兵"
 	GardenSentinelRobot.DisplayName: "花圃巡衛"
-	WoodlandSentinelRobot.DisplayName: "林地巡衛機器人"
+	WoodlandSentinelRobot.DisplayName: "林地巡衛"
 }
 
 Dialogue: {

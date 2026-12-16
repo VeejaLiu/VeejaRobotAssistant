@@ -343,7 +343,7 @@ NPCs: {
 	MiningTerminal.DisplayName: Mining Sentinel
 	CombatSentinel.DisplayName: Combat Sentinel
 	GardenSentinelRobot.DisplayName: Garden Sentinel
-	WoodlandSentinelRobot.DisplayName: Woodland Sentinel Robot
+	WoodlandSentinelRobot.DisplayName: Woodland Sentinel
 }
 
 Dialogue: {
