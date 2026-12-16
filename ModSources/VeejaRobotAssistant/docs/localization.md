@@ -1,6 +1,8 @@
 # Localization
 
-## Supported cultures
+Follow the [collection language policy](../../../AGENTS.md#全语言本地化). Keep Japanese, Korean and Traditional Chinese translations in this directory’s `localization/` subfolder until the target loader supports them.
+
+## Runtime cultures
 
 | Culture | File |
 | --- | --- |
@@ -17,7 +19,7 @@
 ## Rules
 
 1. Never display a hard-coded player-facing string from C#.
-2. Add a new key to English and Simplified Chinese first, then every other supported culture in the same change.
+2. Update every runtime locale and pending translation together in the same change.
 3. Keep format placeholders identical across languages: `{0}`, `{1}`, and format specifiers such as `{0:0.0}` are code, not text to translate.
 4. Preserve HJSON nesting and key names. Only the values should be translated.
 5. Use Terraria's established item and mechanic terminology wherever possible.

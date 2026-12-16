@@ -78,8 +78,9 @@ class Mine {
     bool CrossesRopeShaft(Point p)=>false;
     bool OpenLane(Point p)=>true;
     bool HasClimbingRope(Point p,int direction)=>p.X==22;
-    string? AccessProblem(Point goal,List<Point> path)=>AccessRoute(Dock,goal,path);
-    static string Text(string key)=>key;
+    NetworkText? AccessProblem(Point goal,List<Point> path)=>AccessRoute(Dock,goal,path);
+    sealed record NetworkText(string Key);
+    static NetworkText MiningMessage(string key)=>new(key);
     static class Main {public static void NewText(string s)=>throw new Exception(s);}
     void Trace(Miner m,string s){}
     bool Walk(Miner m,Point next){
@@ -301,7 +302,7 @@ def section(name, start, end):
 test = test.replace("// PRODUCTION_MINING", "".join([
     section("MiningNavigation.cs", "private Point PassageCell", "private static bool HasClimbingRope"),
     section("MiningNavigation.cs", "private int returnNodes", "private IEnumerable<Route?> FindTransfer"),
-    section("ShaftAccess.cs", "private static string? AccessRoute", "private bool ValidateMouth"),
+    section("ShaftAccess.cs", "private static NetworkText? AccessRoute", "private bool ValidateMouth"),
     section("MiningDoors.cs", "private bool FollowAccess", "\n}"),
 ]))
 

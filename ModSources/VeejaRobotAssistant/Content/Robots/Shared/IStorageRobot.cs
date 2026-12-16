@@ -12,6 +12,7 @@ public interface IStorageRobot : IRobotStatus
     string CustomDisplayName { get; }
     string CustomName { get; }
     Item[] InventoryItems { get; }
+    Terraria.Localization.NetworkText ActivityMessage();
     string ActivitySummary { get; }
     string SupplySummary { get; }
     int PendingJobs { get; }

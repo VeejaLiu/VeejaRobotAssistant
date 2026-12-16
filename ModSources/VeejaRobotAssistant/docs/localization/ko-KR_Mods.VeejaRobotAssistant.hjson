@@ -1,0 +1,671 @@
+Mining: {
+	FleetLevels: "채굴팀 · 곡괭이 {0}% · 이동 Lv.{1} · 적재 Lv.{2} ({3}칸)"
+	MapMiner: "채굴 로봇 #{0} · {1}"
+	ShaftRepair: "깊이 {0} 근처의 홍수 수직 갱도를 수리합니다."
+	WaterProtected: "({0}, {1})에 보호된 지역 또는 세계 가장자리."
+	WaterWiring: "{0}, {1})에 와이어를 보호하는 루트."
+	WaterActuator: "{0}, {1})의 스위치 제어 블록을 보호하기 위해 건너 뛰는 루트."
+	NeedRope: "{0} 로프 기다리고"
+	NeedTorch: "{0} 노선은 토치가 필요합니다."
+	NeedWaterTorch: "{0} 노선은 방수 토치를 필요로 합니다"
+	NeedManualLight: "빛 {0} 경로를 수동으로 사용하거나 자동 조명을 활성화"
+	NeedDrillII: "곡괭이 위력 부족 ({0}, {1})"
+	NeedDrillIII: "곡괭이 위력 부족 ({0}, {1})"
+	NeedDrillIV: "곡괭이 위력 부족 ({0}, {1})"
+	BeyondDrillLimit: "곡괭이 위력 부족 ({0}, {1})"
+	NoLightSite: "({0}, {1}) 근처의 토치 지원이 없습니다. 자동 재시동을 트리거하기 위해 빛을 추가하십시오."
+	NeedStone: "{0} 돌을 기다리고"
+	NeedSupport: "{0} 돌 또는 나무를 기다리고"
+	NeedFloor: "{0} 기성 플랫폼, 돌 또는 나무"
+	AuxLeft: "왼쪽 수직 갱도 {0} 타일, 깊이 {1}"
+	AuxRight: "오른쪽 수직 갱도 {0} 타일, 깊이 {1}"
+	MainDepth: "주 수직 갱도, 깊이 {0}"
+	BranchLeft: "수평 {0} 왼쪽"
+	BranchRight: "수평 {0} 오른쪽"
+	WaterLiquid: "({0}, {1}) 근처의 안전한 액체."
+	WaterFurniture: "({0}, {1})에 보호된 목표 또는 기계장치."
+	LakeProtected: "({0}, {1})에 보존 된 대형 풀. 이 섹션을 건너 뛰기."
+	BypassUnavailable: "({0}, {1}) 근처의 안전한 재조인이 없습니다. 측면 수직 갱도를 검사하십시오."
+	BypassOutside: "detour는 내 밖에있다. 이전 깊이를 복원하고 도달합니다."
+	BypassProgress: "갱구 detour {0}/{1} · 깊이 {2}에 주요 갱구를 Rejoining"
+	OreReturn: "메인 수직 갱도 깊이 {0}에 가까운 내 건너 뛰기 ore로 돌아가기."
+	OreBypassProgress: "Ore detour {0}/{1} · 깊이 {2}에서 메인 수직 갱도를 재조합"
+	BypassNeedsRope: "탈선을 계속하려면 로프 배치를 활성화하십시오."
+	TempleProtected: "정글 템플은 ({0}, {1})에 보호했습니다. 교체 수직 갱도를 검사하십시오."
+	AltarProtected: "알타르 (Altar)는 ({0}, {1})에 보호됩니다. 교체 수직 갱도를 검사하십시오."
+	WaterStone: "밀봉에 공급 돌 ({0}, {1}) 및 재기."
+	WaterOccupied: "({0}, {1}) 및 재량의 명확한 이동하십시오."
+	WaterRope: "수리 할 수있는 수직 갱도 로프 ({0}, {1}) 및 재."
+	WaterObject: "씰 사이트를 안전하게 ({0}, {1})로 삭제할 수 없습니다."
+	WaterInflow: "({0}, {1})의 지속적 인 흐름. 작업이 중지되었습니다."
+	ChestFound: "상자와 내용물 회수 중 ({0}, {1})"
+	NeedGoldKey: "상자를 열려면 보급함에 황금 열쇠가 필요합니다 ({0}, {1})"
+	NeedShadowKey: "상자를 열려면 보급함에 그림자 열쇠가 필요합니다 ({0}, {1})"
+	ChestLocked: "상자 잠금을 해제하고 다시 시도하세요 ({0}, {1})"
+	ChestBusy: "상자를 닫고 다시 시도하세요 ({0}, {1})"
+	ChestMissing: "내용물 정보가 없어 상자를 그대로 둡니다 ({0}, {1})"
+	ChestIncomplete: "상자가 온전하지 않아 철거를 중단했습니다 ({0}, {1})"
+	ChestRemovalDenied: "빈 상자를 철거할 수 없습니다 ({0}, {1})"
+	UnstableSand: "({0}, {1})의 불안정한 모래. 지원 및 자료를 확인하십시오."
+	ForceRetry: "포스 리트리 ({0})"
+	Skipped: "{0}의 변하지 않는 루트를 건너 뛸 수 있습니다. 다시 클릭 4 초 이내에 구호를 강제합니다."
+	SideShaft: "밧줄 갱구"
+	Switching: "창링 터널"
+	WaterBarrier: "({0}, {1})를 밀봉할 수 없습니다. 돌 공급 및 작업 영역을 확인하십시오."
+	WaterBehind: "({0}, {1}) 뒤에 액체. 반환 경로가 열리도록 격리하십시오."
+	UpgradeIron: "업그레이드 · {0} 철 / 리드 바"
+	UpgradeGold: "업그레이드 · {0} 골드 / 플래티넘 바"
+	NeedBars: "충분히 막대기. {0}"
+	Upgraded: "Fleet 업그레이드 · {0} 레벨 {1}"
+	Stalled: "Passage는, retrying 막았습니다"
+	ClearingFall: "Clearing 가을 블록"
+	Command: "/vjra mine - 광산 컴퓨터, 3 광부 및 공급 (단일 플레이어)"
+	Solo: "싱글 플레이 전용 → /vjra mine · 멀티플레이 → /robot mine status"
+	Exists: "통제 컴퓨터는 이미 이 세계에 설치됩니다."
+	RoomRequired: "광산 제어실에 이 컴퓨터를 배치하십시오. 다음 요구 사항을 확인하십시오."
+	Enclose: "벽, 바닥 및 지붕이있는 방을 닫습니다. 스캔은 8,192 내부 타일에 멈춥니 다."
+	Walls: "배경 벽을 가진 전체 실내를 커버하십시오."
+	Exit: "방 경계를 따라 문, 트랩 도어, 게이트 또는 플랫폼을 추가하십시오."
+	Chest: "보급품과 채굴한 자원을 보관할 수 있도록 이 방에 잠기지 않은 상자를 하나 이상 놓으세요."
+	Reconnect: "유효한 방에 컴퓨터를 배치하고 바퀴를 다시 연결하기 위해 마우스 오른쪽 단추로."
+	Repair: "채굴 로봇을 배치하기 전에 제어실을 완성하세요."
+	FollowFeet: "발 뒤꿈치"
+	Following: "발 뒤꿈치 ({0}, {1})"
+	MouthPosition: "입구 ({0}, {1})"
+	ResetMouth: "방의 밑에"
+	Edge: "세계 가장자리에 닫습니다."
+	RoomBoundary: "통제실 바깥쪽으로 이동하고 벽과 지면 intact를 남겨두십시오."
+	ConfirmSite: "자주 묻는 질문"
+	SiteConfirmed: "자주 묻는 질문"
+	SavedSite: "숙박 플랜"
+	CanConfirmSite: "어떤 광부를 배치하기 전에 입구를 저장할 수 있습니다."
+	QueueStart: "설치하기"
+	CancelStart: "자주 묻는 질문"
+	WaitingDeployment: "광업은 첫 번째 광부를 배치 할 때 시작됩니다."
+	Ground: "갱구에 단단한 배경에 대."
+	Headroom: "갱구의 위 2×2 공간을 지우십시오."
+	NoAccess: "2×2 노선이 없습니다. 잠글거나 문턱을 체크하십시오."
+	AccessLimit: "노선 검색 제한이 도달했습니다. 더 가까운 사이트를보십시오."
+	Nearby: "광산 컴퓨터의 15 타일 내에서 배포합니다."
+	Limit: "모든 8명의 광부가 배치됩니다."
+	Computer: "광업 통제 컴퓨터 온라인. 갱구 깊이를 놓고 각 측 갱도의 길이 여기에서."
+	Robot: "채굴 로봇"
+	Manage: "채굴 제어"
+	SideTitle: "광업 · {0} 로봇 · 메인 수직 갱도 {1} · 가장 깊은 터널 {2}"
+	Title: "광업 · {0} 로봇 · 깊이 도달 {1}"
+	Depth: "채굴 깊이"
+	Reach: "한쪽 길이"
+	Preview: "광산 미리보기"
+	On: "켜기"
+	Off: "끄기"
+	Rope: "주요과 옆 밧줄"
+	Lights: "장소 토치"
+	Bridge: "필 바닥 간격"
+	Track: "자주 묻는 질문"
+	Ignore: "돌과 먼지를 남겨두기"
+	SupplyReturn: "공급에 대한 반환"
+	FullReturn: "전체장편"
+	Retry: "리트리 블록 루트 ({0})"
+	TestStock: "무제한 토치, 로프 및 목재 플랫폼 스톤 {1} 나무 {0}"
+	Stock: "보급함과 상자 합계 · 횃불 {3} · 밧줄 {2} · 플랫폼 {4} · 돌 {1} · 나무 {0}"
+	PlanSection: "광산 계획"
+	ShaftSection: "(주)"
+	FleetSection: "뚱 베어"
+	SupplyTitle: "제품정보"
+	SupplyTransfer: "Shift + 클릭으로 이동"
+	SupplyTorches: "뚱 베어"
+	SupplyRopes: "밧줄"
+	SupplyStone: "팟캐스트"
+	SupplyWood: "담당자: Ms."
+	SupplyKeys: "주요 특징"
+	SupplyPlatforms: "회사연혁"
+	SupplyPlatformsHint: "교량과 바닥 사용 플랫폼은, 그 후에 돌 또는 나무를 사용합니다."
+	SupplyKeysHint: "수동 예금. 황금 열쇠는 보냈다. 그림자 열쇠는 재사용할 수 있습니다."
+	SupplyTorchesHint: "직접 배치할 수 있는 토치. 수중 사이트는 방수 토치를 요구합니다."
+	SupplyRopesHint: "밧줄, Vine 밧줄, 실크 밧줄, 웹 밧줄 및 양립한 형태 밧줄.\nThrowable 코일은 제외됩니다."
+	SupplyStoneHint: "돌, 회색 벽돌, 돌 석판, 화강암, 대리석, 그들의 매끄러운 변종,\n사암, 부드러운 사암, 사암 벽돌 및 사암 석판.\nlava, 임시 물개, 경계 물개 및 토치 지원을 위해 요구되는."
+	SupplyWoodHint: "나무, Boreal 나무, 리치 마호가니, 팜 나무, Ebonwood,\nShadewood, Pearlwood, Ash Wood, 다이너스티 우드 및 스포크 우드.\n지면을 위해 사용해, 지붕 지원 및 측에 물 장벽."
+	ImportSupplies: "상자에서 가져오기"
+	SuppliesMoved: "전송 {0} 항목."
+	NoSuppliesMoved: "공급 가능 또는 저장 없음."
+	SupplyRejected: "지원되지 않은 항목."
+	SupplyRowOnly: "이 행은 {0}만 가능합니다."
+	SupplyFull: "이 줄이 가득 찼습니다."
+	Chests: "상자 {0} · 빈칸 {1}/{2}"
+	Migrating: "이전 창고에 남은 {0}묶음을 옮길 수 있도록 상자를 비워 주세요."
+	Blocked: "타일에 방해 ({0}, {1}). 구출하기 전에 검사."
+	TabSettings: "광업 설정"
+	TabWarehouse: "창고"
+	TabUpgrades: "강화"
+	TabStatus: "실시간 상태"
+	PlanSize: "최대 깊이 {0}"
+	TotalWidth: "폭 {0}"
+	ReplanWarning: "여기에서 초기화 경로 진행."
+	SavedReplanWarning: "저장된 입구. 준비 할 때 miner를 배포합니다. 여기에서 이전 광산을 재설정하십시오."
+	BottomTooClose: "아래쪽에 {0} 타일을두고 수직 갱도에 충분한 공간을 끄는 입구를 이동합니다."
+	BottomProtected: "밑바닥 안전 완충기는 ({0}, {1})에 일을 방지합니다."
+	PickSlot: "곡괭이"
+	NeedPickaxe: "강화 탭에 곡괭이를 넣어 채굴을 시작하세요."
+	PickHint: "곡괭이 하나로 모든 로봇의 채굴 위력과 속도가 정해집니다. 빼면 일시 정지됩니다."
+	PickStats: "{0} · {1}% · {2} 틱/타격"
+	NeedPower: "곡괭이 위력 부족 ({0}, {1})"
+	MovementSection: "제품 설명"
+	CargoSection: "화물"
+	PartLevel1: "수평 1"
+	PartLevel2: "수평 2"
+	PartLevel3: "수평 3"
+	PartLevel4: "수평 4"
+	MovementGain: "더 빠른 산책과 등반 짧은 이동 및 반환 여행."
+	MovementMax: "모든 광부는 최고 속도로 걷고 상승합니다."
+	CargoGain: "광부 {0} → {1} 슬롯 당화물 · 여행 중 더 많은"
+	CargoMax: "각 광부는 항목의 {0} 슬롯을 수행 할 수 있습니다."
+	MovementUpgradeHint: "업그레이드는 모든 광부 산책과 상승이 더 빠릅니다."
+	CargoUpgradeHint: "각 채굴 로봇은 20칸으로 시작하며 레벨마다 20칸씩 최대 60칸까지 늘어납니다."
+	MaxPart: "최대 수준"
+	TestUpgradeSource: "테스트 속도 활성 · 인벤토리 우선, 그다음 상자"
+	UpgradeSource: "인벤토리 우선, 그다음 방 안의 상자. 즐겨찾기 제외."
+	BarsAvailable: "사용 가능한 {0} · 필요 {1}"
+	RouteSection: "기타 제품"
+	RoutesClear: "차단된 노선 없음."
+	WorkBlocked: "Temporarily 막힌. 자동적으로 재기."
+	ProtectedOnly: "만 보호 구역이 남아 있습니다."
+	WorkingNow: "채굴 중"
+	StoppedNow: "채굴 중지"
+	Complete: "모든 계획된 경로가 완료됩니다."
+	Pause: "일시 및 반환"
+	Start: "시작 / 이력서"
+	Pack: "팩 컴퓨터"
+	RecallNeedsSlot: "채굴 로봇을 회수하려면 인벤토리 한 칸을 비우세요."
+	PackedCargo: "접힌 광부는 {0} 스택을 보유하고 있습니다. 그것은 배포에 다시로드하려고합니다."
+	CargoNeedsSpace: "이 광부는 더 많은화물 공간을 필요로합니다. 통제실 상자에 있는 몇몇 방을 해방하고 다시 배치하십시오."
+	Recall: "팩 이 광부"
+	NoRobots: "컴퓨터 근처에 접힌 광부를 배포합니다."
+	Status: "로봇 {0} {1} 노선 진도 {2} 화물 {3}/{4}"
+	Returning: "관련 기사"
+	Idle: "대기 중"
+	DepotFull: "상자에 빈칸이 생길 때까지 대기 중"
+	Supply: "공급을 위한 대기"
+	Full: "화물 전체"
+	Shaft: "수직 갱도"
+	Left: "왼쪽 지점"
+	Right: "회사연혁"
+}
+
+Items: {
+	BlankRobot: {
+		DisplayName: "미특화 로봇"
+		Tooltip: "모루에서 전문 로봇으로 만드세요. 직업은 바꿀 수 없습니다."
+	}
+
+	FishingSentinelRemote: {
+		DisplayName: "접힌 낚시 로봇"
+		TypeName: "접힌 낚시 로봇"
+		Tooltip: "물가에 배치하세요. 관리 화면에서 낚싯대와 미끼를 장착하세요. 멀티플레이에서는 /robot put 명령을 사용하세요."
+		StateWorking: "자동 낚시 활성화"
+		StatePaused: "자동 낚시 paused"
+		PackedState: "{0}"
+		PackedInventory: "저장 · {0}/{1} 구멍, {2} 품목"
+	}
+
+	MiningComputer: {
+		DisplayName: "채굴 제어 컴퓨터"
+		Tooltip: "바닥에 설치하는 가로 3칸, 세로 5칸 단말기입니다. 우클릭하여 제어실의 벽, 배경 벽, 출입구와 상자를 확인하세요."
+	}
+
+	MiningRemote: {
+		DisplayName: "접힌 채굴 로봇"
+		Tooltip: "채굴 제어 컴퓨터 근처에서 사용하여 채굴팀에 합류합니다."
+	}
+
+	CombatFolded: {
+		DisplayName: "접힌 전투 로봇"
+		Tooltip: "여러 대를 배치할 수 있습니다. 호위 모드에서 자동으로 대형을 갖춥니다."
+	}
+
+	BlankBoard: {
+		DisplayName: "공백 칩 템플렛"
+		Tooltip: "1단계 칩 제작에 사용합니다."
+	}
+
+	UpgradeII: {
+		DisplayName: "MK-II 복고풍"
+		Tooltip: "그것의 관리 위원회에 있는 배치된 MK-I에 적합. 모든 장비를 지킵니다."
+	}
+
+	UpgradeIII: {
+		DisplayName: "MK-III 복고풍"
+		Tooltip: "그것의 관리 위원회에 있는 배치된 MK-II에 적합. 모든 장비를 지킵니다."
+	}
+
+	Stabilizer: {
+		DisplayName: "사격 제어 칩 I"
+		Tooltip: "기체의 탄 퍼짐을 없애고 목표의 이동을 예측합니다. 피해량 +5%"
+	}
+
+	Predictive: {
+		DisplayName: "사격 제어 칩 II"
+		Tooltip: "기체의 탄 퍼짐을 없애고 목표의 이동을 예측합니다. 피해량 +10%, %p 치명타 확률 +10"
+	}
+
+	Recycler: {
+		DisplayName: "보급 칩 I"
+		Tooltip: "25% 추가 확률로 탄약을 절약합니다. 빈칸을 배낭에서 채웁니다."
+	}
+
+	PrecisionFeed: {
+		DisplayName: "보급 칩 II"
+		Tooltip: "50% 추가 확률로 탄약을 절약합니다. 탄약을 보충하고 모든 칸이 차면 배낭에서 직접 사용합니다."
+	}
+
+	Alloy: {
+		DisplayName: "장갑 칩 I"
+		Tooltip: "최대 내구도 +30%, 피격당 피해 −10"
+	}
+
+	Deflector: {
+		DisplayName: "장갑 칩 II"
+		Tooltip: "최대 내구도 +60%, 피격당 피해 −20. 넉백 면역."
+	}
+
+	RepairChipI: {
+		DisplayName: "자가 수리 칩 I"
+		Tooltip: "비전투 회복 속도 +50%. 가동 중단 시간 −25%."
+	}
+
+	RepairChipII: {
+		DisplayName: "자가 수리 칩 II"
+		Tooltip: "비전투 회복 속도가 2배가 되고 중단 시간이 절반이 됩니다. 전투 중 매초 최대 내구도의 0.5%를 회복합니다."
+	}
+
+	GardenSentinelRemote: {
+		DisplayName: "접힌 정원 로봇"
+		Tooltip: "이 거주 정원 로봇을 배포합니다. 접힌 형태로 이름을 보존하고 재고를 보관하십시오."
+		TypeName: "접힌 정원 로봇"
+		StateWorking: "자동화: 일"
+		StatePaused: "자동화: paused"
+		PackedState: "{0}"
+		PackedInventory: "저장: {0}/{1} 구멍, {2} 품목"
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: "접힌 벌목 로봇"
+		Tooltip: "이 주민 트리 커팅 로봇을 배포합니다. 이름을 보존하고 재고를 저장하십시오."
+		TypeName: "접힌 벌목 로봇"
+		StateWorking: "자동화: 일"
+		StatePaused: "자동화: paused"
+		PackedState: "{0}"
+		PackedInventory: "저장: {0}/{1} 구멍, {2} 품목"
+	}
+}
+
+Fishing: {
+	CheckFailed: "낚시 체크가 실패합니다. 다시 시도하십시오. 클라이언트 로그를 참조하십시오."
+	Power: "부유물에 현재 어업 힘 {0}"
+	Base: "막대 {0} + 미끼 {1} = 기본 힘 {2}"
+	Weather: "비 {0}% 구름 {1}% 시간 {2}%"
+	Moons: "달의 위상 {0}% 혈관 달 {1}%"
+	Extra: "환경 {0} 기타 {1} 추름 +{2}"
+	Penalty: "효과적인 연못 {0}/{1} 도와 연못 조정 {2} 점"
+	Pond: "효과적인 액체 타일 {0} · 전체 전력 필요 {1}"
+	Tackle: "막대 · {0} 미끼 · {1} ×{2}"
+	Small: "너무 작은 연못. 적어도 75 효과적인 타일 필요."
+	Lava: "Lava는 호환 가능한 극 또는 미끼를 요구합니다."
+	NoWater: "수평으로 20 타일 내에서 표면 없음 및 수직으로 12."
+	Blocked: "캐스트가 차단됩니다. 오프닝에 더 가까이 이동하십시오."
+	Last: "마지막으로이 세션을 잡아 · {0}"
+	NeedRod: "Tackle의 낚시 극을 Equip."
+	NeedBait: "Tackle에 bait를 추가합니다. Truffle Worms는 건너 뛸 수 있습니다."
+	Full: "창고가 가득 찼습니다. 재개하려면 한 칸을 비우세요."
+	Casting: "라인 캐스트. 비트를 기다리고 있습니다."
+	Ready: "캐스트에 준비."
+	Reeling: "캐치에 권선!"
+	BaitCount: "활동 미끼 ×{0}"
+	Solo: "싱글 플레이 전용 → /vjra fish · 멀티플레이 → /robot status"
+	Command: "/vjra fish 낚시 Sentinel, 막대 및 50 미끼를 부여합니다."
+}
+
+NPCs: {
+	FishingSentinelRobot.DisplayName: "낚시 로봇"
+	MiningTerminal.DisplayName: "채굴 로봇"
+	CombatSentinel.DisplayName: "전투 로봇"
+	GardenSentinelRobot.DisplayName: "정원 로봇"
+	WoodlandSentinelRobot.DisplayName: "벌목 로봇"
+}
+
+Dialogue: {
+	Working: ". 일"
+	Paused: "뚱 베어"
+	Left: "뚱 베어"
+	Right: "(주)"
+	Resting: "이름 *"
+	Patrolling: "팟캐스트"
+	ActivityPaused: "자동화는 paused"
+	SeedInventory: "씨앗: {0}"
+	AcornInventory: "에이콘: {0}"
+	StatusCard: "{0} · {1}\n{2}\n일 지역: 센터 {3}, {4} | 수평 +/- {5} | 수직 +/- {6}\n큐: {7} | {8}"
+	Job: {
+		Harvest: "a 추수 작업"
+		ClearWeed: "재배자 정리 작업"
+		Plant: "사업소개"
+		Pickup: "a 픽업 작업"
+	}
+
+	GardenActivity: {
+		Harvest: "{0}, {1}에서 허브를 수확"
+		ClearWeed: "{0}, {1}의 명확한 재배자 성장"
+		Plant: "{0}, {1}에서 씨앗을 재배"
+		Pickup: "{0}, {1}의 수집 공급"
+	}
+
+	WoodlandActivity: {
+		ChopTree: "{0}, {1}의 나무를 선택"
+		ClearWeed: "{0}, {1}의 명확한 지상 덮개"
+		PlantAcorn: "{0}, {1}의 아콘을 재배"
+		Pickup: "{0}, {1}의 수집 공급"
+	}
+}
+
+Logs: {
+	Fishing: {
+		Completed: "잡았 a 항목 에 {0}"
+		Discarded: "{0}에 만회된 부유물"
+	}
+
+	WorkAreaMoved: "일 지역 이동. 새로운 센터: {0}, {1}."
+	WorkAreaResized: "일 지역 resize. 수평한 반경: {0}; 수직 반경: {1}."
+	Woodland: {
+		Deployed: "배포합니다. 숲 센터 : {0}, {1}; 매 5 초 스캔."
+		ScanStarted: "스캔이 시작되었습니다. 센터 : {0}, {1}; acorns : {2}."
+		ScanFound: "스캔은 {0} 일자리를 찾았습니다. 대상 나무 : {1}; 큐: {2}."
+		ScanIdle: "스캔이 작동하지 않습니다. 자격이 된 나무 : {0}. 계속 순찰."
+		Selected: "선택 {0}; 큐: {1}."
+		Completed: "완료 {0}."
+		Discarded: "{0}을 변경했습니다."
+		Unreachable: "분리 가능한 {0} (고도 다름)."
+		Cutting: "{0}, {1}에서 나무 절단."
+		Collecting: "수집 {0}."
+		Planted: "{0}, {1}의 에이콘을 심었습니다."
+		PickedUp: "픽업 {0}x {1}."
+		Resting: "{0:0.0}s를 위해 휴식하는 순찰."
+		Heading: "{1:0.0}s까지를 위해 {0}를 두는 순찰."
+		Obstacle: "장애물 : 숲 센터로 돌아와 {0}을 버려."
+		PatrolObstacle: "Patrol 장애물 : 숲 센터로 돌아갑니다."
+		Job: {
+			ChopTree: "초프 트리 ({0}, {1})"
+			ClearWeed: "맑음 ({0}, {1})"
+			PlantAcorn: "식물 에이콘 ({0}, {1})"
+			Pickup: "픽업 아이템 #{0} ({1}, {2})"
+			None: "업무안내"
+		}
+	}
+
+	Garden: {
+		ScanFound: "스캔 발견 {0} 작업(s); 큐: {1}."
+		ScanIdle: "스캔은 새로운 작업을 찾을 수 없습니다."
+		Selected: "선택 {0}; 큐: {1}."
+		Completed: "완료 {0}."
+		Discarded: "불완전한 {0}."
+		PickedUp: "픽업 {0}x {1}."
+	}
+}
+
+UI: {
+	PackedBag: "(주)"
+	PackedSlots: "{0}  {1}/{2}"
+	PackedOverflow: "오버 플로우 스토리지에 {0} 추가 스택"
+	ShowContents: "저장된 아이템을 볼 수 있는 Shift"
+	Repair: "제품 정보"
+	Rebuilding: "손상 · 수리 ({0}s)"
+	RebuildHint: "{0}s에 의해 수리 시간을 삭감하는 1개의 unfavorited 철 또는 지도 막대기를 보내십시오."
+	RepairHint: "재고에서 1개의 unfavorited 철 또는 지도 막대기를 사용하여 25% HP를 복원하십시오."
+	Recovering: "HP가 20%에 도달 할 때까지 일시 정지."
+	Storage: "관리"
+	TabArea: "작업 구역"
+	TabWarehouse: "창고"
+	TabService: "강화"
+	TabPower: "낚시 위력"
+	TabTackle: "낚시 장비"
+	TacklePole: "낚싯대"
+	TackleBait: "Bait · 왼쪽에서 오른쪽으로 사용"
+	TackleHint: "Drag 또는 Shift-click 을 장착하거나 제거하십시오. 기어는화물 슬롯을 사용하지 않습니다."
+	UnequipTackle: "모든 낚시 장비 해제"
+	TakeAllFish: "모든 화물 페이지 가져 오기 (모든화물 페이지)"
+	FishLeftovers: "전체 발명품. 낚시 Sentinel에서 체류하는 물품을 재개합니다."
+	FishCargo: "창고 Lv.{0} · {1} 슬롯"
+	FishExpand: "{0} 슬롯으로 확장"
+	FishCost: "재고있음 {0} (소유 / 필요) {1} / {2}"
+	FishMax: "최대 용량 도달"
+	WatchFishing: "닫는 부대 및 재시작"
+	TransferFishing: "Inventory (자동 일시 중지)"
+	TabStatus: "(주)"
+	CenterTitle: "센터 좌표"
+	SizeTitle: "타일의 총 크기"
+	CenterX: "X 위치"
+	CenterY: "Y 위치"
+	AreaWidth: "제품 정보"
+	AreaHeight: "(주)대영"
+	BlueArea: "블루 · 작업 영역"
+	GreenPots: "녹색 · 도달 냄비"
+	RedBlocked: "빨강 · Unreachable"
+	AcornHint: "일반 또는 홀로즈드 잔디에 재배 할 수있는 도토리를 공급합니다."
+	AreaStep: "화살표는 한 타일을 이동합니다. 각 크기는 추가하거나 측면 당 하나의 타일을 제거합니다."
+	UsedSlots: "저장 · {0}/{1}의 구멍"
+	HealthTitle: "건강 및 수리"
+	DriveTitle: "이동 향상"
+	NextSpeed: "다음 속도 {0}% · {1} 사용 가능한 {2}/{3}"
+	PendingJobs: "작업 · {0}"
+	HealthValue: "건강 · {0} / {1}"
+	InspectionHint: "단일 플레이어에서, 이 창을 닫을 때 작업 이력서."
+	ManagementTitle: "관리 {0}"
+	StorageHint: "제목 표시 줄을 드래그; 빠른 입금으로 클릭하거나 인출"
+	WorkAreaCenter: "센터: {0}, {1} | 범위: +/-{2} x +/-{3}"
+	RobotSpeed: "속도 Lv. {0} · {1}%"
+	SpeedMax: "최대."
+	SpeedUpgrade: "업그레이드 ↑"
+	SpeedBars1: "철 또는 리드 바"
+	SpeedBars2: "골드 또는 플래티넘 바"
+	SpeedHint: "{0}% 속도에 도달하려면 클릭하십시오. 재고 있음 {1} · {2}/{3} (즐거움 제외)."
+	PlantBalanced: "플랜트 • 균형"
+	PlantBalancedHint: "종자가있는 일반적인 허브를 재고로 재배하십시오. 장소를 재개하려면 클릭하십시오."
+	PlantOriginal: "Planting • 장소의 재건"
+	PlantOriginalHint: "수확 후 일치하는 씨앗을 기다리십시오. 새로운 냄비를 균형 잡힌. 취소 예약 및 변경을 클릭합니다."
+	Rename: "이름 *"
+	Close: "뚱 베어"
+	GardenLegend: "Blue는 작업 영역, 녹색 표시 접근 가능한 재배자 및 적색 표 제한 가능한 공간 또는 재배자를 표시합니다."
+	ShowWorkArea: "쇼 일 지역"
+	HideWorkArea: "Hide 작업 영역"
+	MoveWorkAreaUp: "이동 작업 영역 1 타일"
+	MoveWorkAreaDown: "이동 작업 영역 아래로 한 타일"
+	MoveWorkAreaLeft: "이동 작업 영역 왼쪽 한 타일"
+	MoveWorkAreaRight: "작업 영역 오른쪽 한 타일 이동"
+	HorizontalWorkArea: "수평한 일 지역"
+	VerticalWorkArea: "수직 작업 영역"
+	HorizontalShrinkHint: "각 측에 1개의 도와에 의하여 수평한 일 범위를 감소시키십시오"
+	HorizontalExpandHint: "각 측에 1개의 도와에 의하여 수평한 일 범위를 증가하십시오"
+	VerticalShrinkHint: "위와 밑에 1개의 도와에 의하여 수직 일 범위를 감소시키십시오"
+	VerticalExpandHint: "위와 밑에 1개의 도와에 의하여 수직 일 범위를 증가하십시오"
+	RenameTitle: "로봇 이름"
+	RenameHint: "이름을 입력 (최대 20 문자)"
+	Confirm: "제품정보"
+	Cancel: "(주)"
+	Recall: "회수"
+}
+
+Configs: {
+	MiningAutomationConfig: {
+		FastMiningTest: {
+			Label: "빠른 광업 시험"
+			Tooltip: "명확한 길을 따라 텔레포트하고 진드기에 의하여 광부 당 광부 당 64 작업 단계까지 실행합니다. 토치 (하수 토치 포함), 밧줄 및 나무 플랫폼은 무제한입니다. 광부는 아직도 떨어지는 구획을 기다리고 액체를 흐릅니다. 당신이 맨끝에서 그것을 시작할 때까지 각 세계 짐에 광업 pauses. 시험 후에 끌기."
+		}
+
+		MiningLogging: {
+			Label: "배경 광산 로그"
+			Tooltip: "채팅 메시지를 보내거나 마이닝 속도를 변경하지 않고 client.log에 광산 할당, 진행 및 장애물을 작성하십시오. 기본적으로 활성화됩니다."
+		}
+
+		PreventFlooding: {
+			Label: "물개 물, 꿀 및 lava"
+			Tooltip: "물, 꿀 또는 라바의 작은 수영장을 밀봉하십시오. 동일한 액체의 32 개 이상의 연결된 타일로 풀을 피하십시오. 라바는 돌을 필요로합니다. 로프 배치가 활성화 될 때 홍수 메인 수직 갱도 행을 수리하고 로프를 교체하십시오."
+		}
+
+		DisplayName: "광업 Sentinel 자동화"
+		Rope: {
+			Label: "주요과 옆 밧줄"
+			Tooltip: "메인 수직 갱도와 측면 수직 갱도를 각 100 타일을 라인으로합니다. 예비 일반 로프, 다음 Vine, 실크 또는 웹 로프를 사용합니다. 코일은 제외됩니다."
+		}
+
+		Lights: {
+			Label: "장소 토치"
+			Tooltip: "대부분의 24 타일에서 조명이 필요합니다. 토치 밖으로 공급을 기다리십시오. 비활성화되면 수동으로 조명을 제공하십시오."
+		}
+
+		Bridge: {
+			Label: "교량 격차"
+			Tooltip: "누락 된 바닥, 돌 또는 나무에 대 한 첫 번째 플랫폼 사용."
+		}
+
+		Track: {
+			Label: "ore 정맥을 따르십시오"
+			Tooltip: "광산에서 노출된 광맥을 추적합니다. 모드 광석도 포함하며 위험한 블록과 곡괭이로 캘 수 없는 광석은 건너뜁니다."
+		}
+
+		CollectTerrain: {
+			Label: "먼지와 돌을 수집"
+			Tooltip: "비활성화되면,이 땅에 떨어지십시오."
+		}
+
+		SupplyReturn: {
+			Label: "공급에 대한 반환"
+			Tooltip: "다른 루트를 먼저 시도하십시오. 사용할 수없는 경우, 집에 돌아 오거나 비활성화 될 때 현장을 기다리십시오. 재입력은 자동으로 작동합니다."
+		}
+
+		FullReturn: {
+			Label: "전체장편"
+			Tooltip: "아이템이 적합하지 않을 때, 언로드 및 나머지 방울을 다시 복원 작업 사이트에 반환."
+		}
+
+		Preview: {
+			Label: "내 미리보기"
+			Tooltip: "광산을 관리하면서 첫 3단계를 오버레이합니다."
+		}
+	}
+
+	RobotAssistantClientConfig: {
+		DisplayName: "Veeja 로봇 보조"
+		EnableDebugLogging: {
+			Label: "Enable debug 로깅"
+			Tooltip: "클라이언트 로그에 로봇 스캔 및 작업 이벤트를 작성하고 채팅에 summaries를 보냅니다. 기본적으로 비활성화합니다. 오류는 항상 로그인됩니다. 배경 광산 로그 제어 마이닝 진단 별도로."
+		}
+
+		ScanIntervalSeconds: {
+			Label: "검사 간격 (둘째로)"
+			Tooltip: "종종 유휴 로봇은 새로운 일을 위해 할당 된 영역을 검사합니다."
+		}
+
+		GardenWorkRadius: {
+			Label: "정원 일 반경 (tiles)"
+			Tooltip: "수평 거리 정원 로봇은 배포 센터에서 관리합니다."
+		}
+
+		WoodlandWorkRadius: {
+			Label: "Woodland 일 반경 (tiles)"
+			Tooltip: "우드랜드 로봇은 배포 센터에서 관리합니다."
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: "작업 영역에서 배포"
+			Tooltip: "로봇이 배포 될 때마다 작업 영역 오버레이를 표시합니다. 그것은 여전히 관리에 견인 할 수 있습니다."
+		}
+	}
+}
+
+Messages: {
+	NoRobotNearby: "{0}칸 안에 로봇이 없습니다."
+	RemoteGranted: "Folded Garden Sentinel이 받았습니다. 여행 모드를 연구하여 복제합니다."
+	NoRobot: "No Garden Sentinel은 현재 배포됩니다."
+	RobotPacked: "Garden Sentinel은 이름과 재고 보존 된 접힌 형태로 회상했습니다."
+	RobotRenamed: "로봇은 \"{0}\"로 이름을 변경했습니다."
+	SeedsGranted: "각 칼륨 허브 씨앗의 25을받습니다."
+	TestKitGranted: "정원과 Woodland Sentinels, 7개의 종자 유형, 50 acorns, 50의 찰흙 남비 및 먼지 막대를 둘 다 받았습니다."
+	MultiplayerHelp: "보관 → /robot {0} put · 꺼내기 → take 1 · 내용 → status"
+	RobotDeployed: "{0} 배포. 작업 영역 센터: {1}, {2}."
+	WorkAreaMoved: "{0}: 작업 영역으로 이동 {1}, {2}."
+	WorkAreaResized: "{0}: 수평한 +/- {1}, 수직 +/- {2}에 resize 일 지역."
+	ManagementClosed: "{0}에 대한 관리 폐쇄. 숨겨진 작업 영역."
+}
+
+Combat: {
+	TabEquipment: "장비"
+	TabBackpack: "(주)"
+	TabSettings: "전투 설정"
+	TabUpgrades: "강화"
+	EquipmentHelp: "당신의 재고목록에서 일치하는 구멍에 끌기 품목."
+	SlotHelp: "Counts show Unlocked slots. 슬롯이 표시된 ×를 잠금 해제하는 업그레이드."
+	BagUsed: "{0}/{1}의 구멍"
+	ModeLabel: "(주)"
+	PriorityLabel: "주요연혁"
+	Anchor: "닻 ({0}, {1})"
+	PatrolRadius: "Patrol 범위"
+	Capacity: "무기 {0} · 암모 {1} · 칩 {2}"
+	KitReady: "키트 준비"
+	KitMissing: "unfavorited 장비 필요"
+	UpgradeDone: "섀시 업그레이드"
+	SelectedItemsGranted: "부여 됨: {0}"
+	WoodlandGranted: "우드랜드 센티넬(Folded Woodland Sentinel)을 수여했습니다."
+	CommandInventoryFull: "세트를 받으려면 일반 인벤토리 {0}칸을 비우세요. 지급된 아이템이 없습니다."
+	CommandDescription: "로봇 시험 장비, 농업 공급, 또는 /vjra의 밑에 로봇 행동을 선정하십시오."
+	CommandUsage: "/vjra garden (기본) | woodland | seeds | init (로봇 두 대와 보급품)"
+	CommandGarden: "첫 번째 정원 로봇 → /vjra status (s) | recall (r) · 12칸 이내 가장 가까운 로봇 → name <name>"
+	CommandCombat: "/vjra combat kit (기본, 싱글 플레이 전용) | robot (MK-I)"
+	CommandSupplies: "/vjra combat weapon (활) | ammo (화살) | chip (사격 제어 칩 I)"
+	ChassisGranted: "접힌 MK-I 전투 Sentinel을 부여했습니다. 가득 차있는 시동기 장비를 위해 /vjra combat를 사용하십시오."
+	StarterKitGranted: "지급됨 · MK-I, 나무 활, 200 개의 나무 화살, 사격 제어 칩 I. 로봇을 배치하고 관리 화면에서 활과 탄약을 장착하세요."
+	Tier: "전투 포좌 층: MK-{0}"
+	Title: "전투 Sentinel/MKV-{0}"
+	Talk: "무기, 로드 매칭 ammo, 또는 순찰 모드를 선택하십시오."
+	MultiplayerHelp: "장착 → /robot {0} put · 꺼내기 → take 1 · 따라오기 → mode escort"
+	Limit: "근처에 명확한 공간이 없습니다. 이 sentinel을 배포하기 위해 열린 영역에 이동하십시오."
+	NeedInventory: "안전한 반송에 1개의 재고 슬롯을 해방하십시오. 품목이 이동되지 않았습니다."
+	Manage: "관리"
+	Recall: "회수"
+	Durability: "내구도"
+	Weapons: "무기"
+	Ammo: "탄약"
+	Backpack: "배낭 • 이동을 클릭 Shift-click"
+	BackpackRejected: "배낭 전체 또는 접힌 로봇은 보관할 수 없습니다."
+	Chips: "칩"
+	Mode: "형태: {0}"
+	Priority: "대상: {0}"
+	Guard: "경비"
+	Escort: "호위"
+	Patrol: "순찰"
+	Nearest: "가장 가까운 적"
+	Strongest: "체력이 가장 높은 적"
+	Boss: "보스 우선"
+	Reanchor: "여기에 앵커"
+	Range: "범위: 좌우 {0}칸"
+	UpgradeToII: "MK-II · +1 칩, +2 ammo 슬롯"
+	UpgradeToIII: "MK-III · +1 칩, +1 무기 슬롯"
+	MaxTier: "MK-III · 완전 업그레이드"
+	BaseVitals: "최대 체력 {0} · 회복 {1}%/초 · 수리 {2} 초"
+	KitIIHint: "MK-II · 철/납 ×10 · 은/텅스텐 ×5"
+	KitIIIHint: "MK-III · 금/백금 ×10 · 보석 ×3"
+	WeaponRejected: "지원되지 않은 무기. 바닐라 반복기를 시도, Molten Fury, Phoenix Blaster 또는 Laser Rifle."
+	SlotRejected: "호환 항목 또는 중복 칩 지점. 아무것도 이동했다."
+	Ready: "지원하다"
+	Fighting: "관련 항목"
+	Empty: "무기 또는 일치 ammo 없음 - 자동 레이저 준비"
+	Unsupported: "무기 지원되지 않음"
+	Disabled: "진행중인 자동차 수리 - 남아있는 {0}s"
+	Damaged: "손상된 포좌"
+	BasicMetal: "어떤 구리/Tin 막대기"
+	SilverTier: "실버/텅스텐 바"
+	ChipGem: "아무 보석"
+	GoldTier: "모든 골드 / 플래티넘 바"
+}
+
+Projectiles: {
+	CombatPhaseBolt.DisplayName: "Combat 단계 놀이쇠"
+	CombatReturnDisc.DisplayName: "Combat 반환 디스크"
+	CombatSpark.DisplayName: "Combat 불꽃"
+}

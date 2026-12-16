@@ -95,8 +95,22 @@ internal static class Network
         if (slot < 58) Main.LocalPlayer.inventory[slot] = ItemIO.Receive(reader, true, true);
     }
 
-    private static void Reply(Player p, string text) =>
-        ChatHelper.SendChatMessageToClient(NetworkText.FromLiteral(text), Color.LightGreen, p.whoAmI);
+    // Send keys and parameters. Each player resolves the reply in their own language.
+    private static NetworkText Local(string key, params object[] args) =>
+        NetworkText.FromKey("Mods.VeejaRobotAssistant." + key, args);
+
+    private static void Reply(Player p, NetworkText text) =>
+        ChatHelper.SendChatMessageToClient(text, Color.LightGreen, p.whoAmI);
+
+    private static NetworkText InventoryList(Item[] bag)
+    {
+        var slots = bag.Select((item, i) => (item, i)).Where(slot => !slot.item.IsAir).ToArray();
+        if (slots.Length == 0) return NetworkText.FromLiteral("");
+        string format = string.Join(", ", slots.Select((slot, n) =>
+            $"{slot.i + 1}:{{{n}}}×{slot.item.stack}"));
+        return NetworkText.FromFormattable(format, slots.Select(slot =>
+            NetworkText.FromKey(Lang.GetItemName(slot.item.type).Key)).ToArray());
+    }
 
     // Only the server moves whole stacks. Concurrent requests recheck the source
     // and a full inventory leaves the original stack in place.
@@ -124,7 +138,7 @@ internal static class Network
             case MiningRemote miner:
                 string? error = miner.Install(MiningStation.Current, p);
                 if (error == null) item.TurnToAir();
-                else Reply(p, MiningStation.Text(error));
+                else Reply(p, Local("Mining." + error));
                 SyncSlot(p, slot);
                 break;
         }
@@ -139,7 +153,7 @@ internal static class Network
             if (!WorldGen.InWorld(desk.X, desk.Y, 10) || !p.WithinRange(desk.ToWorldCoordinates(), 240)) return;
             Tile t = Main.tile[desk.X, desk.Y];
             if (!MiningControlTile.IsComputer(t) || t.TileFrameX != 0 || t.TileFrameY != 0) return;
-            Reply(p, station.Connect(desk) ? "/robot mine start | stop | recall" : MiningStation.Text("Repair"));
+            Reply(p, station.Connect(desk) ? NetworkText.FromLiteral("/robot mine start | stop | recall") : Local("Mining.Repair"));
             return;
         }
 
@@ -165,10 +179,10 @@ internal static class Network
             if (action == "unpick" && !station.Pickaxe.IsAir)
             {
                 int free = Array.FindIndex(p.inventory, 0, 50, item => item.IsAir);
-                if (free < 0) { Reply(p, MiningStation.Text("RecallNeedsSlot")); return; }
+                if (free < 0) { Reply(p, Local("Mining.RecallNeedsSlot")); return; }
                 if (station.ExchangePickaxe(ref p.inventory[free])) SyncSlot(p, free);
             }
-            if (action == "start" && !station.HasPickaxe) { Reply(p, station.ToolSummary); return; }
+            if (action == "start" && !station.HasPickaxe) { Reply(p, Local("Mining.NeedPickaxe")); return; }
             if (action == "start" && !station.Running && !station.AwaitingMiner && station.CheckRoom(false))
             {
                 int depth = args.Length > 2 && int.TryParse(args[2], out int d) ? Math.Clamp(d, 10, 2400) : station.Mouth == Point.Zero ? 30 : station.Depth;
@@ -176,7 +190,7 @@ internal static class Network
                 Point mouth = station.Mouth == Point.Zero ? station.DefaultMouth : station.Mouth;
                 if (args.Length >= 6 && int.TryParse(args[4], out int dx) && int.TryParse(args[5], out int dy))
                     mouth = station.Desk + new Point(Math.Clamp(dx, -80, 80), Math.Clamp(dy, -80, 80));
-                if (station.MouthProblem(mouth) is string reason) { Reply(p, reason); return; }
+                if (station.MouthMessage(mouth) is NetworkText reason) { Reply(p, reason); return; }
                 station.ToggleWork(new(mouth, depth, reach));
             }
             if (action == "upgrade" && args.Length == 3 &&
@@ -197,10 +211,11 @@ internal static class Network
             {
                 for (int rowIndex = 0; rowIndex < station.Supplies.Length; rowIndex++)
                 {
-                    string contents = List(station.Supplies[rowIndex]);
-                    if (contents.Length > 0) Reply(p, $"#{rowIndex + 1} · {contents}");
+                    Item[] rowItems = station.Supplies[rowIndex];
+                    if (rowItems.Any(item => !item.IsAir))
+                        Reply(p, NetworkText.FromFormattable("#{0} · {1}", rowIndex + 1, InventoryList(rowItems)));
                 }
-                Reply(p, station.StockSummary());
+                Reply(p, station.StockMessage());
                 return;
             }
             if (action == "stop" && (station.Running || station.AwaitingMiner)) station.ToggleWork(station.Selected);
@@ -210,7 +225,14 @@ internal static class Network
                 if (args.Length > 2 && !int.TryParse(args[2], out miner)) return;
                 if (miner > 0 && miner <= station.Fleet.Count) station.Recall(p, station.Fleet[miner - 1]);
             }
-            Reply(p, $"Mining × {station.Fleet.Count} · {station.Running} · {station.Selected} · {station.ToolSummary}");
+            var plan = station.Selected;
+            Reply(p, NetworkText.FromFormattable("{0} × {1} · {2} · {3} · {4} {5} · {6} {7} · {8}",
+                Local("Mining.Robot"), station.Fleet.Count, Local(station.Running ? "Mining.WorkingNow" : "Mining.StoppedNow"),
+                Local("Mining.MouthPosition", plan.Site.X, plan.Site.Y), Local("Mining.Depth"), plan.Depth,
+                Local("Mining.Reach"), plan.Reach, station.HasPickaxe
+                    ? Local("Mining.PickStats", NetworkText.FromKey(Lang.GetItemName(station.Pickaxe.type).Key),
+                        station.PickPower, station.DigTicks)
+                    : Local("Mining.NeedPickaxe")));
             return;
         }
 
@@ -218,7 +240,7 @@ internal static class Network
         var npc = Main.npc.Where(n => n.active && n.ModNPC is IStorageRobot or CombatSentinel &&
             (i == 0 || n.whoAmI == id) && p.WithinRange(n.Center, 320))
             .OrderBy(n => p.DistanceSQ(n.Center)).FirstOrDefault();
-        if (npc == null) { Reply(p, "No robot within 20 tiles."); return; }
+        if (npc == null) { Reply(p, Local("Messages.NoRobotNearby", 20)); return; }
         string verb = args.ElementAtOrDefault(i) ?? "status";
         string value = args.ElementAtOrDefault(i + 1) ?? "";
         int number = int.TryParse(value, out int v) ? v : 0;
@@ -284,10 +306,18 @@ internal static class Network
                 break;
         }
         npc.netUpdate = true;
-        static string List(Item[] bag) => string.Join(", ", bag.Select((item,k) => item.IsAir ? "" : $"{k+1}:{item.Name}×{item.stack}").Where(s => s != ""));
         slots = worker?.InventoryItems ?? combat!.Kit.Items;
-        string settings = worker != null ? $"{worker.Report.Detail} · {RobotCargo.Used(slots)}/{slots.Length}" : $"{combat!.Kit.Mode} · {combat.Kit.Priority} · {combat.Kit.PatrolTiles}";
-        Reply(p, $"#{npc.whoAmI} {npc.FullName} {settings} {List(slots)}" +
-            (fish == null ? "" : $" | gear {List(fish.Tackle.Slots)}"));
+        NetworkText name = worker != null && !string.IsNullOrWhiteSpace(worker.CustomName)
+            ? NetworkText.FromLiteral(worker.CustomName)
+            : NetworkText.FromKey(Lang.GetNPCName(npc.type).Key);
+        NetworkText settings = worker != null
+            ? NetworkText.FromFormattable("{0} · {1}/{2}", worker.ActivityMessage(), RobotCargo.Used(slots), slots.Length)
+            :
+            NetworkText.FromFormattable("{0} · {1} · {2}",
+                Local("Combat." + combat!.Kit.Mode), Local("Combat." + combat.Kit.Priority),
+                Local("Combat.Range", combat.Kit.PatrolTiles));
+        NetworkText gear = fish == null ? NetworkText.FromLiteral("") :
+            NetworkText.FromFormattable(" | {0} {1}", Local("UI.TabTackle"), InventoryList(fish.Tackle.Slots));
+        Reply(p, NetworkText.FromFormattable("#{0} {1} {2} {3}{4}", npc.whoAmI, name, settings, InventoryList(slots), gear));
     }
 }

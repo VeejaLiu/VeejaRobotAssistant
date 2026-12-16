@@ -3,6 +3,7 @@ using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.Localization;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
@@ -141,12 +142,13 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
             return Text("Fishing.Power", ReadPower()?.Total.ToString() ?? "—");
         }
     }
+    private string PondProblem => needsLava ? "Fishing.Lava" : tooSmall ? "Fishing.Small" : blocked ? "Fishing.Blocked" : "Fishing.NoWater";
     internal string PondInfo
     {
         get
         {
             Locate();
-            return water is null ? Text(needsLava ? "Fishing.Lava" : tooSmall ? "Fishing.Small" : blocked ? "Fishing.Blocked" : "Fishing.NoWater")
+            return water is null ? Text(PondProblem)
                 : Text("Fishing.Pond", pondSize, required);
         }
     }
@@ -332,15 +334,15 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
         }
     }
 
-    protected override string GetActivityStatusText()
+    protected override NetworkText GetActivityMessage()
     {
-        if (Reeling) return Text("Fishing.Reeling");
-        if (Rod == null) return Text("Fishing.NeedRod");
-        if (Bait == null) return Text("Fishing.NeedBait");
-        if (!HasRoom) return Text("Fishing.Full");
-        if (hookFailed) return Text("Fishing.CheckFailed");
+        if (Reeling) return Message("Fishing.Reeling");
+        if (Rod == null) return Message("Fishing.NeedRod");
+        if (Bait == null) return Message("Fishing.NeedBait");
+        if (!HasRoom) return Message("Fishing.Full");
+        if (hookFailed) return Message("Fishing.CheckFailed");
         Locate();
-        return water == null ? PondInfo : Text(currentJob.HasValue ? "Fishing.Casting" : "Fishing.Ready");
+        return water == null ? Message(PondProblem) : Message(currentJob.HasValue ? "Fishing.Casting" : "Fishing.Ready");
     }
     protected override string GetInventoryStatusText() => Text("Fishing.BaitCount", Bait?.stack ?? 0);
     public override string GetChat() => RebuildTicks > 0 ? base.GetChat() :

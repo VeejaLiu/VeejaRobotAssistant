@@ -161,7 +161,7 @@ Mining: {
 	PickSlot: 共享镐
 	NeedPickaxe: 请在升级页放入镐子后开工。
 	PickHint: 全队共用镐力和速度，取下后暂停采矿。
-	PickStats: {0} · {1}% · {2} 刻/击
+	PickStats: "{0} · {1}% · {2} 刻/击"
 	NeedPower: 镐力不足 ({0}, {1})
 	MovementSection: 行走与攀爬
 	CargoSection: 背包
@@ -605,6 +605,7 @@ Configs: {
 }
 
 Messages: {
+	NoRobotNearby: "{0} 格内没有机器人。"
 	RemoteGranted: 已获得折叠花圃巡卫。请在旅行模式研究后无限复制。
 	NoRobot: 当前没有已部署的花圃巡卫。
 	RobotPacked: 花圃巡卫已收回为折叠形态，名称和仓库物品均已保留。
@@ -689,7 +690,7 @@ Combat: {
 }
 
 Projectiles: {
-	// CombatPhaseBolt.DisplayName: Combat Phase Bolt
-	// CombatReturnDisc.DisplayName: Combat Return Disc
-	// CombatSpark.DisplayName: Combat Spark
+	CombatPhaseBolt.DisplayName: 战斗相位弹
+	CombatReturnDisc.DisplayName: 战斗回旋盘
+	CombatSpark.DisplayName: 战斗火花
 }

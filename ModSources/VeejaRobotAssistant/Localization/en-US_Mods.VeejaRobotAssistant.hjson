@@ -161,7 +161,7 @@ Mining: {
 	PickSlot: Pickaxe
 	NeedPickaxe: Place a pickaxe in Upgrades to start mining.
 	PickHint: One tool sets power and speed for the fleet. Remove to pause.
-	PickStats: {0} · {1}% · {2} ticks/hit
+	PickStats: "{0} · {1}% · {2} ticks/hit"
 	NeedPower: Insufficient pickaxe power ({0}, {1})
 	MovementSection: Mobility
 	CargoSection: Cargo
@@ -605,6 +605,7 @@ Configs: {
 }
 
 Messages: {
+	NoRobotNearby: No robot within {0} tiles.
 	RemoteGranted: Folded Garden Sentinel received. Research it in Journey Mode to duplicate it.
 	NoRobot: No Garden Sentinel is currently deployed.
 	RobotPacked: Garden Sentinel recalled into folded form with its name and inventory preserved.

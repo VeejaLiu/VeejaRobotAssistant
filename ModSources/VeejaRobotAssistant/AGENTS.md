@@ -48,7 +48,7 @@ Run the offline checks listed in [architecture](docs/architecture.md#content), t
 ## Conventions
 
 - File-scoped namespaces (`namespace VeejaRobotAssistant.Content.Robots.Garden;`), `sealed` classes where applicable.
-- **Localization is mandatory**: all player-facing text goes into the `Localization/*.hjson` files. English (`en-US`) and Simplified Chinese (`zh-Hans`) are both maintained — **new text must be added to both files in the same change**.
+- **Localization is mandatory**. Apply the [collection language policy](../../AGENTS.md#全语言本地化) to every text change. Update all runtime locales and pending translations together.
 - **Multiplayer safety**: cross-instance actions go through `Mod.HandlePacket` with server-side validation (bounds checks, netmode checks). Follow this pattern for new network actions.
 - Robot jobs are revalidated before execution — a job already handled by a player is discarded, not repeated.
 - Artwork follows [the shared icon specification](../../branding/README.md). Check the sprite atlases and map heads when changing a robot.

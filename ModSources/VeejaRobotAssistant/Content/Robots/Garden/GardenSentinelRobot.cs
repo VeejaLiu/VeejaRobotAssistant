@@ -645,15 +645,15 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         return choice;
     }
 
-    protected override string GetActivityStatusText()
+    protected override NetworkText GetActivityMessage()
     {
         if (!enabled)
-            return Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.ActivityPaused");
+            return Message("Dialogue.ActivityPaused");
         if (currentJob is FarmJob job)
-            return Language.GetTextValue($"Mods.VeejaRobotAssistant.Dialogue.GardenActivity.{job.Type}", job.Position.X, job.Position.Y);
-        return Language.GetTextValue(idleResting
-            ? "Mods.VeejaRobotAssistant.Dialogue.Resting"
-            : "Mods.VeejaRobotAssistant.Dialogue.Patrolling");
+            return Message($"Dialogue.GardenActivity.{job.Type}", job.Position.X, job.Position.Y);
+        return Message(idleResting
+            ? "Dialogue.Resting"
+            : "Dialogue.Patrolling");
     }
 
     protected override string GetInventoryStatusText() => Language.GetTextValue("Mods.VeejaRobotAssistant.Dialogue.SeedInventory", SeedCount());

@@ -1,294 +1,294 @@
 Mining: {
-	// FleetLevels: World fleet · Pickaxe {0}% · Movement Lv. {1} · Cargo Lv. {2} ({3} slots)
-	// MapMiner: Mining Sentinel #{0} · {1}
-	// ShaftRepair: Repairing the flooded shaft near depth {0}.
-	// WaterProtected: Protected area or world edge at ({0}, {1}).
-	// WaterWiring: Route skipped to protect wire at ({0}, {1}).
-	// WaterActuator: Route skipped to protect a switch-controlled block at ({0}, {1}).
-	// NeedRope: "{0} awaiting rope"
-	// NeedTorch: "{0} routes need torches"
-	// NeedWaterTorch: "{0} routes need waterproof torches"
-	// NeedManualLight: Light {0} routes manually or enable automatic lighting
-	NeedDrillII: Potenza insufficiente ({0}, {1})
-	NeedDrillIII: Potenza insufficiente ({0}, {1})
-	NeedDrillIV: Potenza insufficiente ({0}, {1})
-	BeyondDrillLimit: Potenza insufficiente ({0}, {1})
-	// NoLightSite: No torch support near ({0}, {1}). Add a light to trigger an automatic retry.
-	// NeedStone: "{0} awaiting stone"
-	// NeedSupport: "{0} awaiting stone or wood"
-	// NeedFloor: "{0} awaiting platforms, stone or wood"
-	// AuxLeft: Left shaft {0} tiles out, depth {1}
-	// AuxRight: Right shaft {0} tiles out, depth {1}
-	// MainDepth: Main shaft, depth {0}
-	// BranchLeft: Level {0} left
-	// BranchRight: Level {0} right
-	// WaterLiquid: Unsafe liquid near ({0}, {1}).
-	// WaterFurniture: Protected object or mechanism at ({0}, {1}).
-	// LakeProtected: Large pool preserved at ({0}, {1}). Skipping this section.
-	// BypassUnavailable: No safe rejoin near ({0}, {1}). Checking side shafts.
-	// BypassOutside: The detour is outside the mine. Restore the previous depth and reach.
-	// BypassProgress: Shaft detour {0}/{1} · Rejoining the main shaft at depth {2}
-	// OreReturn: Returning to mine skipped ore near main shaft depth {0}.
-	// OreBypassProgress: Ore detour {0}/{1} · Rejoining the main shaft at depth {2}
-	// BypassNeedsRope: Enable rope placement to continue the detour.
-	// TempleProtected: Jungle Temple protected at ({0}, {1}). Checking alternate shafts.
-	// AltarProtected: Altar protected at ({0}, {1}). Checking alternate shafts.
-	// WaterStone: Supply stone to seal ({0}, {1}) and retry.
-	// WaterOccupied: Move clear of ({0}, {1}) and retry.
-	// WaterRope: Enable shaft ropes to repair ({0}, {1}) and retry.
-	// WaterObject: Cannot clear the seal site at ({0}, {1}) safely.
-	// WaterInflow: Persistent inflow at ({0}, {1}). Work stopped.
-	// ChestFound: Chest found at ({0}, {1}). Collecting contents and chest.
-	// NeedGoldKey: Chest ({0}, {1}) needs a Golden Key in the reserve.
-	// NeedShadowKey: Chest ({0}, {1}) needs a Shadow Key in the reserve.
-	// ChestLocked: Unlock the chest at ({0}, {1}) and retry.
-	// ChestBusy: Close the chest at ({0}, {1}) and retry.
-	// ChestMissing: Missing inventory data at ({0}, {1}). Chest left intact.
-	// ChestIncomplete: Incomplete chest at ({0}, {1}). Removal stopped.
-	// ChestRemovalDenied: The chest at ({0}, {1}) is empty but cannot be removed.
-	// UnstableSand: Unstable sand at ({0}, {1}). Check supports and materials.
-	// ForceRetry: Force retry ({0})
-	// Skipped: Skipped {0} unchanged routes. Click again within 4 seconds to force a retry.
-	// SideShaft: Rope shaft
-	// Switching: Changing tunnels
-	// WaterBarrier: Cannot seal ({0}, {1}). Check stone supplies and the work area.
-	// WaterBehind: Liquid behind ({0}, {1}). Isolate it to keep the return path open.
-	// UpgradeIron: Upgrade · {0} Iron/Lead Bars
-	// UpgradeGold: Upgrade · {0} Gold/Platinum Bars
-	// NeedBars: Not enough bars. {0}
-	// Upgraded: Fleet upgrade · {0} level {1}
-	// Stalled: Passage blocked, retrying
-	// ClearingFall: Clearing fallen blocks
-	// Command: /vjra mine — mining computer, three miners and supplies (single player)
-	// Solo: The /vjra mine test kit is for single player. Use /robot mine status in multiplayer.
-	// Exists: A control computer is already installed in this world.
-	// RoomRequired: Place this computer in a mining control room. Check the following requirements.
-	// Enclose: Enclose the room with walls, a floor and a roof. The scan stops at 8,192 interior tiles.
-	// Walls: Cover the entire interior with background walls.
-	// Exit: Add a door, trapdoor, gate or platform along the room boundary.
-	// Chest: Place at least one unlocked chest in this room for supplies and mined materials.
-	// Reconnect: Place a computer in a valid room and right-click it to reconnect the fleet.
-	// Repair: Complete the control room before deploying miners.
-	// FollowFeet: Follow feet
-	// Following: Following feet ({0}, {1})
-	// MouthPosition: Entrance ({0}, {1})
-	// ResetMouth: Below room
-	// Edge: Too close to the world edge.
-	// RoomBoundary: Move outside the control room and leave its walls and floor intact.
-	// ConfirmSite: Confirm entrance
-	// SiteConfirmed: Entrance saved
-	// SavedSite: Saved entrance
-	// CanConfirmSite: You can save the entrance before deploying any miners.
-	// QueueStart: Start on deployment
-	// CancelStart: Cancel queued start
-	// WaitingDeployment: Mining will start when you deploy the first miner.
-	// Ground: Stand on solid ground at the shaft.
-	// Headroom: Clear a 2×2 space above the shaft.
-	// NoAccess: No 2×2 route. Check for locked or obstructed doors.
-	// AccessLimit: Route search limit reached. Try a closer site.
-	// Nearby: Deploy within 15 tiles of the mining computer.
-	// Limit: All eight miners are deployed.
-	// Computer: Mining control computer online. Set the shaft depth and the length of each side tunnel here.
-	// Robot: Mining Sentinel
-	// Manage: Mine controls
-	// SideTitle: Mining   ·   {0} robots   ·   Main shaft {1}   ·   Deepest tunnel {2}
-	// Title: Mining   ·   {0} robots   ·   Depth reached {1}
-	// Depth: Dig depth
-	// Reach: Length per side
-	// Preview: Mine preview
-	// On: On
-	// Off: Off
-	// Rope: Main and side ropes
-	// Lights: Place torches
-	// Bridge: Fill floor gaps
-	// Track: Follow nearby ore
-	// Ignore: Leave stone and dirt
-	// SupplyReturn: Return for supplies
-	// FullReturn: Return when full
-	// Retry: Retry blocked routes ({0})
-	// TestStock: Unlimited torches, rope and wood platforms   Stone {1}   Wood {0}
-	// Stock: Reserve + chests   Torches {3}   Rope {2}   Platforms {4}   Stone {1}   Wood {0}
-	// PlanSection: Mine plan
-	// ShaftSection: Entrance
-	// FleetSection: Miners
-	// SupplyTitle: Supplies
-	// SupplyTransfer: Shift-click to transfer
-	// SupplyTorches: Torches
-	// SupplyRopes: Rope
-	// SupplyStone: Stone
-	// SupplyWood: Wood
-	// SupplyKeys: Keys
-	// SupplyPlatforms: Platforms
-	// SupplyPlatformsHint: Bridges and floors use platforms first, then stone or wood.
-	// SupplyKeysHint: Manual deposit. Golden Keys are spent. Shadow Keys are reusable.
-	// SupplyTorchesHint: Directly placeable torches. Underwater sites require waterproof torches.
-	/* SupplyRopesHint:
+	FleetLevels: Flotta · Piccone {0}% · Movimento liv. {1} · Carico liv. {2} ({3} spazi)
+	MapMiner: Sentinella mineraria n. {0} · {1}
+	ShaftRepair: Riparare il pozzo inondato vicino alla profondità {0}.
+	WaterProtected: Superficie protetta o bordo mondo a ({0}, {1}).
+	WaterWiring: Percorso saltato per proteggere il filo a ({0}, {1}).
+	WaterActuator: Percorso saltato per proteggere un blocco di commutazione a ({0}, {1}).
+	NeedRope: "{0} in attesa di corda"
+	NeedTorch: "{0} percorsi bisogno di torce"
+	NeedWaterTorch: "{0} percorsi bisogno di torce impermeabili"
+	NeedManualLight: Light {0} percorsi manualmente o abilitare l'illuminazione automatica
+	NeedDrillII: Potenza del piccone insufficiente ({0}, {1})
+	NeedDrillIII: Potenza del piccone insufficiente ({0}, {1})
+	NeedDrillIV: Potenza del piccone insufficiente ({0}, {1})
+	BeyondDrillLimit: Potenza del piccone insufficiente ({0}, {1})
+	NoLightSite: Nessun supporto di torcia vicino ({0}, {1}). Aggiungi una luce per innescare un retry automatico.
+	NeedStone: "{0} in attesa di pietra"
+	NeedSupport: "{0} in attesa di pietra o legno"
+	NeedFloor: "{0} in attesa di piattaforme, pietra o legno"
+	AuxLeft: Asta sinistra {0} piastrelle fuori, profondità {1}
+	AuxRight: Asta destra {0} piastrelle fuori, profondità {1}
+	MainDepth: Pozzo principale, profondità {0}
+	BranchLeft: Livello {0} sinistra
+	BranchRight: Livello {0} destra
+	WaterLiquid: Liquido non sicuro vicino ({0}, {1}).
+	WaterFurniture: Oggetto o meccanismo protetto a ({0}, {1}).
+	LakeProtected: Grande piscina conservata a ({0}, {1}).
+	BypassUnavailable: Nessun rientro sicuro vicino ({0}, {1}). Controllare pozzi laterali.
+	BypassOutside: La deviazione è al di fuori della miniera. Ripristinare la profondità precedente e raggiungere.
+	BypassProgress: Detour pozzo {0}/{1} · Raggiungere il pozzo principale alla profondità {2}
+	OreReturn: Ritorno al minerale saltato vicino alla profondità principale delil pozzo {0}.
+	OreBypassProgress: Ore detour {0}/{1} · Raggiungere il pozzo principale alla profondità {2}
+	BypassNeedsRope: Abilitare il posizionamento della corda per continuare la deviazione.
+	TempleProtected: Tempio della giungla protetto a ({0}, {1}). Controllo pozzi alternativi.
+	AltarProtected: Altare protetto a ({0}, {1}). Controllo pozzi alternativi.
+	WaterStone: Fornire pietra per sigillare ({0}, {1}) e riprovare.
+	WaterOccupied: Sgombrare ({0}, {1}) e riprovare.
+	WaterRope: Abilitare le corde delil pozzo per riparare ({0}, {1}) e riprovare.
+	WaterObject: Non è possibile cancellare il sito di tenuta a ({0}, {1}) in modo sicuro.
+	WaterInflow: Afflusso persistente a ({0}, {1}).
+	ChestFound: Raccolta del forziere e del contenuto ({0}, {1})
+	NeedGoldKey: Serve una chiave dorata nella riserva per questo forziere ({0}, {1})
+	NeedShadowKey: Serve una chiave dell’ombra nella riserva per questo forziere ({0}, {1})
+	ChestLocked: Sblocca il forziere e riprova ({0}, {1})
+	ChestBusy: Chiudi il forziere e riprova ({0}, {1})
+	ChestMissing: Dati dell’inventario mancanti. Forziere lasciato intatto ({0}, {1})
+	ChestIncomplete: Forziere incompleto. Rimozione interrotta ({0}, {1})
+	ChestRemovalDenied: Impossibile rimuovere il forziere vuoto ({0}, {1})
+	UnstableSand: Sabbia instabile ({0}, {1}). Supporti di controllo e materiali.
+	ForceRetry: Rettore di forza ({0})
+	Skipped: Ha saltato {0} rotte invariate. Cliccare nuovamente entro 4 secondi per forzare una riprovazione.
+	SideShaft: Asta di corda
+	Switching: Cambiare i tunnel
+	WaterBarrier: Non può sigillare ({0}, {1}). Controllare le forniture di pietra e l'area di lavoro.
+	WaterBehind: Liquido dietro ({0}, {1}). Isolarlo per mantenere aperto il percorso di ritorno.
+	UpgradeIron: Aggiornamento · {0} barre di ferro / piombo
+	UpgradeGold: Aggiornamento · {0} Barre Oro/Platino
+	NeedBars: Non abbastanza bar. {0}
+	Upgraded: Aggiornamento della flotta · {0} livello {1}
+	Stalled: Passaggio bloccato, riprovazione
+	ClearingFall: Cancellazione di blocchi caduti
+	Command: /vjra mine — computer di estrazione mineraria, tre minatori e forniture (singolo giocatore)
+	Solo: Solo giocatore singolo → /vjra mine · Multigiocatore → /robot mine status
+	Exists: Un computer di controllo è già installato in questo mondo.
+	RoomRequired: Posizionare questo computer in una sala di controllo minerario. Controllare i seguenti requisiti.
+	Enclose: Chiudere la camera con pareti, un pavimento e un tetto. La scansione si ferma a 8,192 piastrelle interne.
+	Walls: Coprire l'intero interno con pareti di sfondo.
+	Exit: Aggiungi una porta, una botola, un cancello o una piattaforma lungo il confine della stanza.
+	Chest: Metti nella stanza almeno un forziere non chiuso a chiave per le scorte e i materiali estratti.
+	Reconnect: Posizionare un computer in una stanza valida e fare clic con il pulsante destro del mouse per riconnettere la flotta.
+	Repair: Completare la sala di controllo prima di distribuire minatori.
+	FollowFeet: Seguire i piedi
+	Following: Piedi posteriori ({0}, {1})
+	MouthPosition: Ingresso ({0}, {1})
+	ResetMouth: Sotto la stanza
+	Edge: Troppo vicino al bordo del mondo.
+	RoomBoundary: Spostarsi fuori dalla sala di controllo e lasciare le sue pareti e il pavimento intatto.
+	ConfirmSite: Conferma dell'ingresso
+	SiteConfirmed: Entrata salvata
+	SavedSite: Ingresso salvata
+	CanConfirmSite: È possibile salvare l'ingresso prima di distribuire qualsiasi minatore.
+	QueueStart: Avviare la distribuzione
+	CancelStart: Annullare l'avvio in coda
+	WaitingDeployment: L'estrazione inizierà quando si distribuisce il primo minatore.
+	Ground: Mettiti a terra solida alil pozzo.
+	Headroom: Cancellare uno spazio 2×2 sopra il pozzo.
+	NoAccess: No 2×2 rotta. Controllare per porte chiuse o bloccate.
+	AccessLimit: Limite di ricerca percorso raggiunto. Prova un sito più vicino.
+	Nearby: Distribuire entro 15 piastrelle del computer minerario.
+	Limit: Tutti e otto i minatori sono schierati.
+	Computer: Impostare la profondità delil pozzo e la lunghezza di ogni tunnel laterale qui.
+	Robot: Sentinella mineraria
+	Manage: Controlli miniera
+	SideTitle: Mining · {0} robot · Albero principale {1} · Tunnel più profondo {2}
+	Title: Mining · {0} robot · Profondità raggiunta {1}
+	Depth: Profondità
+	Reach: Lunghezza per lato
+	Preview: Anteprima della mia
+	On: Sì
+	Off: No
+	Rope: Corde principali e laterali
+	Lights: Luogo di crisi
+	Bridge: Riempire le lacune del pavimento
+	Track: Seguire il minerale vicino
+	Ignore: Lasciare la pietra e lo sporco
+	SupplyReturn: Ritorno per le forniture
+	FullReturn: Ritorna quando è pieno
+	Retry: Rettifica percorsi bloccati ({0})
+	TestStock: Torce illimitate, corde e piattaforme in legno Pietra {1} Legno {0}
+	Stock: Riserva + forzieri · Torce {3} · Corda {2} · Piattaforme {4} · Pietra {1} · Legno {0}
+	PlanSection: Il mio piano
+	ShaftSection: Entrata
+	FleetSection: Minatori
+	SupplyTitle: Forniture
+	SupplyTransfer: Maiusc + clic per trasferire
+	SupplyTorches: Torce
+	SupplyRopes: Corda
+	SupplyStone: Pietra
+	SupplyWood: Legno
+	SupplyKeys: Chiavi
+	SupplyPlatforms: Piattaforme
+	SupplyPlatformsHint: Ponti e pavimenti utilizzano piattaforme prima, poi pietra o legno.
+	SupplyKeysHint: Deposito manuale. Le chiavi d'oro sono spesi. Le chiavi dell'ombra sono riutilizzabili.
+	SupplyTorchesHint: Le torce sottomarini richiedono torce impermeabili.
+	SupplyRopesHint:
 		'''
-		Rope, Vine Rope, Silk Rope, Web Rope and compatible mod ropes.
-		Throwable coils are excluded.
-		''' */
-	/* SupplyStoneHint:
+		Rope, Vine Rope, Silk Rope, Web Rope e corde mod compatibili.
+		Le bobine scaricabili sono escluse.
 		'''
-		Stone, Gray Brick, Stone Slab, Granite, Marble, their smooth variants,
-		Sandstone, Smooth Sandstone, Sandstone Brick and Sandstone Slab.
-		Required for lava, temporary seals, boundary seals and torch supports.
-		''' */
-	/* SupplyWoodHint:
+	SupplyStoneHint:
 		'''
-		Wood, Boreal Wood, Rich Mahogany, Palm Wood, Ebonwood,
-		Shadewood, Pearlwood, Ash Wood, Dynasty Wood and Spooky Wood.
-		Used for floors, roof supports and water barriers along the sides.
-		''' */
-	// ImportSupplies: Import from chests
-	// SuppliesMoved: Transferred {0} items.
-	// NoSuppliesMoved: No supplies available or storage full.
-	// SupplyRejected: Unsupported item.
-	// SupplyRowOnly: This row only accepts {0}.
-	// SupplyFull: Row full.
-	// Chests: Chests {0} · Free slots {1}/{2}
-	// Migrating: Make room in the chests for {0} remaining stacks from the old depot.
-	// Blocked: Obstruction at tile ({0}, {1}). Inspect before retrying.
-	// TabSettings: Mining setup
-	// TabWarehouse: Warehouse
-	// TabUpgrades: Upgrades
-	// TabStatus: Live status
-	// PlanSize: Max depth {0}
-	// TotalWidth: Width {0}
-	// ReplanWarning: Starting here resets route progress.
-	// SavedReplanWarning: Entrance saved. Deploy a miner when ready. Starting here resets the previous mine.
-	// BottomTooClose: Move the entrance up to leave {0} tiles above the bottom and enough space for a shaft.
-	// BottomProtected: The bottom safety buffer prevents work at ({0}, {1}).
+		Pietra, mattone grigio, lastra di pietra, granito, marmo, le loro varianti lisce,
+		Sandstone, Smooth Sandstone, Sandstone Brick e Sandstone Slab.
+		Richiesto per lava, guarnizioni temporanee, guarnizioni di confine e supporti di torcia.
+		'''
+	SupplyWoodHint:
+		'''
+		Legno, legno boreale, mogano ricco, legno di palma, ebano,
+		Shadewood, Pearlwood, Ash Wood, Dynasty Wood e Spooky Wood.
+		Utilizzato per pavimenti, supporti di tetto e barriere d'acqua lungo i lati.
+		'''
+	ImportSupplies: Importa dai forzieri
+	SuppliesMoved: Trasferito {0} articoli.
+	NoSuppliesMoved: Non ci sono rifornimenti disponibili o stoccaggio completo.
+	SupplyRejected: Oggetto non supportato.
+	SupplyRowOnly: Questa riga accetta solo {0}.
+	SupplyFull: Riga piena.
+	Chests: Forzieri {0} · Spazi liberi {1}/{2}
+	Migrating: Fai spazio nei forzieri per {0} pile rimanenti dal vecchio deposito.
+	Blocked: Ostruzione a piastrella ({0}, {1}). Ispezione prima di riprovare.
+	TabSettings: Configurazione dei minatori
+	TabWarehouse: Magazzino
+	TabUpgrades: Potenziamenti
+	TabStatus: Situazione dal vivo
+	PlanSize: Profondità massima {0}
+	TotalWidth: Larghezza {0}
+	ReplanWarning: A partire da qui resetta il progresso del percorso.
+	SavedReplanWarning: Entrata salvata. Sfrutta un minatore quando pronto. Iniziare qui resetta la miniera precedente.
+	BottomTooClose: Spostare l'ingresso fino a lasciare {0} piastrelle sopra il fondo e abbastanza spazio per un pozzo.
+	BottomProtected: Il buffer di sicurezza inferiore impedisce il lavoro a ({0}, {1}).
 	PickSlot: Piccone
-	NeedPickaxe: Inserisci un piccone in Migliorie.
-	PickHint: Un piccone per la flotta. Rimuovilo per sospendere lo scavo.
-	PickStats: {0} · {1}% · {2} tick/colpo
-	NeedPower: Potenza insufficiente ({0}, {1})
-	// MovementSection: Mobility
-	// CargoSection: Cargo
-	// PartLevel1: Level 1
-	// PartLevel2: Level 2
-	// PartLevel3: Level 3
-	// PartLevel4: Level 4
-	// MovementGain: Faster walking and climbing shorten transfers and return trips.
-	// MovementMax: All miners walk and climb at top speed.
-	// CargoGain: Cargo per miner {0} → {1} slots · Carry more between trips
-	// CargoMax: Each miner can carry {0} slots of items.
-	// MovementUpgradeHint: Upgrades let all miners walk and climb faster.
-	// CargoUpgradeHint: Each miner starts with 20 slots and gains 20 per level, up to 60.
-	// MaxPart: Max level
-	// TestUpgradeSource: Test speed active · Backpack first, then chests
-	// UpgradeSource: Backpack first, then room chests. Favorites excluded.
-	// BarsAvailable: Available {0} · Need {1}
-	// RouteSection: Obstacles
-	// RoutesClear: No blocked routes.
-	// WorkBlocked: Temporarily blocked. Retrying automatically.
-	// ProtectedOnly: Only protected areas remain.
-	// WorkingNow: Mining in progress
-	// StoppedNow: Mining stopped
-	// Complete: All planned routes complete.
-	// Pause: Pause and return
-	// Start: Start / resume
-	// Pack: Pack computer
-	// RecallNeedsSlot: Free one inventory slot to pack this miner.
-	// PackedCargo: The folded miner holds {0} stacks. It will try to unload them again on deployment.
-	// CargoNeedsSpace: This miner needs more cargo space. Free some room in the control room chests and deploy again.
-	// Recall: Pack this miner
-	// NoRobots: Deploy a folded miner near the computer.
-	// Status: Robot {0}    {1}    Route progress {2}    Cargo {3}/{4}
-	// Returning: Returning
-	// Idle: Idle
-	// DepotFull: Waiting for chest space
-	// Supply: Waiting for supplies
-	// Full: Cargo full
-	// Shaft: Shaft
-	// Left: Left branch
-	// Right: Right branch
+	NeedPickaxe: Inserisci un piccone in Potenziamenti per iniziare.
+	PickHint: Un solo piccone regola potenza e velocità della flotta. Rimuovilo per mettere in pausa.
+	PickStats: "{0} · {1}% · {2} tick/colpo"
+	NeedPower: Potenza del piccone insufficiente ({0}, {1})
+	MovementSection: Mobilità
+	CargoSection: Carico
+	PartLevel1: Livello 1
+	PartLevel2: Livello 2
+	PartLevel3: Livello 3
+	PartLevel4: Livello 4
+	MovementGain: Più veloce camminare e arrampicarsi accorciare i trasferimenti e le gite di ritorno.
+	MovementMax: Tutti i minatori camminano e scalano alla massima velocità.
+	CargoGain: Cargo per miner {0} → {1} slot · Carry di più tra viaggi
+	CargoMax: Ogni minatore può trasportare {0} slot di oggetti.
+	MovementUpgradeHint: Gli aggiornamenti consentono a tutti i minatori di camminare e salire più velocemente.
+	CargoUpgradeHint: Ogni minatore parte con 20 spazi e ne ottiene 20 per livello fino a 60.
+	MaxPart: Livello massimo
+	TestUpgradeSource: Velocità di prova attiva · Zaino prima, poi i forzieri
+	UpgradeSource: Zaino prima, poi i forzieri della stanza. Preferiti esclusi.
+	BarsAvailable: Disponibile {0} · Necessità {1}
+	RouteSection: Ostacoli
+	RoutesClear: Nessuna rotta bloccata.
+	WorkBlocked: Temporaneamente bloccata, riprovando automaticamente.
+	ProtectedOnly: Rimangono solo aree protette.
+	WorkingNow: Estrazione in corso
+	StoppedNow: Estrazione sospesa
+	Complete: Tutti i percorsi previsti completano.
+	Pause: Pausa e ritorno
+	Start: Avviare / riprendere
+	Pack: Computer di pacchetto
+	RecallNeedsSlot: Libera uno spazio nell’inventario per ritirare questo minatore.
+	PackedCargo: Il minatore piegato contiene {0} pile, cercherà di scaricarli di nuovo sull'implementazione.
+	CargoNeedsSpace: Questo minatore ha bisogno di più spazio di carico. Liberare un po 'di spazio nei forzieri della sala di controllo e distribuire di nuovo.
+	Recall: Pack questo minatore
+	NoRobots: Distribuire un minatore piegato vicino al computer.
+	Status: Robot {0} {1} Avanzamento della rotta {2} Cargo {3}/{4}
+	Returning: Ritorno
+	Idle: In attesa
+	DepotFull: In attesa di spazio nei forzieri
+	Supply: In attesa di forniture
+	Full: carico pieno
+	Shaft: Pozzo
+	Left: Diramazione sinistra
+	Right: Braccio destro
 }
 
 Items: {
 	BlankRobot: {
-		DisplayName: Robot base
-		Tooltip: Specializza il robot a un’incudine. Il ruolo sarà permanente.
+		DisplayName: Robot da specializzare
+		Tooltip: Specializza il robot a un’incudine. La scelta è permanente.
 	}
 
 	FishingSentinelRemote: {
-		// DisplayName: Folded Fishing Sentinel
-		// TypeName: Folded Fishing Sentinel
-		// Tooltip: Deploy on shore. Equip a pole and bait in Manage → Tackle or use /robot put in multiplayer.
-		// StateWorking: Automatic fishing enabled
-		// StatePaused: Automatic fishing paused
-		// PackedState: "{0}"
-		// PackedInventory: Storage · {0}/{1} slots, {2} items
+		DisplayName: Sentinella da pesca ripiegata
+		TypeName: Sentinella da pesca ripiegata
+		Tooltip: Posizionala a riva. Equipaggia canna ed esche in Gestisci → Attrezzatura da pesca. In multigiocatore usa /robot put.
+		StateWorking: Pesca automatica abilitata
+		StatePaused: Pesca automatica in pausa
+		PackedState: "{0}"
+		PackedInventory: Archiviazione · {0}/{1} slot, {2} articoli
 	}
 
 	MiningComputer: {
-		// DisplayName: Mining Control Computer
-		// Tooltip: 3×5 floor terminal. Right-click to check the room enclosure, background walls, entrance and chest.
+		DisplayName: Computer di controllo minerario
+		Tooltip: 3×5 terminale del pavimento. Fare clic con il pulsante destro del mouse per controllare l'armadio della stanza, le pareti di sfondo, l'ingresso e il forziere.
 	}
 
 	MiningRemote: {
-		// DisplayName: Folded Mining Sentinel
-		// Tooltip: Use near the mining computer to join its fleet.
+		DisplayName: Sentinella mineraria ripiegata
+		Tooltip: Utilizzare vicino al computer minerario per unirsi alla sua flotta.
 	}
 
 	CombatFolded: {
-		// DisplayName: Folded Combat Sentinel
-		// Tooltip: Deploy multiple sentinels. Escorts automatically spread out.
+		DisplayName: Sentinella da combattimento ripiegata
+		Tooltip: Distribuisci più sementi. Escort si diffondono automaticamente.
 	}
 
 	BlankBoard: {
-		DisplayName: Circuito vuoto
-		Tooltip: Per creare chip di livello I.
+		DisplayName: Modello di chip vuoto
+		Tooltip: Serve per creare chip di livello I.
 	}
 
 	UpgradeII: {
-		// DisplayName: MK-II Retrofit
-		// Tooltip: Fit to a deployed MK-I in its management panel. Keeps all equipment.
+		DisplayName: Potenziamento MK-II
+		Tooltip: Adatta a un MK-I schierato nel suo pannello di gestione.
 	}
 
 	UpgradeIII: {
-		// DisplayName: MK-III Retrofit
-		// Tooltip: Fit to a deployed MK-II in its management panel. Keeps all equipment.
+		DisplayName: Potenziamento MK-III
+		Tooltip: Adatta a un MK-II schierato nel suo pannello di gestione.
 	}
 
 	Stabilizer: {
-		DisplayName: Chip di mira I
-		Tooltip: Nessuna dispersione, anticipa il bersaglio, +5% danni.
+		DisplayName: Chip di controllo del tiro I
+		Tooltip: Elimina la dispersione del telaio. Anticipa i bersagli in movimento. +5% danni
 	}
 
 	Predictive: {
-		DisplayName: Chip di mira II
-		Tooltip: Nessuna dispersione, anticipa il bersaglio, +10% danni e +10 punti di probabilità di critico.
+		DisplayName: Chip di controllo del tiro II
+		Tooltip: Elimina la dispersione del telaio. Anticipa i bersagli in movimento. +10% danni, +10 punti percentuali di probabilità di colpo critico
 	}
 
 	Recycler: {
 		DisplayName: Chip di rifornimento I
-		Tooltip: Risparmia il 25% delle munizioni. Ricarica dallo zaino.
+		Tooltip: 25% di probabilità aggiuntiva di risparmiare munizioni. Riempie gli spazi vuoti dallo zaino.
 	}
 
 	PrecisionFeed: {
 		DisplayName: Chip di rifornimento II
-		Tooltip: Risparmia il 50% delle munizioni. Ricarica e usa lo zaino se gli slot sono pieni.
+		Tooltip: 50% di probabilità aggiuntiva di risparmiare munizioni. Riempie gli spazi o attinge allo zaino se sono tutti occupati.
 	}
 
 	Alloy: {
-		DisplayName: Chip di corazza I
-		Tooltip: +30% PV, 10 danni in meno per colpo.
+		DisplayName: Chip di blindatura I
+		Tooltip: +30% durabilità massima, −10 danni per colpo
 	}
 
 	Deflector: {
-		DisplayName: Chip di corazza II
-		Tooltip: +60% PV, 20 danni in meno per colpo, immune al contraccolpo.
+		DisplayName: Chip di blindatura II
+		Tooltip: +60% durabilità massima, −20 danni per colpo. Immunità al contraccolpo.
 	}
 
 	RepairChipI: {
 		DisplayName: Chip di autoriparazione I
-		Tooltip: Recupero fuori dal combattimento +50%, tempo di riparazione ridotto del 25%.
+		Tooltip: Recupero fuori dal combattimento +50%. Fermo −25%.
 	}
 
 	RepairChipII: {
 		DisplayName: Chip di autoriparazione II
-		Tooltip: Recupero doppio fuori dal combattimento, tempo di riparazione dimezzato. In combattimento recupera lo 0,5% dei PV al secondo.
+		Tooltip: Raddoppia il recupero fuori dal combattimento e dimezza il fermo. In combattimento recupera lo 0,5% della durabilità massima al secondo.
 	}
 
 	GardenSentinelRemote: {
@@ -313,35 +313,35 @@ Items: {
 }
 
 Fishing: {
-	// CheckFailed: Fishing check failed. Will retry. See client log.
-	// Power: Current fishing power at float  {0}
-	// Base: Rod {0} + bait {1} = base power {2}
-	// Weather: Rain {0}%    Clouds {1}%    Time {2}%
-	// Moons: Moon phase {0}%    Blood Moon {1}%
-	// Extra: After environment {0}    Other {1}    Chum +{2}
-	// Penalty: Effective pond {0} / {1} tiles    Pond adjustment {2} points
-	// Pond: Effective liquid tiles {0} · Full power requires {1}
-	// Tackle: Rod · {0}    Bait · {1} ×{2}
-	// Small: Pond too small. At least 75 effective tiles required.
-	// Lava: Lava requires a compatible pole or bait.
-	// NoWater: No surface within 20 tiles horizontally and 12 vertically.
-	// Blocked: The cast is blocked. Move closer to an opening.
-	// Last: Last catch this session · {0}
-	// NeedRod: Equip a fishing pole in Tackle.
-	// NeedBait: Add bait in Tackle. Truffle Worms are skipped.
-	// Full: Warehouse full. Free a slot to resume.
-	// Casting: Line cast. Waiting for a bite.
-	// Ready: Preparing to cast.
-	// Reeling: Reeling in a catch!
-	// BaitCount: Active bait ×{0}
-	// Solo: The /vjra fish test kit is for single player. Use /robot status in multiplayer.
-	// Command: /vjra fish grants a Fishing Sentinel, a rod and 50 bait.
+	CheckFailed: Controllo di pesca fallito. Will riprovare. Vedi registro cliente.
+	Power: Potenza di pesca attuale al galleggiamento {0}
+	Base: Rod {0} + esca {1} = potenza base {2}
+	Weather: Pioggia {0}% Nuvole {1}% Tempo {2}%
+	Moons: Fase lunare {0}% Luna di sangue {1}%
+	Extra: Dopo l'ambiente {0} Altri {1} Chum +{2}
+	Penalty: Efficace stagno {0} / {1} piastrelle Regolazione del laghetto {2} punti
+	Pond: Efficace piastrelle liquide {0} · Potenza completa richiede {1}
+	Tackle: Rod · {0} Bait · {1} ×{2}
+	Small: Posare troppo piccolo. Almeno 75 piastrelle efficaci richieste.
+	Lava: Lava richiede un palo o un'esca compatibile.
+	NoWater: Nessuna superficie all'interno 20 piastrelle orizzontalmente e 12 verticalmente.
+	Blocked: Il cast è bloccato, avvicinarsi a un'apertura.
+	Last: Ultimo cattura questa sessione · {0}
+	NeedRod: Equip un palo da pesca a Tackle.
+	NeedBait: Aggiungi un'esca a Tackle.
+	Full: Magazzino pieno. Libera uno spazio per riprendere.
+	Casting: Linea colata, in attesa di un morso.
+	Ready: Prepararsi a lanciare.
+	Reeling: Recupero della preda!
+	BaitCount: Esche attive ×{0}
+	Solo: Solo giocatore singolo → /vjra fish · Multigiocatore → /robot status
+	Command: /vjra fish concede una sentinella da pesca, una canna e 50 esche.
 }
 
 NPCs: {
-	// FishingSentinelRobot.DisplayName: Fishing Sentinel
-	// MiningTerminal.DisplayName: Mining Sentinel
-	// CombatSentinel.DisplayName: Combat Sentinel
+	FishingSentinelRobot.DisplayName: Sentinella da pesca
+	MiningTerminal.DisplayName: Sentinella mineraria
+	CombatSentinel.DisplayName: Sentinella da combattimento
 	GardenSentinelRobot.DisplayName: Sentinella del giardino
 	WoodlandSentinelRobot.DisplayName: Robot sentinella del bosco
 }
@@ -388,8 +388,8 @@ Dialogue: {
 
 Logs: {
 	Fishing: {
-		// Completed: Caught an item at {0}
-		// Discarded: Retrieved float at {0}
+		Completed: Ho preso un articolo al {0}
+		Discarded: Ritirato galleggiante al {0}
 	}
 
 	WorkAreaMoved: Area di lavoro spostata. Nuovo centro: {0}, {1}.
@@ -433,68 +433,68 @@ Logs: {
 }
 
 UI: {
-	// PackedBag: Backpack
-	// PackedSlots: "{0}  {1}/{2}"
-	// PackedOverflow: "{0} extra stacks in overflow storage"
-	// ShowContents: Hold Shift to view stored items
-	// Repair: Repair
-	// Rebuilding: Damaged · Repairing ({0}s)
-	// RebuildHint: Spend one unfavorited Iron or Lead Bar to cut repair time by {0}s.
-	// RepairHint: Use one unfavorited Iron or Lead Bar from your inventory to restore 25% HP.
-	// Recovering: Work paused until HP reaches 20%.
+	PackedBag: Zaino
+	PackedSlots: "{0}  {1}/{2}"
+	PackedOverflow: "{0} stack extra in storage overflow"
+	ShowContents: Tenere premuto Shift per visualizzare gli elementi memorizzati
+	Repair: Riparazione
+	Rebuilding: Danneggiato · Riparazione ({0}s)
+	RebuildHint: Trascorrere un ferro o Lead Bar non sfavorite per tagliare il tempo di riparazione da {0}s.
+	RepairHint: Utilizzare un ferro o una barra di piombo non sfavorite dal vostro inventario per ripristinare il 25% HP.
+	Recovering: Il lavoro si è fermato fino a quando HP raggiunge il 20%.
 	Storage: Maneggio
-	// TabArea: Work area
-	// TabWarehouse: Warehouse
+	TabArea: Area di lavoro
+	TabWarehouse: Magazzino
 	TabService: Potenziamenti
-	// TabPower: Fishing power
-	// TabTackle: Tackle
-	// TacklePole: Pole
-	// TackleBait: Bait · Used from left to right
-	// TackleHint: Drag or Shift-click to equip or remove tackle. Gear uses no cargo slots.
-	// UnequipTackle: Unequip all tackle
-	// TakeAllFish: Take all (all cargo pages)
-	// FishLeftovers: Inventory full. Remaining items stayed in the Fishing Sentinel.
-	// FishCargo: Warehouse Lv.{0} · {1} slots
-	// FishExpand: Expand to {0} slots
-	// FishCost: Unfavorited {0} in inventory (owned / needed) {1} / {2}
-	FishMax: Capacità massima
-	// WatchFishing: Close bags and resume
-	// TransferFishing: Inventory (auto-pause)
-	// TabStatus: Status
-	// CenterTitle: Center coordinates
-	// SizeTitle: Total size in tiles
-	// CenterX: X position
-	// CenterY: Y position
-	// AreaWidth: Width
-	// AreaHeight: Height
-	// BlueArea: Blue · Work area
-	// GreenPots: Green · Reachable pots
-	// RedBlocked: Red · Unreachable
-	// AcornHint: Supply acorns to replant on regular or Hallowed Grass.
-	// AreaStep: Arrows move one tile. Each size change adds or removes one tile per side.
-	// UsedSlots: Storage · {0} / {1} slots
-	// HealthTitle: Health and repairs
-	// DriveTitle: Movement upgrade
-	// NextSpeed: Next speed {0}% · {1} available {2}/{3}
-	// PendingJobs: Queued jobs · {0}
-	// HealthValue: Health · {0} / {1}
-	// InspectionHint: In single player, work resumes when you close this window.
+	TabPower: Potenza di pesca
+	TabTackle: Attrezzatura da pesca
+	TacklePole: Canna
+	TackleBait: Bait · Usato da sinistra a destra
+	TackleHint: Trascinare o fare clic su Shift per dotare o rimuovere l'attrezzatura.
+	UnequipTackle: Rimuovi tutta l’attrezzatura
+	TakeAllFish: Prendere tutto (tutte le pagine di carico)
+	FishLeftovers: Inventario pieno. Elementi rimanenti alloggiati nel Sentinel di pesca.
+	FishCargo: Magazzino Lv.{0} · {1} slot
+	FishExpand: Espandi a {0} slot
+	FishCost: Non sfavorito {0} in inventario (di proprietà / necessario) {1} / {2}
+	FishMax: Capacità raggiunta
+	WatchFishing: Chiudere borse e riprendere
+	TransferFishing: Inventario (auto-pausa)
+	TabStatus: Stato
+	CenterTitle: Coordinate del centro
+	SizeTitle: Dimensione totale in piastrelle
+	CenterX: X posizione
+	CenterY: Y posizione
+	AreaWidth: Larghezza
+	AreaHeight: Altezza
+	BlueArea: Blue · Area di lavoro
+	GreenPots: Verde · POT accessibili
+	RedBlocked: Rosso · Inaccessibile
+	AcornHint: Fornire ghiande per ripiantare su erba regolare o Hallowed.
+	AreaStep: Ogni cambiamento di dimensione aggiunge o rimuove una piastrella per lato.
+	UsedSlots: Stoccaggio · {0} / {1} slot
+	HealthTitle: Salute e riparazioni
+	DriveTitle: Aggiornamento del movimento
+	NextSpeed: Prossima velocità {0}% · {1} disponibile {2}/{3}
+	PendingJobs: Posti di lavoro indicati · {0}
+	HealthValue: Salute · {0} / {1}
+	InspectionHint: In un singolo giocatore, il lavoro riprende quando si chiude questa finestra.
 	ManagementTitle: Gestisci {0}
 	StorageHint: Trascina la barra del titolo; Fai clic tenendo premuto il tasto Maiusc per depositare o prelevare rapidamente
 	WorkAreaCenter: Centro: {0}, {1} | Intervallo: +/-{2} x +/-{3}
-	// RobotSpeed: Speed Lv. {0} · {1}%
-	// SpeedMax: Max
-	// SpeedUpgrade: Upgrade ↑
-	// SpeedBars1: Iron or Lead Bars
-	// SpeedBars2: Gold or Platinum Bars
-	// SpeedHint: Click to reach {0}% speed. {1} in inventory · {2}/{3} (excludes favorites).
-	// PlantBalanced: Planting • Balanced
-	// PlantBalancedHint: Plant the least common herb with seeds in stock. Click to replant in place.
-	// PlantOriginal: Planting • Replant in place
-	// PlantOriginalHint: Wait for matching seeds after harvest. Balance new pots. Click to clear reservations and switch to Balanced.
+	RobotSpeed: Velocità Lv. {0} · {1}%
+	SpeedMax: Max.
+	SpeedUpgrade: Aggiornamento ↑
+	SpeedBars1: Barre di ferro o piombo
+	SpeedBars2: Barre in oro o platino
+	SpeedHint: Fare clic per raggiungere la velocità del {0}%. {1} in inventario · {2}/{3} (esclusi i preferiti).
+	PlantBalanced: Piantatura • Equilibrato
+	PlantBalancedHint: Piantare l'erba meno comune con semi in magazzino. Fare clic per ripiantare al posto.
+	PlantOriginal: Piantatura • Reimpianto in posizione
+	PlantOriginalHint: Attendere i semi di corrispondenza dopo la raccolta. Equilibrio nuovi vasi. Clicca per cancellare le prenotazioni e passare a Equilibrato.
 	Rename: Rinominare
 	Close: Vicino
-	// GardenLegend: Blue marks the work area, green marks accessible planters, and red marks unreachable space or planters.
+	GardenLegend: Blu segna l'area di lavoro, i marchi verdi piantatori accessibili, e segni rossi spazio o piantatori inaccettabili.
 	ShowWorkArea: Mostra area di lavoro
 	HideWorkArea: Nascondi area di lavoro
 	MoveWorkAreaUp: Sposta l'area di lavoro in alto di una tessera
@@ -517,60 +517,60 @@ UI: {
 Configs: {
 	MiningAutomationConfig: {
 		FastMiningTest: {
-			// Label: Fast mining test
-			// Tooltip: Teleport along clear paths and perform up to 64 work steps per miner per tick. Torches (including underwater torches), rope and wood platforms are unlimited. Miners still wait for falling blocks and flowing liquids. Mining pauses on each world load until you start it at the terminal. Turn off after testing.
+			Label: Prova di estrazione veloce
+			Tooltip: Teletrasporto lungo percorsi chiari e eseguire fino a 64 passaggi di lavoro per miner per tick. Torche (comprese le torce subacquee), corde e piattaforme di legno sono illimitate. Miners ancora aspettare per cadere blocchi e liquidi fluenti.
 		}
 
 		MiningLogging: {
-			// Label: Background mining log
-			// Tooltip: Write mining assignments, progress and obstacles to client.log without sending chat messages or changing mining speed. Enabled by default.
+			Label: Tronchi di estrazione mineraria
+			Tooltip: Scrivere incarichi di estrazione mineraria, progresso e ostacoli a client.log senza inviare messaggi di chat o cambiare la velocità di estrazione.
 		}
 
 		PreventFlooding: {
-			// Label: Seal water, honey and lava
-			// Tooltip: Seal small pools of water, honey or lava. Avoid pools with more than 32 connected tiles of the same liquid. Lava requires stone. Repair flooded main shaft rows and replace ropes when rope placement is enabled.
+			Label: Acqua di vitello, miele e lava
+			Tooltip: Guarnire piccole piscine di acqua, miele o lava. Evitare piscine con più di 32 piastrelle collegate dello stesso liquido. Lava richiede pietra. Riparare file delil pozzo principale inondato e sostituire le corde quando il posizionamento della corda è abilitato.
 		}
 
-		// DisplayName: Mining Sentinel Automation
+		DisplayName: Automazione della sentinella mineraria
 
 		Rope: {
-			// Label: Main and side ropes
-			// Tooltip: Line the main shaft and side shafts every 100 tiles. Prefer regular Rope, then use Vine, Silk or Web Rope. Coils are excluded.
+			Label: Corde principali e laterali
+			Tooltip: Allineare il pozzo principale e gli pozzi laterali ogni 100 piastrelle. Preferire Rope regolare, quindi utilizzare Vine, Seta o Web Rope.
 		}
 
 		Lights: {
-			// Label: Place torches
-			// Tooltip: Require lights at most 24 tiles apart. Wait for supplies if out of torches. When disabled, provide lighting manually.
+			Label: Luogo di crisi
+			Tooltip: Richiedere le luci al massimo 24 Attendere forniture se fuori torce. Quando disabilitato, fornire l'illuminazione manualmente.
 		}
 
 		Bridge: {
-			// Label: Bridge gaps
-			// Tooltip: Use platforms first for missing floors, then stone or wood.
+			Label: Le lacune del ponte
+			Tooltip: Utilizzare piattaforme prima per pavimenti mancanti, poi pietra o legno.
 		}
 
 		Track: {
-			// Label: Follow ore veins
-			// Tooltip: Follow exposed veins within the mine, including mod tiles marked as ore. Skip unsafe tiles and ores beyond the equipped pickaxe's power.
+			Label: Seguire le venature del minerale
+			Tooltip: Segue le vene esposte nella miniera, inclusi i minerali delle mod. Evita i blocchi pericolosi o troppo duri per il piccone.
 		}
 
 		CollectTerrain: {
-			// Label: Collect dirt and stone
-			// Tooltip: When disabled, leave these drops on the ground.
+			Label: Raccogliere sporcizia e pietra
+			Tooltip: Quando è disattivato, lasciare queste gocce a terra.
 		}
 
 		SupplyReturn: {
-			// Label: Return for supplies
-			// Tooltip: Try other routes first. If none are available, return home or wait on site when disabled. Restocking resumes work automatically.
+			Label: Ritorno per le forniture
+			Tooltip: Se non sono disponibili, tornare a casa o aspettare sul sito quando disabilitato. Ripresa di rifornimento funziona automaticamente.
 		}
 
 		FullReturn: {
-			// Label: Return when full
-			// Tooltip: When an item will not fit, unload and return to the work site to retry remaining drops.
+			Label: Ritorna quando è pieno
+			Tooltip: Quando un elemento non si adatta, scaricare e tornare al sito di lavoro per riprovare gocce rimanenti.
 		}
 
 		Preview: {
-			// Label: Show mine preview
-			// Tooltip: Overlay the first three levels while managing the mine.
+			Label: Mostra la mia anteprima
+			Tooltip: Sovrapporre i primi tre livelli durante la gestione della miniera.
 		}
 	}
 
@@ -605,13 +605,14 @@ Configs: {
 }
 
 Messages: {
+	NoRobotNearby: Nessun robot entro {0} blocchi.
 	RemoteGranted: Ricevuta la Sentinella del giardino piegata. Ricercalo in modalità Viaggio per duplicarlo.
 	NoRobot: Nessun Garden Sentinel è attualmente distribuito.
 	RobotPacked: Garden Sentinel richiamato in forma piegata con il nome e l'inventario conservati.
 	RobotRenamed: Robot rinominato "{0}".
 	SeedsGranted: Hai ricevuto 25 semi di erbe pozione per ogni tipo.
 	TestKitGranted: Kit di test Garden Sentinel ricevuto: robot piegato, sette tipi di semi, 50 vasi di terracotta e un Dirt Rod.
-	// MultiplayerHelp: Use /robot {0} put to store your held item, take 1 to withdraw slot 1, or status to list slots.
+	MultiplayerHelp: Deposita → /robot {0} put · Ritira → take 1 · Contenuto → status
 	RobotDeployed: "{0} distribuito. Centro dell'area di lavoro: {1}, {2}."
 	WorkAreaMoved: "{0}: area di lavoro spostata in {1}, {2}."
 	WorkAreaResized: "{0}: area di lavoro ridimensionata in orizzontale +/-{1}, verticale +/-{2}."
@@ -619,77 +620,77 @@ Messages: {
 }
 
 Combat: {
-	// TabEquipment: Equipment
-	// TabBackpack: Backpack
-	// TabSettings: Combat settings
-	// TabUpgrades: Upgrades
-	// EquipmentHelp: Drag items from your inventory to the matching slots.
-	// SlotHelp: Counts show unlocked slots. Upgrade to unlock slots marked ×.
-	// BagUsed: "{0}/{1} slots"
-	// ModeLabel: Mode
-	// PriorityLabel: Priority
-	// Anchor: Anchor ({0}, {1})
-	// PatrolRadius: Patrol range
-	// Capacity: Weapons {0}   ·   Ammo {1}   ·   Chips {2}
-	// KitReady: Kit ready
-	// KitMissing: Need an unfavorited kit
-	// UpgradeDone: Chassis upgraded
-	// SelectedItemsGranted: Granted: {0}
-	// WoodlandGranted: Granted a Folded Woodland Sentinel.
-	// CommandInventoryFull: Free {0} regular inventory slots before claiming the kit. Nothing was granted.
-	// CommandDescription: Select robot test equipment, farming supplies, or robot actions under /vjra.
-	// CommandUsage: /vjra garden (default) | woodland | seeds | init (both robots and farming supplies)
-	// CommandGarden: /vjra status (s) or recall (r) for the first Garden Sentinel | name <name> for the nearest within 12 tiles
-	// CommandCombat: /vjra combat kit (default, single player only) | robot for MK-I only
-	// CommandSupplies: /vjra combat weapon (bow) | ammo (arrows) | chip (Fire Control I)
-	// ChassisGranted: Granted a folded MK-I Combat Sentinel. Use /vjra combat for the full starter kit.
-	// StarterKitGranted: Granted MK-I, a wooden bow, 200 wooden arrows and a Fire Control Chip I. Deploy it and open Manage to fit the bow and ammo.
-	// Tier: Combat chassis tier: MK-{0}
-	// Title: Combat Sentinel  /  MK-{0}
-	// Talk: Fit a weapon, load matching ammo, or choose a patrol mode.
-	// MultiplayerHelp: Use /robot {0} put to equip your held item, take 1 to remove slot 1, or mode escort to follow you.
-	// Limit: No clear space nearby. Move to an open area to deploy this sentinel.
-	// NeedInventory: Free one inventory slot to recall safely. No items were moved.
-	// Manage: Manage
-	// Recall: Recall
-	// Durability: Durability
-	// Weapons: Weapons
-	// Ammo: Ammo
-	// Backpack: Backpack  •  Shift-click to transfer
-	// BackpackRejected: Backpack full or folded robot cannot be stored.
-	// Chips: Chips
-	// Mode: Mode: {0}
-	// Priority: Target: {0}
-	// Guard: Guard
-	// Escort: Escort
-	// Patrol: Patrol
-	// Nearest: Nearest
-	// Strongest: Highest HP
-	// Boss: Boss first
-	// Reanchor: Anchor here
-	// Range: Range: ±{0} tiles
-	// UpgradeToII: MK-II · +1 chip, +2 ammo slots
-	// UpgradeToIII: MK-III · +1 chip, +1 weapon slot
-	// MaxTier: MK-III · Fully upgraded
-	BaseVitals: PV max. {0} · ＋{1}%/s · 🛠 {2} s
-	KitIIHint: MK-II · Ferro/Piombo ×10 · Argento/Tungsteno ×5
-	KitIIIHint: MK-III · Oro/Platino ×10 · gemme ×3
-	// WeaponRejected: Unsupported weapon. Try a vanilla repeater, Molten Fury, Phoenix Blaster or Laser Rifle.
-	// SlotRejected: Incompatible item or duplicate chip branch. Nothing was moved.
-	// Ready: Ready
-	// Fighting: Engaging target
-	// Empty: No weapon or matching ammo — automatic laser ready
-	// Unsupported: Weapon not supported
-	// Disabled: Auto-repair in progress — {0}s remaining
-	// Damaged: Chassis damaged
-	// BasicMetal: Any Copper/Tin Bar
-	// SilverTier: Any Silver/Tungsten Bar
-	// ChipGem: Any Gem
-	// GoldTier: Any Gold/Platinum Bar
+	TabEquipment: Attrezzatura
+	TabBackpack: Zaino
+	TabSettings: Impostazioni di combattimento
+	TabUpgrades: Potenziamenti
+	EquipmentHelp: Trascina gli elementi dal tuo inventario alle slot corrispondenti.
+	SlotHelp: I conti mostrano slot sbloccati. Aggiornamento per sbloccare le slot contrassegnate ×.
+	BagUsed: "{0}/{1} slot"
+	ModeLabel: Modalità
+	PriorityLabel: Priorità
+	Anchor: Ancora ({0}, {1})
+	PatrolRadius: Gamma di pattuglia
+	Capacity: Armi {0} · munizioni {1} · Chips {2}
+	KitReady: Kit pronto
+	KitMissing: Bisogno di un kit sfavorevole
+	UpgradeDone: Chassis potenziato
+	SelectedItemsGranted: Concessa: {0}
+	WoodlandGranted: Concesso una sentinella forestale ripiegata.
+	CommandInventoryFull: Libera {0} spazi normali nell’inventario per il kit. Nessun oggetto ricevuto.
+	CommandDescription: Selezionare apparecchiature di prova robot, forniture agricole o azioni robot sotto /vjra.
+	CommandUsage: /vjra garden (predefinito) | woodland | seeds | init (Entrambi i robot e le scorte)
+	CommandGarden: Prima sentinella del giardino → /vjra status (s) | recall (r) · Più vicino entro 12 blocchi → name <name>
+	CommandCombat: /vjra combat kit (predefinito, Solo giocatore singolo) | robot (MK-I)
+	CommandSupplies: /vjra combat weapon (arco) | ammo (frecce) | chip (Chip di controllo del tiro I)
+	ChassisGranted: Concessa una piegata MK-I Combat Sentinel. Utilizzare /vjra combat per il kit di avviamento completo.
+	StarterKitGranted: Ricevuti · MK-I, arco di legno, 200 frecce di legno, Chip di controllo del tiro I. Schiera il robot e apri Gestione per equipaggiare arco e munizioni.
+	Tier: Telaio da combattimento: MK-{0}
+	Title: Sentinella da combattimento / MK-{0}
+	Talk: Montare un'arma, caricare munizioni corrispondenti, o scegliere una modalità di pattuglia.
+	MultiplayerHelp: Equipaggia → /robot {0} put · Ritira → take 1 · Segui → mode escort
+	Limit: Non c'è spazio libero nelle vicinanze, spostatevi in una zona aperta per schierare questo sentinel.
+	NeedInventory: Gratis uno slot di inventario per ricordare in modo sicuro.
+	Manage: Gestisci
+	Recall: Richiama
+	Durability: Durata
+	Weapons: Armi
+	Ammo: Munizioni
+	Backpack: Zaino • Fare clic su Shift per trasferire
+	BackpackRejected: Zaino robot pieno o piegato non può essere memorizzato.
+	Chips: Microchip
+	Mode: Modalità: {0}
+	Priority: Obiettivo: {0}
+	Guard: Difesa
+	Escort: Scorta
+	Patrol: Pattuglia
+	Nearest: Più vicino
+	Strongest: Più salute
+	Boss: Prima i boss
+	Reanchor: Ancora qui
+	Range: Gamma: ±{0} piastrelle
+	UpgradeToII: MK-II · +1 chip, +2 slot munizioni
+	UpgradeToIII: MK-III · +1 chip, +1 slot arma
+	MaxTier: MK-III · Completamente aggiornato
+	BaseVitals: PV max {0} · Recupero {1}%/s · Riparazione {2} s
+	KitIIHint: MK-II · Ferro/piombo ×10 · Argento/tungsteno ×5
+	KitIIIHint: MK-III · Oro/platino ×10 · gemme ×3
+	WeaponRejected: Prova un ripetitore di vaniglia, Molten Fury, Phoenix Blaster o Laser Rifle.
+	SlotRejected: Articolo incompatibile o ramo chip duplicato. Nulla è stato spostato.
+	Ready: Pronti
+	Fighting: Obiettivo dell'ingenuazione
+	Empty: Nessuna arma o munizioni corrispondenti — il laser automatico pronto
+	Unsupported: Arma non supportata
+	Disabled: Autoriparazione in corso — {0} rimanenti
+	Damaged: Cassi danneggiati
+	BasicMetal: Qualsiasi barra di rame/tin
+	SilverTier: Qualsiasi Silver/Tungsten Bar
+	ChipGem: Qualsiasi gemma
+	GoldTier: Qualsiasi barra d'oro/Platinum
 }
 
 Projectiles: {
-	// CombatPhaseBolt.DisplayName: Combat Phase Bolt
-	// CombatReturnDisc.DisplayName: Combat Return Disc
-	// CombatSpark.DisplayName: Combat Spark
+	CombatPhaseBolt.DisplayName: Bullone di fase di combattimento
+	CombatReturnDisc.DisplayName: Combattere il disco di ritorno
+	CombatSpark.DisplayName: Combattimento scintilla
 }

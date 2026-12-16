@@ -689,7 +689,12 @@ public sealed partial class MiningStation : ModSystem
     private IEnumerable<Item[]> Storage() =>
         Connected && room != null ? room.Storage() : Enumerable.Empty<Item[]>();
 
-    internal string StockSummary()
+    internal string StockSummary() => StockMessage().ToString();
+
+    internal static NetworkText MiningMessage(string key, params object[] args) =>
+        NetworkText.FromKey("Mods.VeejaRobotAssistant.Mining." + key, args);
+
+    internal NetworkText StockMessage()
     {
         int wood = 0, stone = 0, rope = 0, torch = 0, platforms = 0;
         foreach (var slots in SupplySources())
@@ -704,8 +709,8 @@ public sealed partial class MiningStation : ModSystem
                 case PlatformRow when !item.favorited: platforms += item.stack; break;
             }
         }
-        if (Automation.FastMiningTest) return Text("TestStock", wood, stone);
-        return Text("Stock", wood, stone, rope, torch, platforms);
+        if (Automation.FastMiningTest) return MiningMessage("TestStock", wood, stone);
+        return MiningMessage("Stock", wood, stone, rope, torch, platforms);
     }
 
     internal string StorageSummary()

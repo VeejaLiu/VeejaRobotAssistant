@@ -102,7 +102,12 @@ public abstract class StorageRobotBase<TJob> : ModNPC, IStorageRobot where TJob 
     protected abstract TJob ReadJobExtraAI(BinaryReader reader);
     protected abstract bool TryDropPackedRemote(IEntitySource source);
     protected abstract void OnMovementStuck();
-    protected abstract string GetActivityStatusText();
+    protected abstract NetworkText GetActivityMessage();
+    protected string GetActivityStatusText() => GetActivityMessage().ToString();
+    protected static NetworkText Message(string key, params object[] args) =>
+        NetworkText.FromKey("Mods.VeejaRobotAssistant." + key, args);
+    public NetworkText ActivityMessage() => Rebuilding ? Message("UI.Rebuilding", RobotRepair.Seconds(RebuildTicks))
+        : Recovering ? Message("UI.Recovering") : GetActivityMessage();
     protected abstract string GetInventoryStatusText();
     protected virtual void OnIdleRestStarted() { }
     protected virtual void OnIdleWalkChosen() { }

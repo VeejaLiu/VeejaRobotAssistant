@@ -76,7 +76,7 @@ public sealed partial class MiningStation
         {
             if (homeward) return true;
             var path = new List<Point>();
-            string? problem = AccessProblem(new Point(Mouth.X, Mouth.Y - 2), path);
+            string? problem = AccessProblem(new Point(Mouth.X, Mouth.Y - 2), path)?.ToString();
             if (problem != null)
             {
                 Trace(miner, $"access-failed reason={problem}");

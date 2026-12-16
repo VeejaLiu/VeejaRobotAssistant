@@ -1,0 +1,671 @@
+Mining: {
+	FleetLevels: "本世界採礦隊 · 鎬力 {0}% · 移動 {1} 級 · 貨倉 {2} 級（{3} 格）"
+	MapMiner: "採礦機器人 {0} 號 · {1}"
+	ShaftRepair: "正在修復主井第 {0} 格附近的液體滲漏。"
+	WaterProtected: "（{0}，{1}）在保護區域或世界邊界內。"
+	WaterWiring: "為保護電線，已跳過（{0}，{1}）所在礦道。"
+	WaterActuator: "（{0}，{1}）的方塊由開關控制，已跳過這條礦道。"
+	NeedRope: "{0} 條等繩子"
+	NeedTorch: "{0} 條礦道缺火把"
+	NeedWaterTorch: "{0} 條礦道缺防水火把"
+	NeedManualLight: "{0} 條礦道未照明，請放火把或開啟自動照明"
+	NeedDrillII: "鎬力不足 ({0}, {1})"
+	NeedDrillIII: "鎬力不足 ({0}, {1})"
+	NeedDrillIV: "鎬力不足 ({0}, {1})"
+	BeyondDrillLimit: "鎬力不足 ({0}, {1})"
+	NoLightSite: "（{0}，{1}）附近無法固定火把，補光後會自動重試。"
+	NeedStone: "{0} 條等石材"
+	NeedSupport: "{0} 條等石材或木材"
+	NeedFloor: "{0} 條等平臺、石材或木材"
+	AuxLeft: "左側 {0} 格輔助井，深 {1} 格"
+	AuxRight: "右側 {0} 格輔助井，深 {1} 格"
+	MainDepth: "主井深 {0} 格"
+	BranchLeft: "第 {0} 層左側"
+	BranchRight: "第 {0} 層右側"
+	WaterLiquid: "（{0}，{1}）附近有危險液體。"
+	WaterFurniture: "（{0}，{1}）有受保護的物件或機關。"
+	LakeProtected: "已避開（{0}，{1}）的大型液體池，跳過該段施工。"
+	BypassUnavailable: "（{0}，{1}）附近無法安全接回主井，嘗試從側井下挖。"
+	BypassOutside: "原繞行通道超出當前礦區，請恢復原深度和單側長度。"
+	BypassProgress: "主井繞行施工 {0}/{1} · 將在深度 {2} 格接回主井"
+	OreReturn: "正在補採主井第 {0} 格附近的礦石。"
+	OreBypassProgress: "主井繞開礦脈 {0}/{1} · 將在深度 {2} 格接回主井"
+	BypassNeedsRope: "請開啟自動鋪繩，繼續繞行施工。"
+	TempleProtected: "已保留（{0}，{1}）的叢林神廟，嘗試從其他繩井繞行。"
+	AltarProtected: "已保留（{0}，{1}）的祭壇，嘗試從其他繩井施工。"
+	WaterStone: "（{0}，{1}）封水缺少石材，補充後重試。"
+	WaterOccupied: "（{0}，{1}）有人或機器人，移開後重試。"
+	WaterRope: "（{0}，{1}）請開啟主井與輔助繩井後重試。"
+	WaterObject: "（{0}，{1}）擋水位置被佔用，無法安全拆除。"
+	WaterInflow: "（{0}，{1}）持續湧入液體，已暫停封堵。"
+	ChestFound: "在（{0}，{1}）發現寶箱，正在回收物品和箱體。"
+	NeedGoldKey: "（{0}，{1}）的寶箱需要金鑰匙，請放入共享倉。"
+	NeedShadowKey: "（{0}，{1}）的寶箱需要暗影鑰匙，請放入共享倉。"
+	ChestLocked: "（{0}，{1}）的箱子已上鎖，解鎖後可重試。"
+	ChestBusy: "（{0}，{1}）的箱子正在使用，關閉後可重試。"
+	ChestMissing: "（{0}，{1}）的箱子缺少庫存資料，已保留原物。"
+	ChestIncomplete: "（{0}，{1}）的箱體結構不完整，已停止拆除。"
+	ChestRemovalDenied: "（{0}，{1}）的箱子已清空，但無法拆除。"
+	UnstableSand: "（{0}，{1}）沙層不穩，請檢查支撐和石料。"
+	ForceRetry: "強制重試（{0}）"
+	Skipped: "跳過了 {0} 條障礙未變的礦道。4 秒內再點一次可強制重試。"
+	SideShaft: "輔助繩井"
+	Switching: "井下轉場"
+	WaterBarrier: "（{0}，{1}）無法安全封堵液體，請檢查石料和施工位置。"
+	WaterBehind: "（{0}，{1}）返程通道有液體，請先隔離，避免封死退路。"
+	UpgradeIron: "升級 · 鐵錠或鉛錠 × {0}"
+	UpgradeGold: "升級 · 金錠或鉑金錠 × {0}"
+	NeedBars: "可用材料不足。{0}"
+	Upgraded: "全隊升級完成 · {0} 已升至 {1} 級"
+	Stalled: "通路受阻，等待重試"
+	ClearingFall: "清理落沙"
+	Command: "/vjra mine — 採礦控制電腦、三臺採礦機器人及補給（僅限單人）"
+	Solo: "/vjra mine 測試套裝僅限單人。聯機請使用 /robot mine status。"
+	Exists: "這個世界已經有一臺採礦控制電腦。"
+	RoomRequired: "採礦電腦需要放在採礦控制室內。請檢查以下條件："
+	Enclose: "空間未封閉或超過 8192 格的檢查範圍。請檢查地板、屋頂和兩側是否有缺口。"
+	Walls: "背景牆不完整，請鋪滿室內，包括電腦和箱子後方。"
+	Exit: "缺少出入口，請在房間邊界安裝門、活板門、大門或平臺。"
+	Chest: "控制室內至少需要一個未上鎖的箱子，用於補給和存放礦物。"
+	Reconnect: "請在合格的控制室內擺放電腦並右鍵連線採礦隊。"
+	Repair: "請先補齊控制室條件，再部署機器人。"
+	FollowFeet: "跟隨腳下"
+	Following: "跟隨腳下（{0}，{1}）"
+	MouthPosition: "井口（{0}，{1}）"
+	ResetMouth: "控制室下方"
+	Edge: "井口離世界邊緣太近，請向內移動。"
+	RoomBoundary: "井口不能佔用控制室或破壞地板和牆體，請移到室外。"
+	ConfirmSite: "確定井口"
+	SiteConfirmed: "井口已確定"
+	SavedSite: "回到已選井口"
+	CanConfirmSite: "可先確定井口，再部署採礦機器人。"
+	QueueStart: "開工 / 繼續（部署後啟動）"
+	CancelStart: "取消等待開工"
+	WaitingDeployment: "正在等待部署，第一臺採礦機器人就位後自動開工。"
+	Ground: "井口左側沒有實心地面，請調整位置。"
+	Headroom: "井口上方需要 2×2 格無障礙空間。"
+	NoAccess: "井口不可達，請檢查門鎖、門扇空間和 2×2 通路。"
+	AccessLimit: "通路搜尋超出範圍，請靠近控制室。"
+	Nearby: "請在採礦控制電腦 15 格內部署。"
+	Limit: "已部署 8 臺機器人，達到上限。"
+	Computer: "採礦控制電腦已就緒。可設定主井深度和每側分支的長度。"
+	Robot: "採礦機器人"
+	Manage: "礦井管理"
+	SideTitle: "礦井控制室   ·   {0} 臺機器人   ·   主井 {1} 格   ·   最深礦道 {2} 格"
+	Title: "礦井控制室   ·   {0} 臺機器人   ·   已挖深度 {1}"
+	Depth: "挖掘深度"
+	Reach: "單側長度"
+	Preview: "礦井預覽"
+	On: "開"
+	Off: "關"
+	Rope: "主井與輔助繩井"
+	Lights: "自動照明"
+	Bridge: "填坑搭橋"
+	Track: "追蹤附近礦脈"
+	Ignore: "不收集石塊和泥土"
+	SupplyReturn: "缺料返航"
+	FullReturn: "滿載返航"
+	Retry: "重試受阻礦道（{0}）"
+	TestStock: "除錯供應   火把、繩子、木平臺無限   石材 {1}   木材 {0}"
+	Stock: "倉庫和箱子合計   火把 {3}   繩子 {2}   平臺 {4}   石材 {1}   木材 {0}"
+	PlanSection: "礦道規劃"
+	ShaftSection: "井口定位"
+	FleetSection: "機器人排程"
+	SupplyTitle: "共享耗材倉"
+	SupplyTransfer: "Shift 點選存取"
+	SupplyTorches: "火把"
+	SupplyRopes: "繩子"
+	SupplyStone: "石材"
+	SupplyWood: "木材"
+	SupplyKeys: "鑰匙"
+	SupplyPlatforms: "平臺"
+	SupplyPlatformsHint: "搭橋和補地面優先使用平臺，缺少平臺時使用石材或木材。"
+	SupplyKeysHint: "手動存入。金鑰匙消耗，暗影鑰匙可複用。"
+	SupplyTorchesHint: "可直接放置的火把。水下僅使用能在水中燃燒的火把。"
+	SupplyRopesHint: "普通繩、藤蔓繩、絲綢繩、蛛網繩及相容的模組繩。\n不接收投擲用的繩圈。"
+	SupplyStoneHint: "石塊、灰磚、石板、花崗岩、大理石及其光滑變體，\n砂岩、光滑砂岩、砂岩磚和砂岩板。\n隔岩漿、臨時封堵、邊界封堵和燈座只用石材。"
+	SupplyWoodHint: "普通木材、北地木、紅木、棕櫚木、烏木、暗影木、\n珍珠木、白蠟木、王朝木、陰森木。\n可用於鋪路、加固和水道側壁。"
+	ImportSupplies: "從箱子轉入"
+	SuppliesMoved: "已轉入 {0} 件。"
+	NoSuppliesMoved: "沒有可轉入的耗材或倉位已滿。"
+	SupplyRejected: "不支援該物品。"
+	SupplyRowOnly: "這一行只能放入{0}。"
+	SupplyFull: "該行已滿。"
+	Chests: "箱子 {0} · 空位 {1}/{2}"
+	Migrating: "舊倉庫還有 {0} 組物品等待轉移，請騰出箱子空位。"
+	Blocked: "礦道受阻，方塊座標（{0}，{1}）。請檢查後重試。"
+	TabSettings: "挖礦設定"
+	TabWarehouse: "倉庫"
+	TabUpgrades: "升級"
+	TabStatus: "當前狀態"
+	PlanSize: "最大深度 {0} 格"
+	TotalWidth: "總寬 {0} 格"
+	ReplanWarning: "更換井口後開工將重置礦道進度。"
+	SavedReplanWarning: "井口已儲存，可部署機器人。在新井口開工將重置舊礦道進度。"
+	BottomTooClose: "井口太低，預留底部 {0} 格後不足以開井，請將井口上移。"
+	BottomProtected: "已到世界底部安全層，無法在（{0}，{1}）施工。"
+	PickSlot: "共享鎬"
+	NeedPickaxe: "請在升級頁放入鎬子後開工。"
+	PickHint: "全隊共用鎬力和速度，取下後暫停採礦。"
+	PickStats: "{0} · {1}% · {2} 刻/擊"
+	NeedPower: "鎬力不足 ({0}, {1})"
+	MovementSection: "行走與攀爬"
+	CargoSection: "揹包"
+	PartLevel1: "等級一"
+	PartLevel2: "等級二"
+	PartLevel3: "等級三"
+	PartLevel4: "等級四"
+	MovementGain: "升級後全隊行走和攀爬更快，縮短轉場和返航時間"
+	MovementMax: "全隊行走和攀爬速度已達到最高等級"
+	CargoGain: "每臺機器人揹包 {0} 格 → {1} 格 · 可攜帶更多物品再返航"
+	CargoMax: "每臺機器人可攜帶 {0} 格物品"
+	MovementUpgradeHint: "升級後全隊行走和攀爬更快。"
+	CargoUpgradeHint: "每臺初始 20 格，每級增加 20 格，最高 60 格。"
+	MaxPart: "已滿級"
+	TestUpgradeSource: "除錯速度已開啟 · 揹包優先，箱子補足"
+	UpgradeSource: "優先使用揹包，其次使用箱子，跳過收藏物品。"
+	BarsAvailable: "可用 {0} · 需要 {1}"
+	RouteSection: "礦道受阻"
+	RoutesClear: "當前沒有受阻的礦道。"
+	WorkBlocked: "暫時受阻，通路或現場變化後自動重試。"
+	ProtectedOnly: "僅剩受保護區域，已停止開挖。"
+	WorkingNow: "施工中"
+	StoppedNow: "未開工或已暫停"
+	Complete: "計劃中的礦道已全部完工。"
+	Pause: "暫停並全員返航"
+	Start: "開工 / 繼續"
+	Pack: "收起控制電腦"
+	RecallNeedsSlot: "請在揹包中空出一格，再收起採礦機器人。"
+	PackedCargo: "摺疊機器人保管著 {0} 組未入箱的物品，重新部署時會再次嘗試入箱。"
+	CargoNeedsSpace: "當前機器人容量不足，請先騰出控制室箱子空間，再部署。"
+	Recall: "收起這臺機器人"
+	NoRobots: "請在電腦附近部署摺疊採礦機器人。"
+	Status: "機器人 {0}    {1}    當前礦道進度 {2}    揹包 {3}/{4}"
+	Returning: "返航中"
+	Idle: "待命"
+	DepotFull: "等待箱子空位"
+	Supply: "等待補料"
+	Full: "揹包已滿"
+	Shaft: "主井"
+	Left: "左側分支"
+	Right: "右側分支"
+}
+
+Items: {
+	BlankRobot: {
+		DisplayName: "空白機器人"
+		Tooltip: "在鐵砧或鉛砧上製成專用機器人，製成後無法轉職。"
+	}
+
+	FishingSentinelRemote: {
+		DisplayName: "摺疊釣魚哨兵"
+		TypeName: "摺疊釣魚哨兵"
+		Tooltip: "在岸邊部署。單人用管理面板裝備釣竿和魚餌，聯機用 /robot put。"
+		StateWorking: "自動釣魚已開啟"
+		StatePaused: "自動釣魚已暫停"
+		PackedState: "{0}"
+		PackedInventory: "倉庫 · {0}/{1} 格，共 {2} 件物品"
+	}
+
+	MiningComputer: {
+		DisplayName: "採礦控制電腦"
+		Tooltip: "3 格寬、5 格高的落地終端。右鍵檢查控制室是否封閉，有無背景牆、出入口和箱子。"
+	}
+
+	MiningRemote: {
+		DisplayName: "摺疊採礦哨兵"
+		Tooltip: "在採礦控制電腦附近使用，加入採礦隊。"
+	}
+
+	CombatFolded: {
+		DisplayName: "摺疊戰鬥哨兵"
+		Tooltip: "可同時部署多臺，護衛模式下自動分散編隊。"
+	}
+
+	BlankBoard: {
+		DisplayName: "空白晶片模板"
+		Tooltip: "用於製作一級晶片。"
+	}
+
+	UpgradeII: {
+		DisplayName: "MK-II 改裝套件"
+		Tooltip: "在管理面板升級已部署的 MK-I，保留全部裝備。"
+	}
+
+	UpgradeIII: {
+		DisplayName: "MK-III 改裝套件"
+		Tooltip: "在管理面板升級已部署的 MK-II，保留全部裝備。"
+	}
+
+	Stabilizer: {
+		DisplayName: "火控晶片 I"
+		Tooltip: "消除機體散佈，預判目標移動，傷害 +5%。"
+	}
+
+	Predictive: {
+		DisplayName: "火控晶片 II"
+		Tooltip: "消除機體散佈，預判目標移動，傷害 +10%，暴擊率 +10 個百分點。"
+	}
+
+	Recycler: {
+		DisplayName: "供彈晶片 I"
+		Tooltip: "額外 25% 機率省彈，從揹包自動補充空彈藥槽。"
+	}
+
+	PrecisionFeed: {
+		DisplayName: "供彈晶片 II"
+		Tooltip: "額外 50% 機率省彈，自動補充空槽，槽滿時可直接使用揹包彈藥。"
+	}
+
+	Alloy: {
+		DisplayName: "裝甲晶片 I"
+		Tooltip: "生命上限 +30%，每次受擊減傷 10 點。"
+	}
+
+	Deflector: {
+		DisplayName: "裝甲晶片 II"
+		Tooltip: "生命上限 +60%，每次受擊減傷 20 點，免疫擊退。"
+	}
+
+	RepairChipI: {
+		DisplayName: "自修晶片 I"
+		Tooltip: "脫戰恢復速度 +50%，停機維修時間縮短 25%。"
+	}
+
+	RepairChipII: {
+		DisplayName: "自修晶片 II"
+		Tooltip: "脫戰恢復速度翻倍，維修時間減半。戰鬥中每秒恢復最大生命值的 0.5%。"
+	}
+
+	GardenSentinelRemote: {
+		DisplayName: "摺疊花圃巡衛"
+		Tooltip: "在當前位置部署這臺駐守型種植機器人。部署後會收起為世界中的機器人；收回後將保留名稱和庫存。"
+		TypeName: "摺疊花圃巡衛"
+		StateWorking: "自動化：工作中"
+		StatePaused: "自動化：已暫停"
+		PackedState: "{0}"
+		PackedInventory: "倉庫：{0}/{1} 格，{2} 件物品"
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: "摺疊林地巡衛"
+		Tooltip: "在當前位置部署這臺駐守型砍樹機器人。收回後將保留名稱和倉庫物品。"
+		TypeName: "摺疊林地巡衛"
+		StateWorking: "自動化：工作中"
+		StatePaused: "自動化：已暫停"
+		PackedState: "{0}"
+		PackedInventory: "倉庫：{0}/{1} 格，{2} 件物品"
+	}
+}
+
+Fishing: {
+	CheckFailed: "釣魚判定出錯，稍後重試。請檢視客戶端日誌。"
+	Power: "當前釣點漁力  {0}"
+	Base: "魚竿 {0} + 魚餌 {1} = 基礎漁力 {2}"
+	Weather: "降雨 {0}%    雲層 {1}%    時段 {2}%"
+	Moons: "月相 {0}%    血月 {1}%"
+	Extra: "環境修正後 {0}    其他修正 {1}    投餌桶 +{2}"
+	Penalty: "有效水域 {0} / {1} 格    水域修正 {2} 點"
+	Pond: "有效水域 {0} 格 · 滿漁力需要 {1} 格"
+	Tackle: "魚竿 · {0}    魚餌 · {1} ×{2}"
+	Small: "水域過小，至少需要 75 格有效水域。"
+	Lava: "岩漿釣魚需要熔岩釣竿或熔岩魚餌。"
+	NoWater: "左右 20 格、上下 12 格內沒有找到水面。"
+	Blocked: "找到水面，但拋竿路徑被擋住了。請靠近開口。"
+	Last: "本次最近魚獲 · {0}"
+	NeedRod: "請在裝備頁放入釣竿。"
+	NeedBait: "請在裝備頁放入魚餌。不會使用松露蟲。"
+	Full: "倉庫已滿，請騰出一格以繼續釣魚。"
+	Casting: "已拋竿，等待咬鉤。"
+	Ready: "準備拋竿。"
+	Reeling: "魚上鉤了，正在收線！"
+	BaitCount: "當前魚餌 ×{0}"
+	Solo: "/vjra fish 測試套裝僅限單人。聯機請使用 /robot status。"
+	Command: "/vjra fish 領取釣魚哨兵、魚竿和 50 份魚餌。"
+}
+
+NPCs: {
+	FishingSentinelRobot.DisplayName: "釣魚哨兵"
+	MiningTerminal.DisplayName: "採礦哨兵"
+	CombatSentinel.DisplayName: "戰鬥哨兵"
+	GardenSentinelRobot.DisplayName: "花圃巡衛"
+	WoodlandSentinelRobot.DisplayName: "林地巡衛機器人"
+}
+
+Dialogue: {
+	Working: "正在工作"
+	Paused: "已暫停"
+	Left: "左"
+	Right: "右"
+	Resting: "正在閒逛"
+	Patrolling: "正在巡邏"
+	ActivityPaused: "自動化已暫停"
+	SeedInventory: "種子：{0}"
+	AcornInventory: "橡實：{0}"
+	StatusCard: "{0} · {1}\n{2}\n工作區：中心 {3}, {4}｜左右 +/-{5}｜上下 +/-{6}\n佇列：{7}｜{8}"
+	Job: {
+		Harvest: "收割任務"
+		ClearWeed: "花盆清理任務"
+		Plant: "補種任務"
+		Pickup: "拾取任務"
+	}
+
+	GardenActivity: {
+		Harvest: "正在收割 {0}, {1} 的藥草"
+		ClearWeed: "正在清理 {0}, {1} 的花盆雜草"
+		Plant: "正在向 {0}, {1} 補種"
+		Pickup: "正在拾取 {0}, {1} 的物資"
+	}
+
+	WoodlandActivity: {
+		ChopTree: "正在砍伐 {0}, {1} 的樹木"
+		ClearWeed: "正在清理 {0}, {1} 的地表雜草"
+		PlantAcorn: "正在向 {0}, {1} 種植橡實"
+		Pickup: "正在拾取 {0}, {1} 的物資"
+	}
+}
+
+Logs: {
+	Fishing: {
+		Completed: "釣魚成功 · {0}"
+		Discarded: "收回浮標 · {0}"
+	}
+
+	WorkAreaMoved: "工作區已移動。新中心：{0}, {1}。"
+	WorkAreaResized: "工作區尺寸已調整。左右半徑：{0}；上下半徑：{1}。"
+	Woodland: {
+		Deployed: "已部署。林場中心：{0}, {1}；每 5 秒巡視一次。"
+		ScanStarted: "開始巡視。中心：{0}, {1}；橡實：{2}。"
+		ScanFound: "巡視發現 {0} 個任務；合格樹木：{1}；佇列：{2}。"
+		ScanIdle: "巡視未發現工作；合格樹木：{0}。繼續巡邏。"
+		Selected: "選擇了 {0}；佇列：{1}。"
+		Completed: "完成了 {0}。"
+		Discarded: "放棄了已變化的 {0}。"
+		Unreachable: "放棄不可到達的 {0}（高度差過大）。"
+		Cutting: "正在砍伐 {0}, {1} 的樹。"
+		Collecting: "正在拾取 {0}。"
+		Planted: "已在 {0}, {1} 種下橡實。"
+		PickedUp: "已拾取 {0} 個 {1}。"
+		Resting: "巡邏停留 {0:0.0} 秒。"
+		Heading: "巡邏向{0}行走，最多 {1:0.0} 秒。"
+		Obstacle: "遇到障礙：返回林場中心並放棄 {0}。"
+		PatrolObstacle: "巡邏遇到障礙：已返回林場中心。"
+		Job: {
+			ChopTree: "砍樹（{0}, {1}）"
+			ClearWeed: "清理雜草（{0}, {1}）"
+			PlantAcorn: "種植橡實（{0}, {1}）"
+			Pickup: "拾取物品 #{0}（{1}, {2}）"
+			None: "無任務"
+		}
+	}
+
+	Garden: {
+		ScanFound: "巡視發現 {0} 個任務；佇列：{1}。"
+		ScanIdle: "巡視未發現新任務。"
+		Selected: "選擇了 {0}；佇列：{1}。"
+		Completed: "完成了 {0}。"
+		Discarded: "放棄了無效的 {0}。"
+		PickedUp: "已拾取 {0} 個 {1}。"
+	}
+}
+
+UI: {
+	PackedBag: "揹包"
+	PackedSlots: "{0}  {1}/{2}"
+	PackedOverflow: "額外存放 {0} 組物品"
+	ShowContents: "按住 Shift 檢視揹包物品"
+	Repair: "維修"
+	Rebuilding: "已損壞 · 自動維修中（剩餘 {0} 秒）"
+	RebuildHint: "消耗 1 個未收藏的鐵錠或鉛錠，縮短 {0} 秒維修時間。"
+	RepairHint: "消耗揹包中 1 個未標為收藏的鐵錠或鉛錠，恢復 25% 生命值。"
+	Recovering: "生命值低於 20%，暫停工作，恢復到 20% 後繼續。"
+	Storage: "管理"
+	TabArea: "工作區"
+	TabWarehouse: "倉庫"
+	TabService: "升級與維護"
+	TabPower: "漁力明細"
+	TabTackle: "釣魚裝備"
+	TacklePole: "釣竿"
+	TackleBait: "魚餌 · 從左到右依次使用"
+	TackleHint: "拖放或按住 Shift 點選裝卸裝備。裝備不佔倉庫空間。"
+	UnequipTackle: "卸下全部裝備"
+	TakeAllFish: "拿取全部（所有倉庫頁）"
+	FishLeftovers: "揹包空間不足，未取出的物品仍保留在釣魚哨兵中。"
+	FishCargo: "倉庫 Lv.{0} · {1} 格"
+	FishExpand: "擴容至 {0} 格"
+	FishCost: "揹包中未收藏的{0}（持有 / 需要） {1} / {2}"
+	FishMax: "倉庫已滿級"
+	WatchFishing: "收起揹包，繼續釣魚"
+	TransferFishing: "開啟揹包（自動暫停）"
+	TabStatus: "狀態"
+	CenterTitle: "工作區中心座標"
+	SizeTitle: "工作區總尺寸（格）"
+	CenterX: "橫座標"
+	CenterY: "縱座標"
+	AreaWidth: "總寬度"
+	AreaHeight: "總高度"
+	BlueArea: "藍色 · 工作區"
+	GreenPots: "綠色 · 可接管花盆"
+	RedBlocked: "紅色 · 無法到達"
+	AcornHint: "在倉庫放入橡實，可在普通草地和神聖草地補種樹苗。"
+	AreaStep: "方向鍵每次移動中心 1 格，加減按鈕每次向兩側各調整 1 格。"
+	UsedSlots: "倉庫佔用 · {0} / {1} 格"
+	HealthTitle: "生命值與維修"
+	DriveTitle: "移動速度升級"
+	NextSpeed: "下級移速 {0}% · 可用{1} {2}/{3}"
+	PendingJobs: "等待任務 · {0}"
+	HealthValue: "生命值 · {0} / {1}"
+	InspectionHint: "單人模式下，關閉管理視窗後機器人將繼續工作。"
+	ManagementTitle: "{0}的管理"
+	StorageHint: "拖動標題欄移動視窗；Shift 點選可快速存入或取出"
+	WorkAreaCenter: "中心：{0}, {1} | 範圍：左右+/-{2}，上下+/-{3}"
+	RobotSpeed: "移速 {0} 級 · {1}%"
+	SpeedMax: "已滿級"
+	SpeedUpgrade: "升級 ↑"
+	SpeedBars1: "鐵錠或鉛錠"
+	SpeedBars2: "金錠或鉑金錠"
+	SpeedHint: "點選將移速提升至 {0}%。揹包中可用的{1}為 {2}/{3}，不消耗收藏物品。"
+	PlantBalanced: "播種策略：均衡"
+	PlantBalancedHint: "從庫存種子中選出工作區內種得最少的品種，株數相同時隨機選擇。點選切換為原位種植。"
+	PlantOriginal: "播種策略：原位種植"
+	PlantOriginalHint: "收割後補種同種藥草，缺種時等待。新空盆均衡播種。點選切換為均衡並清除原位記錄。"
+	Rename: "重新命名"
+	Close: "關閉"
+	GardenLegend: "藍色為工作區，綠色為可接管的花盆和種植箱，紅色為無法到達的區域或花盆。"
+	ShowWorkArea: "顯示工作範圍"
+	HideWorkArea: "隱藏工作範圍"
+	MoveWorkAreaUp: "工作區向上移動 1 格"
+	MoveWorkAreaDown: "工作區向下移動 1 格"
+	MoveWorkAreaLeft: "工作區向左移動 1 格"
+	MoveWorkAreaRight: "工作區向右移動 1 格"
+	HorizontalWorkArea: "橫向工作區"
+	VerticalWorkArea: "縱向工作區"
+	HorizontalShrinkHint: "工作區左右各縮小 1 格"
+	HorizontalExpandHint: "工作區左右各擴大 1 格"
+	VerticalShrinkHint: "工作區上下各縮小 1 格"
+	VerticalExpandHint: "工作區上下各擴大 1 格"
+	RenameTitle: "重新命名機器人"
+	RenameHint: "輸入新名稱（最多 20 個字元）"
+	Confirm: "確認"
+	Cancel: "取消"
+	Recall: "收回"
+}
+
+Configs: {
+	MiningAutomationConfig: {
+		FastMiningTest: {
+			Label: "快速採礦測試"
+			Tooltip: "沿可通行的路線瞬移，每臺機器人每刻最多執行 64 步施工。火把（含水下火把）、繩子和木平臺無限供應。遇到落沙和液體流動時仍會等待。每次讀檔後暫停採礦，需在終端手動開工。測試結束後請關閉。"
+		}
+
+		MiningLogging: {
+			Label: "採礦後臺日誌"
+			Tooltip: "預設開啟。僅將採礦任務、進度和障礙記錄到客戶端日誌 client.log，不在聊天框顯示，也不改變採礦速度。"
+		}
+
+		PreventFlooding: {
+			Label: "自動隔離積水、蜂蜜和岩漿"
+			Tooltip: "逐格封堵小水坑、小蜂蜜池和小岩漿池。同種液體上下左右連通超過 32 格時繞開。隔離岩漿必須使用石材。自動修復進液的主井，啟用鋪繩時回收並補回繩子。"
+		}
+
+		DisplayName: "採礦哨兵自動化"
+		Rope: {
+			Label: "主井與輔助繩井"
+			Tooltip: "主井和每側每 100 格的輔助井優先用普通繩子，也可用藤蔓繩、絲綢繩和蛛網繩。繩圈不計入庫存。"
+		}
+
+		Lights: {
+			Label: "自動照明"
+			Tooltip: "每段礦道必須照明，光源間隔最多 24 格。缺火把時等待補給。關閉後需要手動照明。"
+		}
+
+		Bridge: {
+			Label: "自動填坑搭橋"
+			Tooltip: "優先用平臺補齊礦道地面，缺少平臺時用石材或木材。"
+		}
+
+		Track: {
+			Label: "追蹤礦脈"
+			Tooltip: "追蹤礦區內的裸露礦脈，包括標記為礦石的模組方塊。跳過不安全或鎬力不足的礦石。"
+		}
+
+		CollectTerrain: {
+			Label: "收集泥土和石塊"
+			Tooltip: "關閉後將泥土和石塊留在地面。"
+		}
+
+		SupplyReturn: {
+			Label: "缺料返航"
+			Tooltip: "缺料時先改挖其他礦道。無其他任務時返回控制室，關閉則原地等候。補料後自動繼續。"
+		}
+
+		FullReturn: {
+			Label: "滿載返航"
+			Tooltip: "裝不下新物品時返航卸貨，再返回工作面嘗試拾取剩餘掉落。"
+		}
+
+		Preview: {
+			Label: "顯示礦井預覽"
+			Tooltip: "開啟管理介面時顯示前三層礦道。"
+		}
+	}
+
+	RobotAssistantClientConfig: {
+		DisplayName: "Veeja 的機器人助手"
+		EnableDebugLogging: {
+			Label: "啟用除錯日誌"
+			Tooltip: "將機器人巡視和任務事件寫入客戶端日誌，在聊天框顯示關鍵摘要。預設關閉，錯誤始終會記錄。採礦日誌由“採礦後臺日誌”單獨控制。"
+		}
+
+		ScanIntervalSeconds: {
+			Label: "巡視間隔（秒）"
+			Tooltip: "閒置機器人檢查工作範圍內新任務的固定時間間隔。"
+		}
+
+		GardenWorkRadius: {
+			Label: "花園工作半徑（格）"
+			Tooltip: "花園機器人從部署中心向左右管理的距離。"
+		}
+
+		WoodlandWorkRadius: {
+			Label: "林地工作半徑（格）"
+			Tooltip: "林地機器人從部署中心向左右管理的距離。"
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: "部署時顯示工作範圍"
+			Tooltip: "每次部署機器人時預設顯示範圍疊加層；仍可在“管理”中開關。"
+		}
+	}
+}
+
+Messages: {
+	NoRobotNearby: "{0} 格內沒有機器人。"
+	RemoteGranted: "已獲得摺疊花圃巡衛。請在旅行模式研究後無限複製。"
+	NoRobot: "當前沒有已部署的花圃巡衛。"
+	RobotPacked: "花圃巡衛已收回為摺疊形態，名稱和倉庫物品均已保留。"
+	RobotRenamed: "已將機器人命名為“{0}”。"
+	SeedsGranted: "已獲得 7 類藥草種子各 25 個。"
+	TestKitGranted: "已獲得花圃巡衛、林地巡衛、7 類種子、50 個橡實、50 個黏土盆和一根土塊魔杖。"
+	MultiplayerHelp: "輸入 /robot {0} put 存入手持物品，使用 take 1 取出第一格，使用 status 檢視倉庫。"
+	RobotDeployed: "{0} 已部署。工作區中心：{1}, {2}。"
+	WorkAreaMoved: "{0}：工作區已移動到 {1}, {2}。"
+	WorkAreaResized: "{0}：工作區已調整為左右 +/-{1}、上下 +/-{2}。"
+	ManagementClosed: "已關閉 {0} 的管理頁面，工作區已隱藏。"
+}
+
+Combat: {
+	TabEquipment: "裝備"
+	TabBackpack: "揹包"
+	TabSettings: "戰鬥設定"
+	TabUpgrades: "機體升級"
+	EquipmentHelp: "從玩家揹包拖動物品到對應的裝備槽。"
+	SlotHelp: "數字表示已解鎖槽位與總槽位，升級機體可解鎖標有 × 的槽位。"
+	BagUsed: "已用 {0}/{1} 格"
+	ModeLabel: "戰鬥模式"
+	PriorityLabel: "索敵優先順序"
+	Anchor: "錨點（{0}，{1}）"
+	PatrolRadius: "巡邏範圍"
+	Capacity: "武器槽 {0}   ·   彈藥槽 {1}   ·   晶片槽 {2}"
+	KitReady: "套件已備齊"
+	KitMissing: "缺少未收藏的升級套件"
+	UpgradeDone: "機體升級完成"
+	SelectedItemsGranted: "已發放：{0}"
+	WoodlandGranted: "已發放摺疊林地巡衛。"
+	CommandInventoryFull: "請先空出 {0} 個普通揹包格；本次未發放任何物品。"
+	CommandDescription: "使用 /vjra 領取機器人測試裝備和農用物品，或執行機器人操作。"
+	CommandUsage: "/vjra garden 園藝機器人（預設） | woodland 伐木機器人 | seeds 種子 | init 農林套裝"
+	CommandGarden: "/vjra status (s) 檢視第一臺園藝機器人 | recall (r) 收回第一臺 | name <名字> 重新命名 12 格內最近的一臺"
+	CommandCombat: "/vjra combat kit 完整套裝（預設，僅單人） | robot 僅領取 MK-I 機體"
+	CommandSupplies: "/vjra combat weapon 木弓 | ammo 木箭 | chip 火控晶片 I"
+	ChassisGranted: "已發放摺疊戰鬥哨兵 MK-I。輸入 /vjra combat 可領取整套基礎裝備。"
+	StarterKitGranted: "已發放 MK-I、木弓、200 支木箭、火控晶片 I。部署後右鍵管理，裝入武器和彈藥。"
+	Tier: "戰鬥機體等級：MK-{0}"
+	Title: "戰鬥哨兵  /  MK-{0}"
+	Talk: "裝配武器、放入匹配彈藥，或切換戰鬥模式。"
+	MultiplayerHelp: "輸入 /robot {0} put 裝備手持物品，使用 take 1 取出第一格，使用 mode escort 切換跟隨。"
+	Limit: "附近沒有足夠的部署空間，請移至開闊處。"
+	NeedInventory: "請空出一格揹包再收回；本次未移動任何物品。"
+	Manage: "管理"
+	Recall: "收回"
+	Durability: "耐久"
+	Weapons: "武器"
+	Ammo: "彈藥"
+	Backpack: "揹包  ·  Shift 點選快速存取"
+	BackpackRejected: "揹包已滿或無法存放摺疊機器人。"
+	Chips: "晶片"
+	Mode: "模式：{0}"
+	Priority: "索敵：{0}"
+	Guard: "駐守"
+	Escort: "護衛"
+	Patrol: "巡邏"
+	Nearest: "最近目標"
+	Strongest: "血量最高"
+	Boss: "Boss 優先"
+	Reanchor: "錨點設為當前位置"
+	Range: "範圍：左右 {0} 格"
+	UpgradeToII: "升至 MK-II · 晶片槽 +1，彈藥槽 +2"
+	UpgradeToIII: "升至 MK-III · 晶片槽 +1，武器槽 +1"
+	MaxTier: "MK-III · 已滿級"
+	BaseVitals: "生命上限 {0} · 脫戰恢復 {1}%/秒 · 維修 {2} 秒"
+	KitIIHint: "MK-II · 鐵/鉛錠 ×10 · 銀/鎢錠 ×5"
+	KitIIIHint: "MK-III · 金/鉑金錠 ×10 · 任意寶石 ×3"
+	WeaponRejected: "暫不支援這件武器。可嘗試原版礦石連弩、熔火之怒、鳳凰爆破槍或鐳射步槍。"
+	SlotRejected: "物品不相容，或同分支晶片已存在；未移動物品。"
+	Ready: "已就緒"
+	Fighting: "交戰中"
+	Empty: "未裝武器或缺少匹配彈藥，自動使用應急鐳射"
+	Unsupported: "不支援該武器"
+	Disabled: "自動維修中，剩餘 {0} 秒"
+	Damaged: "機身受損"
+	BasicMetal: "任意銅錠／錫錠"
+	SilverTier: "任意銀錠／鎢錠"
+	ChipGem: "任意寶石"
+	GoldTier: "任意金錠／鉑金錠"
+}
+
+Projectiles: {
+	CombatPhaseBolt.DisplayName: "戰鬥相位彈"
+	CombatReturnDisc.DisplayName: "戰鬥迴旋盤"
+	CombatSpark.DisplayName: "戰鬥火花"
+}

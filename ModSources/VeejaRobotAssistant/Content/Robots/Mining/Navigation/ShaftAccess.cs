@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using VeejaRobotAssistant.Common.Navigation;
 
 namespace VeejaRobotAssistant.Content.Robots.Mining;
@@ -10,18 +11,20 @@ namespace VeejaRobotAssistant.Content.Robots.Mining;
 public sealed partial class MiningStation
 {
     // Both preview and start validate the two columns against the actual room boundary.
-    internal string? MouthProblem(Point p)
+    internal string? MouthProblem(Point p) => MouthMessage(p)?.ToString();
+
+    internal NetworkText? MouthMessage(Point p)
     {
-        if (!Connected || room is not { Valid: true }) return Text("Repair");
+        if (!Connected || room is not { Valid: true }) return MiningMessage("Repair");
         if (!WorldGen.InWorld(p.X, p.Y, 20) || !WorldGen.InWorld(p.X + ShaftWidth - 1, p.Y, 20))
-            return Text("Edge");
-        if (MaxDepth(p) < 10) return Text("BottomTooClose", BottomBuffer);
+            return MiningMessage("Edge");
+        if (MaxDepth(p) < 10) return MiningMessage("BottomTooClose", BottomBuffer);
         for (int i = 0; i < ShaftWidth; i++)
-            if (room.Protects(new Point(p.X + i, p.Y))) return Text("RoomBoundary");
-        if (!ClearForMiner(p.X, p.Y - 2)) return Text("Headroom");
+            if (room.Protects(new Point(p.X + i, p.Y))) return MiningMessage("RoomBoundary");
+        if (!ClearForMiner(p.X, p.Y - 2)) return MiningMessage("Headroom");
 
         // An existing shaft naturally loses its surface as the miner advances.
-        if (p != Mouth && !WorldGen.SolidTile(p.X, p.Y)) return Text("Ground");
+        if (p != Mouth && !WorldGen.SolidTile(p.X, p.Y)) return MiningMessage("Ground");
         for (int i = 0; i < ShaftWidth; i++)
         {
             Point cell = new(p.X + i, p.Y);
@@ -30,7 +33,7 @@ public sealed partial class MiningStation
                 (!Gatherable(t.TileType) && !TreeTrunk(t.TileType) && t.TileType != TileID.MinecartTrack &&
                     !IsOre(t.TileType) && Yield(t.TileType) == 0 &&
                     !(NativeTerrain(t.TileType) && CanMineTerrain(cell, t.TileType))))))
-                return Text("Blocked", cell.X, cell.Y);
+                return MiningMessage("Blocked", cell.X, cell.Y);
         }
         return AccessProblem(new Point(p.X, p.Y - 2), null);
     }
@@ -88,17 +91,17 @@ public sealed partial class MiningStation
         return false;
     }
 
-    private string? AccessProblem(Point goal, List<Point>? path)
+    private NetworkText? AccessProblem(Point goal, List<Point>? path)
     {
-        if (!ClearForMiner(Dock.X, Dock.Y)) return Text("NoAccess");
+        if (!ClearForMiner(Dock.X, Dock.Y)) return MiningMessage("NoAccess");
         return AccessRoute(Dock, goal, path);
     }
 
-    private static string? AccessRoute(Point start, Point goal, List<Point>? path)
+    private static NetworkText? AccessRoute(Point start, Point goal, List<Point>? path)
     {
         var search = new RobotSearch(start, 16384);
         if (search.Grid(goal, Allowed, path)) return null;
-        return Text(search.Limited ? "AccessLimit" : "NoAccess");
+        return MiningMessage(search.Limited ? "AccessLimit" : "NoAccess");
 
         bool Supported(Point q) => q == goal || Ground(q) || Ladder(q);
         bool Allowed(Point from, Point next)

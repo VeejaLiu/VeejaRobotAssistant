@@ -1,0 +1,671 @@
+Mining: {
+	FleetLevels: "採掘隊 · つるはし {0}% · 移動 Lv.{1} · 貨物 Lv.{2}（{3}枠）"
+	MapMiner: "採掘ロボット #{0} · {1}"
+	ShaftRepair: "深さ{0}の近くの浸水縦坑を修理して下さい。"
+	WaterProtected: "保護された区域か世界の端({0}、{1})で。"
+	WaterWiring: "({0}、{1})でワイヤーを保護するためにスキップされたルート。"
+	WaterActuator: "({0}, {1}) でスイッチ制御ブロックを保護するためにスキップされたルート。"
+	NeedRope: "ロープを待っている{0}"
+	NeedTorch: "{0} のルートはトーチを必要とします"
+	NeedWaterTorch: "{0} のルートは防水トーチを必要とします"
+	NeedManualLight: "ライト{0}は手動でまたは自動照明を有効にします"
+	NeedDrillII: "つるはしの力が不足しています ({0}, {1})"
+	NeedDrillIII: "つるはしの力が不足しています ({0}, {1})"
+	NeedDrillIV: "つるはしの力が不足しています ({0}, {1})"
+	BeyondDrillLimit: "つるはしの力が不足しています ({0}, {1})"
+	NoLightSite: "({0}, {1}付近のトーチサポートなし)。自動リトライをトリガーするライトを追加します。"
+	NeedStone: "{0} 待望の石"
+	NeedSupport: "{0} 待望の石や木"
+	NeedFloor: "プラットフォーム、石または木材を待っている{0}"
+	AuxLeft: "左縦坑{0}のタイル、深さ{1}"
+	AuxRight: "直縦坑{0}のタイル、深さ{1}"
+	MainDepth: "主縦坑、深さ{0}"
+	BranchLeft: "レベル {0} 左"
+	BranchRight: "レベル {0} 右"
+	WaterLiquid: "近くの安全でない液体 ({0}, {1})."
+	WaterFurniture: "({0}, {1}) で保護されたオブジェクトまたはメカニズム。"
+	LakeProtected: "({0}, {1}) で保存されている大型プール。このセクションをスキップします。"
+	BypassUnavailable: "({0}, {1}) 付近の安全な再接合は行いません。 サイド縦坑をチェックします。"
+	BypassOutside: "detourは鉱山の外にあります。前の深さを復元し、到達します。"
+	BypassProgress: "縦坑のdetour {0}/{1} ·深さ{2}で主要な縦坑を再度結合して下さい"
+	OreReturn: "メイン縦坑深さ{0}付近の鉱山をスキップした鉱石に戻ります。"
+	OreBypassProgress: "鉱石のdetour {0}/{1} ·深さ{2}で主要な縦坑を再度結合して下さい"
+	BypassNeedsRope: "ロープ配置を有効にして、迂回を続行します。"
+	TempleProtected: "({0}, {1})で保護されたジャングル寺院。 代替縦坑をチェックします。"
+	AltarProtected: "({0}, {1})で保護されたアルタル。 代替縦坑をチェックします。"
+	WaterStone: "シール ({0}、{1})および再試金に石を供給して下さい。"
+	WaterOccupied: "({0}, {1}) をクリアし、再試行します。"
+	WaterRope: "縦坑ロープを修理({0}、{1})および再試行に有効化して下さい。"
+	WaterObject: "シールサイトを({0}, {1})安全にクリアすることはできません。"
+	WaterInflow: "({0}, {1}) で永続的な流入。 作業停止。"
+	ChestFound: "宝箱と中身を回収中 ({0}, {1})"
+	NeedGoldKey: "宝箱を開けるには予備の金の鍵が必要です ({0}, {1})"
+	NeedShadowKey: "宝箱を開けるには予備の影の鍵が必要です ({0}, {1})"
+	ChestLocked: "宝箱の鍵を開けて再試行してください ({0}, {1})"
+	ChestBusy: "宝箱を閉じて再試行してください ({0}, {1})"
+	ChestMissing: "中身の情報がないため宝箱はそのまま残します ({0}, {1})"
+	ChestIncomplete: "宝箱が不完全なため撤去を中止しました ({0}, {1})"
+	ChestRemovalDenied: "空の宝箱を撤去できません ({0}, {1})"
+	UnstableSand: "({0}, {1}) の不安定な砂。サポートと材料をチェックしてください。"
+	ForceRetry: "強制再試行 ({0})"
+	Skipped: "{0}の変更されていないルートをスキップしました。 4秒以内にもう一度クリックして、再試行を強制します。"
+	SideShaft: "ロープ縦坑"
+	Switching: "トンネルの変更"
+	WaterBarrier: "印鑑 ({0}, {1}) は不可。石材や作業エリアをチェックしてください。"
+	WaterBehind: "({0}, {1}) の背後にある液体。それを分離して、リターンパスを開いたままにします。"
+	UpgradeIron: "アップグレード・{0}アイアン/リードバー"
+	UpgradeGold: "アップグレード・{0}ゴールド/プラチナバー"
+	NeedBars: "十分なバーではありません。 {0}"
+	Upgraded: "艦隊のアップグレード・{0}級 {1}"
+	Stalled: "パッセージブロック、再試行"
+	ClearingFall: "脱落ブロックをクリア"
+	Command: "/vjra mine — マイニングコンピュータ、3つのマイナーとサプライズ(単一プレーヤー)"
+	Solo: "シングルプレイ専用 → /vjra mine · マルチプレイ → /robot mine status"
+	Exists: "コントロールコンピュータは、この世界で既にインストールされています。"
+	RoomRequired: "マイニングコントロールルームにこのコンピュータを配置します。次の要件を確認してください。"
+	Enclose: "壁、床、屋根付きの部屋を囲む。8,192のインテリアタイルでスキャンを停止します。"
+	Walls: "背景の壁でインテリア全体をカバーします。"
+	Exit: "客室境界に沿ってドア、トラップドア、ゲートまたはプラットフォームを追加します。"
+	Chest: "補給品や採掘した素材を入れるため、部屋に鍵のかかっていない宝箱を1個以上置いてください。"
+	Reconnect: "有効な部屋にコンピュータを配置し、それを右クリックして艦隊を再接続します。"
+	Repair: "採掘ロボットを設置する前に制御室を完成させてください。"
+	FollowFeet: "フィートをフォロー"
+	Following: "続く足 ({0}, {1})"
+	MouthPosition: "入口（{0}, {1}）"
+	ResetMouth: "客室案内"
+	Edge: "世界の端に近づく。"
+	RoomBoundary: "コントロールルームの外を移動し、壁や床をそのまま残します。"
+	ConfirmSite: "入園確認"
+	SiteConfirmed: "入口の保存"
+	SavedSite: "保存された入口"
+	CanConfirmSite: "マイナーをデプロイする前に、入口を保存できます。"
+	QueueStart: "展開開始"
+	CancelStart: "キューされた開始をキャンセルする"
+	WaitingDeployment: "マイニングは、最初のマイナーをデプロイするときに始まります。"
+	Ground: "縦坑の固体地面に立ちます。"
+	Headroom: "縦坑の上の2×2スペースをクリアします。"
+	NoAccess: "2×2 の経路はありません。 ロックまたは閉塞されたドアを確認してください。"
+	AccessLimit: "経路検索限界に達しました。 近いサイトをお試しください。"
+	Nearby: "マイニングコンピュータの15タイル以内に展開します。"
+	Limit: "8つのマイナーが展開されます。"
+	Computer: "鉱山制御コンピュータはオンラインで。ここに各側面のトンネルの縦坑の深さそして長さを置きます。"
+	Robot: "採掘ロボット"
+	Manage: "採掘操作"
+	SideTitle: "鉱山・{0}ロボット・主軸 {1}・最深部トンネル {2}"
+	Title: "鉱山・{0}ロボット・奥行き{1}"
+	Depth: "採掘の深さ"
+	Reach: "片側の長さ"
+	Preview: "鉱山のプレビュー"
+	On: "オン"
+	Off: "オフ"
+	Rope: "主要なおよび側面ロープ"
+	Lights: "プレーストーチ"
+	Bridge: "床のギャップを埋めて下さい"
+	Track: "近くの鉱石に従ってください"
+	Ignore: "石や汚れを取り除きます"
+	SupplyReturn: "用品の返品について"
+	FullReturn: "満了時に返還"
+	Retry: "再試行ブロックされたルート ({0})"
+	TestStock: "無制限のトーチ、ロープおよび木製のプラットホームの石{1}木{0}"
+	Stock: "備蓄と宝箱の合計 · 松明 {3} · ロープ {2} · 足場 {4} · 石 {1} · 木材 {0}"
+	PlanSection: "鉱山計画"
+	ShaftSection: "エントランス"
+	FleetSection: "マイナー"
+	SupplyTitle: "アクセサリー"
+	SupplyTransfer: "Shift＋クリックで移動"
+	SupplyTorches: "トーチ"
+	SupplyRopes: "ロープ"
+	SupplyStone: "ストーンストーン"
+	SupplyWood: "ウッドウッド"
+	SupplyKeys: "キー"
+	SupplyPlatforms: "プラットフォーム"
+	SupplyPlatformsHint: "橋および床はプラットホームを最初に使用し、それから石造りか木。"
+	SupplyKeysHint: "手動預金。ゴールデンキーは費やされます。シャドウキーは再使用可能です。"
+	SupplyTorchesHint: "直接配置可能なトーチ。水中サイトは防水トーチを必要とします。"
+	SupplyRopesHint: "ロープ、バイン ロープ、シルク ロープ、Web ロープおよび多用性があるモッド ロープ。\nねじ込みコイルは除外されます。"
+	SupplyStoneHint: "石、灰色の煉瓦、石造りの平板、花こう岩、大理石、彼らの滑らかな変形、\n砂岩、滑らかな砂岩、砂岩の煉瓦および砂岩スラブ。\nラバ、一時的なシール、境界シール、トーチサポートに必要な。"
+	SupplyWoodHint: "木、ボレアル木、豊富なマホガニー、ヤシの木、Ebonwood、\nシャングリラ、パールウッド、アッシュウッド、ダイナスティーウッド、スプーキーウッド。\n床、屋根サポートおよび側面に沿う水障壁のために使用される。"
+	ImportSupplies: "宝箱から補充"
+	SuppliesMoved: "{0} アイテムを転送しました。"
+	NoSuppliesMoved: "在庫がない場合、または保管完了です。"
+	SupplyRejected: "サポートされていない項目。"
+	SupplyRowOnly: "この行は{0}のみ受け付けます。"
+	SupplyFull: "この列は満杯です。"
+	Chests: "宝箱 {0} · 空き枠 {1}/{2}"
+	Migrating: "旧倉庫に残った{0}スタックのために宝箱に空きを作ってください。"
+	Blocked: "タイル ({0}, {1}) の閉塞。 再試行前の検査。"
+	TabSettings: "鉱山のセットアップ"
+	TabWarehouse: "倉庫"
+	TabUpgrades: "強化"
+	TabStatus: "ライブステータス"
+	PlanSize: "最高の深さ {0}"
+	TotalWidth: "幅 {0}"
+	ReplanWarning: "ここからルートの進捗をリセットします。"
+	SavedReplanWarning: "入口は保存されます。準備が整ったらマイナーを展開します。ここから前の鉱山をリセットします。"
+	BottomTooClose: "入り口を上下に{0}のタイルを離れ、縦坑の十分なスペースを残します。"
+	BottomProtected: "下部安全緩衝は、 ({0}, {1}) で作業を防止します。"
+	PickSlot: "つるはし"
+	NeedPickaxe: "強化タブにつるはしを入れると採掘を開始できます。"
+	PickHint: "全機の採掘力と速度はこの1本で決まります。外すと一時停止します。"
+	PickStats: "{0} · {1}% · {2} ティック/回"
+	NeedPower: "つるはしの力が不足しています ({0}, {1})"
+	MovementSection: "モビリティ"
+	CargoSection: "積み荷"
+	PartLevel1: "レベル1"
+	PartLevel2: "レベル2"
+	PartLevel3: "レベル3"
+	PartLevel4: "レベル4"
+	MovementGain: "より高速なウォーキングとクライミングの短縮転送と帰国旅行。"
+	MovementMax: "すべてのマイナーは、トップスピードで歩くと登る."
+	CargoGain: "1 分あたり貨物 {0} → {1} スロット · 旅行間でもっと運ぶ"
+	CargoMax: "各マイナーは{0}スロットのアイテムを運ぶことができます。"
+	MovementUpgradeHint: "アップグレードすると、すべてのマイナーが徒歩で登りやすくなります。"
+	CargoUpgradeHint: "各機の初期容量は20枠。レベルごとに20枠増え、最大60枠になります。"
+	MaxPart: "最高のレベル"
+	TestUpgradeSource: "テスト速度 · 持ち物を優先し、次に宝箱を使用"
+	UpgradeSource: "最初にバックパック、それから部屋の箱。お気に入りは除外しました。"
+	BarsAvailable: "利用できる {0} · 必要性 {1}"
+	RouteSection: "障害物"
+	RoutesClear: "ブロックされたルートはありません。"
+	WorkBlocked: "一時的にブロックされます。自動的に再試行します。"
+	ProtectedOnly: "保護された区域だけは残ります。"
+	WorkingNow: "採掘中"
+	StoppedNow: "採掘停止中"
+	Complete: "計画されたすべてのルートが完了します。"
+	Pause: "ポーズとリターン"
+	Start: "開始/再開"
+	Pack: "パックコンピュータ"
+	RecallNeedsSlot: "採掘ロボットの回収には持ち物の空きが1枠必要です。"
+	PackedCargo: "折りたんだマイナーは{0}スタックを保持します。デプロイ時に再びそれらをアンロードしようとします。"
+	CargoNeedsSpace: "このマイナーは、より多くの貨物スペースを必要とします。 コントロールルームチェストの客室を解放し、再び配置します。"
+	Recall: "このマイナーをパック"
+	NoRobots: "コンピュータの近くに折り畳まれたマイナーを展開します。"
+	Status: "ロボット {0} {1} ルートの進捗状況 {2} 貨物 {3}/{4}"
+	Returning: "返品について"
+	Idle: "待機中"
+	DepotFull: "宝箱の空き待ち"
+	Supply: "用品の待ち合わせ"
+	Full: "貨物フル"
+	Shaft: "縦坑"
+	Left: "左枝"
+	Right: "右枝"
+}
+
+Items: {
+	BlankRobot: {
+		DisplayName: "未特化ロボット"
+		Tooltip: "金床で専門ロボットを作ります。職種は変更できません。"
+	}
+
+	FishingSentinelRemote: {
+		DisplayName: "折りたたみ式釣りロボット"
+		TypeName: "折りたたみ式釣りロボット"
+		Tooltip: "岸辺で設置。管理画面で釣り竿とエサを装備します。マルチプレイでは /robot put を使います。"
+		StateWorking: "自動釣りが有効"
+		StatePaused: "自動釣りパユース"
+		PackedState: "{0}"
+		PackedInventory: "貯蔵 · {0}/{1}スロット、{2}項目"
+	}
+
+	MiningComputer: {
+		DisplayName: "採掘制御コンピューター"
+		Tooltip: "床に置く幅3マス、高さ5マスの端末。右クリックで制御室の囲い、背景壁、出入口、宝箱を確認できます。"
+	}
+
+	MiningRemote: {
+		DisplayName: "折りたたみ式採掘ロボット"
+		Tooltip: "採掘制御コンピューターの近くで使うと採掘隊に加わります。"
+	}
+
+	CombatFolded: {
+		DisplayName: "折りたたみ式戦闘ロボット"
+		Tooltip: "複数台設置できます。護衛モードでは自動的に隊列を組みます。"
+	}
+
+	BlankBoard: {
+		DisplayName: "ブランクチップテンプレート"
+		Tooltip: "レベルIのチップの製作に使用。"
+	}
+
+	UpgradeII: {
+		DisplayName: "MK-II 改造"
+		Tooltip: "管理パネルにMK-Iを配備しました。すべての機器を保持します。"
+	}
+
+	UpgradeIII: {
+		DisplayName: "MK-III 改造"
+		Tooltip: "管理パネルにMK-IIを配備しました。すべての機器を保持します。"
+	}
+
+	Stabilizer: {
+		DisplayName: "射撃制御チップ I"
+		Tooltip: "機体の射撃のばらつきをなくし、移動先を予測します。 ダメージ +5%"
+	}
+
+	Predictive: {
+		DisplayName: "射撃制御チップ II"
+		Tooltip: "機体の射撃のばらつきをなくし、移動先を予測します。 ダメージ +10%, ポイントのクリティカル率 +10"
+	}
+
+	Recycler: {
+		DisplayName: "補給チップ I"
+		Tooltip: "25% の追加確率で弾薬を節約。 空き枠にバックパックから補給します。"
+	}
+
+	PrecisionFeed: {
+		DisplayName: "補給チップ II"
+		Tooltip: "50% の追加確率で弾薬を節約。 弾薬を補給し、全枠使用中はバックパックから直接使います。"
+	}
+
+	Alloy: {
+		DisplayName: "装甲チップ I"
+		Tooltip: "最大耐久値 +30%, 被ダメージ/回 −10"
+	}
+
+	Deflector: {
+		DisplayName: "装甲チップ II"
+		Tooltip: "最大耐久値 +60%, 被ダメージ/回 −20. ノックバック無効。"
+	}
+
+	RepairChipI: {
+		DisplayName: "自己修復チップ I"
+		Tooltip: "非戦闘時の回復速度+50%。停止時間−25%。"
+	}
+
+	RepairChipII: {
+		DisplayName: "自己修復チップ II"
+		Tooltip: "非戦闘時の回復速度が2倍、停止時間が半分に。戦闘中は毎秒最大耐久値の0.5%を回復。"
+	}
+
+	GardenSentinelRemote: {
+		DisplayName: "折りたたみ式園芸ロボット"
+		Tooltip: "この常駐の庭ロボットを展開します。名前と在庫を折りたんだ形式で保存するために、それをリコールしてください。"
+		TypeName: "折りたたみ式園芸ロボット"
+		StateWorking: "オートメーション: 働くこと"
+		StatePaused: "オートメーション: パユース"
+		PackedState: "{0}"
+		PackedInventory: "貯蔵: {0}/{1}スロット、{2}項目"
+	}
+
+	WoodlandSentinelRemote: {
+		DisplayName: "折りたたみ式伐採ロボット"
+		Tooltip: "このレジデンシャルツリーカットロボットをデプロイします。名前と在庫を保持するためにそれをリコールします。"
+		TypeName: "折りたたみ式伐採ロボット"
+		StateWorking: "オートメーション: 働くこと"
+		StatePaused: "オートメーション: パユース"
+		PackedState: "{0}"
+		PackedInventory: "貯蔵: {0}/{1}スロット、{2}項目"
+	}
+}
+
+Fishing: {
+	CheckFailed: "釣りチェックが失敗しました。再試行します。クライアントログを参照してください。"
+	Power: "浮遊物で現在の釣り力 {0}"
+	Base: "棒{0} +餌{1} =基底力{2}"
+	Weather: "雨 {0}% クラウド {1}% 時間 {2}%"
+	Moons: "月相 {0}% 血の月 {1}%"
+	Extra: "環境の後に {0} その他 {1} 中部 +{2}"
+	Penalty: "有効な池{0}/{1}のタイルのポンドの調節{2}ポイント"
+	Pond: "有効な液体のタイル {0} ·完全な力は{1}を要求します"
+	Tackle: "ロッド・{0}バイト・{1}×{2}"
+	Small: "余りに小さい曲げて下さい。要求される少なくとも75有効なタイル。"
+	Lava: "Lavaは多用性がある棒か餌を要求します。"
+	NoWater: "縦に20のタイルおよび12内の表面無し。"
+	Blocked: "キャストはブロックされます。開口部に近づく。"
+	Last: "最後のキャッチこのセッション・{0}"
+	NeedRod: "タックルの釣り竿を装備します。"
+	NeedBait: "タックルに餌をつけます。トリュフワームはスキップされます。"
+	Full: "倉庫が満杯です。再開するには空きを作ってください。"
+	Casting: "ラインキャスト。 ビットを待っています。"
+	Ready: "キャストの準備"
+	Reeling: "キャッチでリールを!"
+	BaitCount: "活動的な餌×{0}"
+	Solo: "シングルプレイ専用 → /vjra fish · マルチプレイ → /robot status"
+	Command: "/vjra fishは釣りのセンチネル、棒および50の餌を付与します。"
+}
+
+NPCs: {
+	FishingSentinelRobot.DisplayName: "釣りロボット"
+	MiningTerminal.DisplayName: "採掘ロボット"
+	CombatSentinel.DisplayName: "戦闘ロボット"
+	GardenSentinelRobot.DisplayName: "園芸ロボット"
+	WoodlandSentinelRobot.DisplayName: "伐採ロボット"
+}
+
+Dialogue: {
+	Working: "業務内容"
+	Paused: "パユース"
+	Left: "ふりがな"
+	Right: "ふるまい"
+	Resting: "イドリング"
+	Patrolling: "パトロール"
+	ActivityPaused: "オートメーションはpausedです"
+	SeedInventory: "種: {0}"
+	AcornInventory: "ドングル: {0}"
+	StatusCard: "{0} · {1}\n{2}\n作業エリア:センター{3}、{4} | 水平 +/-{5} | 垂直 +/-{6}\nキュー: {7} | {8}"
+	Job: {
+		Harvest: "収穫の仕事"
+		ClearWeed: "プランターのクリーンアップの仕事"
+		Plant: "植栽の仕事"
+		Pickup: "ピックアップジョブ"
+	}
+
+	GardenActivity: {
+		Harvest: "{0}、{1}でハーブを収穫"
+		ClearWeed: "{0}、{1}の明確なプランターの成長"
+		Plant: "{0}、{1}で種子を植える"
+		Pickup: "{0}、{1} で供給を集める"
+	}
+
+	WoodlandActivity: {
+		ChopTree: "{0}、{1}で木を選ぶ"
+		ClearWeed: "{0}、{1}の明確な地面カバー"
+		PlantAcorn: "{0}、{1}でトウモロコシを植える"
+		Pickup: "{0}、{1} で供給を集める"
+	}
+}
+
+Logs: {
+	Fishing: {
+		Completed: "キャッチ アイテム に {0}"
+		Discarded: "{0}で浮上する"
+	}
+
+	WorkAreaMoved: "作業エリアを移動。新センター:{0}、{1}。"
+	WorkAreaResized: "ワークエリアのサイズ変更。水平半径:{0}、縦半径:{1}。"
+	Woodland: {
+		Deployed: "導入。 森林中心:{0}、{1};5秒ごとにスキャン。"
+		ScanStarted: "スキャンが開始されました。 センター: {0}、{1}; ドングル:{2}。"
+		ScanFound: "スキャンが見つかりました {0} 仕事(s); 対象木:{1}; キュー: {2}."
+		ScanIdle: "スキャンが見つかりませんでした; 資格のある木:{0}。 継続パトロール。"
+		Selected: "選択された {0}; キュー: {1}."
+		Completed: "{0} 完了。"
+		Discarded: "{0}を変更しました。"
+		Unreachable: "到達不能な{0}(高さ差)を破棄。"
+		Cutting: "{0}、{1}の伐採木。"
+		Collecting: "{0} の収集。"
+		Planted: "{0}、{1}でドングリを植えました。"
+		PickedUp: "ピックアップ {0}x {1}."
+		Resting: "{0:0.0}年代のパトロール休止"
+		Heading: "{1:0.0}s までの {0} を見出します。"
+		Obstacle: "障害物:森林センターに戻り、{0}を破棄しました。"
+		PatrolObstacle: "パトロール障害:森林センターに戻ります。"
+		Job: {
+			ChopTree: "チョップツリー ({0}, {1})"
+			ClearWeed: "クリア雑草 ({0}, {1})"
+			PlantAcorn: "植物のドングル ({0}, {1})"
+			Pickup: "ピックアップアイテム #{0} ({1}、{2})"
+			None: "ジョブなし"
+		}
+	}
+
+	Garden: {
+		ScanFound: "スキャンが見つかりました {0} ジョブ; キュー: {1}."
+		ScanIdle: "新しいジョブが見つかりませんでした。"
+		Selected: "選択された {0}; キュー: {1}."
+		Completed: "{0} 完了。"
+		Discarded: "無効な {0}."
+		PickedUp: "ピックアップ {0}x {1}."
+	}
+}
+
+UI: {
+	PackedBag: "バックパック"
+	PackedSlots: "{0}  {1}/{2}"
+	PackedOverflow: "オーバーフローストレージに{0}余分なスタック"
+	ShowContents: "保存されたアイテムを表示するShiftを保持する"
+	Repair: "修理"
+	Rebuilding: "ダメージ・修理 ({0}s)"
+	RebuildHint: "{0}s によって修理時間を切るために 1 つの不利な鉄か鉛棒を保って下さい。"
+	RepairHint: "あなたの在庫から1つの不利な鉄か鉛棒を使用して25% HPを元通りにして下さい。"
+	Recovering: "HP が 20% に達するまで、作業をパユース."
+	Storage: "管理"
+	TabArea: "作業範囲"
+	TabWarehouse: "倉庫"
+	TabService: "強化"
+	TabPower: "釣りパワー"
+	TabTackle: "釣り道具"
+	TacklePole: "釣り竿"
+	TackleBait: "バイト・左から右まで使用"
+	TackleHint: "ドラッグまたはシフトクリックで、タックルを装備または削除します。ギアは、貨物スロットを使用しません。"
+	UnequipTackle: "釣り道具をすべて外す"
+	TakeAllFish: "全て(全ての貨物ページ)"
+	FishLeftovers: "完全在庫。釣りのセンチネルに滞在したアイテムを残します。"
+	FishCargo: "Lv.{0}・{1}スロット倉庫"
+	FishExpand: "{0}スロットに拡大"
+	FishCost: "在庫の不利な{0}(所有/必要) {1}/{2}"
+	FishMax: "容量の上限に到達"
+	WatchFishing: "袋を閉め、再開して下さい"
+	TransferFishing: "在庫(自動休止)"
+	TabStatus: "ステータス"
+	CenterTitle: "センター座標"
+	SizeTitle: "タイルの合計サイズ"
+	CenterX: "X の位置"
+	CenterY: "Yポジション"
+	AreaWidth: "フリガナ"
+	AreaHeight: "ハイランド"
+	BlueArea: "ブルー・ワークエリア"
+	GreenPots: "グリーン・リーチブルポット"
+	RedBlocked: "赤・到達不能"
+	AcornHint: "定期的にまたはハローした草に再植えるためにドングリを供給します。"
+	AreaStep: "矢印は1つのタイルを動かします。各サイズの変更は1つの側面ごとのタイルを加えるか、または取除きます。"
+	UsedSlots: "貯蔵 · {0}/{1}のスロット"
+	HealthTitle: "健康と修理"
+	DriveTitle: "動きのアップグレード"
+	NextSpeed: "次の速度 {0}% · {1} 利用可能な{2}/{3}"
+	PendingJobs: "キューイングジョブ・{0}"
+	HealthValue: "健康・{0} / {1}"
+	InspectionHint: "シングルプレーヤーでは、このウィンドウを閉じるときに作業再開します。"
+	ManagementTitle: "管理 {0}"
+	StorageHint: "タイトルバーをドラッグします。Shift-clickで素早く入金するか、または引き出す"
+	WorkAreaCenter: "センター: {0}, {1} | 範囲: +/-{2} x +/-{3}"
+	RobotSpeed: "速度 Lv. {0}・{1}%"
+	SpeedMax: "マックス"
+	SpeedUpgrade: "アップグレード ↑"
+	SpeedBars1: "鉄または鉛棒"
+	SpeedBars2: "ゴールドまたはプラチナバー"
+	SpeedHint: "クリックして、{0}%の速度に達する。 {1}在庫・{2}/{3}(お気に入りを除く)。"
+	PlantBalanced: "植栽 • バランスの取れた"
+	PlantBalancedHint: "種子で少なくとも一般的なハーブを植えます。 クリックして、所定の場所に植えます。"
+	PlantOriginal: "植栽 • 場所の植え替え"
+	PlantOriginalHint: "収穫後の種子のマッチングを待ちます。新しいポットのバランスをとります。予約をクリアし、バランスを取れるに切り替えるをクリックします。"
+	Rename: "お名前 (必須)"
+	Close: "ふるさと"
+	GardenLegend: "青は、作業エリア、緑のマークアクセス可能なプランター、および赤色のマークの到達不能なスペースやプランターをマークします。"
+	ShowWorkArea: "作業エリアを表示"
+	HideWorkArea: "ワークエリアを隠す"
+	MoveWorkAreaUp: "作業エリアを1つのタイルの上に移動"
+	MoveWorkAreaDown: "1つのタイルを下る仕事区域を動かして下さい"
+	MoveWorkAreaLeft: "作業エリアを1つのタイルを残して移動"
+	MoveWorkAreaRight: "ワークエリアを右1つのタイルに移動する"
+	HorizontalWorkArea: "水平作業エリア"
+	VerticalWorkArea: "縦型ワークエリア"
+	HorizontalShrinkHint: "各側面の1つのタイルによって水平な仕事の範囲を減らして下さい"
+	HorizontalExpandHint: "各側面の1つのタイルによって水平な仕事の範囲を高めて下さい"
+	VerticalShrinkHint: "上下1つのタイルで垂直作業範囲を削減"
+	VerticalExpandHint: "上下に1つのタイルで垂直作業範囲を増加させる"
+	RenameTitle: "ロボットの名前を変更"
+	RenameHint: "お名前(最大20文字)を入力してください。"
+	Confirm: "確認する"
+	Cancel: "キャンセル"
+	Recall: "回収"
+}
+
+Configs: {
+	MiningAutomationConfig: {
+		FastMiningTest: {
+			Label: "速い採鉱テスト"
+			Tooltip: "クリアパスに沿ってテレポートし、ダニあたり最大64の作業ステップを実行します。トーチ(水中トーチを含む)、ロープと木材プラットフォームは無制限です。マイナーはまだブロックを落下させ、液体を流すのを待ちます。あなたがターミナルでそれを起動するまで、各世界の負荷に鉱山が一時停止します。テスト後にオフにします。"
+		}
+
+		MiningLogging: {
+			Label: "背景マイニングログ"
+			Tooltip: "チャットメッセージを送信したり、マイニング速度を変更することなく、マイニングの割り当て、進捗、およびクライアント.log への障害を記述します。デフォルトで有効化されます。"
+		}
+
+		PreventFlooding: {
+			Label: "シール水、蜂蜜および溶岩"
+			Tooltip: "水、蜂蜜または溶岩の小さなプールをシールします。同じ液体の32以上の接続されたタイルでプールを避けてください。 溶かしたメイン縦坑の列を修復し、ロープ配置を有効にしたときにロープを交換してください。"
+		}
+
+		DisplayName: "鉱山のSentinelのオートメーション"
+		Rope: {
+			Label: "主要なおよび側面ロープ"
+			Tooltip: "主要な縦坑および側面縦坑を100のタイルごとに並べて下さい。プレファーの規則的なロープは、Vine、絹または網ロープを使用します。コイルは除外されます。"
+		}
+
+		Lights: {
+			Label: "プレーストーチ"
+			Tooltip: "ほとんどの24のタイルを離れてライトを要求して下さい。トーチの外で供給のための待って下さい。無効にされたとき、手動で照明を提供して下さい。"
+		}
+
+		Bridge: {
+			Label: "橋梁ギャップ"
+			Tooltip: "プラットフォームを最初に使用して、床を欠落させ、石や木を落とします。"
+		}
+
+		Track: {
+			Label: "鉱石の静脈に従ってください"
+			Tooltip: "鉱山内で露出した鉱脈を追跡。Modの鉱石も対象。危険なブロックやつるはしの力が足りない鉱石は除外。"
+		}
+
+		CollectTerrain: {
+			Label: "汚れや石を集める"
+			Tooltip: "無効にすると、地面にこれらのドロップを残します。"
+		}
+
+		SupplyReturn: {
+			Label: "用品の返品について"
+			Tooltip: "他のルートを最初に試してください。 どれも利用できなくなったら、ホームを返したり、無効にしたときにサイトを待ちます。 履歴書の復元は自動的に動作します。"
+		}
+
+		FullReturn: {
+			Label: "満了時に返還"
+			Tooltip: "アイテムが合わないとき、ワークサイトにアンロードして残りのドロップを再試行します。"
+		}
+
+		Preview: {
+			Label: "鉱山のプレビューを表示する"
+			Tooltip: "鉱山を管理しながら、最初の3つのレベルをオーバーレイします。"
+		}
+	}
+
+	RobotAssistantClientConfig: {
+		DisplayName: "Veejaロボットアシスタント"
+		EnableDebugLogging: {
+			Label: "デバッグロギングを有効にする"
+			Tooltip: "ロボットのスキャンやタスクイベントをクライアントログに書き出し、チャットへの要約を送信します。デフォルトでは無効になっています。エラーは常に記録されます。背景採掘ログはマイニング診断を個別に制御します。"
+		}
+
+		ScanIntervalSeconds: {
+			Label: "スキャン間隔(秒)"
+			Tooltip: "アイドルロボットは、新しい作業のために割り当てられた領域を検査する方法。"
+		}
+
+		GardenWorkRadius: {
+			Label: "庭の仕事の半径(タイル)"
+			Tooltip: "庭のロボットは、その配置センターから管理する横の距離。"
+		}
+
+		WoodlandWorkRadius: {
+			Label: "ウッドランド作業半径(タイル)"
+			Tooltip: "横方向にウッドランドロボットが配置センターから管理します。"
+		}
+
+		ShowWorkAreaByDefault: {
+			Label: "デプロイメントの作業エリアを表示"
+			Tooltip: "ロボットがデプロイされると、ワークエリアのオーバーレイが表示されます。管理で切り替えることができます。"
+		}
+	}
+}
+
+Messages: {
+	NoRobotNearby: "{0}マス以内にロボットがいません。"
+	RemoteGranted: "フォールド・ガーデン・センティネルが受け取った。それを複製するためにジャーニー・モードで研究してください。"
+	NoRobot: "現在、Garden Sentinel が導入されていません。"
+	RobotPacked: "庭のセンチネルは、その名前と保存された在庫で折り畳まれたフォームにリコールされました。"
+	RobotRenamed: "ロボットの名前を「{0}」に変更しました。"
+	SeedsGranted: "各種25枚を受取。"
+	TestKitGranted: "庭とウッドランドのセニテル、7種の種子の種類、50アンコーン、50粘土ポット、ダートロッドの両方を受け取りました。"
+	MultiplayerHelp: "預ける → /robot {0} put · 取り出す → take 1 · 中身 → status"
+	RobotDeployed: "{0} が導入されました。 作業エリアセンター:{1}、{2}。"
+	WorkAreaMoved: "{0}: 作業エリアは{1}、{2}に移動しました。"
+	WorkAreaResized: "{0}: 作業エリアを水平に +/-{1}, 垂直 +/-{2}."
+	ManagementClosed: "管理は{0}のために閉まりました。隠れる仕事区域。"
+}
+
+Combat: {
+	TabEquipment: "装備"
+	TabBackpack: "バックパック"
+	TabSettings: "戦闘設定"
+	TabUpgrades: "強化"
+	EquipmentHelp: "在庫からアイテムを一致するスロットにドラッグします。"
+	SlotHelp: "カウントはロック解除されたスロットを表示します。 マークされているスロットをロックするアップグレード。"
+	BagUsed: "{0}/{1}スロット"
+	ModeLabel: "モード"
+	PriorityLabel: "優先順位"
+	Anchor: "アンカー ({0}, {1})"
+	PatrolRadius: "パトロール範囲"
+	Capacity: "武器 {0}・アンモ {1}・チップ {2}"
+	KitReady: "キットの準備"
+	KitMissing: "不利なキットが必要"
+	UpgradeDone: "シャーシのアップグレード"
+	SelectedItemsGranted: "助成: {0}"
+	WoodlandGranted: "古き良きウッドランド・セニテルを付与。"
+	CommandInventoryFull: "セットを受け取るには通常の持ち物枠を{0}個空けてください。何も付与されませんでした。"
+	CommandDescription: "/vjra未満のロボット試験装置、農機用品、ロボット操作を選択します。"
+	CommandUsage: "/vjra garden (既定) | woodland | seeds | init (両方のロボットと資材)"
+	CommandGarden: "最初の園芸ロボット → /vjra status (s) | recall (r) · 12マス以内で最も近いロボット → name <name>"
+	CommandCombat: "/vjra combat kit (既定, シングルプレイ専用) | robot (MK-I)"
+	CommandSupplies: "/vjra combat weapon (弓) | ammo (矢) | chip (射撃制御チップ I)"
+	ChassisGranted: "折り畳まれたMK-Iコンバットセニネルを付与しました。フルスターターキットには/vjra combatを使用します。"
+	StarterKitGranted: "入手 · MK-I, 木の弓, 200 本の木の矢, 射撃制御チップ I. 配置後、管理画面で弓と弾薬を装備してください。"
+	Tier: "戦闘のシャーシの層:MK-{0}"
+	Title: "戦闘のセニネル/MK-{0}"
+	Talk: "武器に合うか、マッチするアンモをロードするか、またはパトロールモードを選択します。"
+	MultiplayerHelp: "装備 → /robot {0} put · 取り出す → take 1 · 追従 → mode escort"
+	Limit: "隣接するスペースはありません。オープンエリアに移動して、このエピネルをデプロイします。"
+	NeedInventory: "安全にリコールする1つの在庫スロットを解放して下さい。項目は動きませんでした。"
+	Manage: "管理"
+	Recall: "回収"
+	Durability: "耐久度"
+	Weapons: "武器"
+	Ammo: "弾薬"
+	Backpack: "バックパック •シフトクリックで転送"
+	BackpackRejected: "バックパックフルまたは折り畳みロボットは保存できません。"
+	Chips: "チップ"
+	Mode: "モード: {0}"
+	Priority: "ターゲット: {0}"
+	Guard: "防衛"
+	Escort: "護衛"
+	Patrol: "巡回"
+	Nearest: "最も近い敵"
+	Strongest: "HPが最も高い敵"
+	Boss: "ボス優先"
+	Reanchor: "アンカーはこちら"
+	Range: "範囲：左右{0}マス"
+	UpgradeToII: "MK-II・+1チップ+2アンモスロット"
+	UpgradeToIII: "MK-III・+1チップ+1武器スロット"
+	MaxTier: "MK-III・完全アップグレード"
+	BaseVitals: "最大HP {0} · 回復 {1}%/秒 · 修理 {2} 秒"
+	KitIIHint: "MK-II · 鉄/鉛 ×10 · 銀/タングステン ×5"
+	KitIIIHint: "MK-III · 金/プラチナ ×10 · 宝石 ×3"
+	WeaponRejected: "支持されていない武器。バニラリピーター、モーテンフューリー、フェニックスブレイスターまたはレーザーライフルを試してみてください。"
+	SlotRejected: "互換性のない項目またはチップブランチを複製します。何も移動しません。"
+	Ready: "レディー"
+	Fighting: "ターゲットのエンゲージ"
+	Empty: "武器やマッチのアンモなし — 自動レーザー準備"
+	Unsupported: "Weapon はサポートしていません"
+	Disabled: "進行中のオートリペア — {0}s 残り"
+	Damaged: "シャーシの損傷"
+	BasicMetal: "銅/錫棒"
+	SilverTier: "銀/タングステン棒"
+	ChipGem: "任意の宝石"
+	GoldTier: "あらゆる金/プラチナ棒"
+}
+
+Projectiles: {
+	CombatPhaseBolt.DisplayName: "戦闘の段階のボルト"
+	CombatReturnDisc.DisplayName: "戦闘のリターン ディスク"
+	CombatSpark.DisplayName: "コンバットスパーク"
+}
