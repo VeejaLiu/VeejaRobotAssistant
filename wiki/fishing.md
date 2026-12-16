@@ -1,3 +1,7 @@
+---
+title: "泰拉瑞亚自动钓鱼 Auto Fishing 快捷键与配置"
+description: "按 K 自动抛竿与收线，配置鱼饵优先级、极速模式和自动虫网，排查联机捕饵问题。"
+---
 # 自动钓鱼 · Auto Fishing
 
 ## 按 K 开始
@@ -15,3 +19,7 @@
 ## 自动虫网
 
 用一张虫网和一颗任意宝石[徒手合成](./craft.md)。放在背包即可使用，默认仅捕捉鱼饵。每 0.2 秒最多捕捉一只视线内、距离不超过 12 格的生物。排除名单优先，可用它保护松露虫。联机随身包内的网失效时，移回物品栏。
+
+---
+
+[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling)

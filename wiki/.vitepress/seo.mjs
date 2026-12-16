@@ -1,0 +1,60 @@
+export const root = 'https://veejaliu.github.io/VeejaTerrariaMods/'
+export const repo = 'https://github.com/VeejaLiu/VeejaTerrariaMods'
+export const languages = {'zh-CN':'', 'en-US':'en/', 'x-default':''}
+
+export function metadata(page, mods, versions) {
+  if (page.relativePath === '404.md') return
+  const en = page.relativePath.startsWith('en/')
+  const lang = en ? 'en-US' : 'zh-CN'
+  const slug = page.relativePath.replace(/^en\//, '').replace(/\.md$/, '')
+  const path = slug === 'index' ? '' : slug + '.html'
+  const home = root + languages[lang]
+  const url = home + path
+  const title = page.title + ' | Veeja Mods Wiki'
+  const description = page.description
+  const mod = mods.find(([, key]) => key === slug)
+  const image = root + (mod ? slug : 'valley') + '.png'
+  const author = {'@type':'Person', name:'Veeja', url:'https://github.com/VeejaLiu'}
+  const graph = [{
+    '@type': path ? 'WebPage' : 'WebSite',
+    name:title, url, description, inLanguage:lang, author, image,
+    dateModified:page.lastUpdated ? new Date(page.lastUpdated).toISOString() : undefined
+  }]
+  if (path) {
+    graph.push({
+      '@type':'BreadcrumbList',
+      itemListElement: [
+        {'@type':'ListItem', position:1, name:'Veeja Mods Wiki', item:home},
+        {'@type':'ListItem', position:2, name:page.title, item:url}
+      ]
+    })
+  }
+  if (mod) {
+    const [id,,,name] = mod
+    const appId = root + slug + '.html#mod'
+    graph[0].mainEntity = {'@id':appId}
+    graph.push({
+      '@type':'SoftwareApplication', '@id':appId, name, author, description,
+      applicationCategory:'GameApplication', softwareRequirements:'Terraria, tModLoader',
+      softwareVersion:versions[slug], url:repo + '/tree/main/ModSources/' + id, image
+    })
+  }
+  const social = {
+    'og:title':title, 'og:description':description, 'og:site_name':'Veeja Mods Wiki',
+    'og:url':url, 'og:type':path ? 'article' : 'website',
+    'og:locale':lang.replace('-', '_'), 'og:image':root+'valley.png',
+    'og:image:alt':en ? 'Moonlit valley and cottage' : '月光下的山谷与木屋'
+  }
+  page.frontmatter.head = [
+    ...(page.frontmatter.head || []),
+    ['link',{rel:'canonical', href:url}],
+    ...Object.entries(languages).map(([hreflang,prefix]) =>
+      ['link',{rel:'alternate', hreflang, href:root+prefix+path}]),
+    ...Object.entries(social).map(([property,content]) => ['meta',{property,content}]),
+    ['meta',{name:'twitter:card',content:'summary_large_image'}],
+    ['meta',{name:'author',content:author.name}],
+    ['script',{type:'application/ld+json'}, JSON.stringify({
+      '@context':'https://schema.org','@graph':graph
+    }).replaceAll('<','\\u003c')]
+  ]
+}

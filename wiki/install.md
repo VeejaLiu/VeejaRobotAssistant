@@ -1,3 +1,7 @@
+---
+title: "泰拉瑞亚 tModLoader 模组安装与重载"
+description: "从本地 .tmod 文件或 GitHub 源码安装 Veeja 模组，检查目录层级、启用状态与创意工坊版本冲突。"
+---
 # 安装指南
 
 四个模组都能独立使用。先从 Steam 启动一次 tModLoader。
@@ -16,3 +20,7 @@
 ## 找不到模组？
 
 检查 build.txt 是否直接位于模组文件夹内。若订阅版比本地版新，测试本地源码前可暂时取消同名订阅。
+
+---
+
+[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods)

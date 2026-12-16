@@ -1,4 +1,14 @@
+---
+title: "泰拉瑞亚机器人助手 Robot Assistant 使用指南"
+description: "学习部署五种机器人、设置工作区、管理仓库、维修停机机器人，以及如何在多人世界共享机器人。"
+---
 # 机器人助手 · Robot Assistant
+
+- [花圃机器人自动收药与补种策略](./garden.md)
+- [伐木机器人自动砍树与橡实补种](./woodland.md)
+- [钓鱼机器人渔具、水池与仓库升级](./angler.md)
+- [采矿机器人控制电脑、竖井与升级](./mining.md)
+- [战斗机器人装备、护卫与巡逻配置](./combat.md)
 
 ## 花圃与伐木
 
@@ -29,3 +39,7 @@
 战斗机器人可选择驻守、护卫或巡逻，优先攻击最近、最强或首领目标。缺少可用武器时会发射激光。联机请看[共享操作命令](./online.md)。
 
 ![战斗机器人示意](/combat.gif)
+
+---
+
+[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/VeejaRobotAssistant)

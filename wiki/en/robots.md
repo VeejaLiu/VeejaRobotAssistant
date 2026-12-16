@@ -1,4 +1,14 @@
+---
+title: "Robot Assistant for Terraria – deployment and repairs"
+description: "Deploy five tModLoader sentinels, adjust work areas, manage supplies, repair disabled workers and share robots in multiplayer."
+---
 # Robot Assistant
+
+- [Garden Sentinel – automatic herb farms](./garden.md)
+- [Woodland Sentinel – automatic logging and replanting](./woodland.md)
+- [Fishing Sentinel – tackle, pond size and cargo](./angler.md)
+- [Mining Sentinel – control computer and shaft planning](./mining.md)
+- [Combat Sentinel – equipment, escort and patrol](./combat.md)
 
 ## Garden and Woodland Sentinels
 
@@ -29,3 +39,7 @@ Place the Mining Control Computer on three flat blocks, connect it and deploy a 
 Choose Guard, Escort or Patrol and target the nearest, strongest or boss enemy. The Combat Sentinel uses a fallback laser without a usable weapon. See [multiplayer commands](./online.md).
 
 ![Combat illustration](/combat.gif)
+
+---
+
+[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/VeejaRobotAssistant)

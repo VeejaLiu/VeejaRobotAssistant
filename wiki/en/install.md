@@ -1,3 +1,7 @@
+---
+title: "How to install Veeja mods in tModLoader"
+description: "Install a local .tmod or build from source. Check ModSources paths and resolve conflicts with newer Workshop subscriptions."
+---
 # Installation
 
 The four mods work independently. Launch tModLoader once from Steam.
@@ -16,3 +20,7 @@ Open the Mods directory from Workshop → Manage Mods. Copy your `.tmod` file in
 ## Missing mod?
 
 Look for build.txt directly inside the mod folder. Temporarily unsubscribe from a newer Workshop copy if it takes precedence over your local build.
+
+---
+
+[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods)

@@ -1,3 +1,7 @@
+---
+title: "Auto Fishing for Terraria – hotkeys, bait and bug nets"
+description: "Start casting with K, choose bait priority, enable fast mode and troubleshoot automatic critter catching on multiplayer servers."
+---
 # Auto Fishing
 
 ## Press K to start
@@ -15,3 +19,7 @@ Mod Configuration defaults to highest bait power. Choose lowest or vanilla order
 ## Automatic Bug Net
 
 [Craft by hand](./craft.md) with a Bug Net and any gem. Carry it in inventory to catch bait by default, up to one visible critter per 0.2 seconds within 12 tiles. Exclusions take priority, useful for protecting Truffle Worms. Move the net out of a carried bag if the server cannot see it.
+
+---
+
+[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling)

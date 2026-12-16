@@ -1,3 +1,7 @@
+---
+title: "Multiplayer mod setup and /robot commands"
+description: "Check which Veeja mods need a server install. Find robot IDs, share cargo, repair workers and recall robots using chat commands."
+---
 # Multiplayer
 
 Install matching Robot Assistant and Auto Fishing versions on the server and all clients when using either mod. NPC Happiness Display is client-only. Keep Running affects single player only.
@@ -15,3 +19,7 @@ Nearby players can withdraw supplies and recall robots. Play with trusted friend
 | `/robot 5 recall` | Recall |
 
 [Mining and combat commands](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)
+
+---
+
+[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods)

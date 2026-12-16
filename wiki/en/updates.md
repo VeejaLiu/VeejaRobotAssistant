@@ -1,3 +1,7 @@
+---
+title: "Veeja Terraria mod changelog and version history"
+description: "Compare source versions, pending releases and changes to Robot Assistant, Auto Fishing, NPC Happiness Display and Keep Running."
+---
 # Updates
 
 These are source versions. Check individual Workshop listings for availability.
@@ -17,3 +21,7 @@ Dialogue now shows buy and sell prices, nearby neighbors and housing tips.
 ## Keep Running 0.1.0
 
 Single-player background play with a live configuration toggle.
+
+---
+
+[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods)

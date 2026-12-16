@@ -1,3 +1,7 @@
+---
+title: "泰拉瑞亚多人游戏安装与 /robot 联机命令"
+description: "核对四个模组的服务端安装要求，学习查询机器人编号、共享库存、维修和召回命令。"
+---
 # 多人游戏
 
 机器人助手和自动钓鱼需要服务器和所有玩家安装同一版本。NPC 幸福度只需客户端安装。后台运行只影响单人世界。
@@ -15,3 +19,7 @@
 | `/robot 5 recall` | 召回 |
 
 [矿站与战斗命令表](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)
+
+---
+
+[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods)
