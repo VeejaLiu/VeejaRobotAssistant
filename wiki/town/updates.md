@@ -6,7 +6,7 @@ description: "查看 NPC Happiness Display 的版本历史与发布状态。"
 
 <ReleaseBadge mod="town" />
 
-## 1.0.0 {#v1-0-0}
+## 1.0.0 · 2026-12-17 {#v1-0-0}
 
 对话中显示买卖价格、附近邻居和住房建议。支持[九种游戏语言](../install.md#languages)。
 

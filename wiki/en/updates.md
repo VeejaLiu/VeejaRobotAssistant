@@ -18,13 +18,13 @@ Fishing, Mining and Combat Sentinels join the workers. Shared commands, escort f
 
 Automatic casts, reeling, bait priorities and catch filters for the automatic net. [Changelog](./fishing/updates.md).
 
-## NPC Happiness Display 1.0.0 {#town}
+## NPC Happiness Display 1.0.0 · 2026-12-17 {#town}
 
 <ReleaseBadge mod="town" />
 
 Dialogue now shows buy and sell prices, nearby neighbors and housing tips. [Changelog](./town/updates.md).
 
-## Keep Running 1.0.0 {#running}
+## Keep Running 1.0.0 · 2026-12-17 {#running}
 
 <ReleaseBadge mod="running" />
 

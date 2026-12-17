@@ -96,20 +96,20 @@ export const releases = {
     statusText: ['已提交审核', 'Submitted for review']
   },
   town: {
-    workshopVersion: null,
-    status: 'unreleased',
-    date: null,
-    workshopUrl: null,
+    workshopVersion: '1.0.0',
+    status: 'review',
+    date: '2026-12-17',
+    workshopUrl: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220',
     videoUrl: null,
-    statusText: ['待发布', 'Unreleased']
+    statusText: ['已提交审核', 'Submitted for review']
   },
   running: {
-    workshopVersion: null,
-    status: 'unreleased',
-    date: null,
-    workshopUrl: null,
+    workshopVersion: '1.0.0',
+    status: 'review',
+    date: '2026-12-17',
+    workshopUrl: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647',
     videoUrl: null,
-    statusText: ['待发布', 'Unreleased']
+    statusText: ['已提交审核', 'Submitted for review']
   }
 }
 

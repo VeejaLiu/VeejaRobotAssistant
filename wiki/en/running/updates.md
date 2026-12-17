@@ -6,7 +6,7 @@ description: "Track Keep Running releases and configuration updates."
 
 <ReleaseBadge mod="running" />
 
-## 1.0.0 {#v1-0-0}
+## 1.0.0 · 2026-12-17 {#v1-0-0}
 
 Single-player background play with a live configuration toggle. Supports [nine game languages](../install.md#languages).
 

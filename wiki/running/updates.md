@@ -6,7 +6,7 @@ description: "查看 Keep Running 的版本历史与发布状态。"
 
 <ReleaseBadge mod="running" />
 
-## 1.0.0 {#v1-0-0}
+## 1.0.0 · 2026-12-17 {#v1-0-0}
 
 新增单人后台运行和即时生效的配置开关。支持[九种游戏语言](../install.md#languages)。
 

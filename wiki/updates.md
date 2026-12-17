@@ -18,13 +18,13 @@ description: "按模组核对源码版本、创意工坊发布状态与变更记
 
 自动抛竿、收线、鱼饵排序和自动虫网筛选。[更新日志](./fishing/updates.md)。
 
-## NPC 幸福度显示 1.0.0 {#town}
+## NPC 幸福度显示 1.0.0 · 2026-12-17 {#town}
 
 <ReleaseBadge mod="town" />
 
 对话中显示买卖价格、附近邻居和住房建议。[更新日志](./town/updates.md)。
 
-## 后台运行 1.0.0 {#running}
+## 后台运行 1.0.0 · 2026-12-17 {#running}
 
 <ReleaseBadge mod="running" />
 
