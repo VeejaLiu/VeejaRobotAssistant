@@ -13,7 +13,7 @@ Craft a **Blank Robot** at an Iron or Lead Anvil. Add materials at the same anvi
 | Garden | Place pots or planters and supply herb seeds. |
 | Woodland | Supply acorns for replanting. |
 | Fishing | Deploy by a pond and check the rod and bait in **Tackle**. |
-| Mining | Connect a Mining Control Computer in a room with a chest. Insert one shared pickaxe and preview the mine before starting. |
+| Mining | Connect a Mining Control Computer in a room with a chest. Insert one shared pickaxe and stock stone for sealing water and lava before mining Hellstone. |
 | Combat | Equip a bow and arrows or use the built-in laser. |
 
 **Check the mining area first.** Miners can dismantle buildings and wiring.

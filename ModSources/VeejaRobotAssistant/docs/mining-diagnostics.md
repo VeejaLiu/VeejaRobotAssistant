@@ -123,6 +123,8 @@
 | `attachments-cleared` / `attachments-loot` | 清理矿道内电线和执行器并收集实际掉落 | 玩家布线也可能被拆除 |
 | `boulder-protected` | 巨石超出允许范围、不完整或游戏禁止拆除 | 普通 2×2 巨石可贴着矿区侧边，仍须避开保护区和世界底部 |
 | `ground-loot` / `support-loot` | 沿途拾取 / 拆支撑方块时回收 | 查看 type、stored 和 remaining，地面拾取限矿区内可见的 3 格范围 |
+| `cut-plug` / `cut-seal-failed` | 开挖时出现液体，已立即封堵或封堵失败 | 核对石材储备和放置位置。开发版无限耗材不含石材 |
+| `falling-inlet` | 挖开支撑可能让液体沿沙柱流下 | 检查 `source` 坐标，先隔离液体再重试 |
 | `platform-placed` | 搭桥或修复地面 | type 和 style 分别记录平台方块类型和样式 |
 | `rope-placed` / `light-placed` | 使用非常规绳子或放置火把 | item 为实际物品编号。水下只选防水火把，`rope-loot` 记录封水时回收的绳子 |
 | `chest-stop` / `chest-unlocked` | 缺钥匙或已成功开锁 | gold-key 和 shadow-key 分别对应共享仓内的金钥匙和暗影钥匙。金钥匙仅在成功后消耗 |

@@ -6,9 +6,9 @@ Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars
 
 在铁砧或铅砧用铁锭或铅锭 ×10、铜锭或锡锭 ×10、任意木材 ×10、坠落之星 ×1 制作空白机器人。再在砧上加入专用材料，职业就固定了。召回保留职业，制作全程不需要电线。
 
-Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power and swing time for every miner. Removing it pauses mining. Mining Potions have no effect.
+Use one shared pickaxe in the mining computer’s Upgrades tab. It sets power and swing time for every miner. Removing it pauses mining. Mining Potions have no effect. With flood prevention enabled, stock stone to plug lava released by Hellstone.
 
-采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。
+采矿电脑的「升级」页只需放入一把镐。全队共用它的镐力和挖掘速度，取下后暂停采矿。采矿药水不生效。开启防洪绕行时，请备好石材，用于封堵挖掘狱石时释放的岩浆。
 
 Choose from four two-level chip families. Fire Control improves aim, Supply manages ammunition, Armor raises durability, and Self-Repair reduces downtime. Upgrade a level I chip with 5 Gold or Platinum Bars and 3 matching gems. Diamonds substitute for any of them.
 

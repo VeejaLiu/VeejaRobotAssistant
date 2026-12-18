@@ -330,23 +330,17 @@ public sealed partial class MiningStation
             Need(m, stoneOnly ? SupplyNeed.Stone : SupplyNeed.Wall);
             return true;
         }
-        if (t.HasTile && Salvageable(t.TileType))
-        {
-            Salvage(m, p, sealingLiquid: hazardous);
-            return true;
-        }
         bool platform = t.HasTile && PlatformTile(t.TileType);
-        if (t.HasTile && !rope && !platform && !Decoration(t.TileType)) return WaterStop(m, target, p, "occupied-seal");
-        if (ClearAttachments(m, p, sealingLiquid: hazardous)) return true;
+        bool salvage = t.HasTile && Salvageable(t.TileType);
+        if (t.HasTile && !rope && !platform && !salvage && !Decoration(t.TileType))
+            return WaterStop(m, target, p, "occupied-seal");
+        if (!salvage && ClearAttachments(m, p, sealingLiquid: hazardous)) return true;
 
         m.WaterCheckAt = tick + WaterWorkTicks;
         m.DrillTarget = null;
-        if (platform)
-        {
-            Salvage(m, p, allowPlatform: true, sealingLiquid: hazardous);
-            return true;
-        }
-        if (rope)
+        if (salvage || platform)
+            Salvage(m, p, allowPlatform: platform, sealingLiquid: hazardous);
+        else if (rope)
         {
             int ropeType = t.TileType;
             if (!m.Cargo.Any(i => i.IsAir || (i.createTile == ropeType && i.stack < i.maxStack)))
@@ -361,15 +355,17 @@ public sealed partial class MiningStation
             if (Main.tile[p.X, p.Y].HasTile) return WaterStop(m, target, p, "rope-locked");
             CollectPending(m);
             Trace(m, $"shaft-rope-recovered tile={p} type={ropeType} mode={kind}");
-            return true;
         }
-        if (t.HasTile)
+        else if (t.HasTile)
         {
             Trace(m, $"water-clear {WaterSample(p)}");
             ClearDecoration(m, p, sealingLiquid: hazardous);
-            return true;
         }
 
+        // Do not leave a wet hole for the entire work delay after clearing a cell.
+        // Loot collection may have released the worker or changed its supplies.
+        if (m.Job == null || Main.tile[p.X, p.Y].HasTile || !Wet(p) || stack.IsAir ||
+            Main.tile[p.X, p.Y].LiquidType != liquid) return true;
         int type = stack.createTile, material = stack.type;
         Place(m, p, stack, sealingLiquid: hazardous);
         Tile placed = Main.tile[p.X, p.Y];
@@ -378,16 +374,23 @@ public sealed partial class MiningStation
             Trace(m, $"water-placement-failed {WaterSample(p)}");
             return true;
         }
+        DisplaceSealedLiquid(p, liquid);
+        Trace(m, $"{fluid}-seal mode={kind} tile={p} material={material} delay={WaterWorkTicks} margin={margin}");
+        return true;
+    }
+
+    private static void DisplaceSealedLiquid(Point p, int liquid)
+    {
+        Tile placed = Main.tile[p.X, p.Y];
         // Terraria can retain liquid inside a forced placement. Only the newly
         // occupied cell is displaced, and only after Place consumed a real block.
-        if (placed.LiquidType == liquid && (liquid == LiquidID.Water || hazardous))
+        if (placed.LiquidType == liquid && liquid is LiquidID.Water or LiquidID.Lava or LiquidID.Honey)
             placed.LiquidAmount = 0;
         Liquid.AddWater(p.X - 1, p.Y);
         Liquid.AddWater(p.X + 1, p.Y);
         Liquid.AddWater(p.X, p.Y - 1);
         Liquid.AddWater(p.X, p.Y + 1);
-        Trace(m, $"{fluid}-seal mode={kind} tile={p} material={material} delay={WaterWorkTicks} margin={margin}");
-        return true;
+        SyncTerrain(p);
     }
 
     private static string WaterSample(Point p)

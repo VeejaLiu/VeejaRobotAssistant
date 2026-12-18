@@ -54,6 +54,8 @@ The mining station owns one serialized Item. Single-player cursor exchange and m
 
 ## Testing
 
+Run `python3 tests/mining/run.py "/path/to/tModLoader"` from the repository root with .NET 8 and Python 3. The harness builds a temporary mod copy and starts an isolated server to check drops, sealing, falling sand and shaft routing on synthetic tiles. It loads no saved world.
+
 For a developer package, run `dotnet run --project scripts -- build --mod VeejaRobotAssistant --dev` and install from `.artifacts/dev/Mods/`. Debug alone does not enable test tools.
 
 In-game **Build + Reload** uses tModLoader’s compiler. To enable test tools locally, add `-define VEEJA_DEV` to `cli-argsConfig.txt` beside `tModLoader.dll`, then fully restart tModLoader and rebuild. Check for `/vjra get` in `/vjra help`. Both builds share the same ID, version and filename. For release, build without `--dev` and verify the package in `.artifacts/Mods/`. Never publish a developer build.

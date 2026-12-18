@@ -96,6 +96,29 @@ public sealed partial class MiningStation
         }
     }
 
+    // An unclaimed task that has aged past the dispatch bonus grace period
+    // must not keep a whole bank waiting if pathfinding cannot reach its face.
+    private bool PendingLink(Route link) =>
+        link.ShortShaft && link.Obstacle == null && link.Done < Limit(link) &&
+        (link.Owner != null || (link.Reachable && link.PassageRetryAt <= tick &&
+            link.Waiting == SupplyNeed.None && tick >= link.LavaDeadline &&
+            (link.PublishedAt < 0 || tick - link.PublishedAt < 600)));
+
+    // A reachable work in progress is not yet in the set of completed landings.
+    // Only reuse it across a continuous, reachable corridor on the same bank.
+    private bool DescentPending(int offset, int top, int end, HashSet<Point> landings)
+    {
+        for (int direction = -1; direction <= 1; direction += 2)
+        for (int distance = ShaftWidth; distance <= Interval; distance += ShaftWidth)
+        {
+            int x = offset + direction * distance;
+            if (x == 0 || !landings.Contains(new(x, top))) break;
+            if (SegmentAt(x, top) is Route link && link.Level <= top &&
+                SegmentEnd(link) >= end && PendingLink(link)) return true;
+        }
+        return false;
+    }
+
     // A lake may extend below the plan. Keep the central column closed and
     // choose a reachable dry descent on either bank, with no forced crossing.
     private IEnumerable<Route?> PlanSideDescent(HashSet<Point> landings)
@@ -106,27 +129,39 @@ public sealed partial class MiningStation
             int deepest = ShaftCursor;
             foreach (Point entry in landings)
                 if (Math.Sign(entry.X) == side) deepest = Math.Max(deepest, entry.Y);
-            if (deepest >= SideLimit / Interval * Interval) continue;
+            int lastLevel = SideLimit / Interval * Interval;
+            if (deepest >= lastLevel) continue;
+            // One usable descent can already unlock the next level on this bank.
+            // A blocked link must never prevent the search for a different shore.
+            if (ropeSegments.Values.Any(r => Math.Sign(r.Offset) == side && PendingLink(r) &&
+                SegmentEnd(r) / Interval > deepest / Interval &&
+                landings.Contains(new(r.Offset, r.Level)))) continue;
 
             int bestEnd = deepest, bestTop = 0, bestOffset = 0;
+            bool adjacent = false;
             // Prefer short approaches. Only extend a partial descent if it
             // actually opens another floor for the next crew.
             int start = deepest / Interval * Interval;
-            for (int top = start; top >= Math.Max(Interval, start - 4 * Interval) && bestEnd < SideLimit; top -= Interval)
-            for (int d = ShaftWidth; d <= Reach && bestEnd < SideLimit; d += ShaftWidth)
+            for (int top = start; top >= Math.Max(Interval, start - 4 * Interval) && (bestEnd < lastLevel || adjacent); top -= Interval)
+            for (int d = ShaftWidth; d <= Reach && (bestEnd < lastLevel || adjacent); d += ShaftWidth)
             {
                 if (d % 32 == 0) yield return null;
                 int offset = side * d;
                 if (offset % RopeSpacing == 0 || !landings.Contains(new(offset, top))) continue;
-                int end = Math.Min(SideLimit, ShaftEnd(offset));
+                int end = Math.Min(lastLevel, ShaftEnd(offset));
                 int row = top - TunnelHeight;
                 for (; row < end; row++)
                 {
                     if (SegmentAt(offset, row) != null || !DryCut(offset, row) || !DryCut(offset + 1, row)) break;
                 }
-                if (row < end) end = row / Interval * Interval;
-                if (end < top + Interval || end <= bestEnd || end / Interval <= deepest / Interval) continue;
+                // Side descents are links between levels, not full-depth main shafts.
+                end = row / Interval * Interval;
+                if (end < top + Interval || end < bestEnd || end / Interval <= deepest / Interval) continue;
                 if (bypasses.Any(path => path.Offset == offset && top <= path.Bottom && end >= path.Top)) continue;
+                // Prefer a rock divider at equal depth, but keep a narrow escape available.
+                bool touches = ShaftAt(offset - ShaftWidth, top) || ShaftAt(offset + ShaftWidth, top);
+                if (end == bestEnd && (!adjacent || touches)) continue;
+                adjacent = touches;
                 bestEnd = end;
                 bestTop = top;
                 bestOffset = offset;
@@ -205,6 +240,8 @@ public sealed partial class MiningStation
             {
                 if (!DryCut(offset + col, row)) return false;
             }
+            if (landings != null && level == top && DescentPending(offset, top, end, landings))
+                return true;
             if (!AddShortShaft(offset, top, end)) return false;
             StationLog($"{(landings == null ? "lake-shaft" : "access-shaft")} offset={offset} top={top} end={end} entry={level} gap={first}..{last}");
             return true;

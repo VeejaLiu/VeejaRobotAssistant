@@ -86,6 +86,8 @@ Fleet movement and storage are paid separately and saved per world; adding more 
 
 Keep both **Prevent flooding** and **Main and side ropes** enabled, stock enough rope in the reserve or linked chests, and leave an upper horizontal tunnel clear so miners can route through a side shaft.
 
+With flood prevention enabled, stock stone to plug lava released by Hellstone. Miners reuse active descents and can choose another route if a shaft is blocked.
+
 ### Why is my fleet idle after updating an older world? {#migration-note}
 
 Former drill levels were replaced by the shared pickaxe slot; insert a pickaxe under **Upgrades** and press Start. See [Robot Assistant Updates](./updates.md#mining-migration) for full migration notes.

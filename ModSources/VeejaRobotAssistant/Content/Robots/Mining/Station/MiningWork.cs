@@ -132,6 +132,7 @@ public sealed partial class MiningStation
 
     private void ClearVein(Miner m)
     {
+        m.VeinSeal = null;
         while (m.Vein.TryDequeue(out Point p)) reservedOre.Remove(p);
         m.DrillPath.Clear();
         m.LoggedOreSkips.Clear();
@@ -229,7 +230,7 @@ public sealed partial class MiningStation
                 WakeDispatch();
                 StationLog($"lake-recheck cleared={r.ProblemLocation} level={r.Level} side={r.Side}");
             }
-            if (!r.FloodRisk || r.Obstacle is not Point p || WouldFlood(p)) continue;
+            if (!r.FloodRisk || r.Obstacle is not Point p || WouldFlood(p) || FallingInlet(p) != null) continue;
             r.Obstacle = null;
             r.FloodRisk = false;
             WakeDispatch();

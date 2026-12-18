@@ -110,6 +110,11 @@ public sealed partial class MiningStation
         Tile tile = Main.tile[p.X, p.Y];
         int type = tile.TileType;
         Tile above = Main.tile[p.X, p.Y - 1];
+        if (FallingInlet(p) != null || NeedsCutSeal(p, tile))
+        {
+            StopRecovery(m, p);
+            return;
+        }
         bool risk = PassageFloodRisk(p);
         if (!m.Returning && !m.Switching && m.Job != null && Safe(p) && risk)
         {

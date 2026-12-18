@@ -1,5 +1,9 @@
 0.2.1 (Unreleased / 未发布)
 
+Miners reuse active descents, check for liquid above loose sand and plug freshly released lava before continuing.
+
+矿机会优先复用在建辅助井，检查沙柱上方的积水和岩浆，并在挖出岩浆时立即用石材封堵。
+
 Use /vjra mine in single player and multiplayer. Developer builds add individual mining supplies and fleet level controls.
 
 单人和多人统一使用 /vjra mine。开发版支持分项领取采矿物资和调整全队等级。

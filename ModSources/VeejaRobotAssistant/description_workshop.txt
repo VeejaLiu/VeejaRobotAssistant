@@ -18,7 +18,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [b]Fishing Sentinel[/b] needs a rod and bait. Collect catches in bulk.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
-[b]Mining Sentinel[/b] uses the shared pickaxe in the mining computer’s Upgrades tab. Removing it stops the fleet. Check the fleet with /vjra mine status in single player or multiplayer.
+[b]Mining Sentinel[/b] uses the shared pickaxe in the mining computer’s Upgrades tab. Removing it stops the fleet. Check the fleet with /vjra mine status in single player or multiplayer. With flood prevention enabled, stock stone to plug lava released by Hellstone.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
 [b]Combat Sentinel[/b] guards, patrols or escorts you.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
@@ -44,7 +44,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [b]钓鱼哨兵[/b]装上钓竿和鱼饵即可钓鱼，渔获可批量取回。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
-[b]采矿哨兵[/b]共用采矿控制电脑「升级」页里的工作镐，取下后整支矿队停工。单人和多人均可用 /vjra mine status 查看矿队状态。
+[b]采矿哨兵[/b]共用采矿控制电脑「升级」页里的工作镐，取下后整支矿队停工。单人和多人均可用 /vjra mine status 查看矿队状态。开启防洪绕行时，请备好石材，用于封堵挖掘狱石时释放的岩浆。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
 [b]战斗哨兵[/b]可驻守、巡逻或随行护卫。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]

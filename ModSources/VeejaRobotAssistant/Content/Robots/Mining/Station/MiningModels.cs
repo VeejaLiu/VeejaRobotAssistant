@@ -121,6 +121,7 @@ internal sealed class Miner : IRobotStatus
     internal int WaterActions, WaterCheckAt;
     internal int BackSteps;
     internal Point? CutTarget;
+    internal (Point Site, int Type)? VeinSeal;
     internal int CutActions;
     internal Point? Scanned;
     internal List<Point>? AccessPath;

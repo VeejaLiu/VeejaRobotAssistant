@@ -323,6 +323,7 @@ public sealed partial class MiningStation
             if (Automation.FullReturn) ReturnHome(m, "cargo-full");
             return;
         }
+        if (!PrepareCut(m, p, t, vein, out Item? seal)) return;
         if (!DrillReady(m, p, t.TileType)) return;
         int original = t.TileType;
         // Tile framing may remove the sand above immediately when its support breaks.
@@ -348,6 +349,8 @@ public sealed partial class MiningStation
         }
         if (!native && !Main.tile[p.X, p.Y].HasTile && !leave)
             InventoryTransfer.Store(m.Cargo, new Item(drop));
+        SealReleasedLiquid(m, p, vein, seal);
+        if (m.Job == null) return;
         m.WorkAdvanced = !Main.tile[p.X, p.Y].HasTile;
         if (falling || (above.HasTile && TileID.Sets.Falling[above.TileType]))
             m.SettleUntil = tick + 15;
@@ -553,7 +556,10 @@ public sealed partial class MiningStation
         {
             SiteWork(m, "vein", target);
             Tile ore = Main.tile[target.X, target.Y];
-            if (!ore.HasTile || !IsOre(ore.TileType) || !Safe(target) || !DrillConnected(m, target) ||
+            // Reopen only our own plug, with ordinary drill timing and flood checks.
+            bool plug = m.VeinSeal is { } seal && seal.Site == target && seal.Type == ore.TileType;
+            if (!plug) m.VeinSeal = null;
+            if (!ore.HasTile || (!IsOre(ore.TileType) && !plug) || !Safe(target) || !DrillConnected(m, target) ||
                 (!Automation.Bridge && ExcavatedFloor(target)))
             {
                 Trace(m, $"vein-skip tile={target} reason=changed-or-protected");
@@ -576,6 +582,7 @@ public sealed partial class MiningStation
             if (m.Job != null && !Main.tile[target.X, target.Y].HasTile)
             {
                 reservedOre.Remove(m.Vein.Dequeue());
+                m.VeinSeal = null;
                 if (ExcavatedFloor(target)) m.FloorRepairs.Enqueue(target);
                 FindOre(m, target, true);
                 if (m.Vein.Count == 0 && Sample("vein-end")) Trace(m, $"vein-end face={face} last={target}");
