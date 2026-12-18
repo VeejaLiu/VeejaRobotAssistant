@@ -28,8 +28,11 @@ Background play is on by default. To restore automatic pausing, turn off [b]Run 
 [b]角色在后台仍可能受伤或死亡。[/b]离开前可打开设置暂停。开启自动暂停后，打开背包也能暂停。
 
 [url=https://veejaliu.github.io/VeejaTerrariaMods/running/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue / 反馈问题[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]💻 GitHub[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue / 反馈问题[/url]
 
 [h2]More Mods by Veeja · 更多模组[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
