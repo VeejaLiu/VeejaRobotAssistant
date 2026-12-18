@@ -135,6 +135,9 @@ NoRod: Halte eine Angel oder lege sie in die Schnellleiste.
 Busy: Legen Sie ein gezogenes Element, einen engen Dialog und die Vollbildkarte nieder und beenden Sie Ihre aktuelle Aktion.
 Disabled: Automatisches Fischen in der Auto Fishing by Veeja-Konfiguration zuerst ermöglichen.
 NoWater: Kein Angelplatz erreichbar. Geh näher ans Wasser oder räume Hindernisse aus dem Weg.
+PoolTooSmall: "Hier ist zu wenig Wasser zum Angeln. Es sind {0} Blöcke vorhanden. Es fehlen noch {1}."
+PoolSize: "Dieser Angelplatz hat {0} Wasserblöcke."
+PoolPenalty: "Dieser Angelplatz hat {0} Wasserblöcke. Zu wenig Wasser senkt die Angelkraft."
 NoCast: Auswerfen oder Einholen fehlgeschlagen. Automatisches Angeln beendet.
 
 Items: {

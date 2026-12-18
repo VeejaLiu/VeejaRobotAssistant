@@ -135,6 +135,9 @@ NoRod: Equipa una caña o ponla en la barra de acceso rápido.
 Busy: Dejar cualquier elemento arrastrado, cerrar el diálogo y el mapa de pantalla completa, y terminar su acción actual.
 Disabled: Permitir la pesca automática en el config Auto Fishing by Veeja primero.
 NoWater: No hay agua al alcance. Acércate a la orilla o despeja el camino para lanzar.
+PoolTooSmall: "Hay muy poca agua para pescar aquí. Hay {0} bloques de agua y faltan {1}."
+PoolSize: "Aquí hay {0} bloques de agua."
+PoolPenalty: "Aquí hay {0} bloques de agua. La falta de agua reduce el poder de pesca."
 NoCast: No se pudo lanzar o recoger el sedal. Se detuvo la pesca automática.
 
 Items: {

@@ -135,6 +135,9 @@ NoRod: Segure uma vara de pesca ou coloque-a na barra de atalhos.
 Busy: Pouse qualquer item arrastado, feche a janela e o mapa em tela cheia, e termine sua ação atual.
 Disabled: Activar a pesca automática na configuração Auto Fishing by Veeja primeiro.
 NoWater: Nenhum ponto de pesca ao alcance. Aproxime-se da água ou remova os obstáculos.
+PoolTooSmall: "Há pouca água para pescar aqui. Há {0} blocos de água e faltam {1}."
+PoolSize: "Aqui há {0} blocos de água."
+PoolPenalty: "Aqui há {0} blocos de água. A falta de água reduz o poder de pesca."
 NoCast: Falha ao lançar ou recolher a linha. Pesca automática interrompida.
 
 Items: {

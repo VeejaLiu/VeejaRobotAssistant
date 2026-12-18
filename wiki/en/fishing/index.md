@@ -1,10 +1,12 @@
 ---
 title: "Auto Fishing for Terraria – hotkeys, bait and bug nets"
-description: "Start casting with K, choose bait priority, enable fast mode and troubleshoot automatic critter catching on multiplayer servers."
+description: "Start casting with K, check pool size and fishing power penalties, choose bait priority, enable fast mode and troubleshoot automatic critter catching on multiplayer servers."
 ---
 # Auto Fishing
 
 Toggle automatic casting, reeling and smart bait selection with one key, plus an Automatic Bug Net for restocking bait. Multiplayer requires matching builds on server and clients.
+
+The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing.
 
 <ReleaseBadge mod="fishing" />
 

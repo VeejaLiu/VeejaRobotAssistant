@@ -15,7 +15,7 @@ public sealed class AnglingPlayer : ModPlayer
     private Item? rod;
     private Vector2 aim;
     private int reelBait;
-    private bool pressing, inventoryInput;
+    private bool pressing, inventoryInput, reportPool;
     // At 60 updates per second, eight ticks leave the dip and recovery visible.
     private const int PauseTicks = 8;
     private int biteTicks, recoveredTicks;
@@ -24,7 +24,7 @@ public sealed class AnglingPlayer : ModPlayer
     internal bool Running => phase != Phase.Idle;
     private static AnglingConfig Config => ModContent.GetInstance<AnglingConfig>();
 
-    private void Stop(string? reason = null)
+    private void Stop(string? reason = null, params object[] values)
     {
         phase = Phase.Idle;
         inventoryInput = false;
@@ -34,7 +34,7 @@ public sealed class AnglingPlayer : ModPlayer
         biteIdentity = -1;
         ticks = 0;
         if (reason != null && Config.ShowMessages)
-            Main.NewText(Language.GetTextValue("Mods.AutoFishingByVeeja." + reason), new Color(136, 255, 209));
+            Main.NewText(Language.GetTextValue("Mods.AutoFishingByVeeja." + reason, values), new Color(136, 255, 209));
     }
 
     public override void UpdateDead() => Stop();
@@ -75,6 +75,7 @@ public sealed class AnglingPlayer : ModPlayer
         }
 
         rod = Player.HeldItem;
+        reportPool = Config.ShowMessages;
         phase = Phase.Ready;
     }
 
@@ -137,6 +138,17 @@ public sealed class AnglingPlayer : ModPlayer
                 continue;
             deployed = true;
             wet |= p.wet;
+            if (reportPool && p.wet && Config.ShowMessages)
+            {
+                int count = CastPlanner.MeasurePool(p.Center, out int optimal);
+                if (count > 0)
+                {
+                    reportPool = false;
+                    string key = count < optimal ? "PoolPenalty" : "PoolSize";
+                    Main.NewText(Language.GetTextValue("Mods.AutoFishingByVeeja." + key,
+                        count), new Color(136, 255, 209));
+                }
+            }
             if (biting < 0 && p.ai[1] < 0 && p.localAI[1] != 0)
                 biting = p.identity;
         }
@@ -200,9 +212,12 @@ public sealed class AnglingPlayer : ModPlayer
             Item pole = Player.HeldItem;
             bool lava = Player.accLavaFishing || ItemID.Sets.CanFishInLava[pole.type] ||
                 ItemID.Sets.IsLavaBait[bait.type];
-            if (!CastPlanner.TryAim(Player.MountedCenter, pole.shootSpeed, lava, Config.FastMode, Player.direction, out aim))
+            if (!CastPlanner.TryAim(Player.MountedCenter, pole.shootSpeed, lava, Config.FastMode, Player.direction, out aim, out var shortage))
             {
-                Stop("NoWater");
+                if (shortage.Missing > 0)
+                    Stop("PoolTooSmall", shortage.Count, shortage.Missing);
+                else
+                    Stop("NoWater");
                 return true;
             }
             phase = Phase.Casting;

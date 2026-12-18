@@ -4,6 +4,8 @@
 [h1]Auto Fishing by Veeja[/h1]
 Stand near water with bait and press [b]K[/b] to cast, reel and recast automatically. Hold a rod or let the mod pick the strongest one on your hotbar.
 
+The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing.
+
 [b]v1.0.0 · Install on server and clients • No required mods • 9 in-game languages[/b]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/auto-cast-10fps.gif[/img]
@@ -19,6 +21,8 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 
 [h1]自动钓鱼[/h1]
 带上鱼饵，在岸边按 [b]K[/b] 自动抛竿、提竿和重抛。可手持鱼竿，或让模组选择快捷栏里渔力最高的鱼竿。
+
+浮漂首次入水时会显示有效水量，并提示是否有渔力惩罚。水量不足以钓鱼时，抛竿前就会提示当前格数和缺口。
 
 [b]v1.0.0 · 联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
 

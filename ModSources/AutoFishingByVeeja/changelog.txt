@@ -1,5 +1,8 @@
 Unreleased / 未发布
 
+The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing.
+浮漂首次入水时会显示有效水量，并提示是否有渔力惩罚。水量不足以钓鱼时，抛竿前就会提示当前格数和缺口。
+
 The development build now uses `AutoFishingByVeeja` instead of `AutoAngling`. Disable the previous package and the separate `AutoFishing` mod. Use matching packages on clients and servers. Check the K binding and settings after reloading. Existing Automatic Bug Nets may appear as unloaded items. Keep the items and the old package.
 
 开发版内部 ID 已从 `AutoAngling` 改为 `AutoFishingByVeeja`。请停用旧包和原作者的 `AutoFishing`，只启用新版。联机双方使用相同的包。重载后检查 K 键和模组配置。旧自动虫网可能显示为未加载物品，请保留原物品和旧包。

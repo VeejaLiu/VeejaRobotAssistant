@@ -12,19 +12,22 @@ internal static class CastPlanner
 
     // Sample from straight down out to either side. Compare time to first water
     // contact, not straight-line distance. A fast nearby shot bounds later trials.
-    internal static bool TryAim(Vector2 origin, float speed, bool lava, bool fast, int facing, out Vector2 aim)
+    internal static bool TryAim(Vector2 origin, float speed, bool lava, bool fast, int facing, out Vector2 aim,
+        out (int Count, int Missing) shortage)
     {
+        shortage = default;
         aim = Vector2.Zero;
         if (!float.IsFinite(speed) || speed <= 0f || speed > 100f)
             return false;
 
         int side = facing < 0 ? -1 : 1;
-        if (fast) return Search(origin, speed, lava, side, true, out aim);
-        return Search(origin, speed, lava, side, false, out aim) ||
-            Search(origin, speed, lava, -side, false, out aim);
+        if (fast) return Search(origin, speed, lava, side, true, out aim, ref shortage);
+        return Search(origin, speed, lava, side, false, out aim, ref shortage) ||
+            Search(origin, speed, lava, -side, false, out aim, ref shortage);
     }
 
-    private static bool Search(Vector2 origin, float speed, bool lava, int side, bool fast, out Vector2 aim)
+    private static bool Search(Vector2 origin, float speed, bool lava, int side, bool fast, out Vector2 aim,
+        ref (int Count, int Missing) shortage)
     {
         aim = Vector2.Zero;
         const float preferredReach = 6 * 16f;
@@ -36,7 +39,7 @@ internal static class CastPlanner
             float angle = step * MathHelper.TwoPi / 240f;
             float horizontal = step == 120 ? 0f : side * MathF.Sin(angle);
             Vector2 shot = speed * new Vector2(horizontal, MathF.Cos(angle));
-            float time = FlightTime(origin, shot, lava, bestTime, out float reach);
+            float time = FlightTime(origin, shot, lava, bestTime, out float reach, ref shortage);
             if (time >= bestTime)
                 continue;
             if (!fast && reach < preferredReach)
@@ -60,7 +63,8 @@ internal static class CastPlanner
 
     // Match vanilla bobber drag, gravity, terminal velocity and line length.
     // Sweep each tick in short segments so fast rods cannot skip a thin ledge.
-    private static float FlightTime(Vector2 origin, Vector2 velocity, bool lava, float limit, out float reach)
+    private static float FlightTime(Vector2 origin, Vector2 velocity, bool lava, float limit, out float reach,
+        ref (int Count, int Missing) shortage)
     {
         reach = 0f;
         Vector2 pos = origin;
@@ -85,7 +89,7 @@ internal static class CastPlanner
                     continue;
                 int liquid = tile.LiquidType;
                 if (liquid == LiquidID.Shimmer || (liquid == LiquidID.Lava && !lava) ||
-                    !LargeEnough(x, y, liquid))
+                    !LargeEnough(x, y, liquid, ref shortage))
                     return limit;
 
                 reach = MathF.Abs(point.X - origin.X);
@@ -96,24 +100,55 @@ internal static class CastPlanner
         return limit;
     }
 
-    // Count contiguous columns down from the surface. Only the minimum
-    // fishable volume matters here, so even an ocean is a bounded search.
-    private static bool LargeEnough(int x, int y, int liquid)
+    internal static int MeasurePool(Vector2 center, out int optimal)
     {
-        bool Wet(int i, int j)
-        {
-            if (!WorldGen.InWorld(i, j, 2))
-                return false;
-            Tile tile = Main.tile[i, j];
-            return tile.LiquidAmount > 0 && tile.LiquidType == liquid && !WorldGen.SolidTile(i, j);
-        }
+        int x = (int)center.X / 16;
+        int y = (int)center.Y / 16;
+        optimal = 300;
+        if (!WorldGen.InWorld(x, y, 5))
+            return 0;
 
-        int needed = liquid == LiquidID.Honey ? 25 : 75;
+        // The bobber can straddle the surface or dip below it during a bite.
+        int bottom = y + 2;
+        while (y < bottom && Main.tile[x, y].LiquidAmount == 0)
+            y++;
+        int liquid = Main.tile[x, y].LiquidType;
+        while (Wet(x, y - 1, liquid))
+            y--;
+        if (liquid == LiquidID.Honey)
+            optimal = 200;
+        return CountPool(x, y, liquid, int.MaxValue);
+    }
+
+    private static bool Wet(int i, int j, int liquid)
+    {
+        if (!WorldGen.InWorld(i, j, 2))
+            return false;
+        Tile tile = Main.tile[i, j];
+        return tile.LiquidAmount > 0 && tile.LiquidType == liquid && !WorldGen.SolidTile(i, j);
+    }
+
+    // Only scan the whole pool once. Aiming stops at the minimum for each trajectory.
+    private static int CountPool(int x, int y, int liquid, int limit)
+    {
+        int count = 0;
         for (int sign = -1; sign <= 1; sign += 2)
-        for (int i = sign < 0 ? x : x + 1; Wet(i, y); i += sign)
-        for (int j = y; Wet(i, j); j++)
-            if (--needed == 0)
-                return true;
+        for (int i = sign < 0 ? x : x + 1; Wet(i, y, liquid); i += sign)
+        for (int j = y; Wet(i, j, liquid); j++)
+            if (++count >= limit)
+                return count;
+        return count;
+    }
+
+    private static bool LargeEnough(int x, int y, int liquid, ref (int Count, int Missing) shortage)
+    {
+        int minimum = liquid == LiquidID.Honey ? 25 : 75;
+        int needed = minimum - CountPool(x, y, liquid, minimum);
+        if (needed == 0)
+            return true;
+        // Keep the reachable pool closest to its minimum across both directions.
+        if (needed < minimum && (shortage.Missing == 0 || needed < shortage.Missing))
+            shortage = (minimum - needed, needed);
         return false;
     }
 }
