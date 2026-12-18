@@ -1,5 +1,7 @@
 using System.Buffers.Binary;
 using System.IO.Compression;
+using System.Reflection.Metadata;
+using System.Reflection.PortableExecutable;
 using System.Text.RegularExpressions;
 
 internal static class Checks
@@ -15,8 +17,7 @@ internal static class Checks
             foreach (string required in new[] { "build.txt", "README.md", "description.txt", id + ".csproj",
                 $"Localization/en-US_Mods.{id}.hjson", $"Localization/zh-Hans_Mods.{id}.hjson" })
                 if (!File.Exists(FilePath(required))) throw new IOException($"Missing {id}/{required}");
-            var fields = File.ReadLines(FilePath("build.txt")).Select(line => line.Split('=', 2))
-                .Where(pair => pair.Length == 2).ToDictionary(pair => pair[0].Trim(), pair => pair[1].Trim());
+            var fields = BuildFields(project);
             string title = fields["displayName"];
             if (!title.EndsWith(" by Veeja", StringComparison.Ordinal) || fields["author"] != "Veeja")
                 throw new InvalidDataException($"Check title and author for {id}");
@@ -47,8 +48,33 @@ internal static class Checks
             throw new InvalidDataException($"Expected a {size}×{size} PNG: {path}");
     }
 
+    private static Dictionary<string, string> BuildFields(DirectoryInfo project) =>
+        File.ReadLines(Path.Combine(project.FullName, "build.txt")).Select(line => line.Split('=', 2))
+            .Where(pair => pair.Length == 2).ToDictionary(pair => pair[0].Trim(), pair => pair[1].Trim());
+
     // Inspect the archive without loading the mod assembly.
-    private static HashSet<string> ReadPackage(string path, string id, string version, string title)
+    internal static void RobotPackage(string path, DirectoryInfo project, bool developer)
+    {
+        var fields = BuildFields(project);
+        ReadPackage(path, project.Name, fields["version"], fields["displayName"], developer);
+    }
+
+    private static void VerifyRobotAssembly(byte[] assembly, bool developer)
+    {
+        using var pe = new PEReader(new MemoryStream(assembly));
+        var metadata = pe.GetMetadataReader();
+        var names = metadata.TypeDefinitions.Select(h => metadata.GetString(metadata.GetTypeDefinition(h).Name)).ToHashSet();
+        foreach (string name in new[] { "DeveloperConfig", "TestKits", "CombatSentinelGrant" })
+            if (names.Contains(name) != developer)
+                throw new InvalidDataException($"Wrong build variant for {name} (developer={developer})");
+        var methods = metadata.MethodDefinitions.Select(h => metadata.GetString(metadata.GetMethodDefinition(h).Name)).ToHashSet();
+        foreach (string name in new[] { "TestSupply", "LogOnce", "get_EnableDebugLogging", "get_MiningLogging",
+            "get_FastMiningTest", "get_UnlimitedSupplies" })
+            if (methods.Contains(name) != developer)
+                throw new InvalidDataException($"Unexpected build variant for {name} (developer={developer})");
+    }
+
+    private static HashSet<string> ReadPackage(string path, string id, string version, string title, bool developer = false)
     {
         using var stream = File.OpenRead(path);
         using var reader = new BinaryReader(stream);
@@ -62,6 +88,7 @@ internal static class Checks
         var entries = new HashSet<string>();
         long offset = 0, infoOffset = -1;
         int length = 0, stored = 0;
+        (long Offset, int Size, int Packed) dll = (-1, 0, 0);
         for (int i = 0; i < count; i++)
         {
             string name = reader.ReadString().Replace('\\', '/');
@@ -70,18 +97,27 @@ internal static class Checks
                 Regex.IsMatch(name, @"(^|/)(docs|tools|branding|bin|obj|Properties|\.git|node_modules)/|\.(md|log|wld|plr|gif|ps1|mjs|py)$|^(description_workshop|changelog)\.txt$", RegexOptions.IgnoreCase))
                 throw new InvalidDataException($"Invalid or unexpected entry {name} in {path}");
             if (name == "Info") (infoOffset, length, stored) = (offset, original, packed);
+            if (name == id + ".dll") dll = (offset, original, packed);
             offset += packed;
         }
         if (infoOffset < 0 || stream.Position + offset != stream.Length || Math.Max(length, stored) > 16 * 1024 * 1024)
             throw new InvalidDataException($"Invalid metadata or incomplete package: {path}");
-        stream.Position += infoOffset;
-        byte[] info = reader.ReadBytes(stored);
-        if (stored != length)
+        long dataStart = stream.Position;
+        byte[] Extract(long position, int size, int compressed)
         {
-            using var inflate = new DeflateStream(new MemoryStream(info), CompressionMode.Decompress);
-            info = new byte[length];
-            inflate.ReadExactly(info);
+            if (position < 0 || Math.Max(size, compressed) > 16 * 1024 * 1024)
+                throw new InvalidDataException($"Missing or oversized package entry in {path}");
+            stream.Position = dataStart + position;
+            byte[] bytes = reader.ReadBytes(compressed);
+            if (compressed == size) return bytes;
+            using var inflate = new DeflateStream(new MemoryStream(bytes), CompressionMode.Decompress);
+            bytes = new byte[size];
+            inflate.ReadExactly(bytes);
+            return bytes;
         }
+        if (id == "VeejaRobotAssistant")
+            VerifyRobotAssembly(Extract(dll.Offset, dll.Size, dll.Packed), developer);
+        byte[] info = Extract(infoOffset, length, stored);
         using var marker = new MemoryStream();
         using var writer = new BinaryWriter(marker);
         writer.Write("displayName");

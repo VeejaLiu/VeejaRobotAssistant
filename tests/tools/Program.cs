@@ -25,6 +25,9 @@ try
     string id = "KeepRunning";
     string link = Path.Combine(temp, id);
     Run(true, "check");
+    Run(false, "check", "--packages", "--dev");
+    Run(false, "link", "--dev", "--dry-run");
+    Run(false, "build", "--dev", "--dev");
     Run(false, "check", "--mod", "not-a-project");
     Run(false, "build", "--targets", "ModSources/tModLoader.targets");
     Run(false, "link", "--targets", targets, "--invalid");

@@ -8,7 +8,7 @@ internal static class Program
         dotnet run --project scripts -- <command> [options]
           check [--packages]       Check sources, optionally packages and translations
           check-localization       Validate all runtime and pending translations
-          build                    Build to .artifacts/Mods
+          build [--dev]            Build to .artifacts/Mods (--dev: .artifacts/dev/Mods)
           link [--dry-run] [--previous-root PATH]   Link projects for in-game development
         Options: --mod ID (default: all), --targets FILE (or TMLTargets)
         Localization: --hjson FILE (or HJSON_DLL)
@@ -23,7 +23,6 @@ internal static class Program
                 return dir.FullName;
         throw new DirectoryNotFoundException("Run the tool from a repository checkout.");
     }
-    private static readonly string Output = Path.Combine(Root, ".artifacts");
 
     private static int Main(string[] args)
     {
@@ -42,7 +41,8 @@ internal static class Program
             for (int i = 1; i < args.Length; i++)
             {
                 string key = args[i];
-                bool flag = key == "--dry-run" && command == "link" || key == "--packages" && command == "check";
+                bool flag = key == "--dev" && command == "build" ||
+                    key == "--dry-run" && command == "link" || key == "--packages" && command == "check";
                 if (flag)
                     options.Add(key, "");
                 else if ((key is "--targets" or "--mod" || key == "--previous-root" && command == "link" ||
@@ -79,7 +79,7 @@ internal static class Program
             {
                 string game = GameDirectory(targets);
                 foreach (var project in projects)
-                    Build(project, targets, game);
+                    Build(project, targets, game, options.ContainsKey("--dev"));
             }
             return 0;
         }
@@ -122,17 +122,19 @@ internal static class Program
         Directory.EnumerateFiles(Path.Combine(game, "Libraries", "hjson"), "Hjson.dll", SearchOption.AllDirectories)
             .OrderDescending().FirstOrDefault() ?? throw new IOException("Set HJSON_DLL to the game's Hjson.dll.");
 
-    private static void Build(DirectoryInfo project, string targets, string game)
+    private static void Build(DirectoryInfo project, string targets, string game, bool developer)
     {
+        string output = Path.Combine(Root, ".artifacts", developer ? "dev" : "");
         string id = project.Name;
-        Directory.CreateDirectory(Path.Combine(Output, "Mods"));
+        Directory.CreateDirectory(Path.Combine(output, "Mods"));
         var start = new ProcessStartInfo("dotnet") { WorkingDirectory = Root, UseShellExecute = false };
         // Keep the package source path consistent with the in-game Develop Mods entry.
         var linked = new DirectoryInfo(Path.Combine(Path.GetDirectoryName(targets)!, id));
         string source = linked.LinkTarget != null && linked.ResolveLinkTarget(true)?.FullName == project.FullName
             ? linked.FullName : project.FullName;
         foreach (string arg in new[] { "build", Path.Combine(source, id + ".csproj"),
-            "-p:TMLTargets=" + targets, $"-p:ExtraBuildModFlags=-tmlsavedirectory %22{Output}%22", "-v:q" })
+            "-p:TMLTargets=" + targets, "-p:VeejaDev=" + developer,
+            developer ? "-c:Debug" : "-c:Release", $"-p:ExtraBuildModFlags=-tmlsavedirectory %22{output}%22", "-v:q" })
             start.ArgumentList.Add(arg);
 
         // tML ships versioned native libraries. Resolve the short import name for this build only.
@@ -143,7 +145,7 @@ internal static class Program
             string native = Path.Combine(game, "Libraries", "Native", platform);
             string key = mac ? "DYLD_LIBRARY_PATH" : "LD_LIBRARY_PATH";
             string library = Path.Combine(native, mac ? "libFNA3D.0.dylib" : "libFNA3D.so.0");
-            string aliases = Directory.CreateDirectory(Path.Combine(Output, "native", platform)).FullName;
+            string aliases = Directory.CreateDirectory(Path.Combine(output, "native", platform)).FullName;
             string alias = Path.Combine(aliases, mac ? "libFNA3D.dylib" : "libFNA3D.so");
             if (File.Exists(library) && new FileInfo(alias).LinkTarget != library)
             {
@@ -153,12 +155,14 @@ internal static class Program
             start.Environment[key] = string.Join(Path.PathSeparator, new[] { aliases, native, Environment.GetEnvironmentVariable(key) }
                 .Where(s => !string.IsNullOrEmpty(s)));
         }
-        Console.WriteLine($"Building {id}");
+        Console.WriteLine($"Building {id} ({(developer ? "developer" : "standard")})");
         using var process = Process.Start(start) ?? throw new IOException("Cannot launch dotnet");
         process.WaitForExit();
         if (process.ExitCode != 0) throw new IOException($"Build failed: {id}");
-        string package = Path.Combine(Output, "Mods", id + ".tmod");
+        string package = Path.Combine(output, "Mods", id + ".tmod");
         if (new FileInfo(package).Length == 0) throw new IOException($"Empty package: {package}");
+        if (id == "VeejaRobotAssistant")
+            Checks.RobotPackage(package, project, developer);
         Console.WriteLine(package);
     }
 }

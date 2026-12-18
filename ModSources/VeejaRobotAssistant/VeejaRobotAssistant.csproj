@@ -7,6 +7,7 @@
 	<PropertyGroup>
 		<LangVersion>latest</LangVersion>
 		<Nullable>enable</Nullable>
+		<DefineConstants Condition="'$(VeejaDev)' == 'true'">$(DefineConstants);VEEJA_DEV</DefineConstants>
 	</PropertyGroup>
 
 	<!-- References -->
