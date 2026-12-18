@@ -7,7 +7,6 @@ The mod leaves prices and housing rules unchanged.
 
 [b]v1.0.0 · Client only · No dependencies · 9 languages[/b]
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/en/guide.png[/img]
 Green checks show active discounts.
 Orange crosses mark unmet preferences.
 Red text explains price increases.
@@ -24,7 +23,6 @@ See the Wiki below for happiness and distance rules. When reporting a bug, inclu
 
 [b]v1.0.0 · 仅客户端安装 · 无前置依赖 · 九种语言[/b]
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/zh/guide.png[/img]
 绿色对号表示已生效的优惠，
 橙色叉号表示未满足的偏好，
 红字表示涨价原因。
