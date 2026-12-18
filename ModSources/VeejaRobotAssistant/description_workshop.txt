@@ -3,8 +3,6 @@
 [b]Start with three clay pots. Build a mining fleet.[/b]
 Leave a Garden Sentinel in charge of your herbs and take a Combat Sentinel underground. When you get back, check the catch at the lake and see how far your miners have dug.
 [b]v0.2.0  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/calc.png[/img][/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
 
 [h1]Your first robot[/h1]
 [b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
@@ -13,10 +11,11 @@ Leave a Garden Sentinel in charge of your herbs and take a Combat Sentinel under
 [b]2. Choose a permanent profession at the same anvil.[/b]
 For a Garden Sentinel, add 3 Daybloom Seeds and 3 Clay Pots. No wire needed.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/jobs.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/craft.html]Calculate materials for your whole team[/url]
 
 [b]3. Deploy it in the middle of your garden.[/b]
 In single player, talk to it and choose Manage to set the work area and add seeds. Recall it to move it without losing its name or inventory.
+
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/calc.png[/img][/url]
 
 [h1]Meet the team[/h1]
 [h2]Garden Sentinel[/h2]
@@ -49,19 +48,23 @@ Install the same build on the server and all clients. [b]Nearby players can take
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/online.html]Multiplayer commands[/url]
 
 [h2]Feedback[/h2]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report a bug on GitHub[/url]
-Please include your tModLoader version, game mode and steps to reproduce.
+Include your tModLoader version, game mode and steps to reproduce.
 
 [b]Languages[/b]
 English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese and Russian. Some translations are machine-assisted.
+
+[h2]More Mods by Veeja[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running[/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/]📖 Wiki[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue[/url]
+Enjoying the mod? A thumbs up or a favorite helps. Thanks for playing!
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/support.gif[/img]
 [h1]机器人助手[/h1]
 [b]从三个粘土盆开始，慢慢组建自己的采矿队。[/b]
 把药草园交给花圃巡卫，带上战斗哨兵下洞探险。回家时，顺路去湖边收鱼，再看看矿队今天挖到了哪儿。
 [b]v0.2.0 · 公开测试版 · 单人和多人 · 九种语言[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url] [url=https://veejaliu.github.io/VeejaTerrariaMods/robots/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/calc.png[/img][/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
 
 [h1]第一台机器人[/h1]
 [b]1. 制作空白机器人[/b]
@@ -71,10 +74,11 @@ English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian
 [b]2. 在同一座砧上选择职业[/b]
 空白机器人加 3 颗太阳花种子和 3 个粘土盆，就能做出折叠花圃巡卫。职业选定后无法更换，全程不用电线。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/jobs.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/craft.html]按数量计算整队材料[/url]
 
 [b]3. 部署花圃巡卫[/b]
 站在花圃中央使用折叠花圃巡卫。单人模式下，与它对话，点「管理」调整工作范围，再往仓库里放些种子。收回后，名字、库存和职业都会保留。
+
+[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/calc.png[/img][/url]
 
 [h1]五种机器人[/h1]
 [h2]花圃巡卫[/h2]
@@ -107,8 +111,14 @@ English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian
 [url=https://veejaliu.github.io/VeejaTerrariaMods/robots/online.html]联机命令速查[/url]
 
 [h2]问题反馈[/h2]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]反馈问题[/url]
 请附上 tModLoader 版本、单人或多人模式，以及重现问题的操作步骤。
 
 [b]语言支持[/b]
 英语、简体中文、德语、西班牙语、法语、意大利语、波兰语、巴西葡萄牙语和俄语。部分译文使用机器辅助翻译。
+
+[h2]Veeja 的更多模组[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 自动钓鱼[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ 后台运行[/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/]📖 Wiki[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 反馈问题[/url]
+喜欢这个模组的话，欢迎点赞和收藏。感谢支持！

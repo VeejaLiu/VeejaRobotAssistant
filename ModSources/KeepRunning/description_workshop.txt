@@ -3,8 +3,6 @@
 Alt-Tab to check a recipe, answer a message or work in another window. When you come back, the sun has moved and your farms have kept working.
 
 [b]v1.0.0 · Single player • Client-side • No dependencies[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/running/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/wiki.png[/img][/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/issue.png[/img][/url]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
 Watch the clock advance from 11:15 to 11:18 AM. These frames were captured in single player with focus loss simulated by a test tool.
@@ -22,15 +20,20 @@ Watch the clock advance from 11:15 to 11:18 AM. These frames were captured in si
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/switch-off.png[/img]
 [b]Your character can still take damage or die.[/b] Open Settings to pause before stepping away. Opening your inventory with Auto Pause enabled also pauses the game. Multiplayer and game speed are unchanged.
 
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]Report an issue[/url] — Include your tModLoader version, game mode and steps to reproduce.
+Bug reports need the tModLoader version, game mode and steps to reproduce.
+
+[h2]More Mods by Veeja[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running[/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/en/running/]📖 Wiki[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue[/url]
+Enjoying the mod? A thumbs up or a favorite helps. Thanks for playing!
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/running/zh/support.gif[/img]
 [h1]后台运行[/h1]
 切出去查合成表、回消息，或把游戏最小化。回来时，太阳已经挪了位置，农场也一直在运转。
 
 [b]v1.0.0 · 单人游戏 • 客户端模组 • 无前置依赖[/b]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/running/][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/wiki.png[/img][/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/code.png[/img][/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/issue.png[/img][/url]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
 看右上角的时钟，从上午 11:15 走到 11:18。这组单人游戏实机帧由测试工具模拟失焦时截取。
@@ -48,4 +51,11 @@ Watch the clock advance from 11:15 to 11:18 AM. These frames were captured in si
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/switch-off.png[/img]
 [b]角色在后台仍可能受伤或死亡。[/b] 需要暂停时，请先打开游戏内设置。开启原版自动暂停后，打开背包也能暂停。模组不会加快游戏时间，也不改变多人游戏规则。
 
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]反馈问题[/url]，请附上加载器版本、游戏模式和复现步骤。
+反馈问题，请附上加载器版本、游戏模式和复现步骤。
+
+[h2]Veeja 的更多模组[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 自动钓鱼[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ 后台运行[/url]
+[url=https://veejaliu.github.io/VeejaTerrariaMods/running/]📖 Wiki[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 反馈问题[/url]
+喜欢这个模组的话，欢迎点赞和收藏。感谢支持！
