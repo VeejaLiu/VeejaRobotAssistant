@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: Flotten-Upgrade · {0} Ebene {1}
 	Stalled: Passage blockiert, Wiederholen
 	ClearingFall: Räumung gefallener Blöcke
-	Command: /vjra get mine — Computer, ein Bergbauroboter, Goldspitzhacke und Vorräte
-	Solo: Nur Einzelspieler → /vjra get mine · Mehrspieler → /robot mine status
+	Command: /vjra get mine — Computer, 10 Bergbauroboter, Solarspitzhacke, Truhe und je 9999 Stück von vier Vorratsarten
+	UnloadBeforeReset: Leere vor der Stufenänderung die wegfallenden Frachtslots.
+	Solo: Nur Einzelspieler → /vjra get mine · Mehrspieler → /vjra mine status
 	Exists: Ein Steuerungscomputer ist bereits in dieser Welt installiert.
 	RoomRequired: Stellen Sie diesen Computer in einen Minenkontrollraum. Überprüfen Sie die folgenden Anforderungen.
 	Enclose: Schließen Sie den Raum mit Wänden, einem Boden und einem Dach ein. Der Scan endet bei 8.192 Innenkacheln.
@@ -509,17 +510,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: Entwicklereinstellungen
+
 		FastMiningTest: {
 			Label: Schneller Mining-Test
-			Tooltip: Teleportieren Sie sich auf klaren Wegen und führen Sie bis zu 64 Arbeitsschritte pro Bergmann und Zecke durch. Fackeln (einschließlich Unterwasserfackeln), Seil- und Holzplattformen sind unbegrenzt. Bergleute warten immer noch auf fallende Blöcke und fließende Flüssigkeiten. Der Bergbau hält an jeder Weltladung an, bis Sie sie am Terminal starten. Schalten Sie nach dem Test aus.
+			Tooltip: Nur im Einzelspieler. Freie Wege sofort zurücklegen und bis zu 64 Arbeitsschritte pro Tick ausführen. Nach dem Laden den Abbau neu starten. Material separat einstellbar. Standardmäßig aus.
+		}
+
+		UnlimitedSupplies: {
+			Label: Unbegrenztes Baumaterial im Bergbau
+			Tooltip: Nur im Einzelspieler. Fackeln, Unterwasserfackeln, Seile und Holzplattformen ohne Verbrauch verwenden. Standardmäßig aus.
 		}
 
 		MiningLogging: {
 			Label: Background Mining Log
-			Tooltip: Schreiben Sie Mining-Zuweisungen, Fortschritte und Hindernisse auf client.log, ohne Chatnachrichten zu senden oder die Mining-Geschwindigkeit zu ändern. Standardmäßig aktiviert.
+			Tooltip: Aufträge, Fortschritt und Hindernisse in client.log protokollieren. Keine Chatnachrichten oder Tempoänderungen. Standardmäßig aus.
 		}
 
+		EnableDebugLogging: {
+			Label: Debug-Protokollierung aktivieren
+			Tooltip: Schreibt detaillierte Scans und Aufgaben in client.log und wichtige Zusammenfassungen in den Chat. Standardmäßig aus; Fehler werden immer protokolliert.
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: Robbenwasser, Honig und Lava
 			Tooltip: Versiegeln Sie kleine Wasser-, Honig- oder Lavabecken; vermeiden Sie Pools mit mehr als 32 verbundenen Fliesen derselben Flüssigkeit; Lava benötigt Stein; reparieren Sie geflutete Hauptschachtreihen und ersetzen Sie Seile, wenn die Platzierung des Seils aktiviert ist.
@@ -570,11 +585,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: Veeja Roboterassistent
-
-		EnableDebugLogging: {
-			Label: Debug-Protokollierung aktivieren
-			Tooltip: Schreibt detaillierte Scans und Aufgaben in client.log und wichtige Zusammenfassungen in den Chat. Standardmäßig aus; Fehler werden immer protokolliert.
-		}
 
 		ScanIntervalSeconds: {
 			Label: Scanintervall (Sekunden)

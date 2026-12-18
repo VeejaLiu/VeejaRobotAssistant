@@ -7,9 +7,6 @@ public sealed class RobotAssistantClientConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
-    [DefaultValue(false)]
-    public bool EnableDebugLogging { get; set; }
-
     [DefaultValue(5)]
     [Terraria.ModLoader.Config.Range(1, 30)]
     public int ScanIntervalSeconds { get; set; } = 5;

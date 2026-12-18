@@ -21,7 +21,7 @@ description: "了解机器人助手的服务端安装要求，学习查询机器
 
 [矿站与战斗命令表](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)
 
-手持未收藏的镐，在采矿电脑附近用 `/robot mine pick` 装入或更换，用 `/robot mine unpick` 卸下，用 `/robot mine status` 查看镐力和速度。
+手持未收藏的镐，在采矿电脑附近用 `/vjra mine pick` 装入或更换，用 `/vjra mine unpick` 卸下，用 `/vjra mine status` 查看镐力和速度。
 
 ---
 

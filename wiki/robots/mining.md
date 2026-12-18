@@ -6,6 +6,8 @@ description: "泰拉瑞亚机器人助手采矿指南，介绍采矿控制电脑
 
 采矿哨兵配合采矿控制电脑组成矿队，自动挖掘竖井、水平矿道与附近矿脉。
 
+矿机行进时会点亮沿途可见区域。正式版按共享镐的速度施工，正常消耗库存中的耗材。
+
 <div class="recipe-card">
 
 ![折叠采矿哨兵图标](/MiningRemote.png) **[折叠采矿哨兵](./craft.md#miningremote)与[采矿控制电脑](./craft.md#miningcomputer)配方** — 矿工另需消耗一把铁/铅镐，电脑需另备一把工作镐
@@ -90,7 +92,7 @@ description: "泰拉瑞亚机器人助手采矿指南，介绍采矿控制电脑
 
 ## 联机 {#multiplayer}
 
-手持未收藏的镐，在采矿控制电脑附近输入 `/robot mine pick` 装入或更换，`/robot mine unpick` 卸下，`/robot mine status` 查看当前镐力与全队等级。详见[多人联机与命令](./online.md)。
+手持未收藏的镐，在采矿控制电脑附近输入 `/vjra mine pick` 装入或更换，`/vjra mine unpick` 卸下，`/vjra mine status` 查看当前镐力与全队等级。详见[多人联机与命令](./online.md)。
 
 ## 相关页面 {#related}
 

@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: Flota upgrade · {0} poziom {1}
 	Stalled: Passage blocked, retry
 	ClearingFall: Usuwanie upadłych bloków
-	Command: /vjra get mine — komputer, jeden górnik, złoty kilof i zapasy
-	Solo: Tylko gra jednoosobowa → /vjra get mine · Gra wieloosobowa → /robot mine status
+	Command: /vjra get mine — komputer, 10 górników, słoneczny kilof, skrzynia i po 9999 sztuk czterech rodzajów zapasów
+	UnloadBeforeReset: Przed zmianą poziomu opróżnij miejsca na ładunek, które zostaną usunięte.
+	Solo: Tylko gra jednoosobowa → /vjra get mine · Gra wieloosobowa → /vjra mine status
 	Exists: Komputer sterujący jest już zainstalowany na tym świecie.
 	RoomRequired: Umieść ten komputer w sterowni górniczej. Sprawdź następujące wymagania.
 	Enclose: Zamknąć pokój ścianami, podłogą i dachem. Skanowanie zatrzymuje się na 8.192 płytek wewnętrznych.
@@ -515,17 +516,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: Ustawienia programisty
+
 		FastMiningTest: {
 			Label: Szybkie badanie górnictwa
-			Tooltip: Teleport wzdłuż przejrzystych ścieżek i wykonać do 64 kroków pracy na górnik na kleszcza. Pochodnie (w tym podwodne palniki), liny i platformy drewniane są nieograniczone. Górnicy nadal czekają na spadające bloki i płynne płyny. Górnictwo wstrzymuje się na każdym świecie obciążenia aż do rozpoczęcia go w terminalu. Wyłącz po testach.
+			Tooltip: Tylko w grze jednoosobowej. Natychmiast pokonuje wolne trasy i wykonuje do 64 czynności na cykl gry. Po wczytaniu wznów pracę. Zapasy ustawia się osobno. Domyślnie wyłączone.
+		}
+
+		UnlimitedSupplies: {
+			Label: Nieograniczone zapasy górnicze
+			Tooltip: Tylko w grze jednoosobowej. Nie zużywa zwykłych ani podwodnych pochodni, lin i drewnianych platform. Domyślnie wyłączone.
 		}
 
 		MiningLogging: {
 			Label: Logarytm górnictwa tła
-			Tooltip: Napisz zadania górnicze, postęp i przeszkody dla klient.log bez wysyłania wiadomości czatu lub zmiany prędkości wydobycia. Włącza domyślnie.
+			Tooltip: Zapisuje zadania, postępy i przeszkody w client.log bez wiadomości na czacie i zmian prędkości. Domyślnie wyłączone.
 		}
 
+		EnableDebugLogging: {
+			Label: Włącz rejestrowanie debugowania
+			Tooltip: Zapisuje szczegółowe skany robota i zdarzenia zadań w dzienniku klienta oraz wysyła najważniejsze podsumowania na czat. Domyślnie wyłączone; błędy są zawsze rejestrowane.
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: Odgradzaj wodę, miód i lawę
 			Tooltip: Uszczelnij małe baseny wody, miodu lub lawy. Unikaj basenów z ponad 32 połączonymi płytkami tego samego płynu. Lawa wymaga kamienia. Napraw zalane rzędy szybów głównych i wymienić liny, gdy jest możliwe umieszczenie liny.
@@ -576,11 +591,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: Asystent robota Veeja
-
-		EnableDebugLogging: {
-			Label: Włącz rejestrowanie debugowania
-			Tooltip: Zapisuje szczegółowe skany robota i zdarzenia zadań w dzienniku klienta oraz wysyła najważniejsze podsumowania na czat. Domyślnie wyłączone; błędy są zawsze rejestrowane.
-		}
 
 		ScanIntervalSeconds: {
 			Label: Interwał skanowania (sekundy)

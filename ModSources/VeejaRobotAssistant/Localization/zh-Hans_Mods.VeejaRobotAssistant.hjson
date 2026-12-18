@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: 全队升级完成 · {0} 已升至 {1} 级
 	Stalled: 通路受阻，等待重试
 	ClearingFall: 清理落沙
-	Command: /vjra get mine — 采矿电脑、1 台矿机、金镐和补给
-	Solo: /vjra get mine 测试套装仅限单人。联机请使用 /robot mine status。
+	Command: /vjra get mine — 采矿电脑、10 台矿机、日耀镐、箱子和四种耗材各 9999 个
+	UnloadBeforeReset: 请先清空即将移除的矿机货格，再调整等级。
+	Solo: /vjra get mine 测试套装仅限单人。联机请使用 /vjra mine status。
 	Exists: 这个世界已经有一台采矿控制电脑。
 	RoomRequired: 采矿电脑需要放在采矿控制室内。请检查以下条件：
 	Enclose: 空间未封闭或超过 8192 格的检查范围。请检查地板、屋顶和两侧是否有缺口。
@@ -515,17 +516,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: 开发者设置
+
 		FastMiningTest: {
 			Label: 快速采矿测试
-			Tooltip: 沿可通行的路线瞬移，每台机器人每刻最多执行 64 步施工。火把（含水下火把）、绳子和木平台无限供应。遇到落沙和液体流动时仍会等待。每次读档后暂停采矿，需在终端手动开工。测试结束后请关闭。
+			Tooltip: 仅限单人。沿畅通路线瞬移，每台矿机每刻最多施工 64 步。读档后需手动开工。耗材由独立开关控制。默认关闭。
+		}
+
+		UnlimitedSupplies: {
+			Label: 无限采矿耗材
+			Tooltip: 仅限单人。普通火把、水下火把、绳子和木平台不消耗库存。默认关闭。
 		}
 
 		MiningLogging: {
 			Label: 采矿后台日志
-			Tooltip: 默认开启。仅将采矿任务、进度和障碍记录到客户端日志 client.log，不在聊天框显示，也不改变采矿速度。
+			Tooltip: 将采矿任务、进度和障碍写入 client.log，不发聊天消息，也不改变采矿速度。默认关闭。
 		}
 
+		EnableDebugLogging: {
+			Label: 启用调试日志
+			Tooltip: 将机器人巡视和任务事件写入客户端日志，在聊天框显示关键摘要。默认关闭，错误始终会记录。采矿日志由“采矿后台日志”单独控制。
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: 自动隔离积水、蜂蜜和岩浆
 			Tooltip: 逐格封堵小水坑、小蜂蜜池和小岩浆池。同种液体上下左右连通超过 32 格时绕开。隔离岩浆必须使用石材。自动修复进液的主井，启用铺绳时回收并补回绳子。
@@ -576,11 +591,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: Veeja 的机器人助手
-
-		EnableDebugLogging: {
-			Label: 启用调试日志
-			Tooltip: 将机器人巡视和任务事件写入客户端日志，在聊天框显示关键摘要。默认关闭，错误始终会记录。采矿日志由“采矿后台日志”单独控制。
-		}
 
 		ScanIntervalSeconds: {
 			Label: 巡视间隔（秒）

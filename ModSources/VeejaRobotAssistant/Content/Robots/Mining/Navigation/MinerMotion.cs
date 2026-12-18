@@ -1,4 +1,5 @@
 using System;
+using VeejaRobotAssistant.Common.UI;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -41,7 +42,8 @@ public sealed partial class MiningStation
         return false;
     }
 
-    private static bool Logging => Automation.MiningLogging;
+#if VEEJA_DEV
+    private static bool Logging => Developer.MiningLogging;
 
     // Sample high-volume tile events before constructing their messages.
     private readonly System.Collections.Generic.Dictionary<string, int> logSamples = new();
@@ -91,11 +93,21 @@ public sealed partial class MiningStation
         Mod.Logger.Info($"[Mining] tick={tick} miner={Fleet.IndexOf(m)+1} pos={m.Position.ToTileCoordinates()} {message}");
     }
 
+#else
+    private static bool Logging => false;
+    private static bool Sample(string kind) => false;
+    [System.Diagnostics.Conditional("VEEJA_DEV")]
+    private void StationLog(string message) { }
+    [System.Diagnostics.Conditional("VEEJA_DEV")]
+    private void Trace(Miner m, string message) { }
+
+#endif
     private void Obstacle(Miner m, Point p, string category, string reason)
     {
         string key = $"{category}/{reason}@{p}";
         if (m.LastIssue == key) return;
         m.LastIssue = key;
+#if VEEJA_DEV
         if (!Logging) return;
         Trace(m, $"obstacle={key} job={m.Job?.Side}/{m.Job?.Level} progress={m.Job?.Completed} target={m.DrillTarget} " +
             $"rope={Automation.Rope} lights={Automation.Lights} bridge={Automation.Bridge} track={Automation.Track}");
@@ -111,6 +123,7 @@ public sealed partial class MiningStation
                 $"wall={t.WallType} liquid={t.LiquidType}/{t.LiquidAmount} wire={t.RedWire || t.BlueWire || t.GreenWire || t.YellowWire} " +
                 $"actuator={t.HasActuator} protected={room?.Protects(new Point(x,y))}");
         }
+#endif
     }
 
     private void PassageBlocked(Miner m, Point cell, string reason)
@@ -183,15 +196,19 @@ public sealed partial class MiningStation
         bool climbing = delta.Y != 0;
         if (!climbing) m.Facing = Math.Sign(delta.X);
         m.Motion = climbing ? 2 : 1;
-        if (Automation.FastMiningTest)
+#if VEEJA_DEV
+        if (Accelerated)
         {
             if (m.TravelRemaining == 0) return false;
             m.TravelRemaining--;
             m.MoveCredit = 0;
             m.PassageFailures = 0;
+            if (Main.netMode == NetmodeID.SinglePlayer && Main.mapEnabled)
+                RobotExploration.RecordStep(m, m.Position.ToTileCoordinates(), target.ToTileCoordinates());
             m.Position = target;
             return true;
         }
+#endif
         float speed = (climbing ? 1.25f : 1.6f) * MoveSpeed(movement);
         // Carry fractional travel through consecutive steps, never through a wait.
         if (m.LastMoveTick == tick - 1) speed += m.MoveCredit;

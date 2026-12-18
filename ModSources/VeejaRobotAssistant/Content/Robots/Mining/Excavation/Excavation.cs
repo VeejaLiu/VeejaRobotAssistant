@@ -199,7 +199,10 @@ public sealed partial class MiningStation
         SyncTerrain(p);
         Tile placed = Main.tile[p.X, p.Y];
         if (!placed.HasTile || placed.TileType != type) return false;
-        if (!IsTestSupply(stack) && --stack.stack == 0) stack.TurnToAir();
+#if VEEJA_DEV
+        if (IsTestSupply(stack)) return true;
+#endif
+        if (--stack.stack == 0) stack.TurnToAir();
         return true;
     }
 
@@ -237,7 +240,7 @@ public sealed partial class MiningStation
         if (!HasPickaxe) return false;
         int damage = PickDamage(p);
         if (damage <= 0) { Block(m, p, "drill-tier"); return false; }
-        int duration = Automation.FastMiningTest ? 1 : MiningTiming.BreakTicks(DigTicks, damage);
+        int duration = Accelerated ? 1 : MiningTiming.BreakTicks(DigTicks, damage);
         if (m.DrillTarget != p)
         {
             m.DrillTarget = p;
@@ -348,13 +351,15 @@ public sealed partial class MiningStation
         m.WorkAdvanced = !Main.tile[p.X, p.Y].HasTile;
         if (falling || (above.HasTile && TileID.Sets.Falling[above.TileType]))
             m.SettleUntil = tick + 15;
-        if (Automation.FastMiningTest)
+#if VEEJA_DEV
+        if (Accelerated)
         {
             // Even with flood protection disabled, give newly exposed liquid time to flow.
             if (Wet(p)) m.SettleUntil = Math.Max(m.SettleUntil, tick + WaterWorkTicks);
             foreach (Point adjacent in neighbors)
                 if (Wet(adjacent)) m.SettleUntil = Math.Max(m.SettleUntil, tick + WaterWorkTicks);
         }
+#endif
         if (m.PendingLoot.Count > 0) CollectPending(m);
     }
 
@@ -408,8 +413,10 @@ public sealed partial class MiningStation
     }
 
     internal bool WaitingForStock(Route route) => route.Waiting != SupplyNeed.None &&
-        !(Automation.FastMiningTest && (route.Waiting is SupplyNeed.Rope or SupplyNeed.Floor ||
+#if VEEJA_DEV
+        !(FreeMaterials && (route.Waiting is SupplyNeed.Rope or SupplyNeed.Floor ||
             Automation.Lights && route.Waiting is SupplyNeed.Torch or SupplyNeed.WaterTorch)) &&
+#endif
         (!route.Auxiliary || Automation.Rope) && (route.Side == 0 || route.Level <= SideLimit);
 
     private bool CanSupply(Miner m, SupplyNeed need)

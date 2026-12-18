@@ -25,6 +25,7 @@ public sealed partial class MiningStation
     private static bool PlatformTile(int type) => type == TileID.Platforms ||
         (type >= TileID.Count && type < TileID.Sets.Platforms.Length && TileID.Sets.Platforms[type]);
 
+#if VEEJA_DEV
     // Reuse placement templates across dispatch scans. They never enter a saved inventory.
     private readonly Dictionary<int, Item> testSupplies = new();
 
@@ -38,10 +39,13 @@ public sealed partial class MiningStation
     private bool IsTestSupply(Item stack) =>
         testSupplies.TryGetValue(stack.type, out Item? item) && ReferenceEquals(item, stack);
 
+#endif
     // For walkways, search every platform source before spending even carried stone.
     private Item? FindPlatform(Miner m)
     {
-        if (Automation.FastMiningTest) return TestSupply(ItemID.WoodPlatform);
+#if VEEJA_DEV
+        if (FreeMaterials) return TestSupply(ItemID.WoodPlatform);
+#endif
 
         static Item? Scan(Item[] slots)
         {
@@ -143,8 +147,10 @@ public sealed partial class MiningStation
     private Item? FindSupply(Miner m, bool rope, bool underwater = false)
     {
         int preferred = rope ? ItemID.Rope : ItemID.Torch;
-        if (Automation.FastMiningTest)
+#if VEEJA_DEV
+        if (FreeMaterials)
             return TestSupply(!rope && underwater ? ItemID.CoralTorch : preferred);
+#endif
 
         Item? other = null;
         Item? Scan(Item[] slots)

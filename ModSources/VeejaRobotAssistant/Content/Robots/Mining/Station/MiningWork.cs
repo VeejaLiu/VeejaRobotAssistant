@@ -294,7 +294,7 @@ public sealed partial class MiningStation
         {
             m.Motion = 0;
             m.FrameTick++;
-            m.TravelRemaining = Automation.FastMiningTest ? FastTravelLimit : 0;
+            m.TravelRemaining = TravelBudget;
             if (m.Trail.Count > 0 && m.FrameTick % 3 == 0 && m.PendingLoot.Count == 0)
                 CollectNearby(m);
             Route? alternate = null;
@@ -395,7 +395,7 @@ public sealed partial class MiningStation
     private void RunWork(Miner m)
     {
         // Revalidate each cut. Only explicit progress earns another step this tick.
-        int budget = Automation.FastMiningTest ? FastWorkLimit : 1;
+        int budget = WorkBudget;
         while (budget-- > 0 && m.Job is Route route && !m.Returning)
         {
             m.WorkAdvanced = false;

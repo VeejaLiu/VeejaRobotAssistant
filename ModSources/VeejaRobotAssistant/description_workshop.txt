@@ -3,7 +3,6 @@
 
 [h1]Robot Assistant by Veeja[/h1]
 Build robots to harvest herbs, cut trees, fish, mine or guard you.
-Single-player test kits: /vjra get all (22 slots), /vjra get robots (6), /vjra get full (44).
 
 [b]v0.2.1  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
@@ -19,7 +18,7 @@ Single-player test kits: /vjra get all (22 slots), /vjra get robots (6), /vjra g
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [b]Fishing Sentinel[/b] needs a rod and bait. Collect catches in bulk.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
-[b]Mining Sentinel[/b] uses the shared pickaxe in the mining computer’s Upgrades tab. Removing it stops the fleet.
+[b]Mining Sentinel[/b] uses the shared pickaxe in the mining computer’s Upgrades tab. Removing it stops the fleet. Check the fleet with /vjra mine status in single player or multiplayer.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
 [b]Combat Sentinel[/b] guards, patrols or escorts you.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
@@ -29,7 +28,6 @@ Single-player test kits: /vjra get all (22 slots), /vjra get robots (6), /vjra g
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/]📖 Wiki[/url]
 
 [h1]机器人助手[/h1]
-单人测试套装：/vjra get all（22 格）、/vjra get robots（6 格）、/vjra get full（44 格）。
 让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。
 
 [b]v0.2.1 · 公开测试版 · 单人和多人 · 九种语言[/b]
@@ -46,7 +44,7 @@ Single-player test kits: /vjra get all (22 slots), /vjra get robots (6), /vjra g
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [b]钓鱼哨兵[/b]装上钓竿和鱼饵即可钓鱼，渔获可批量取回。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
-[b]采矿哨兵[/b]共用采矿控制电脑「升级」页里的工作镐，取下后整支矿队停工。
+[b]采矿哨兵[/b]共用采矿控制电脑「升级」页里的工作镐，取下后整支矿队停工。单人和多人均可用 /vjra mine status 查看矿队状态。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
 [b]战斗哨兵[/b]可驻守、巡逻或随行护卫。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]

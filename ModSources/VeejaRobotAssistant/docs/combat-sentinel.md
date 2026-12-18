@@ -10,7 +10,9 @@ In multiplayer, the server manages equipment, targeting and formations. Use the 
 4. With no weapon or no matching ammunition for any equipped ranged weapon and no other usable weapon, the built-in laser fires automatically at visible targets closer than 12.5 tiles. The pulse resolves in one tick and fades over nine ticks. It deals 4 base damage every 70 ticks. The Sentinel runs indefinitely without charging. At zero durability it stops attacking and repairs itself to full in 60/30/15 seconds for MK-I/II/III. The wrench animation and Manage countdown indicate progress.
 5. Recall needs one free inventory slot. It does not drop the robot or its equipment into the world. A folded chassis stores exact ItemIO tags, durability, tier, mode and targeting priority. Remaining repair time is preserved while folded.
 
-## Test commands (single player)
+## Test commands (single-player developer build only)
+
+Install the [developer build](architecture.md#testing) first.
 
 - Use `/vjra get combat robot` repeatedly and deploy several from the same position. Check separate guard anchors. Set three or more to Escort and turn around in open space, then enter a two-tile shaft. Check that the formation spreads out again when you emerge. Recall one and save/reload to verify the rest keep their own settings.
 

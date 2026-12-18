@@ -7,12 +7,6 @@ public sealed class MiningAutomationConfig : ModConfig
 {
     public override ConfigScope Mode => ConfigScope.ClientSide;
 
-    [DefaultValue(false)]
-    public bool FastMiningTest { get; set; }
-
-    [DefaultValue(true)]
-    public bool MiningLogging { get; set; } = true;
-
     [DefaultValue(true)]
     public bool Rope { get; set; } = true;
 

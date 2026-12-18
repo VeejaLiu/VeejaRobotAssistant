@@ -146,10 +146,16 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
     private string RepairStatus => Text("UI.Rebuilding", RobotRepair.Seconds(RebuildTicks));
     public bool Recovering => Rebuilding || NPC.life * 5 < NPC.lifeMax;
 
+#if VEEJA_DEV
     private void RepairLog(string action) =>
-        Mod.Logger.Info($"[{ErrorLogName} #{NPC.whoAmI}] {action} pos={NPC.Center.ToTileCoordinates()} " +
+        Log($"[{ErrorLogName} #{NPC.whoAmI}] {action} pos={NPC.Center.ToTileCoordinates()} " +
             $"hp={NPC.life}/{NPC.lifeMax} rebuildTicks={RebuildTicks} enabled={enabled}");
 
+#else
+    [System.Diagnostics.Conditional("VEEJA_DEV")]
+    private void RepairLog(string action) { }
+
+#endif
     public override bool CheckDead()
     {
         // Keep the same NPC slot alive. Only the authority starts or finishes repairs.

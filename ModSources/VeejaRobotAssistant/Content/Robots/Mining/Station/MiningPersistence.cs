@@ -49,9 +49,12 @@ public sealed partial class MiningStation
         Depth = 120;
         Reach = 50;
         tick = 0;
+#if VEEJA_DEV
         logSamples.Clear();
         recentLogs.Clear();
-        logWindow = suppressed = nextSummary = 0;
+        logWindow = suppressed = 0;
+#endif
+        nextSummary = 0;
         budgetTick = -1;
         reportAfter = slices = completedSearches = 0;
         peakDispatch = 0;
@@ -115,7 +118,7 @@ public sealed partial class MiningStation
         Desk = legacy ? new Point(Mouth.X - 4, Mouth.Y - 2) : new Point(data.GetInt("deskX"), data.GetInt("deskY"));
         if (!WorldGen.InWorld(Desk.X, Desk.Y, 1)) { Desk = Point.Zero; return; }
         if (!WorldGen.InWorld(Mouth.X, Mouth.Y, 20)) Mouth = Point.Zero;
-        Running = HasPickaxe && !legacy && Mouth != Point.Zero && data.GetBool("running") && !Automation.FastMiningTest;
+        Running = HasPickaxe && !legacy && Mouth != Point.Zero && data.GetBool("running") && !Accelerated;
         Depth = Math.Clamp(data.GetInt("depth"), 10, 2400);
         Reach = Math.Clamp(data.GetInt("reach"), 5, 500);
 
@@ -165,11 +168,11 @@ public sealed partial class MiningStation
             {
                 pendingLayout = new Layout(site, Math.Clamp(data.GetInt("selectedDepth"), 10, MaxDepth(site)),
                     Math.Clamp(data.GetInt("selectedReach"), 5, 500));
-                AwaitingMiner = HasPickaxe && data.GetBool("awaitingMiner") && !Automation.FastMiningTest && Fleet.Count == 0 && !Running;
+                AwaitingMiner = HasPickaxe && data.GetBool("awaitingMiner") && !Accelerated && Fleet.Count == 0 && !Running;
             }
         }
         if (legacy || Mouth == Point.Zero) return;
-        holdForStart = data.GetBool("holdForStart") || (Automation.FastMiningTest && data.GetBool("running"));
+        holdForStart = data.GetBool("holdForStart") || (Accelerated && data.GetBool("running"));
         for (int i = 0; i < miners.Length; i++)
             RestoreMiner(Fleet[i], miners[i]);
     }

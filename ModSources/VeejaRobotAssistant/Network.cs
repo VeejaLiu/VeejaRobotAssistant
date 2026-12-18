@@ -22,10 +22,12 @@ public sealed class RobotCommand : ModCommand
 {
     public override CommandType Type => CommandType.Chat;
     public override string Command => "robot";
-    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|cargo|repair|name|move|size|plant; /robot mine start|stop|pick|unpick|status|stock|supply|take|import|upgrade|retry|recall";
+    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|cargo|repair|name|move|size|plant";
     public override void Action(CommandCaller caller, string input, string[] args)
     {
-        if (Main.netMode != NetmodeID.MultiplayerClient || args.Length == 0)
+        // Only /vjra can submit mining requests through the shared control packet.
+        if (Main.netMode != NetmodeID.MultiplayerClient || args.Length == 0 ||
+            string.Equals(args.FirstOrDefault(a => a.Length > 0), "mine", StringComparison.OrdinalIgnoreCase))
         {
             caller.Reply(Usage);
             return;
@@ -41,7 +43,7 @@ public sealed class RobotCommand : ModCommand
     }
 }
 
-internal static class Network
+internal static partial class Network
 {
     private static ModPacket Packet(Op op)
     {
@@ -99,8 +101,13 @@ internal static class Network
     private static NetworkText Local(string key, params object[] args) =>
         NetworkText.FromKey("Mods.VeejaRobotAssistant." + key, args);
 
-    private static void Reply(Player p, NetworkText text) =>
-        ChatHelper.SendChatMessageToClient(text, Color.LightGreen, p.whoAmI);
+    private static void Reply(Player p, NetworkText text)
+    {
+        if (Main.netMode == NetmodeID.SinglePlayer)
+            Main.NewText(text.ToString(), Color.LightGreen);
+        else
+            ChatHelper.SendChatMessageToClient(text, Color.LightGreen, p.whoAmI);
+    }
 
     private static NetworkText InventoryList(Item[] bag)
     {
@@ -153,7 +160,7 @@ internal static class Network
             if (!WorldGen.InWorld(desk.X, desk.Y, 10) || !p.WithinRange(desk.ToWorldCoordinates(), 240)) return;
             Tile t = Main.tile[desk.X, desk.Y];
             if (!MiningControlTile.IsComputer(t) || t.TileFrameX != 0 || t.TileFrameY != 0) return;
-            Reply(p, station.Connect(desk) ? NetworkText.FromLiteral("/robot mine start | stop | recall") : Local("Mining.Repair"));
+            Reply(p, station.Connect(desk) ? NetworkText.FromLiteral("/vjra mine start | stop | recall") : Local("Mining.Repair"));
             return;
         }
 
@@ -171,68 +178,7 @@ internal static class Network
         if (args.Length == 0) return;
         if (args[0] == "mine")
         {
-            if (!station.Installed || !p.WithinRange(station.Home, 240)) return;
-            string action = args.ElementAtOrDefault(1) ?? "";
-            if (action == "pick" && sameStack && !p.HeldItem.IsAir &&
-                station.ExchangePickaxe(ref p.inventory[selected]))
-                SyncSlot(p, selected);
-            if (action == "unpick" && !station.Pickaxe.IsAir)
-            {
-                int free = Array.FindIndex(p.inventory, 0, 50, item => item.IsAir);
-                if (free < 0) { Reply(p, Local("Mining.RecallNeedsSlot")); return; }
-                if (station.ExchangePickaxe(ref p.inventory[free])) SyncSlot(p, free);
-            }
-            if (action == "start" && !station.HasPickaxe) { Reply(p, Local("Mining.NeedPickaxe")); return; }
-            if (action == "start" && !station.Running && !station.AwaitingMiner && station.CheckRoom(false))
-            {
-                int depth = args.Length > 2 && int.TryParse(args[2], out int d) ? Math.Clamp(d, 10, 2400) : station.Mouth == Point.Zero ? 30 : station.Depth;
-                int reach = args.Length > 3 && int.TryParse(args[3], out int r) ? Math.Clamp(r, 5, 500) : station.Mouth == Point.Zero ? 20 : station.Reach;
-                Point mouth = station.Mouth == Point.Zero ? station.DefaultMouth : station.Mouth;
-                if (args.Length >= 6 && int.TryParse(args[4], out int dx) && int.TryParse(args[5], out int dy))
-                    mouth = station.Desk + new Point(Math.Clamp(dx, -80, 80), Math.Clamp(dy, -80, 80));
-                if (station.MouthMessage(mouth) is NetworkText reason) { Reply(p, reason); return; }
-                station.ToggleWork(new(mouth, depth, reach));
-            }
-            if (action == "upgrade" && args.Length == 3 &&
-                Enum.TryParse<MiningStation.Part>(args[2], true, out var part) && Enum.IsDefined(part))
-                station.Upgrade(part);
-            if (action == "supply" && sameStack && station.CheckRoom(false))
-            {
-                station.DepositSupply(p.HeldItem);
-                SyncSlot(p, p.selectedItem);
-            }
-            if (action == "import") station.ImportSupplies();
-            if (action == "retry" && station.CheckRoom(false)) station.RetryObstacles(args.ElementAtOrDefault(2) == "force");
-            if (action == "take" && args.Length == 4 && station.Connected &&
-                int.TryParse(args[2], out int row) && row > 0 && row <= station.Supplies.Length &&
-                int.TryParse(args[3], out int column))
-                Withdraw(p, station.Supplies[row - 1], column);
-            if (action == "stock" && station.CheckRoom(false))
-            {
-                for (int rowIndex = 0; rowIndex < station.Supplies.Length; rowIndex++)
-                {
-                    Item[] rowItems = station.Supplies[rowIndex];
-                    if (rowItems.Any(item => !item.IsAir))
-                        Reply(p, NetworkText.FromFormattable("#{0} · {1}", rowIndex + 1, InventoryList(rowItems)));
-                }
-                Reply(p, station.StockMessage());
-                return;
-            }
-            if (action == "stop" && (station.Running || station.AwaitingMiner)) station.ToggleWork(station.Selected);
-            if (action == "recall" && station.Fleet.Count > 0)
-            {
-                int miner = station.Fleet.Count;
-                if (args.Length > 2 && !int.TryParse(args[2], out miner)) return;
-                if (miner > 0 && miner <= station.Fleet.Count) station.Recall(p, station.Fleet[miner - 1]);
-            }
-            var plan = station.Selected;
-            Reply(p, NetworkText.FromFormattable("{0} × {1} · {2} · {3} · {4} {5} · {6} {7} · {8}",
-                Local("Mining.Robot"), station.Fleet.Count, Local(station.Running ? "Mining.WorkingNow" : "Mining.StoppedNow"),
-                Local("Mining.MouthPosition", plan.Site.X, plan.Site.Y), Local("Mining.Depth"), plan.Depth,
-                Local("Mining.Reach"), plan.Reach, station.HasPickaxe
-                    ? Local("Mining.PickStats", NetworkText.FromKey(Lang.GetItemName(station.Pickaxe.type).Key),
-                        station.PickPower, station.DigTicks)
-                    : Local("Mining.NeedPickaxe")));
+            ControlMine(p, args, selected, sameStack);
             return;
         }
 

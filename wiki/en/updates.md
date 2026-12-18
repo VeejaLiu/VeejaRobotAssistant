@@ -10,7 +10,7 @@ Source versions and Steam Workshop status for each mod. Each mod is versioned an
 
 <ReleaseBadge mod="robots" />
 
-Single-player test kits now use `/vjra get <kit>`. Use `/vjra get all` for five starter kits (up to 22 slots), `/vjra get robots` for the five robots and computer (6), or `/vjra get full` for the original loadout (44). Compatible stacks fill first. If the rest cannot fit, nothing is granted. Use `/vjra help` for individual kits.
+Standard builds retain automatic map exploration and robot management. Fast mining, unlimited supplies, diagnostic logs and test kits are exclusive to developer builds. Standard builds ignore old debug settings.
 
 0.2.0 · 2026-12-16
 

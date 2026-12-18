@@ -21,7 +21,7 @@ Nearby players can withdraw supplies and recall robots. Play with trusted friend
 
 [Mining and combat commands](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/multiplayer.md)
 
-Use `/robot mine pick` to swap in the held pickaxe, `/robot mine unpick` to remove it and `/robot mine status` to check its stats.
+Use `/vjra mine pick` to swap in the held pickaxe, `/vjra mine unpick` to remove it and `/vjra mine status` to check its stats.
 
 ---
 

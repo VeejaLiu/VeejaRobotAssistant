@@ -44,7 +44,10 @@ public sealed class RobotRegistry : ModSystem
     {
         lock (records)
             records.Remove(id);
-        Mod.Logger.Info($"[RobotRegistry] Recalled {id}");
+#if VEEJA_DEV
+        if (ModContent.GetInstance<Common.Configs.DeveloperConfig>().EnableDebugLogging)
+            Mod.Logger.Info($"[RobotRegistry] Recalled {id}");
+#endif
     }
 
     internal void Track(IStorageRobot robot)
@@ -61,7 +64,10 @@ public sealed class RobotRegistry : ModSystem
         {
             entry = new Entry { Kind = robot.NPC.ModNPC.Name };
             records.Add(robot.DeploymentId, entry);
-            Mod.Logger.Info($"[RobotRegistry] Registered {entry.Kind} {robot.DeploymentId}");
+#if VEEJA_DEV
+            if (ModContent.GetInstance<Common.Configs.DeveloperConfig>().EnableDebugLogging)
+                Mod.Logger.Info($"[RobotRegistry] Registered {entry.Kind} {robot.DeploymentId}");
+#endif
         }
         entry.Live = robot;
         entry.Position = robot.NPC.position;
@@ -166,7 +172,10 @@ public sealed class RobotRegistry : ModSystem
                     throw new InvalidOperationException("Robot identity mismatch");
                 Register(restored);
                 npc.netUpdate = true;
-                Mod.Logger.Info($"[RobotRegistry] Restored {entry.Kind} {pair.Key} at {position}");
+#if VEEJA_DEV
+                if (ModContent.GetInstance<Common.Configs.DeveloperConfig>().EnableDebugLogging)
+                    Mod.Logger.Info($"[RobotRegistry] Restored {entry.Kind} {pair.Key} at {position}");
+#endif
             }
             catch (Exception error)
             {

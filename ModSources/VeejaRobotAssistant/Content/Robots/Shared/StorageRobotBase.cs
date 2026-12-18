@@ -343,20 +343,30 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     // The authoritative queue lives on the server; clients report the last synced count.
     protected int QueuedJobCount => Main.netMode == NetmodeID.MultiplayerClient ? syncedJobCount : jobs.Count;
 
-    protected static bool DebugLogging => ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging;
+#if VEEJA_DEV
+    protected static bool DebugLogging => ModContent.GetInstance<DeveloperConfig>().EnableDebugLogging;
+#else
+    protected static bool DebugLogging => false;
+#endif
     protected static RobotAssistantClientConfig RobotConfig => ModContent.GetInstance<RobotAssistantClientConfig>();
     protected virtual int JobScanFrames => RobotConfig.ScanIntervalSeconds * 60;
 
+    [System.Diagnostics.Conditional("VEEJA_DEV")]
     protected void Log(string message)
     {
-        if (ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging)
+#if VEEJA_DEV
+        if (DebugLogging)
             Mod.Logger.Info($"[{CustomDisplayName} #{NPC.whoAmI}] {message}");
+#endif
     }
 
+    [System.Diagnostics.Conditional("VEEJA_DEV")]
     protected void DebugChat(string message)
     {
-        if (Main.netMode != NetmodeID.Server && ModContent.GetInstance<RobotAssistantClientConfig>().EnableDebugLogging)
+#if VEEJA_DEV
+        if (Main.netMode != NetmodeID.Server && DebugLogging)
             Main.NewText($"[{CustomDisplayName} #{NPC.whoAmI}] {message}", Color.LightSkyBlue);
+#endif
     }
 
     protected void NotifyPlayer(string key, params object[] args)

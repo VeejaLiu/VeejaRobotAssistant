@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: "全隊升級完成 · {0} 已升至 {1} 級"
 	Stalled: "通路受阻，等待重試"
 	ClearingFall: "清理落沙"
-	Command: "/vjra get mine — 採礦電腦、1 臺礦機、金鎬和補給"
-	Solo: "/vjra get mine 測試套裝僅限單人。聯機請使用 /robot mine status。"
+	Command: "/vjra get mine — 採礦電腦、10 臺礦機、日耀鎬、箱子和四種耗材各 9999 個"
+	UnloadBeforeReset: "請先清空即將移除的礦機貨格，再調整等級。"
+	Solo: "/vjra get mine 測試套裝僅限單人。聯機請使用 /vjra mine status。"
 	Exists: "這個世界已經有一臺採礦控制電腦。"
 	RoomRequired: "採礦電腦需要放在採礦控制室內。請檢查以下條件："
 	Enclose: "空間未封閉或超過 8192 格的檢查範圍。請檢查地板、屋頂和兩側是否有缺口。"
@@ -492,17 +493,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: "開發者設定"
+
 		FastMiningTest: {
 			Label: "快速採礦測試"
-			Tooltip: "沿可通行的路線瞬移，每臺機器人每刻最多執行 64 步施工。火把（含水下火把）、繩子和木平臺無限供應。遇到落沙和液體流動時仍會等待。每次讀檔後暫停採礦，需在終端手動開工。測試結束後請關閉。"
+			Tooltip: "僅限單人。沿暢通路線瞬移，每臺礦機每刻最多施工 64 步。讀檔後需手動開工。耗材由獨立開關控制。預設關閉。"
+		}
+
+		UnlimitedSupplies: {
+			Label: "無限採礦耗材"
+			Tooltip: "僅限單人。普通火把、水下火把、繩子與木平臺不消耗庫存。預設關閉。"
 		}
 
 		MiningLogging: {
 			Label: "採礦後臺日誌"
-			Tooltip: "預設開啟。僅將採礦任務、進度和障礙記錄到客戶端日誌 client.log，不在聊天框顯示，也不改變採礦速度。"
+			Tooltip: "將採礦任務、進度與障礙寫入 client.log，不發送聊天訊息，也不改變採礦速度。預設關閉。"
 		}
 
+		EnableDebugLogging: {
+			Label: "啟用除錯日誌"
+			Tooltip: "將機器人巡視和任務事件寫入客戶端日誌，在聊天框顯示關鍵摘要。預設關閉，錯誤始終會記錄。採礦日誌由“採礦後臺日誌”單獨控制。"
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: "自動隔離積水、蜂蜜和岩漿"
 			Tooltip: "逐格封堵小水坑、小蜂蜜池和小岩漿池。同種液體上下左右連通超過 32 格時繞開。隔離岩漿必須使用石材。自動修復進液的主井，啟用鋪繩時回收並補回繩子。"
@@ -552,11 +567,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: "Veeja 的機器人助手"
-		EnableDebugLogging: {
-			Label: "啟用除錯日誌"
-			Tooltip: "將機器人巡視和任務事件寫入客戶端日誌，在聊天框顯示關鍵摘要。預設關閉，錯誤始終會記錄。採礦日誌由“採礦後臺日誌”單獨控制。"
-		}
-
 		ScanIntervalSeconds: {
 			Label: "巡視間隔（秒）"
 			Tooltip: "閒置機器人檢查工作範圍內新任務的固定時間間隔。"

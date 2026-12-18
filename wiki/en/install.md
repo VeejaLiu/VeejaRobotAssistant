@@ -8,7 +8,7 @@ Subscribe to each mod you want on Steam. In tModLoader, select Workshop → Mana
 
 ## Game languages {#languages}
 
-All four mods follow the game language. Choose English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese or Russian. In multiplayer, each player sees robot status messages and item names in their own language. Keep command words in English, as in `/robot mine status`.
+All four mods follow the game language. Choose English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese or Russian. In multiplayer, each player sees robot status messages and item names in their own language. Keep command words in English, as in `/vjra mine status`.
 
 ## Local packages {#packages}
 

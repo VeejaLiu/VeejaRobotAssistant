@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -15,10 +16,57 @@ public sealed class RobotExploration : ModSystem
 {
     private const int Radius = 8, Diameter = Radius * 2 + 1;
 
+    private const int SurveySpacing = 4, SurveysPerTick = 16;
+    private readonly Dictionary<Miner, (Point End, Point Direction)> paths = new();
+    private readonly Queue<Point> pending = new();
+    private readonly HashSet<Point> queued = new();
+
+    private void Enqueue(Point point)
+    {
+        if (WorldGen.InWorld(point.X, point.Y, Radius + 1) && queued.Add(point))
+            pending.Enqueue(point);
+    }
+
+    // Walk has validated an adjacent step. Never interpolate across a recall.
+    internal static void RecordStep(Miner miner, Point from, Point to)
+    {
+        RobotExploration map = ModContent.GetInstance<RobotExploration>();
+        Point direction = to - from;
+        if (!map.paths.TryGetValue(miner, out var last) || last.End != from)
+        {
+            if (last != default) map.Enqueue(last.End);
+            map.Enqueue(from);
+        }
+        else if (last.Direction != direction)
+            map.Enqueue(from);
+
+        // Anchor samples to world coordinates so retracing a shaft reuses queued points.
+        if ((direction.X == 0 ? to.Y : to.X) % SurveySpacing == 0)
+            map.Enqueue(to);
+        map.paths[miner] = (to, direction);
+    }
+
+    public override void OnWorldUnload()
+    {
+        paths.Clear();
+        pending.Clear();
+        queued.Clear();
+    }
+
     public override void PostUpdateEverything()
     {
+        foreach (var path in paths.Values) Enqueue(path.End);
+        paths.Clear();
+
         if (Main.gameMenu || !Main.mapEnabled ||
             !Main.mapReady || Main.refreshMap || WorldGen.gen || WorldGen.noMapUpdate) return;
+
+        for (int i = 0; i < SurveysPerTick && pending.TryPeek(out Point next); i++)
+        {
+            // Retry interrupted rays next tick. Unchanged tiles consume no update slots.
+            if (!Survey(next)) break;
+            queued.Remove(pending.Dequeue());
+        }
 
         foreach (NPC npc in Main.ActiveNPCs)
         {
@@ -45,7 +93,7 @@ public sealed class RobotExploration : ModSystem
         return t.HasTile && !t.IsActuated && Main.tileSolid[t.TileType] && !Main.tileSolidTop[t.TileType];
     }
 
-    private static void Survey(Point center)
+    private static bool Survey(Point center)
     {
         // Trace the perimeter, revealing the surface of the first wall on each ray.
         Span<bool> seen = stackalloc bool[Diameter * Diameter];
@@ -69,7 +117,7 @@ public sealed class RobotExploration : ModSystem
                     seen[index] = true;
                     // Leave space for normal player updates. UpdateLighting keeps
                     // brighter discoveries and updates the tile type after digging.
-                    if (MapHelper.numUpdateTile >= MapHelper.maxUpdateTile * 3 / 4) return;
+                    if (MapHelper.numUpdateTile >= MapHelper.maxUpdateTile * 3 / 4) return false;
                     if (Main.Map.UpdateLighting(x, y, (byte)(235 - dist * 2)))
                     {
                         int slot = MapHelper.numUpdateTile++;
@@ -82,5 +130,6 @@ public sealed class RobotExploration : ModSystem
                 lastY = y;
             }
         }
+        return true;
     }
 }

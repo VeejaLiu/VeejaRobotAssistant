@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: Actualización de la flota · {0} nivel {1}
 	Stalled: Pasaje bloqueado, retrying
 	ClearingFall: Borrar bloques caídos
-	Command: /vjra get mine — ordenador, un minero, pico de oro y suministros
-	Solo: Solo para un jugador → /vjra get mine · Multijugador → /robot mine status
+	Command: /vjra get mine — ordenador, 10 mineros, pico solar, cofre y 9999 unidades de cada uno de los cuatro suministros
+	UnloadBeforeReset: Vacía los espacios de carga que se eliminarían antes de cambiar el nivel.
+	Solo: Solo para un jugador → /vjra get mine · Multijugador → /vjra mine status
 	Exists: Un ordenador de control ya está instalado en este mundo.
 	RoomRequired: Coloque esta computadora en una sala de control minero. Compruebe los siguientes requisitos.
 	Enclose: Encierra la habitación con paredes, un suelo y un techo. El escaneo se detiene en 8,192 azulejos interiores.
@@ -515,17 +516,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: Opciones de desarrollo
+
 		FastMiningTest: {
 			Label: Prueba de extracción rápida
-			Tooltip: Telepuerto por caminos claros y realizar hasta 64 pasos de trabajo por minero por garrapata. Torches (incluyendo las antorchas subacuáticas), plataformas de cuerda y madera son ilimitadas. Los mineros todavía esperan la caída de bloques y líquidos fluyentes. La minería pausa en cada carga mundial hasta que usted comience en el terminal. Apaga después de las pruebas.
+			Tooltip: Solo para un jugador. Recorre rutas libres al instante y realiza hasta 64 acciones por tick. Reinicia la minería al cargar el mundo. Los suministros se configuran aparte. Desactivado por defecto.
+		}
+
+		UnlimitedSupplies: {
+			Label: Suministros mineros ilimitados
+			Tooltip: Solo para un jugador. No consume antorchas normales ni acuáticas, cuerdas ni plataformas de madera. Desactivado por defecto.
 		}
 
 		MiningLogging: {
 			Label: Antecedentes de la explotación minera
-			Tooltip: Escribir asignaciones mineras, avances y obstáculos al cliente.log sin enviar mensajes de chat o cambiar la velocidad minera.
+			Tooltip: Registra tareas, progreso y obstáculos en client.log sin mensajes de chat ni cambios de velocidad. Desactivado por defecto.
 		}
 
+		EnableDebugLogging: {
+			Label: Habilitar el registro de depuración
+			Tooltip: Escribe escaneos detallados del robot y eventos de tareas en el registro del cliente y envía resúmenes clave al chat. Deshabilitado por defecto; Los errores siempre se registran.
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: Agua de foca, miel y lava
 			Tooltip: Sellar pequeñas piscinas de agua, miel o lava. Evite las piscinas con más de 32 azulejos conectados del mismo líquido. Lava requiere piedra. Reparar las hileras principales inundadas y reemplazar las cuerdas cuando se activa la colocación de la cuerda.
@@ -576,11 +591,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: Asistente del robot Veeja
-
-		EnableDebugLogging: {
-			Label: Habilitar el registro de depuración
-			Tooltip: Escribe escaneos detallados del robot y eventos de tareas en el registro del cliente y envía resúmenes clave al chat. Deshabilitado por defecto; Los errores siempre se registran.
-		}
 
 		ScanIntervalSeconds: {
 			Label: Intervalo de escaneo (segundos)

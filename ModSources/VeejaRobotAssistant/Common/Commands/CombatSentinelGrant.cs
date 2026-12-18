@@ -1,3 +1,4 @@
+#if VEEJA_DEV
 using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
@@ -44,3 +45,4 @@ internal static class CombatSentinelGrant
         }
     }
 }
+#endif

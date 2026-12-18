@@ -296,7 +296,7 @@ internal sealed class MinePanel(Action close) : UIState
         SelectPage(Page.Settings);
         window.Append(new MineLabel(0, 410, 576, () => page switch
         {
-            Page.Upgrades => Text(Automation.FastMiningTest ? "TestUpgradeSource" : "UpgradeSource"),
+            Page.Upgrades => Text(Accelerated ? "TestUpgradeSource" : "UpgradeSource"),
             Page.Status => mine.StockSummary(),
             _ => string.Empty
         }, color: new Color(187, 210, 246)));

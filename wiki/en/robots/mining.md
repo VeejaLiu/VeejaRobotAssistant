@@ -6,6 +6,8 @@ description: "Set up the Mining Control Computer, equip a shared pickaxe, plan s
 
 Mining Sentinels pair with a Mining Control Computer to form a fleet that digs shafts, side tunnels and nearby ore veins automatically.
 
+Mining robots reveal nearby visible tiles as they travel. Standard builds use the shared pickaxe and consume supplies from stock.
+
 <div class="recipe-card">
 
 ![Folded Mining Sentinel sprite](/MiningRemote.png) **[Folded Mining Sentinel](./craft.md#miningremote) & [Mining Control Computer](./craft.md#miningcomputer) recipes** — crafting a miner consumes one Iron/Lead Pickaxe; bring another pickaxe for the computer
@@ -90,7 +92,7 @@ Former drill levels were replaced by the shared pickaxe slot; insert a pickaxe u
 
 ## Multiplayer {#multiplayer}
 
-Hold an unfavorited pickaxe near the Mining Control Computer and run `/robot mine pick` to equip or swap it, `/robot mine unpick` to remove it, and `/robot mine status` to check fleet stats. See [Multiplayer](./online.md).
+Hold an unfavorited pickaxe near the Mining Control Computer and run `/vjra mine pick` to equip or swap it, `/vjra mine unpick` to remove it, and `/vjra mine status` to check fleet stats. See [Multiplayer](./online.md).
 
 ## Related pages {#related}
 

@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: Fleet upgrade · {0} level {1}
 	Stalled: Passage blocked, retrying
 	ClearingFall: Clearing fallen blocks
-	Command: /vjra get mine — computer, one miner, gold pickaxe and supplies
-	Solo: The /vjra get mine test kit is for single player. Use /robot mine status in multiplayer.
+	Command: /vjra get mine — computer, 10 miners, Solar Flare Pickaxe, chest and 9999 of each of four supplies
+	UnloadBeforeReset: Empty the cargo slots that would be removed before changing levels.
+	Solo: The /vjra get mine test kit is for single player. Use /vjra mine status in multiplayer.
 	Exists: A control computer is already installed in this world.
 	RoomRequired: Place this computer in a mining control room. Check the following requirements.
 	Enclose: Enclose the room with walls, a floor and a roof. The scan stops at 8,192 interior tiles.
@@ -515,17 +516,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: Developer settings
+
 		FastMiningTest: {
 			Label: Fast mining test
-			Tooltip: Teleport along clear paths and perform up to 64 work steps per miner per tick. Torches (including underwater torches), rope and wood platforms are unlimited. Miners still wait for falling blocks and flowing liquids. Mining pauses on each world load until you start it at the terminal. Turn off after testing.
+			Tooltip: Single player only. Follow clear paths instantly and perform up to 64 work steps per tick. Restart mining after loading a world. Supplies are controlled separately. Off by default.
+		}
+
+		UnlimitedSupplies: {
+			Label: Unlimited mining supplies
+			Tooltip: Single player only. Provide torches, underwater torches, rope and wooden platforms without consuming stock. Off by default.
 		}
 
 		MiningLogging: {
 			Label: Background mining log
-			Tooltip: Write mining assignments, progress and obstacles to client.log without sending chat messages or changing mining speed. Enabled by default.
+			Tooltip: Write mining tasks, progress and obstacles to client.log without changing speed or posting to chat. Off by default.
 		}
 
+		EnableDebugLogging: {
+			Label: Enable debug logging
+			Tooltip: Write robot scans and task events to the client log and send summaries to chat. Disabled by default. Errors are always logged. Background mining log controls mining diagnostics separately.
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: Seal water, honey and lava
 			Tooltip: Seal small pools of water, honey or lava. Avoid pools with more than 32 connected tiles of the same liquid. Lava requires stone. Repair flooded main shaft rows and replace ropes when rope placement is enabled.
@@ -576,11 +591,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: Veeja Robot Assistant
-
-		EnableDebugLogging: {
-			Label: Enable debug logging
-			Tooltip: Write robot scans and task events to the client log and send summaries to chat. Disabled by default. Errors are always logged. Background mining log controls mining diagnostics separately.
-		}
 
 		ScanIntervalSeconds: {
 			Label: Scan interval (seconds)

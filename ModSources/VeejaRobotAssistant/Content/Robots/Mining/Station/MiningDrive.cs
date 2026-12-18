@@ -16,9 +16,33 @@ public sealed partial class MiningStation
     private int movement = 1, cargoLevel = 1;
     internal int CargoSize => RobotCargo.Capacity(cargoLevel);
     private static float MoveSpeed(int level) => RobotMovement.Speed(2f, level);
-    private string TravelSpeed => Automation.FastMiningTest ? "instant" : $"{RobotMovement.Percent(movement)}%";
-    private const int FastTravelLimit = 4096;
-    private const int FastWorkLimit = 64;
+#if VEEJA_DEV
+    private static DeveloperConfig Developer => ModContent.GetInstance<DeveloperConfig>();
+    internal static bool Accelerated => Main.netMode == NetmodeID.SinglePlayer && Developer.FastMiningTest;
+    private static bool FreeMaterials => Main.netMode == NetmodeID.SinglePlayer && Developer.UnlimitedSupplies;
+    internal void SetTestLevels(bool max)
+    {
+        if (Main.netMode != NetmodeID.SinglePlayer || !CheckRoom(true)) return;
+        int level = max ? MaxLevel : 1;
+        int slots = RobotCargo.Capacity(level);
+        if (Fleet.Any(m => m.Cargo.Skip(slots).Any(item => !item.IsAir)))
+        {
+            Main.NewText(Text("UnloadBeforeReset"));
+            return;
+        }
+        movement = cargoLevel = level;
+        foreach (var miner in Fleet)
+            miner.Cargo = RobotCargo.Resize(miner.Cargo, slots);
+    }
+
+    private static int TravelBudget => Accelerated ? 4096 : 0;
+    private static int WorkBudget => Accelerated ? 64 : 1;
+#else
+    internal const bool Accelerated = false;
+    private const int TravelBudget = 0;
+    private const int WorkBudget = 1;
+#endif
+    private string TravelSpeed => Accelerated ? "instant" : $"{RobotMovement.Percent(movement)}%";
     internal int Level(Part part) => part == Part.Movement ? movement : cargoLevel;
     internal const int MaxLevel = UpgradeBars.MaxLevel;
     internal static string UpgradeBenefit(Part part, int level)

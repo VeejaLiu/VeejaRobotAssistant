@@ -18,11 +18,11 @@ Craft a **Blank Robot** at an Iron or Lead Anvil. Add materials at the same anvi
 
 **Check the mining area first.** Miners can dismantle buildings and wiring.
 
-In multiplayer, install the same build on the server and clients. Start with `/robot status` or `/robot mine status`. See the [command reference](docs/multiplayer.md).
+Use `/vjra mine status` near the computer in single player or multiplayer. In multiplayer, install the same build on the server and clients. Use `/robot status` for other robots. See the [command reference](docs/multiplayer.md).
 
 ## Development
 
-In single player, `/vjra get all` grants the five starter kits. Use `/vjra help` for [individual test kits](docs/architecture.md#testing).
+Standard builds include garden management via `/vjra status`, `/vjra recall` and `/vjra name`. Only [developer builds](docs/architecture.md#testing) include **Developer settings** and test kits. See the [Chinese build and testing guide](docs/mining-diagnostics.md).
 
 [Architecture](docs/architecture.md) · [Mining diagnostics](docs/mining-diagnostics.md) · [Combat equipment](docs/combat-sentinel.md) · [Animation](docs/robot-animation.md)
 

@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: Aggiornamento della flotta · {0} livello {1}
 	Stalled: Passaggio bloccato, riprovazione
 	ClearingFall: Cancellazione di blocchi caduti
-	Command: /vjra get mine — computer, un minatore, piccone d’oro e scorte
-	Solo: Solo giocatore singolo → /vjra get mine · Multigiocatore → /robot mine status
+	Command: /vjra get mine — computer, 10 minatori, piccone solare, baule e 9999 unità per ciascuno dei quattro materiali
+	UnloadBeforeReset: Prima di cambiare livello, svuota gli spazi di carico che verrebbero rimossi.
+	Solo: Solo giocatore singolo → /vjra get mine · Multigiocatore → /vjra mine status
 	Exists: Un computer di controllo è già installato in questo mondo.
 	RoomRequired: Posizionare questo computer in una sala di controllo minerario. Controllare i seguenti requisiti.
 	Enclose: Chiudere la camera con pareti, un pavimento e un tetto. La scansione si ferma a 8,192 piastrelle interne.
@@ -515,17 +516,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: Impostazioni sviluppatore
+
 		FastMiningTest: {
 			Label: Prova di estrazione veloce
-			Tooltip: Teletrasporto lungo percorsi chiari e eseguire fino a 64 passaggi di lavoro per miner per tick. Torche (comprese le torce subacquee), corde e piattaforme di legno sono illimitate. Miners ancora aspettare per cadere blocchi e liquidi fluenti.
+			Tooltip: Solo in giocatore singolo. Percorre subito i tratti liberi ed esegue fino a 64 azioni per tick. Riavvia lo scavo dopo il caricamento. Scorte configurabili separatamente. Disattivato di default.
+		}
+
+		UnlimitedSupplies: {
+			Label: Scorte minerarie illimitate
+			Tooltip: Solo in giocatore singolo. Non consuma torce normali o subacquee, corde e piattaforme di legno. Disattivato di default.
 		}
 
 		MiningLogging: {
 			Label: Tronchi di estrazione mineraria
-			Tooltip: Scrivere incarichi di estrazione mineraria, progresso e ostacoli a client.log senza inviare messaggi di chat o cambiare la velocità di estrazione.
+			Tooltip: Registra incarichi, progressi e ostacoli in client.log senza messaggi in chat o cambi di velocità. Disattivato di default.
 		}
 
+		EnableDebugLogging: {
+			Label: Abilita la registrazione del debug
+			Tooltip: Scrive scansioni dettagliate del robot ed eventi delle attività nel registro del client e invia riepiloghi chiave alla chat. Disabilitato per impostazione predefinita; gli errori vengono sempre registrati.
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: Acqua di vitello, miele e lava
 			Tooltip: Guarnire piccole piscine di acqua, miele o lava. Evitare piscine con più di 32 piastrelle collegate dello stesso liquido. Lava richiede pietra. Riparare file delil pozzo principale inondato e sostituire le corde quando il posizionamento della corda è abilitato.
@@ -576,11 +591,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: Veeja Robot Assistente
-
-		EnableDebugLogging: {
-			Label: Abilita la registrazione del debug
-			Tooltip: Scrive scansioni dettagliate del robot ed eventi delle attività nel registro del client e invia riepiloghi chiave alla chat. Disabilitato per impostazione predefinita; gli errori vengono sempre registrati.
-		}
 
 		ScanIntervalSeconds: {
 			Label: Intervallo di scansione (secondi)

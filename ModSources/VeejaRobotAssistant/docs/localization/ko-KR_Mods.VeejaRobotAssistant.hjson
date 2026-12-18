@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: "Fleet 업그레이드 · {0} 레벨 {1}"
 	Stalled: "Passage는, retrying 막았습니다"
 	ClearingFall: "Clearing 가을 블록"
-	Command: "/vjra get mine — 컴퓨터, 채굴 로봇 1대, 금 곡괭이와 보급품"
-	Solo: "싱글 플레이 전용 → /vjra get mine · 멀티플레이 → /robot mine status"
+	Command: "/vjra get mine — 컴퓨터, 채굴 로봇 10대, 태양의 불꽃 곡괭이, 상자, 보급품 4종 각 9999개"
+	UnloadBeforeReset: "레벨 변경으로 사라질 화물 칸을 먼저 비우세요."
+	Solo: "싱글 플레이 전용 → /vjra get mine · 멀티플레이 → /vjra mine status"
 	Exists: "통제 컴퓨터는 이미 이 세계에 설치됩니다."
 	RoomRequired: "광산 제어실에 이 컴퓨터를 배치하십시오. 다음 요구 사항을 확인하십시오."
 	Enclose: "벽, 바닥 및 지붕이있는 방을 닫습니다. 스캔은 8,192 내부 타일에 멈춥니 다."
@@ -492,17 +493,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: "개발자 설정"
+
 		FastMiningTest: {
 			Label: "빠른 광업 시험"
-			Tooltip: "명확한 길을 따라 텔레포트하고 진드기에 의하여 광부 당 광부 당 64 작업 단계까지 실행합니다. 토치 (하수 토치 포함), 밧줄 및 나무 플랫폼은 무제한입니다. 광부는 아직도 떨어지는 구획을 기다리고 액체를 흐릅니다. 당신이 맨끝에서 그것을 시작할 때까지 각 세계 짐에 광업 pauses. 시험 후에 끌기."
+			Tooltip: "싱글 플레이 전용입니다. 열린 경로를 즉시 이동하고 틱당 최대 64회 작업합니다. 월드를 불러온 후 수동으로 다시 시작하세요. 자재는 별도로 설정합니다. 기본값은 꺼짐입니다."
+		}
+
+		UnlimitedSupplies: {
+			Label: "채굴 자재 무제한"
+			Tooltip: "싱글 플레이에서 일반 횃불, 수중 횃불, 밧줄과 나무 플랫폼을 소모하지 않습니다. 기본값은 꺼짐입니다."
 		}
 
 		MiningLogging: {
 			Label: "배경 광산 로그"
-			Tooltip: "채팅 메시지를 보내거나 마이닝 속도를 변경하지 않고 client.log에 광산 할당, 진행 및 장애물을 작성하십시오. 기본적으로 활성화됩니다."
+			Tooltip: "채굴 작업, 진행 상황과 장애물을 client.log에 기록합니다. 채팅과 속도에는 영향을 주지 않습니다. 기본값은 꺼짐입니다."
 		}
 
+		EnableDebugLogging: {
+			Label: "Enable debug 로깅"
+			Tooltip: "클라이언트 로그에 로봇 스캔 및 작업 이벤트를 작성하고 채팅에 summaries를 보냅니다. 기본적으로 비활성화합니다. 오류는 항상 로그인됩니다. 배경 광산 로그 제어 마이닝 진단 별도로."
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: "물개 물, 꿀 및 lava"
 			Tooltip: "물, 꿀 또는 라바의 작은 수영장을 밀봉하십시오. 동일한 액체의 32 개 이상의 연결된 타일로 풀을 피하십시오. 라바는 돌을 필요로합니다. 로프 배치가 활성화 될 때 홍수 메인 수직 갱도 행을 수리하고 로프를 교체하십시오."
@@ -552,11 +567,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: "Veeja 로봇 보조"
-		EnableDebugLogging: {
-			Label: "Enable debug 로깅"
-			Tooltip: "클라이언트 로그에 로봇 스캔 및 작업 이벤트를 작성하고 채팅에 summaries를 보냅니다. 기본적으로 비활성화합니다. 오류는 항상 로그인됩니다. 배경 광산 로그 제어 마이닝 진단 별도로."
-		}
-
 		ScanIntervalSeconds: {
 			Label: "검사 간격 (둘째로)"
 			Tooltip: "종종 유휴 로봇은 새로운 일을 위해 할당 된 영역을 검사합니다."

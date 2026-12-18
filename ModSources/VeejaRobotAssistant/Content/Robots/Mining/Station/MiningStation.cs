@@ -150,10 +150,12 @@ public sealed partial class MiningStation : ModSystem
         CancelDispatch();
         if (Running && Automation.PreventFlooding) InspectShaft();
         if (Running && Automation.Rope) InspectSideShafts();
+#if VEEJA_DEV
         StationLog($"running={Running} speed={TravelSpeed} fleet={Fleet.Count} depth={Depth} reach={Reach} pick={PickPower} movement={movement} cargo={CargoSize} " +
-            $"ticksPerHit={DigTicks} workBudget={(Automation.FastMiningTest ? FastWorkLimit : 1)} sealTicks={WaterWorkTicks} interval={Interval} rope={Automation.Rope} lights={Automation.Lights} bridge={Automation.Bridge} " +
+            $"ticksPerHit={DigTicks} workBudget={WorkBudget} sealTicks={WaterWorkTicks} interval={Interval} rope={Automation.Rope} lights={Automation.Lights} bridge={Automation.Bridge} " +
             $"track={Automation.Track} collect={Automation.CollectTerrain} supplyReturn={Automation.SupplyReturn} " +
             $"fullReturn={Automation.FullReturn} stock={StockSummary()}");
+#endif
     }
     internal bool Running;
     private bool holdForStart;
@@ -245,7 +247,9 @@ public sealed partial class MiningStation : ModSystem
                 case PlatformRow when !item.favorited: platforms += item.stack; break;
             }
         }
-        if (Automation.FastMiningTest) return MiningMessage("TestStock", wood, stone);
+#if VEEJA_DEV
+        if (FreeMaterials) return MiningMessage("TestStock", wood, stone);
+#endif
         return MiningMessage("Stock", wood, stone, rope, torch, platforms);
     }
 

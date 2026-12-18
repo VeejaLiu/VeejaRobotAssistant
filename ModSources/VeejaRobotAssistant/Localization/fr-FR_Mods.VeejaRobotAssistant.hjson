@@ -59,8 +59,9 @@ Mining: {
 	Upgraded: Modernisation de la flotte · {0} niveau {1}
 	Stalled: Passage bloqué, réessayer
 	ClearingFall: Effacement des blocs tombés
-	Command: /vjra get mine — ordinateur, un mineur, pioche en or et provisions
-	Solo: Solo uniquement → /vjra get mine · Multijoueur → /robot mine status
+	Command: /vjra get mine — ordinateur, 10 mineurs, pioche solaire, coffre et 9999 unités de chacune des quatre fournitures
+	UnloadBeforeReset: Videz les emplacements de chargement qui seraient supprimés avant de changer de niveau.
+	Solo: Solo uniquement → /vjra get mine · Multijoueur → /vjra mine status
 	Exists: Un ordinateur de contrôle est déjà installé dans ce monde.
 	RoomRequired: Placez cet ordinateur dans une salle de contrôle minier. Vérifiez les exigences suivantes.
 	Enclose: Enfermez la chambre avec des murs, un plancher et un toit. Le scan s'arrête à 8 192 tuiles intérieures.
@@ -515,17 +516,31 @@ UI: {
 }
 
 Configs: {
-	MiningAutomationConfig: {
+	DeveloperConfig: {
+		DisplayName: Paramètres de développement
+
 		FastMiningTest: {
 			Label: Essai d'extraction rapide
-			Tooltip: Téléportez le long de chemins clairs et effectuez jusqu'à 64 étapes de travail par mineur par tique. Torches (y compris les torches sous-marines), câbles et plates-formes en bois sont illimités. Les mineurs attendent toujours les blocs de chute et les liquides qui coulent.
+			Tooltip: En solo uniquement. Parcours instantané des voies libres et jusqu’à 64 actions par tick. Relancez le travail après le chargement. Fournitures réglées séparément. Désactivé par défaut.
+		}
+
+		UnlimitedSupplies: {
+			Label: Fournitures minières illimitées
+			Tooltip: En solo uniquement. Utilisez torches, torches sous-marines, cordes et plateformes en bois sans entamer le stock. Désactivé par défaut.
 		}
 
 		MiningLogging: {
 			Label: Registre de l'exploitation minière de fond
-			Tooltip: Écrire les affectations, les progrès et les obstacles à client.log sans envoyer de messages de chat ou de changement de vitesse d'extraction.
+			Tooltip: Consigne les tâches, la progression et les obstacles dans client.log sans message ni changement de vitesse. Désactivé par défaut.
 		}
 
+		EnableDebugLogging: {
+			Label: Activer la journalisation du débogage
+			Tooltip: Écrit des analyses détaillées du robot et des événements de tâches dans le journal du client, et envoie des résumés clés pour discuter. Désactivé par défaut ; les erreurs sont toujours enregistrées.
+		}
+	}
+
+	MiningAutomationConfig: {
 		PreventFlooding: {
 			Label: Eau scellée, miel et lave
 			Tooltip: Scellez de petites piscines d'eau, de miel ou de lave. Évitez les piscines avec plus de 32 tuiles connectées du même liquide. Lava nécessite de la pierre.
@@ -576,11 +591,6 @@ Configs: {
 
 	RobotAssistantClientConfig: {
 		DisplayName: Assistant robot Veeja
-
-		EnableDebugLogging: {
-			Label: Activer la journalisation du débogage
-			Tooltip: Écrit des analyses détaillées du robot et des événements de tâches dans le journal du client, et envoie des résumés clés pour discuter. Désactivé par défaut ; les erreurs sont toujours enregistrées.
-		}
 
 		ScanIntervalSeconds: {
 			Label: Intervalle d'analyse (secondes)

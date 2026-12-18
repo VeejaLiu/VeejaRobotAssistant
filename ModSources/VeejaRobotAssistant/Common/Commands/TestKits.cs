@@ -1,3 +1,4 @@
+#if VEEJA_DEV
 using System.Linq;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -36,10 +37,34 @@ internal static class TestKits
     internal static Supply[] Fishing => [
         One<FishingSentinelRemote>(), (ItemID.ReinforcedFishingPole, 1), (ItemID.EnchantedNightcrawler, 20)
     ];
-    internal static Supply[] Mining => [
+    private static Supply[] StarterMining => [
         One<MiningComputer>(), One<MiningRemote>(), (ItemID.GoldPickaxe, 1), (ItemID.Chest, 1),
         (ItemID.Rope, 1000), (ItemID.Torch, 1000), (ItemID.StoneBlock, 100), (ItemID.WoodPlatform, 100)
     ];
+    private static Supply[] MiningSupplies => [
+        (ItemID.Rope, 9999), (ItemID.Torch, 9999), (ItemID.StoneBlock, 9999), (ItemID.WoodPlatform, 9999)
+    ];
+
+    internal static Supply[]? Mining(string[] args)
+    {
+        // Each folded miner carries its own state and occupies one slot.
+        var robot = One<MiningRemote>();
+        return args switch
+        {
+            [_, _] or [_, _, "kit"] => [
+                One<MiningComputer>(), .. Enumerable.Repeat(robot, 10),
+                (ItemID.SolarFlarePickaxe, 1), (ItemID.Chest, 1), .. MiningSupplies
+            ],
+            [_, _, "robot"] => [robot],
+            [_, _, "robot", var count] when int.TryParse(count, out int n) && n is >= 1 and <= 50
+                => Enumerable.Repeat(robot, n).ToArray(),
+            [_, _, "computer"] => [One<MiningComputer>()],
+            [_, _, "pick"] => [(ItemID.SolarFlarePickaxe, 1)],
+            [_, _, "supplies"] => MiningSupplies,
+            _ => null
+        };
+    }
+
     internal static Supply[] Chips => ModContent.GetInstance<VeejaRobotAssistant>()
         .GetContent<CombatChip>().Select(chip => (chip.Type, 1)).ToArray();
 
@@ -47,7 +72,7 @@ internal static class TestKits
     internal static Supply[] Upgrade => [
         (ItemID.IronBar, 70), (ItemID.GoldBar, 70), One<UpgradeII>(), One<UpgradeIII>()
     ];
-    internal static Supply[] All => [.. Garden, .. Woodland, .. Fishing, .. Mining, .. Combat];
+    internal static Supply[] All => [.. Garden, .. Woodland, .. Fishing, .. StarterMining, .. Combat];
 
     // Keep the original 44-slot test loadout available separately.
     private static Supply[] FullMining => [
@@ -97,3 +122,4 @@ internal static class TestKits
         return true;
     }
 }
+#endif

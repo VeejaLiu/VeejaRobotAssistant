@@ -54,19 +54,25 @@ The mining station owns one serialized Item. Single-player cursor exchange and m
 
 ## Testing
 
+The default build, including in-game **Build + Reload**, omits developer tools. From the repository root, run `dotnet run --project scripts -- build --mod VeejaRobotAssistant --dev` to set `VeejaDev=true` and define `VEEJA_DEV`. Debug configuration alone does not enable these features. Install the package from `.artifacts/dev/Mods/` in a test profile. Both variants share an ID and filename. Never publish the developer build. Rebuild without `--dev` and install from `.artifacts/Mods/` to return to standard play.
+
+Under **Developer settings**, all four options start off. Fast mining and unlimited supplies are independent and single-player only. Enable both to reproduce the previous fast test. Map updates follow validated steps in batches. Robot debug messages and background mining logs have separate switches. Old switches do not migrate. Normal warnings and errors remain available in either build.
+
 Use a disposable Journey character and world. Enable **Debug logging** for chat summaries and per-planter details in `client.log`. On macOS the usual log folder is `~/Library/Application Support/Steam/steamapps/common/tModLoader/tModLoader-Logs/`.
 
-Use `/vjra get <kit>` in single player. Compatible stacks fill first. If the remaining items do not fit, the inventory stays unchanged. Run `/vjra help` for syntax.
+In the developer build only, use `/vjra get <kit>` in single player. Compatible stacks fill first. If the remaining items do not fit, the inventory stays unchanged. Run `/vjra help` for syntax.
 
 | Kit | Contents |
 | --- | --- |
 | `all` / `robots` / `full` | Starter kits (22 slots), five robots and computer (6), or original loadout (44) |
 | `garden` / `woodland` | Garden with 10 pots and 10 each of Daybloom, Moonglow and Blinkroot seeds, or Woodland with 10 acorns |
-| `fish` / `mine` | Fishing with a reinforced pole and 20 bait, or one miner with a station, pickaxe and supplies |
+| `fish` / `mine` | Fishing with a reinforced pole and 20 bait, or 10 miners, computer, Solar Flare Pickaxe, chest and 9999 each of rope, torches, stone blocks and platforms (17 slots) |
 | `combat` | MK-I, bow, arrows and Fire Control I. Append `robot`, `weapon`, `ammo` or `chip` for one item type. |
 | `seeds` / `chips` / `upgrade` | 25 of each herb seed, all eight chips, or 70 iron bars, 70 gold bars and both retrofit kits |
 
-`/vjra status` (`s`) and `/vjra recall` (`r`) target the first Garden Sentinel. `/vjra name <name>` targets the nearest within 12 tiles.
+`/vjra get mine robot [1–50]` grants individual miners (default 1). Use `computer`, `pick` or `supplies` instead for the other parts. Only eight miners can deploy at once. `all` keeps the smaller starter kit. In developer single player, `/vjra mine upgrade max` and `/vjra mine upgrade reset` set both fleet levels to 3 or 1 without spending or refunding bars. Empty any cargo slots that would be removed first.
+
+In both builds, `/vjra status` (`s`) and `/vjra recall` (`r`) target the first Garden Sentinel. `/vjra name <name>` targets the nearest within 12 tiles.
 
 ## Navigation and fishing
 
