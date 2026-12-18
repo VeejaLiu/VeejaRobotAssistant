@@ -38,5 +38,4 @@ See the Wiki below for happiness and distance rules. When reporting a bug, inclu
 [h2]More Mods by Veeja · 更多模组[/h2]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url]
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
