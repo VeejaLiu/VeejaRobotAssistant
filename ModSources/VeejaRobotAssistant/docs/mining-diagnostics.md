@@ -2,7 +2,7 @@
 
 ## 选择安装包
 
-默认构建和游戏内「构建并重载」都生成正式版。正式版保留正常采矿、自动开图、错误和警告记录，以及 `/vjra status`、`/vjra recall`、`/vjra name` 和联机管理指令。旧配置文件中的调试字段不会生效，也不会迁移到开发版。
+正式版支持常规采矿、自动开图和 `/vjra mine`。测试物品指令和开发者设置仅在开发版中提供。
 
 在仓库根目录选择一条命令执行。
 
@@ -11,11 +11,22 @@
 | 正常游玩、发布 | `dotnet run --project scripts -- build --mod VeejaRobotAssistant` | `.artifacts/Mods/` |
 | 开发测试 | `dotnet run --project scripts -- build --mod VeejaRobotAssistant --dev` | `.artifacts/dev/Mods/` |
 
-两种包都叫 `VeejaRobotAssistant.tmod`，内部 ID 相同。构建不会自动安装。请在独立测试环境中只加载一份，用临时角色和世界测试。换回正式版时，用正式包替换开发包并重载。发布前运行 `dotnet run --project scripts -- check --packages --mod VeejaRobotAssistant` 验证正式包。开发包禁止上传创意工坊。
+脚本只构建，不自动安装。将所选的 `VeejaRobotAssistant.tmod` 放入 `Mods` 并重载。发布时只用脚本生成的正式包，运行 `dotnet run --project scripts -- check --packages --mod VeejaRobotAssistant` 核验。禁止发布开发包。
+
+## 游戏内构建开发版
+
+游戏内编译器直接读取 tModLoader 启动参数。未配置时，「构建并重载」会用正式版覆盖已安装的开发包。
+
+1. 在 Steam 中浏览 tModLoader 本地文件，找到与 `tModLoader.dll` 同级的 `cli-argsConfig.txt`，没有就新建。
+2. 添加一行 `-define VEEJA_DEV`。已有 `-define` 时，在原行末尾追加 `;VEEJA_DEV`，保留其他参数。
+3. 完全退出并重新启动 tModLoader，再进入「创意工坊 → 开发模组」，对机器人助手点击「构建并重载」。
+4. 在单人测试世界输入 `/vjra help`，确认列出 `/vjra get`。预留一个背包空格，用 `/vjra get mine pick` 验证能领取日耀镐。
+
+两种包的 ID、文件名和版本号相同。排查时先看指令帮助或「开发者设置」。此配置对本机游戏内编译的所有模组生效。要恢复默认行为，移除 `VEEJA_DEV`（若为唯一符号则删除该行），重启并重新构建。
 
 ## 开发者设置
 
-只有显式传入 `--dev` 才会通过项目属性 `VeejaDev=true` 定义 `VEEJA_DEV`。单选 Debug 构建配置不会开启开发功能。加载开发包后进入「模组设置 → 开发者设置」，四项初始均关闭。
+单选 Debug 不会开启开发功能。加载开发包后进入「模组设置 → 开发者设置」，四项初始均关闭。
 
 | 开关 | 作用 |
 | --- | --- |

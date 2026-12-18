@@ -32,7 +32,7 @@ dotnet run --project scripts -- check --packages --mod AutoFishingByVeeja
 
 安装包输出到 `.artifacts/Mods/`，不会替换已安装的模组或改动存档。构建和验包时都省略 `--mod ID` 即可处理全部模组。单独检查翻译可运行 `dotnet run --project scripts -- check-localization`。
 
-默认构建与游戏内「构建并重载」均生成正式版。机器人助手的[开发者设置与测试指令](ModSources/VeejaRobotAssistant/docs/mining-diagnostics.md)需要显式添加 `--dev`，开发包单独输出到 `.artifacts/dev/Mods/`，禁止发布。
+机器人助手默认构建正式版。脚本加 `--dev` 可生成开发版。游戏内「构建并重载」取决于[本机启动配置](ModSources/VeejaRobotAssistant/docs/mining-diagnostics.md#游戏内构建开发版)。开发包禁止发布。
 
 ### 让游戏直接使用仓库源码
 

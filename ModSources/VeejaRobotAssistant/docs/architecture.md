@@ -54,7 +54,9 @@ The mining station owns one serialized Item. Single-player cursor exchange and m
 
 ## Testing
 
-The default build, including in-game **Build + Reload**, omits developer tools. From the repository root, run `dotnet run --project scripts -- build --mod VeejaRobotAssistant --dev` to set `VeejaDev=true` and define `VEEJA_DEV`. Debug configuration alone does not enable these features. Install the package from `.artifacts/dev/Mods/` in a test profile. Both variants share an ID and filename. Never publish the developer build. Rebuild without `--dev` and install from `.artifacts/Mods/` to return to standard play.
+For a developer package, run `dotnet run --project scripts -- build --mod VeejaRobotAssistant --dev` and install from `.artifacts/dev/Mods/`. Debug alone does not enable test tools.
+
+In-game **Build + Reload** uses tModLoader’s compiler. To enable test tools locally, add `-define VEEJA_DEV` to `cli-argsConfig.txt` beside `tModLoader.dll`, then fully restart tModLoader and rebuild. Check for `/vjra get` in `/vjra help`. Both builds share the same ID, version and filename. For release, build without `--dev` and verify the package in `.artifacts/Mods/`. Never publish a developer build.
 
 Under **Developer settings**, all four options start off. Fast mining and unlimited supplies are independent and single-player only. Enable both to reproduce the previous fast test. Map updates follow validated steps in batches. Robot debug messages and background mining logs have separate switches. Old switches do not migrate. Normal warnings and errors remain available in either build.
 

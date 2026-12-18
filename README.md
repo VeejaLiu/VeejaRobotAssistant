@@ -32,7 +32,7 @@ dotnet run --project scripts -- check --packages --mod AutoFishingByVeeja
 
 Builds go to `.artifacts/Mods/`. They leave installed mods and saves untouched. Omit `--mod ID` from both build and package checks to cover all four mods. For a translation-only check, run `dotnet run --project scripts -- check-localization`.
 
-Standard builds and in-game **Build + Reload** omit developer tools. Add `--dev` for [Robot Assistant developer settings and test kits](ModSources/VeejaRobotAssistant/docs/architecture.md#testing). Never publish packages from `.artifacts/dev/Mods/`.
+Robot Assistant omits developer tools by default. Use `--dev` for a [developer build](ModSources/VeejaRobotAssistant/docs/architecture.md#testing). In-game **Build + Reload** uses the local tModLoader launch settings. Never publish developer builds.
 
 ### Edit the same source in-game
 
