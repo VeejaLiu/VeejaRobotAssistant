@@ -1,35 +1,24 @@
 using System.Linq;
-using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using VeejaRobotAssistant.Content.Robots.Mining;
-using SentinelText = VeejaRobotAssistant.Content.Robots.Combat.CombatText;
+using Terraria;
 using VeejaRobotAssistant.Content.Robots.Fishing;
 using VeejaRobotAssistant.Content.Robots.Garden;
+using VeejaRobotAssistant.Content.Robots.Mining;
 using VeejaRobotAssistant.Content.Robots.Woodland;
+using SentinelText = VeejaRobotAssistant.Content.Robots.Combat.CombatText;
 
 namespace VeejaRobotAssistant.Common.Commands;
 
 // A development shortcut lets Journey characters research the first remote without gathering materials.
 public sealed class RobotAssistantCommand : ModCommand
 {
-    private static readonly int[] HerbSeeds =
-    {
-        ItemID.DaybloomSeeds,
-        ItemID.MoonglowSeeds,
-        ItemID.BlinkrootSeeds,
-        ItemID.DeathweedSeeds,
-        ItemID.WaterleafSeeds,
-        ItemID.FireblossomSeeds,
-        ItemID.ShiverthornSeeds
-    };
-
     public override CommandType Type => CommandType.Chat;
 
     public override string Command => "vjra";
 
-    public override string Usage => "/vjra [help|garden|woodland|fish|seeds|init|mine|combat [kit|robot|weapon|ammo|chip]|status|s|recall|r|name <name>]";
+    public override string Usage => "/vjra [help|garden|woodland|fish|seeds|init [garden|woodland]|all|mine|combat [kit|robot|weapon|ammo|chip]|status|s|recall|r|name <name>]";
 
     public override string Description => SentinelText.Get("CommandDescription");
 
@@ -42,34 +31,40 @@ public sealed class RobotAssistantCommand : ModCommand
             return;
         }
 
-        if (action == "fish" && args.Length == 1)
+        if (action is "init" or "all" or "fish" or "mine" or "seeds")
         {
-            if (Main.netMode != NetmodeID.SinglePlayer)
+            var kit = (action, args.Length, args.ElementAtOrDefault(1)?.ToLowerInvariant()) switch
             {
-                caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Fishing.Solo"));
+                ("init", 1, _) => TestKits.Farming,
+                ("init", 2, "garden") => TestKits.Garden,
+                ("init", 2, "woodland") => TestKits.Woodland,
+                ("all", 1, _) => TestKits.All,
+                ("fish", 1, _) => TestKits.Fishing,
+                ("mine", 1, _) => TestKits.Mining,
+                ("seeds", 1, _) => TestKits.Seeds,
+                _ => null
+            };
+            if (kit is null)
+            {
+                ShowHelp(caller);
                 return;
             }
-            var source = caller.Player.GetSource_Misc("FishingTest");
-            caller.Player.QuickSpawnItem(source, ModContent.ItemType<FishingSentinelRemote>());
-            caller.Player.QuickSpawnItem(source, ItemID.ReinforcedFishingPole);
-            caller.Player.QuickSpawnItem(source, ItemID.EnchantedNightcrawler, 50);
-            return;
-        }
 
-        if (action == "mine" && args.Length == 1)
-        {
             if (Main.netMode != NetmodeID.SinglePlayer)
             {
-                caller.Reply(MiningStation.Text("Solo"));
-                return;
+                // Preserve the existing multiplayer behavior of plain init and seeds.
+                if (args.Length != 1 || action is not ("init" or "seeds"))
+                {
+                    caller.Reply(SentinelText.Get("TestSolo"));
+                    return;
+                }
+                foreach (var item in kit)
+                    caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), item.Type, item.Stack);
             }
-            var source = caller.Player.GetSource_Misc("MiningTest");
-            caller.Player.QuickSpawnItem(source, ModContent.ItemType<MiningComputer>());
-            for (int i = 0; i < 3; i++)
-                caller.Player.QuickSpawnItem(source, ModContent.ItemType<MiningRemote>());
-            caller.Player.QuickSpawnItem(source, ItemID.Wood, 200);
-            caller.Player.QuickSpawnItem(source, ItemID.Rope, 200);
-            caller.Player.QuickSpawnItem(source, ItemID.Torch, 80);
+            else if (!TestKits.TryGrant(caller, kit, out _))
+                return;
+
+            caller.Reply(SentinelText.Get("KitGranted", "/vjra " + string.Join(" ", args)));
             return;
         }
 
@@ -143,28 +138,6 @@ public sealed class RobotAssistantCommand : ModCommand
             return;
         }
 
-        if (args.Length == 1 && action == "seeds")
-        {
-            foreach (int seedType in HerbSeeds)
-                caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), seedType, 25);
-
-            caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.SeedsGranted"));
-            return;
-        }
-
-        if (args.Length == 1 && action == "init")
-        {
-            caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<GardenSentinelRemote>());
-            caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<WoodlandSentinelRemote>());
-            foreach (int seedType in HerbSeeds)
-                caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), seedType, 25);
-            caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ItemID.Acorn, 50);
-            caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ItemID.ClayPot, 50);
-            caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ItemID.DirtRod);
-            caller.Reply(Language.GetTextValue("Mods.VeejaRobotAssistant.Messages.TestKitGranted"));
-            return;
-        }
-
         if (action == "garden" && args.Length <= 1)
         {
             caller.Player.QuickSpawnItem(caller.Player.GetSource_GiftOrReward(), ModContent.ItemType<GardenSentinelRemote>());
@@ -184,6 +157,7 @@ public sealed class RobotAssistantCommand : ModCommand
     private static void ShowHelp(CommandCaller caller)
     {
         caller.Reply(SentinelText.Get("CommandUsage"));
+        caller.Reply(SentinelText.Get("CommandKits"));
         caller.Reply(SentinelText.Get("CommandGarden"));
         caller.Reply(SentinelText.Get("CommandCombat"));
         caller.Reply(MiningStation.Text("Command"));

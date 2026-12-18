@@ -1,3 +1,9 @@
+0.3.0 (Unreleased / 未发布)
+
+In single player, use `/vjra all` for all five robot types, a blank chassis, all eight combat chips, both upgrades and supplies. Leave 44 regular inventory slots empty. Use `/vjra init garden` or `/vjra init woodland` for one farming kit. Plain `/vjra init` still gives both. The mining kit (`/vjra mine`) includes a shared Gold Pickaxe and 30 each of Iron Bars and Gold Bars for both fleet upgrades.
+
+单人模式输入 `/vjra all` 领取五类机器人、空白机器人、全部八种战斗芯片、两级改装套件和补给。请预留 44 个普通背包空格。用 `/vjra init garden` 或 `/vjra init woodland` 单领种植或伐木套装，`/vjra init` 仍可同时领取两套。`/vjra mine` 包含一把全队共享的金镐和各 30 个铁锭、金锭，可将移动与仓储两项升满。
+
 0.2.0 (2026-12-16)
 
 - Choose from four two-level chip families. Fire Control improves aim, Supply manages ammunition, Armor raises durability, and Self-Repair reduces downtime. Upgrade a level I chip with 5 Gold or Platinum Bars and 3 matching gems. Diamonds substitute for any of them. Old tier III Fire Control, Supply and Armor chips become tier II in the same family. The old Nanorepair chip therefore becomes Armor II. Sonar, Spell Specialist and the retired Melee Specialist become blank templates. Equipped templates move to the robot backpack when possible. If full, remove them from their original slots.

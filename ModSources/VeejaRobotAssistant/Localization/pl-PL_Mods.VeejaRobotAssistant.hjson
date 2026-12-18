@@ -639,6 +639,9 @@ Combat: {
 	WoodlandGranted: Otrzymano złożonego strażnika lasu.
 	CommandInventoryFull: Zwolnij {0} zwykłych miejsc w ekwipunku, aby odebrać zestaw. Nic nie wydano.
 	CommandDescription: Wybierz sprzęt testowy robota, materiały rolnicze lub działania robotów w ramach /vjra.
+	CommandKits: Tylko w grze jednoosobowej · /vjra all (pięć typów robotów i zapasy) | /vjra init garden | /vjra init woodland
+	TestSolo: Tylko w grze jednoosobowej
+	KitGranted: Przyznano zestaw testowy dla {0}.
 	CommandUsage: /vjra garden (domyślnie) | woodland | seeds | init (Oba roboty i zapasy)
 	CommandGarden: Pierwszy strażnik ogrodu → /vjra status (s) | recall (r) · Najbliższy w zasięgu 12 bloków → name <name>
 	CommandCombat: /vjra combat kit (domyślnie, Tylko gra jednoosobowa) | robot (MK-I)

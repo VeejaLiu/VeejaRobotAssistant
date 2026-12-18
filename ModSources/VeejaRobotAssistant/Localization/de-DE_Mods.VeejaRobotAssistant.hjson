@@ -633,6 +633,9 @@ Combat: {
 	WoodlandGranted: Zusammengeklappten Waldwächter erhalten.
 	CommandInventoryFull: Für das Set {0} normale Inventarplätze freimachen. Nichts erhalten.
 	CommandDescription: Wählen Sie Robotertestgeräte, Landwirtschaftszubehör oder Roboteraktionen unter /vjra.
+	CommandKits: Nur im Einzelspielermodus · /vjra all (alle fünf Robotertypen und Vorräte) | /vjra init garden | /vjra init woodland
+	TestSolo: Nur im Einzelspielermodus
+	KitGranted: Testpaket für {0} erhalten.
 	CommandUsage: /vjra garden (Standard) | woodland | seeds | init (Beide Roboter und Vorräte)
 	CommandGarden: Erster Gartenwächter → /vjra status (s) | recall (r) · Nächster im Umkreis von 12 Blöcken → name <name>
 	CommandCombat: /vjra combat kit (Standard, Nur Einzelspieler) | robot (MK-I)

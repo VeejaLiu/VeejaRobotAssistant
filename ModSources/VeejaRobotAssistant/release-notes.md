@@ -1,3 +1,9 @@
+# 0.3.0 (Unreleased / 未发布)
+
+In single player, use `/vjra all` for all five robot types, a blank chassis, all eight combat chips, both upgrades and supplies. Leave 44 regular inventory slots empty. Use `/vjra init garden` or `/vjra init woodland` for one farming kit. Plain `/vjra init` still gives both. The mining kit (`/vjra mine`) includes a shared Gold Pickaxe and 30 each of Iron Bars and Gold Bars for both fleet upgrades.
+
+单人模式输入 `/vjra all` 领取五类机器人、空白机器人、全部八种战斗芯片、两级改装套件和补给。请预留 44 个普通背包空格。用 `/vjra init garden` 或 `/vjra init woodland` 单领种植或伐木套装，`/vjra init` 仍可同时领取两套。`/vjra mine` 包含一把全队共享的金镐和各 30 个铁锭、金锭，可将移动与仓储两项升满。
+
 # Robot Assistant by Veeja v0.2.0 (2026-12-16)
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 5c5e2c4](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/5c5e2c413c1cea784ab7f04fa961b184e2b0176f)

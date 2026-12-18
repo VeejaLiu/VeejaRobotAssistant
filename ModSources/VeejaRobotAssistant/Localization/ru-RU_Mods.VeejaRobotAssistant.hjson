@@ -639,6 +639,9 @@ Combat: {
 	WoodlandGranted: Получен сложенный лесной страж.
 	CommandInventoryFull: Для набора освободите обычные ячейки инвентаря ({0}). Ничего не выдано.
 	CommandDescription: Выберите оборудование для тестирования роботов, сельскохозяйственные принадлежности или действия роботов в соответствии с /vjra.
+	CommandKits: Только для одиночной игры · /vjra all (все пять типов роботов и припасы) | /vjra init garden | /vjra init woodland
+	TestSolo: Только для одиночной игры
+	KitGranted: Выдан тестовый набор по команде {0}.
 	CommandUsage: /vjra garden (по умолчанию) | woodland | seeds | init (Оба робота и припасы)
 	CommandGarden: Первый садовый страж → /vjra status (s) | recall (r) · Ближайший в радиусе 12 блоков → name <name>
 	CommandCombat: /vjra combat kit (по умолчанию, Только одиночная игра) | robot (MK-I)

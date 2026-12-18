@@ -639,6 +639,9 @@ Combat: {
 	WoodlandGranted: 已发放折叠林地巡卫。
 	CommandInventoryFull: 请先空出 {0} 个普通背包格；本次未发放任何物品。
 	CommandDescription: 使用 /vjra 领取机器人测试装备和农用物品，或执行机器人操作。
+	CommandKits: 仅限单人 · /vjra all (五类机器人和全套补给) | /vjra init garden | /vjra init woodland
+	TestSolo: 仅限单人
+	KitGranted: 已发放 {0} 测试套装。
 	CommandUsage: /vjra garden 园艺机器人（默认） | woodland 伐木机器人 | seeds 种子 | init 农林套装
 	CommandGarden: /vjra status (s) 查看第一台园艺机器人 | recall (r) 收回第一台 | name <名字> 重命名 12 格内最近的一台
 	CommandCombat: /vjra combat kit 完整套装（默认，仅单人） | robot 仅领取 MK-I 机体

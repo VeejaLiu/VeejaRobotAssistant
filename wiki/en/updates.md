@@ -6,9 +6,13 @@ description: "Compare source versions, Steam Workshop status and changes to Robo
 
 Source versions and Steam Workshop status for each mod. Each mod is versioned and released independently and supports [nine game languages](./install.md#languages).
 
-## Robot Assistant 0.2.0 · 2026-12-16 {#robots}
+## Robot Assistant 0.3.0 · Unreleased {#robots}
 
 <ReleaseBadge mod="robots" />
+
+In single player, use `/vjra all` for all five robot types, a blank chassis, all eight combat chips, both upgrades and supplies. Leave 44 regular inventory slots empty. Use `/vjra init garden` or `/vjra init woodland` for one farming kit. Plain `/vjra init` still gives both. The mining kit (`/vjra mine`) includes a shared Gold Pickaxe and 30 each of Iron Bars and Gold Bars for both fleet upgrades.
+
+0.2.0 · 2026-12-16
 
 Fishing, Mining and Combat Sentinels join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included. [Changelog and migration](./robots/updates.md).
 

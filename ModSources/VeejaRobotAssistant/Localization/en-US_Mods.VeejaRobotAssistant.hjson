@@ -639,6 +639,9 @@ Combat: {
 	WoodlandGranted: Granted a Folded Woodland Sentinel.
 	CommandInventoryFull: Free {0} regular inventory slots before claiming the kit. Nothing was granted.
 	CommandDescription: Select robot test equipment, farming supplies, or robot actions under /vjra.
+	CommandKits: Single player only · /vjra all (all five robot types and supplies) | /vjra init garden | /vjra init woodland
+	TestSolo: Single player only
+	KitGranted: Test kit granted for {0}.
 	CommandUsage: /vjra garden (default) | woodland | seeds | init (both robots and farming supplies)
 	CommandGarden: /vjra status (s) or recall (r) for the first Garden Sentinel | name <name> for the nearest within 12 tiles
 	CommandCombat: /vjra combat kit (default, single player only) | robot for MK-I only

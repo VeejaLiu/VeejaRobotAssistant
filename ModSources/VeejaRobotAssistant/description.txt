@@ -1,6 +1,8 @@
 Deploy garden, woodland, fishing, mining and combat robots. Use Manage in single player. In multiplayer, install the same build on the server and clients. Use /robot status and /robot mine status to manage shared robots and mining stations.
+Single-player test kits: /vjra all (44 free slots), /vjra init garden, /vjra init woodland.
 
 部署花圃、伐木、钓鱼、采矿和战斗机器人。单人使用管理面板。联机时服务端与客户端安装同一份模组，用 /robot status 和 /robot mine status 管理共享机器人和采矿站。
+单人测试套装：/vjra all（预留 44 格）、/vjra init garden、/vjra init woodland。
 
 Craft a Blank Robot at an anvil with 10 Iron or Lead Bars, 10 Copper or Tin Bars, 10 Wood and 1 Fallen Star. Add the specialty materials at the same anvil. The choice is permanent. Recall preserves the profession. No wire is needed.
 

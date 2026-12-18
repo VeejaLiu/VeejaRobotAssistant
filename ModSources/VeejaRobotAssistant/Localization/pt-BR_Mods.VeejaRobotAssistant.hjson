@@ -639,6 +639,9 @@ Combat: {
 	WoodlandGranted: Concedido um sentinela de bosque dobrado.
 	CommandInventoryFull: Libere {0} espaços comuns no inventário para receber o kit. Nada foi entregue.
 	CommandDescription: Selecione equipamentos de teste de robô, suprimentos agrícolas ou ações de robô sob /vjra.
+	CommandKits: Apenas no modo individual · /vjra all (os cinco tipos de robôs e suprimentos) | /vjra init garden | /vjra init woodland
+	TestSolo: Apenas no modo individual
+	KitGranted: Você recebeu o kit de teste de {0}.
 	CommandUsage: /vjra garden (padrão) | woodland | seeds | init (Ambos os robôs e suprimentos)
 	CommandGarden: Primeira sentinela do jardim → /vjra status (s) | recall (r) · Mais próximo em 12 blocos → name <name>
 	CommandCombat: /vjra combat kit (padrão, Apenas um jogador) | robot (MK-I)
