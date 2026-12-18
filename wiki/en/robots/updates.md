@@ -6,7 +6,7 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
-## 0.3.0 · Unreleased {#v0-3-0}
+## 0.2.1 · Unreleased {#v0-2-1}
 
 In single player, use `/vjra all` for all five robot types, a blank chassis, all eight combat chips, both upgrades and supplies. Leave 44 regular inventory slots empty. Use `/vjra init garden` or `/vjra init woodland` for one farming kit. Plain `/vjra init` still gives both. The mining kit (`/vjra mine`) includes a shared Gold Pickaxe and 30 each of Iron Bars and Gold Bars for both fleet upgrades.
 

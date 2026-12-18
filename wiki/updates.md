@@ -6,7 +6,7 @@ description: "按模组核对源码版本、创意工坊发布状态与变更记
 
 这里记录各模组的源码版本与创意工坊发布状态。四个模组各自独立编号与发布，均支持[九种游戏语言](./install.md#languages)。
 
-## 机器人助手 0.3.0 · 未发布 {#robots}
+## 机器人助手 0.2.1 · 未发布 {#robots}
 
 <ReleaseBadge mod="robots" />
 

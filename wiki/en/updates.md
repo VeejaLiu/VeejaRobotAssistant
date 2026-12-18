@@ -6,7 +6,7 @@ description: "Compare source versions, Steam Workshop status and changes to Robo
 
 Source versions and Steam Workshop status for each mod. Each mod is versioned and released independently and supports [nine game languages](./install.md#languages).
 
-## Robot Assistant 0.3.0 · Unreleased {#robots}
+## Robot Assistant 0.2.1 · Unreleased {#robots}
 
 <ReleaseBadge mod="robots" />
 
