@@ -18,7 +18,7 @@ Yes. Combine a level I chip, 5 Gold or Platinum Bars and 3 matching gems at an a
 
 ## Auto Fishing: Why does pressing K do nothing? {#fishing-hotkey}
 
-Enable [Auto Fishing](./fishing/index.md), bring a pole and bait, close the map and dialogue, put down any dragged item and check for key conflicts. A [Fishing Sentinel](./robots/angler.md) uses its own Tackle tab instead.
+Enable only one [Auto Fishing](./fishing/index.md) package. Disable the separate `AutoFishing` mod and reload. Check the K binding, pole and bait. Close the map and dialogue and put down any dragged item. A [Fishing Sentinel](./robots/angler.md) uses its own Tackle tab instead.
 
 ## NPC Happiness Display: Why did moving an NPC have no effect? {#town-prices}
 

@@ -4,7 +4,7 @@
 
 <h1 align="center">Keep Running – No Pause on Focus Loss by Veeja</h1>
 
-[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/running.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/running.html)
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/running/) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/running/)
 
 <p align="center">Switch windows without pausing your single-player Terraria world.</p>
 <p align="center">
@@ -52,7 +52,7 @@ Multiplayer, background frame limits and game speed are unchanged. The mod leave
 
 ## 简体中文
 
-**切换窗口，世界照常运转。** 在单人游戏中按 Alt + Tab 或最小化游戏，时间照常流逝，农场也能继续工作。只需在客户端安装，无需其他模组。
+**切换窗口，世界照常运转。** 在单人游戏中切换窗口或最小化游戏，时间照常流逝，农场也能继续工作。只需在客户端安装，无需其他模组。
 
 1. [从源码构建](#build-from-source)，或将编译好的 `KeepRunning.tmod` 放入 tModLoader 的 `Mods` 文件夹。
 2. 进入 **创意工坊 → 管理模组**，启用 **Keep Running – No Pause on Focus Loss by Veeja**，然后重载模组。
@@ -64,10 +64,10 @@ Multiplayer, background frame limits and game speed are unchanged. The mod leave
 
 ## Build from source
 
-Use .NET 8 and tModLoader for Terraria 1.4.4.9. From the [collection root](../../README.md), run the following command with PowerShell 7.
+Use the .NET 8 SDK and tModLoader for Terraria 1.4.4.9. From the [collection root](../../README.md), run this command in a terminal.
 
-```powershell
-pwsh -File scripts/build.ps1 -Mod KeepRunning
+```sh
+dotnet run --project scripts -- build --mod KeepRunning
 ```
 
 The package is written to `.artifacts/Mods/KeepRunning.tmod`. For in-game development, link or copy only `ModSources/KeepRunning` into tModLoader’s own `ModSources` folder and select **Build + Reload**. The [artwork guide](docs/workshop/README.md) covers the optional graphics tools.

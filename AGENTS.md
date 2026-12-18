@@ -50,7 +50,9 @@
 
 ## 提交前
 
-1. 执行 `pwsh -File scripts/check.ps1` 和 `pwsh -File scripts/check-localization.ps1`，然后用 `pwsh -File scripts/build.ps1 -Mod <内部ID>` 验证受影响模组的实际安装包。
-2. 涉及公共文件或发布前，构建全部项目并执行 `pwsh -File scripts/check.ps1 -Packages`。单独复制项目到游戏的 ModSources 时，也应能独立构建。
+根目录 `README.md` 默认英文，`README.zh-CN.md` 为简体中文。保持双向链接和命令示例一致。修改开发工具时运行 `dotnet run --project tests/tools`。
+
+1. 执行 `dotnet run --project scripts -- check` 和 `dotnet run --project scripts -- check-localization`，然后用 `dotnet run --project scripts -- build --mod <内部ID>` 验证受影响模组的实际安装包。
+2. 涉及公共文件或发布前，构建全部项目并执行 `dotnet run --project scripts -- check --packages`。单独复制项目到游戏的 ModSources 时，也应能独立构建。
 3. 在隔离角色与世界里验证功能。检查默认配置、切换和重载、全部可用语言、缺少可选模组的行为。网络变更另测客户端和服务端。记录未覆盖的场景。
 4. 检查 `git diff --check` 和待提交清单。各模组按自己的版本及 Workshop 条目发布。GitHub 推送和 Steam 发布分开处理。

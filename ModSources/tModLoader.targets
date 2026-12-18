@@ -1,6 +1,9 @@
 <Project>
   <!-- Use tModLoader's own generated targets without checking machine paths into Git. -->
   <PropertyGroup>
+    <TMLTargets Condition="'$(TMLTargets)' == '' and $([MSBuild]::IsOSPlatform('OSX'))">$(HOME)/Library/Application Support/Terraria/tModLoader/ModSources/tModLoader.targets</TMLTargets>
+    <TMLTargets Condition="'$(TMLTargets)' == '' and $([MSBuild]::IsOSPlatform('Linux')) and '$(XDG_DATA_HOME)' != ''">$(XDG_DATA_HOME)/Terraria/tModLoader/ModSources/tModLoader.targets</TMLTargets>
+    <TMLTargets Condition="'$(TMLTargets)' == '' and $([MSBuild]::IsOSPlatform('Linux'))">$(HOME)/.local/share/Terraria/tModLoader/ModSources/tModLoader.targets</TMLTargets>
     <TMLTargets Condition="'$(TMLTargets)' == ''">$([System.Environment]::GetFolderPath(MyDocuments))/My Games/Terraria/tModLoader/ModSources/tModLoader.targets</TMLTargets>
   </PropertyGroup>
   <Import Project="$(TMLTargets)" Condition="Exists('$(TMLTargets)') and '$(TMLTargets)' != '$(MSBuildThisFileFullPath)'" />

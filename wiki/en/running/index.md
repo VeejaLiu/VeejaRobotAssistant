@@ -1,6 +1,6 @@
 ---
 title: "Keep Running for Terraria – play in the background"
-description: "Keep single-player Terraria running after Alt + Tab, pause on demand, and toggle the live configuration switch."
+description: "Keep single-player Terraria running when switching apps, pause on demand, and toggle the live configuration switch."
 ---
 # Keep Running
 
@@ -11,7 +11,7 @@ Keeps single-player worlds running when you switch windows, with instant pause c
 ## Switching windows {#alt-tab}
 
 1. Close the Settings menu in a single-player world.
-2. Press **`Alt + Tab`** to switch windows; time, farms and robots continue at normal speed.
+2. Switch apps with `⌘ Tab` on macOS or `Alt + Tab` on Windows. Time, farms and robots continue at normal speed.
 3. Return to the game and check the clock. Enemies also remain active, so stay in a safe spot first.
 
 ![Background time progression diagram (animated illustration, sped up)](/alt-tab.gif)

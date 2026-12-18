@@ -18,7 +18,7 @@ description: "按模组整理机器人助手、自动钓鱼、NPC 幸福度显�
 
 ## 自动钓鱼：按 K 没反应怎么办？ {#fishing-hotkey}
 
-确认已启用[自动钓鱼](./fishing/index.md)，带好鱼饵和鱼竿，关闭地图和对话框并放下拖动的物品，并检查按键冲突。若使用独立工作的[钓鱼哨兵](./robots/angler.md)，请在渔具页装备鱼竿。
+只启用一份 Veeja 的[自动钓鱼](./fishing/index.md)，停用另一款 `AutoFishing` 后重载。检查 K 键、鱼竿和鱼饵，关闭地图与对话框，放下拖动的物品。若使用独立工作的[钓鱼哨兵](./robots/angler.md)，请在渔具页装备鱼竿。
 
 ## NPC 幸福度显示：为什么搬家后商店价格没变？ {#town-prices}
 

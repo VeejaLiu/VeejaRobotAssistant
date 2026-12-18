@@ -4,7 +4,7 @@
 
 <h1 align="center">NPC Happiness Display by Veeja</h1>
 
-[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/town.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/town.html)
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/town/) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/town/)
 
 <p align="center">See what affects NPC prices and which neighbors to move closer.</p>
 
@@ -40,11 +40,11 @@ Keep the Mechanic 15 tiles from the Goblin Tinkerer. Move the Dye Trader from **
 
 ## Install from source
 
-Use tModLoader for Terraria 1.4.4.9 and .NET 8.
+Use tModLoader for Terraria 1.4.4.9. For command-line builds, install the .NET 8 SDK.
 
 - Open **Workshop → Develop Mods → Open Sources** in tModLoader.
 - Link or copy only [this mod folder](.) from the [collection](../../README.md) into `ModSources/NPCHappinessDisplay`. The project imports the parent directory’s `tModLoader.targets`.
-- Select **Build + Reload** and enable **NPC Happiness Display by Veeja** in the Mods menu. You can also run `dotnet build` from the project directory.
+- Select **Build + Reload** and enable **NPC Happiness Display by Veeja** in the Mods menu. Alternatively, run `dotnet run --project scripts -- build --mod NPCHappinessDisplay` from the [collection root](../../README.md).
 
 ## Project layout
 

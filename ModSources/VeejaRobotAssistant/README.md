@@ -4,7 +4,7 @@
 
 <h1 align="center">Robot Assistant by Veeja</h1>
 
-[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/robots.html)
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/robots/) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/robots/)
 
 <p align="center">Automate herb gardens, manage woodlands, fish, dig tunnels and bring a companion into combat.</p>
 
@@ -80,7 +80,7 @@ See [Gameplay guide](docs/gameplay.md) for recipes, controls, and testing notes.
 
 ## Fishing
 
-**Single player** · The crafting pole and three worms start in the tackle slots. Deploy on shore. Open **Manage → Tackle** and drag or Shift-click a pole and bait into the dedicated slots. One pole and five bait stacks fit separately from the 20–60 cargo slots. Leave one cargo slot free. Fishing continues while Manage is open. With Auto Pause enabled the warehouse opens in live view. Use Inventory to transfer items, then close the player inventory to resume the world. A simulated angler uses the game renderer for the line, float and catch during retrieval. The rod follows the mechanical claw and the line attachment returned by the game. Positional sounds mark the cast, water entry, bite, retrieval and storage. No upgrades are needed to fish. Bait is used from left to right. Truffle Worms cannot be equipped. **Status** shows the effective fishing power, pool size and latest catch. Recall keeps the supplies and catches. The anglerfish chassis has its own 36-frame atlas, folded item and map portrait. Its lure flashes coral when a fish bites, and the reel turns as the arm lifts the rod. Run `py -3 tools/draw_fishing_art.py` with Pillow to regenerate the three sprites from the wrist poses in FishingAnimation.cs.
+**Single player** · The crafting pole and three worms start in the tackle slots. Deploy on shore. Open **Manage → Tackle** and drag or Shift-click a pole and bait into the dedicated slots. One pole and five bait stacks fit separately from the 20–60 cargo slots. Leave one cargo slot free. Fishing continues while Manage is open. With Auto Pause enabled the warehouse opens in live view. Use Inventory to transfer items, then close the player inventory to resume the world. A simulated angler uses the game renderer for the line, float and catch during retrieval. The rod follows the mechanical claw and the line attachment returned by the game. Positional sounds mark the cast, water entry, bite, retrieval and storage. No upgrades are needed to fish. Bait is used from left to right. Truffle Worms cannot be equipped. **Status** shows the effective fishing power, pool size and latest catch. Recall keeps the supplies and catches. The anglerfish chassis has its own 36-frame atlas, folded item and map portrait. Its lure flashes coral when a fish bites, and the reel turns as the arm lifts the rod. Run `python3 tools/draw_fishing_art.py` with Pillow to regenerate the three sprites from the wrist poses in FishingAnimation.cs.
 
 **Warehouse → Take all** transfers items from all pages without removing tackle. **Tackle → Unequip all** returns only the pole and bait. Anything that does not fit stays in its original slot. Older deployed and folded sentinels automatically move the first rod and up to five usable bait stacks into equipment when loaded. Extra supplies remain in cargo.
 
@@ -98,7 +98,7 @@ The four mobile robot types use a common bounded path search. A* handles fixed d
 
 Miners use adjacent cells for doorways, tunnels and rope shafts. They compare walking and climbing time, keep a direct return trail and look for a cheaper path when the trail contains a detour. A blocked step can trigger a fresh search. Searches are bounded for frame time, so complex terrain can still require the existing retry or recovery behavior.
 
-Run `py -X utf8 tools/check_robot_navigation.py` with Python and .NET 8 to check the navigation code on simulated maps.
+Run `python3 -X utf8 tools/check_robot_navigation.py` with Python and .NET 8 to check the navigation code on simulated maps.
 
 </details>
 
@@ -283,7 +283,7 @@ Translation files cover English, Simplified Chinese, German, Spanish, French, It
 
 ## Development
 
-From the [collection root](../../README.md), run `pwsh -File scripts/build.ps1 -Mod VeejaRobotAssistant`. For in-game development, link this folder to `ModSources/VeejaRobotAssistant` and use **Workshop → Develop Mods → Build + Reload** inside tModLoader during normal development.
+From the [collection root](../../README.md), run `dotnet run --project scripts -- build --mod VeejaRobotAssistant`. For in-game development, link this folder to `ModSources/VeejaRobotAssistant` and use **Workshop → Develop Mods → Build + Reload** inside tModLoader during normal development.
 
 - [Development setup](docs/development.md)
 - [Five robot folders](Content/Robots/) and [architecture](docs/architecture.md)
@@ -297,4 +297,4 @@ This is an early public release. Please report reproducible issues with your tMo
 
 Do not redistribute third-party assets without permission. The Workshop logo may be used only under the terms of the image-generation service and account that produced it.
 
-The mod list uses `icon.png` (80×80) and the Workshop uses `icon_workshop.png` (512×512). The settings icon combines a transparent 120×120 subject (`tools/robot_badge.png`) with the shared 30×30 gold frame and V badge (`tools/veeja_frame.png`). Run `./tools/sync_mod_icon.ps1` on Windows to regenerate it, or add `-Check` to verify without writing files.
+The mod list uses `icon.png` (80×80) and the Workshop uses `icon_workshop.png` (512×512). The settings icon combines a transparent 120×120 subject (`tools/robot_badge.png`) with the shared 30×30 gold frame and V badge (`../../branding/mini-frame.png`). From this folder, run `python3 tools/sync_mod_icon.py --check` to verify it. For updated artwork, install Pillow 10 or later and omit `--check` to regenerate. On Windows use `py -3`.

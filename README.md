@@ -1,80 +1,54 @@
-# Veeja的泰拉瑞亚 mod
+# Terraria Mods by Veeja
 
-[Veeja Mods Wiki · 中英文玩家指南](https://veejaliu.github.io/VeejaTerrariaMods/)
+**English** · [简体中文](README.zh-CN.md) · [Player guides](https://veejaliu.github.io/VeejaTerrariaMods/en/)
 
-Four independent Terraria mods for tModLoader by Veeja · [English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/)
+Four independent tModLoader mods. **Players** can subscribe on Steam, then enable the mod under **Workshop → Manage Mods** and reload. No developer tools are needed to play.
 
-四个可单独安装的 tModLoader 模组。点击图标查看使用说明、配置和演示。
-
-<table>
-<tr>
-<td align="center" width="25%"><a href="ModSources/VeejaRobotAssistant/"><img src="ModSources/VeejaRobotAssistant/icon_workshop.png" width="176" alt="Robot Assistant by Veeja"></a></td>
-<td align="center" width="25%"><a href="ModSources/NPCHappinessDisplay/"><img src="ModSources/NPCHappinessDisplay/icon_workshop.png" width="176" alt="NPC Happiness Display by Veeja"></a></td>
-<td align="center" width="25%"><a href="ModSources/KeepRunning/"><img src="ModSources/KeepRunning/icon_workshop.png" width="176" alt="Keep Running – No Pause on Focus Loss by Veeja"></a></td>
-<td align="center" width="25%"><a href="ModSources/AutoFishingByVeeja/README.zh-CN.md"><img src="ModSources/AutoFishingByVeeja/icon_workshop.png" width="176" alt="Auto Fishing by Veeja"></a></td>
-</tr>
-<tr>
-<td align="center"><b>机器人助手</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/robots.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html">English</a><br>种植、伐木、钓鱼、采矿和战斗</td>
-<td align="center"><b>NPC 幸福度显示</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/town.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/town.html">English</a><br>查看价格倍率和邻居影响</td>
-<td align="center"><b>后台运行</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/running.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/running.html">English</a><br>切换窗口时单人世界继续运行</td>
-<td align="center"><b>自动钓鱼</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/fishing.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html">English</a><br>按 K 自动钓鱼，随身虫网自动抓饵</td>
-</tr>
-</table>
-
-| 模组与说明 | 内部 ID | 安装范围 |
+| Mod | Steam | Install on |
 | --- | --- | --- |
-| [Robot Assistant by Veeja](ModSources/VeejaRobotAssistant/) | `VeejaRobotAssistant` | 单人或多人，联机时服务端与客户端均需安装 |
-| [NPC Happiness Display by Veeja](ModSources/NPCHappinessDisplay/) | `NPCHappinessDisplay` | 客户端 |
-| [Keep Running – No Pause on Focus Loss by Veeja](ModSources/KeepRunning/) | `KeepRunning` | 客户端，仅影响单人世界 |
-| [Auto Fishing by Veeja](ModSources/AutoFishingByVeeja/) · [中文说明](ModSources/AutoFishingByVeeja/README.zh-CN.md) | `AutoFishingByVeeja` | 单人或多人，联机时服务端与客户端均需安装 |
+| [![Robot](ModSources/VeejaRobotAssistant/icon_small.png) Robot Assistant](ModSources/VeejaRobotAssistant/) — farming, forestry, fishing, mining and combat | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) | Client and server |
+| [![NPC](ModSources/NPCHappinessDisplay/icon_small.png) NPC Happiness Display](ModSources/NPCHappinessDisplay/) — prices and neighbors | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) | Client |
+| [![Clock](ModSources/KeepRunning/icon_small.png) Keep Running](ModSources/KeepRunning/) — keep a single-player world running in the background | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) | Client, single player |
+| [![Fishing](ModSources/AutoFishingByVeeja/icon_small.png) Auto Fishing](ModSources/AutoFishingByVeeja/) — press K to fish and use the automatic bug net for bait | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) | Client and server |
 
-## 游戏语言
+## Install a local build
 
-所有模组随游戏语言切换。当前 tModLoader 支持英语、简体中文、法语、德语、意大利语、西班牙语、波兰语、巴西葡萄牙语和俄语。日语、韩语和繁体中文译稿保存在各模组的 `docs/localization/` 中，等待加载器支持。新增译文经过自动翻译和部分人工校对，欢迎反馈具体界面与术语问题。
+- **Package** — Open the Mods folder from **Workshop → Manage Mods**, copy in the selected `.tmod`, enable it and reload.
+- **Source** — Open **Workshop → Develop Mods → Open Sources**. Copy one mod folder from [ModSources](ModSources/) into that directory. Keep the game-generated `tModLoader.targets`. Select **Build + Reload**. For ongoing development, use the links below instead of copying.
 
-## 只安装一个模组
+**Auto Fishing migration** — This checkout builds `AutoFishingByVeeja.tmod`. Disable the earlier `AutoAngling` package and the separate `AutoFishing` mod before enabling it. Check the K binding and settings after reloading. Old automatic bug nets may appear as unloaded items. Use matching builds in multiplayer.
 
-已有安装包时，把对应的 `.tmod` 文件放入 tModLoader 的 `Mods` 目录，在「创意工坊 → 管理模组」中启用并重载。自动钓鱼的文件名是 `AutoFishingByVeeja.tmod`。请停用旧包和其他自动钓鱼模组，重载后检查快捷键与配置。
+## Develop on macOS, Windows or Linux
 
-从源码安装时，打开「创意工坊 → 开发模组 → 打开源码目录」，将本仓库 `ModSources` 下需要的**单个模组文件夹**复制进去。保留游戏生成的 `tModLoader.targets`，然后选择「构建并重载」。四个项目互相独立。
+Install the **.NET 8 SDK** and tModLoader. Open **Workshop → Develop Mods** once to generate the targets file. Clone into a separate workspace and run the commands from the repository root.
 
-## 本地开发
-
-机器人助手的开发入口是 [ModSources/VeejaRobotAssistant](ModSources/VeejaRobotAssistant/)。五种机器人集中在 [Content/Robots](ModSources/VeejaRobotAssistant/Content/Robots/)，详见[代码目录说明](ModSources/VeejaRobotAssistant/docs/architecture.md)。玩家按键自动钓鱼由独立的 [AutoFishingByVeeja](ModSources/AutoFishingByVeeja/) 提供。核对开发版本时请使用合集的 Git 提交号。
-
-开发环境为 .NET 8、tModLoader 和 PowerShell 7。先运行一次 tModLoader 并打开开发模组界面。将仓库克隆到游戏目录以外的位置。
-
-```powershell
+```sh
 git clone https://github.com/VeejaLiu/VeejaTerrariaMods.git
 cd VeejaTerrariaMods
-pwsh -File scripts/check.ps1
-pwsh -File scripts/check-localization.ps1
-pwsh -File scripts/build.ps1 -Mod AutoFishingByVeeja
+dotnet run --project scripts -- check
+dotnet run --project scripts -- build --mod AutoFishingByVeeja
+dotnet run --project scripts -- check --packages --mod AutoFishingByVeeja
 ```
 
-语言检查使用 tModLoader 自带的 Hjson.dll，按英文基准检查键名、非空文本、参数和聊天标记。用 `TMLTargets` 指定游戏生成的目标文件，或用 `HJSON_DLL` 直接指定该程序集。运行 `scripts/check.ps1 -Packages` 时也会执行语言检查。
+Builds go to `.artifacts/Mods/`. They leave installed mods and saves untouched. Omit `--mod ID` from both build and package checks to cover all four mods. For a translation-only check, run `dotnet run --project scripts -- check-localization`.
 
-安装包写入 `.artifacts/Mods/`，构建脚本不会替换正在玩的模组或改动游戏存档。省略 `-Mod` 可构建全部项目。使用自定义存档位置、macOS 或 Linux 时，用 `-Targets` 指向游戏生成的 `ModSources/tModLoader.targets`，或设置环境变量 `TMLTargets`。
+### Edit the same source in-game
 
-```powershell
-pwsh -File scripts/build.ps1
-pwsh -File scripts/check.ps1 -Packages
+```sh
+dotnet run --project scripts -- link --dry-run
+dotnet run --project scripts -- link
 ```
 
-**Windows 游戏内开发**可用目录联接让游戏读取仓库源码。先预览，再创建。省略 `-Mod` 可连接全部项目。脚本遇到同名实体目录会停止，不会删除原有项目。macOS 和 Linux 可为所需目录创建符号链接。
+Use `--mod ID` to link one folder. The tool creates symlinks on macOS/Linux and junctions on Windows. It skips correct links and stops on conflicting folders. To switch a known link, pass `--previous-root` with the old checkout’s **ModSources** path and preview first. Use **Build + Reload** in-game to apply edits.
 
-```powershell
-pwsh -File scripts/link.ps1 -Mod AutoFishingByVeeja -WhatIf
-pwsh -File scripts/link.ps1 -Mod AutoFishingByVeeja
-```
+### Custom paths and checks
 
-## 维护与发布
+The tool finds `Terraria/tModLoader/ModSources/tModLoader.targets` under the following locations.
 
-- [开发约定](AGENTS.md) 涵盖目录结构、命名、本地化、联机安全、测试及发布。
-- [全语言本地化规则](AGENTS.md#全语言本地化)适用于所有现有和新增模组，区分原版翻译范围和 tModLoader 实际可加载的语言。
-- [图标规范与模板](branding/) 提供金边、署名铭牌、尺寸和四个成品示例。
-- [版本管理规则](VERSIONING.md)规定各模组如何按创意工坊发布记录独立升版。提交问题时请注明模组名、版本和复现步骤。
+| macOS | Windows | Linux |
+| --- | --- | --- |
+| `~/Library/Application Support` | `Documents/My Games` | `$XDG_DATA_HOME` or `~/.local/share` |
 
-## English
+Override with `--targets "/path/to/ModSources/tModLoader.targets"` or `TMLTargets`. Translation checks use the game's Hjson.dll (`--hjson` or `HJSON_DLL`) to compare nine runtime languages and three pending translations. Package checks include translations. Run `dotnet run --project tests/tools` to test the CLI in a temporary directory.
 
-Each mod builds and installs independently. Choose a project above for its English guide. To build in-game, copy only the desired directory under `ModSources` into tModLoader’s own `ModSources` folder, keep the game-generated targets file and select **Build + Reload**. To report a bug, [open an issue](https://github.com/VeejaLiu/VeejaTerrariaMods/issues) with the mod name and reproduction steps.
+[Development guidelines](AGENTS.md) · [Versioning](VERSIONING.md) · [Artwork](branding/) · [Report a bug](https://github.com/VeejaLiu/VeejaTerrariaMods/issues) with the mod, build, tModLoader version and steps to reproduce.

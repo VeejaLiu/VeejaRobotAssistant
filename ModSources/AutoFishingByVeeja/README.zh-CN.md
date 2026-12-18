@@ -6,7 +6,7 @@
 
 开发版内部 ID 已从 `AutoAngling` 改为 `AutoFishingByVeeja`。请停用旧包和原作者的 `AutoFishing`，只启用新版。联机双方使用相同的包。重载后检查 K 键和模组配置。旧自动虫网可能显示为未加载物品，请保留原物品和旧包。
 
-[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/fishing.html)
+[English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/fishing/) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/fishing/)
 
 [English](README.md) · [从源码构建](#从源码构建) · [反馈问题](https://github.com/VeejaLiu/VeejaTerrariaMods/issues)
 
@@ -95,10 +95,10 @@
 
 ## 从源码构建
 
-安装 .NET 8 和 tModLoader 后，在[合集根目录](../../README.md)用 PowerShell 7 执行以下命令。
+安装 .NET 8 SDK 和 tModLoader 后，在[合集根目录](../../README.zh-CN.md)打开终端，运行以下命令。
 
-```powershell
-pwsh -File scripts/build.ps1 -Mod AutoFishingByVeeja
+```sh
+dotnet run --project scripts -- build --mod AutoFishingByVeeja
 ```
 
 生成的安装包位于 `.artifacts/Mods/AutoFishingByVeeja.tmod`。要在游戏内开发，请将 `ModSources/AutoFishingByVeeja` 目录单独链接或复制到游戏的 `ModSources` 下，再选择「构建并重载」。[宣传素材与图标](docs/workshop/README.md)已随源码提供。

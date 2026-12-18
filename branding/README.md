@@ -47,10 +47,10 @@ magick compare -metric AE valley.png roundtrip.png null:
 
 Auto Fishing 和 Keep Running 的绘图脚本使用 Node.js 和 pnpm。在仓库根目录运行以下命令，将目录名替换为相应的内部 ID。
 
-```powershell
+```sh
 pnpm --dir ModSources/AutoFishingByVeeja/tools install --frozen-lockfile --ignore-scripts
 pnpm --dir ModSources/AutoFishingByVeeja/tools render
-pwsh -File scripts/check.ps1
+dotnet run --project scripts -- check
 ```
 
-在 Windows 上使用 `pwsh -File ModSources/VeejaRobotAssistant/tools/sync_mod_icon.ps1 -Check` 对比机器人小图标与模板。NPC 幸福度显示的现有成品可直接使用。尺寸检查通过后，仍需手动检查构图和署名。
+机器人设置图标可在仓库根目录运行 `python3 ModSources/VeejaRobotAssistant/tools/sync_mod_icon.py --check` 检查。Windows 可用 `py -3`。原版图标和两份输入按发布时的校验值核对。更新素材后需安装 Pillow 10 或更新版本，去掉 `--check` 可重新生成，再用 `--check` 逐像素检查。不同缩放算法可能产生轻微差异。NPC 幸福度显示的现有成品可直接使用。尺寸检查通过后，仍需手动检查构图和署名。

@@ -3,8 +3,8 @@
 ## Requirements
 
 - macOS, Windows, or Linux with Steam and tModLoader installed.
-- .NET SDK 8. The current Mac development environment uses .NET 8.
-- VS Code or another C# editor.
+- .NET 8 SDK for the command-line tools.
+- A C# editor of your choice.
 
 ## Daily workflow
 
@@ -22,7 +22,7 @@ When reviewing it, filter for this mod or errors first, then inspect only the re
 
 ## Command-line build note
 
-`dotnet build VeejaRobotAssistant.csproj --no-restore` compiles the C# assembly. Packaging can require native FNA3D libraries from the tModLoader installation; if the command reports a missing `FNA3D.dylib`, use in-game Build + Reload while repairing or verifying the tModLoader installation. Do not treat a successful DLL compilation alone as a publishable package.
+From the [collection root](../../../README.md), run `dotnet run --project scripts -- build --mod VeejaRobotAssistant`. This configures native library lookup for the build process and writes the package to `.artifacts/Mods/`. Run `dotnet run --project scripts -- check --packages --mod VeejaRobotAssistant` before installing it.
 
 ## Repository hygiene
 

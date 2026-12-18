@@ -15,14 +15,14 @@ Mod metadata lives in `build.txt` (displayName, author, version). Long-form usag
 ## Technology stack
 
 - **C#** with `LangVersion=latest` and `<Nullable>enable</Nullable>` (nullable reference types are on — respect them).
-- **tModLoader / Terraria.ModLoader API**. `VeejaRobotAssistant.csproj` imports `..\tModLoader.targets` (relative to the ModSources folder) — the project must stay inside a tModLoader `ModSources` directory to build.
+- **tModLoader / Terraria.ModLoader API**. The repository targets file imports the game-generated targets. For in-game work, link this folder using `dotnet run --project scripts -- link --mod VeejaRobotAssistant` from the collection root.
 - No third-party NuGet dependencies.
 
 ## Build and run
 
 Run the offline checks listed in [architecture](docs/architecture.md#content), then verify in-game:
 
-1. In tModLoader, open **Workshop → Develop Mods** and use **Build + Reload** for this project. (`dotnet build` also works because of the imported targets, but in-game reload is the normal workflow.)
+1. In tModLoader, open **Workshop → Develop Mods** and use **Build + Reload** for this project. For isolated packaging, run `dotnet run --project scripts -- build --mod VeejaRobotAssistant` from the collection root.
 2. Debug chat commands (see `Common/Commands/RobotAssistantCommand.cs`):
    - `/vjra get all` — basic kits, up to 22 slots. `/vjra get full` — original 44-slot kit.
    - `/vjra get robots` — five robots and a mining computer. Use `/vjra help` for individual kits.
@@ -33,7 +33,7 @@ Run the offline checks listed in [architecture](docs/architecture.md#content), t
 
 ## Code organization
 
-- `VeejaRobotAssistant.cs` — the `Mod` entry point. Also handles multiplayer packets (`PacketType.RecallRobot`, `PacketType.RenameRobot`, processed server-side only).
+- `VeejaRobotAssistant.cs` — the `Mod` entry point. Validates server requests and receives inventory slot updates on clients.
 - `Content/Robots/` — one folder per feature (Garden, Woodland, Fishing, Mining, Combat). Keep each robot's folded item, implementation and sprites together. See [the source map](docs/architecture.md#content).
 - `Content/Robots/Shared/` — storage worker base, folded remote base, registry, movement, repair and common artwork.
 - `Common/Upgrades/UpgradeBars.cs` — shared production upgrade rules. Mining also draws on linked chests. Combat uses its own kits.
@@ -42,7 +42,7 @@ Run the offline checks listed in [architecture](docs/architecture.md#content), t
 - `Common/Players/RobotManagementPlayer.cs` — per-player management interaction state.
 - `Common/Configs/RobotAssistantClientConfig.cs` — client-side `ModConfig` (debug logging toggle).
 - `Common/Commands/RobotAssistantCommand.cs` — the `/vjra` debug command.
-- `Localization/` — `en-US_...hjson` and `zh-Hans_...hjson`.
+- `Localization/` contains nine runtime locales. Keep three pending translations in `docs/localization/`.
 
 ## Conventions
 
@@ -58,5 +58,5 @@ Older local checkouts may contain local `GardenSentinelRemote.cs.bakNNNN` backup
 
 ## Security considerations
 
-- The project is a game mod with no secrets, network services, or external endpoints. For inbound mod packets, keep the strict validation in `HandlePacket` (server-only, index bounds, expected sender) intact when extending it.
+- The project is a game mod with no secrets, network services, or external endpoints. For inbound mod packets, keep the strict validation in `HandlePacket` (packet direction, index bounds, expected sender) intact when extending it.
 - Do not commit real save data, logs, or anything outside this mod folder.

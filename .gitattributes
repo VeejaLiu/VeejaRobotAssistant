@@ -3,5 +3,5 @@
 *.gif binary
 *.wav binary
 *.ogg binary
-*.ps1 text eol=lf
+*.py text eol=lf
 *.mjs text eol=lf

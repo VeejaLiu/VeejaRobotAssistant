@@ -78,7 +78,7 @@ While the deployer is alive, Wrath adds 10% damage, Magic Power adds 20% magic d
 
 Ironskin adds 8 points of flat protection. Endurance reduces the remaining durability loss by 10%, with a minimum loss of one. Regeneration restores two durability per second even during combat. Obsidian Skin prevents lava contact damage. Disabled robots still complete the normal repair timer. A nearby player cannot supply buffs to an absent deployer's combat robot.
 
-## Windows tModLoader acceptance (use a copy of the world and character)
+## tModLoader acceptance (use a copy of the world and character)
 
 - Open **Workshop → Develop Mods → Build + Reload**; verify no compiler errors. Deploy a basic bow plus a small first stack and a second compatible stack. Check consumption order, no fire through a wall, and the correct empty-ammo bubble.
 - Exercise all 3 modes and target selectors. Test Escort at shoulder height, down a two-tile shaft, through a low tunnel and after a teleport beyond 30 tiles. Check that a blocked escort briefly crosses terrain without attacking and resumes collision in open space. Guard and Patrol should still respect walls. Check MK-I settles without getting stuck on the surface.
@@ -89,6 +89,6 @@ Ironskin adds 8 points of flat protection. Endurance reduces the remaining durab
 - Verify that unsupported items are rejected before transfer. Load a previous save with a yoyo equipped, confirm it stays inactive, and remove it. Verify the built-in pulse with both hands empty.
 - Inspect gameplay zoom and UI scale, names in English/Simplified Chinese, weapon draw against the body (especially a diagonal native item texture), status and tier, and paused/disabled sprites. Static image checks cannot confirm live UI or combat behavior.
 
-For a quick repository-only check, run `python tools/check_combat_assets.py` with
+For a quick repository-only check, run `python3 tools/check_combat_assets.py` with
 Pillow installed. It validates logical pixels, frame boundaries, localization entries,
 texture coverage and identical regeneration.
