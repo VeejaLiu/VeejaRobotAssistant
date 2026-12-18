@@ -20,6 +20,8 @@ Mining Sentinels pair with a Mining Control Computer to form a fleet that digs s
 
 <RobotDemo kind="mining" />
 
+**Preview the route before starting.** Miners can remove player-built structures, wiring and mechanisms. They move items from unlocked chests before breaking them. Keep the mine clear of builds you want to preserve.
+
 ## Daily use {#daily-use}
 
 1. Right-click the Mining Control Computer and open **Upgrades**.

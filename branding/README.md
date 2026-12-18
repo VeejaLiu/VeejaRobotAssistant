@@ -45,7 +45,7 @@ magick compare -metric AE valley.png roundtrip.png null:
 
 ## 重建与检查
 
-Auto Fishing 和 Keep Running 的绘图脚本使用 Node.js 和 pnpm。在仓库根目录运行以下命令，将目录名替换为相应的内部 ID。
+Auto Fishing 和 Keep Running 的绘图脚本使用 Node.js 22+ 和 pnpm 10。在仓库根目录运行以下命令，将目录名替换为相应的内部 ID。
 
 ```sh
 pnpm --dir ModSources/AutoFishingByVeeja/tools install --frozen-lockfile --ignore-scripts
@@ -54,3 +54,25 @@ dotnet run --project scripts -- check
 ```
 
 机器人设置图标可在仓库根目录运行 `python3 ModSources/VeejaRobotAssistant/tools/sync_mod_icon.py --check` 检查。Windows 可用 `py -3`。原版图标和两份输入按发布时的校验值核对。更新素材后需安装 Pillow 10 或更新版本，去掉 `--check` 可重新生成，再用 `--check` 逐像素检查。不同缩放算法可能产生轻微差异。NPC 幸福度显示的现有成品可直接使用。尺寸检查通过后，仍需手动检查构图和署名。
+
+## 工坊素材与轮播顺序
+
+各模组的 `docs/workshop/` 存放宣传图和实机截图。以下为截图审核顺序，发布时按[工坊检查清单](../VERSIONING.md#工坊素材与链接核对)核对。动图展示效果，实机截图用于验证界面。
+
+**AutoFishingByVeeja**
+
+[自动抛竿与浮漂](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/cast.png) → [打开背包时保持垂钓](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/inventory.png) → [咬钩后自动收线](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/reel.png) → [自动虫网 · 捕捉特效](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/net.png) → [捕获提示](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/net-message.png) → [极速模式和鱼饵优先级](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/bait.png) → [渔获通知和聊天分享](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/messages.png) → [虫网筛选与排除名单](../ModSources/AutoFishingByVeeja/docs/workshop/gallery/filter.png)
+
+**KeepRunning**
+
+[后台运行 · 游戏内时钟起点](../ModSources/KeepRunning/docs/workshop/gallery/background.png) → [同一场景 · 后台时间继续推进](../ModSources/KeepRunning/docs/workshop/gallery/elapsed.png) → [切换窗口时继续运行](../ModSources/KeepRunning/docs/workshop/gallery/switch-on.png) → [切换窗口时恢复暂停](../ModSources/KeepRunning/docs/workshop/gallery/switch-off.png)
+
+**NPCHappinessDisplay**
+
+[护士相距 24 格 · 买入价 84%](../ModSources/NPCHappinessDisplay/docs/workshop/gallery/discount.png) → [护士移到 25 格 · 买入价 89%](../ModSources/NPCHappinessDisplay/docs/workshop/gallery/distance.png) → [住房拥挤 · 涨价原因](../ModSources/NPCHappinessDisplay/docs/workshop/gallery/crowding.png)
+
+**VeejaRobotAssistant**
+
+[Crafting recipes](../ModSources/VeejaRobotAssistant/docs/workshop/recipes-en.png) → [Garden Sentinel · Harvesting](../ModSources/VeejaRobotAssistant/docs/workshop/gallery/garden.png) → [Woodland Sentinel · Logging](../ModSources/VeejaRobotAssistant/docs/workshop/gallery/forest.png) → [Fishing Sentinel · Casting](../ModSources/VeejaRobotAssistant/docs/workshop/gallery/angler.png) → [Mining Sentinel · Digging](../ModSources/VeejaRobotAssistant/docs/workshop/gallery/mining.png) → [Combat Sentinel · On guard](../ModSources/VeejaRobotAssistant/docs/workshop/gallery/guard.png)
+
+**重建素材**：上方命令生成图标与动图。钓鱼工具还生成虫网贴图。机器人在模组目录运行 `python3 tools/render_workshop.py`（Pillow 10.1+）生成五种职业的演示动图。

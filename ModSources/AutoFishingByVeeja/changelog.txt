@@ -4,7 +4,9 @@ The development build now uses `AutoFishingByVeeja` instead of `AutoAngling`. Di
 
 开发版内部 ID 已从 `AutoAngling` 改为 `AutoFishingByVeeja`。请停用旧包和原作者的 `AutoFishing`，只启用新版。联机双方使用相同的包。重载后检查 K 键和模组配置。旧自动虫网可能显示为未加载物品，请保留原物品和旧包。
 
-1.0.0
+1.0.0 (Submitted / 提交于 2026-12-16)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · tModLoader 2026.10.3.1 · [Source e4fd11a](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/e4fd11aacbf8d6c074147acc2c81f0e1603dbd55)
+SHA-256 `888969f828207376c40ad3d7c9f65d82e9cc0d3394f3f5aeee62236b437e40c2`
 
 - Include translations for all nine built-in tModLoader languages.
 - 提供 tModLoader 内置的全部九种语言译文。

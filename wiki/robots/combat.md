@@ -50,6 +50,8 @@ description: "查看泰拉瑞亚战斗哨兵 MK-I 至 MK-III 属性、推荐配�
 
 ![战斗哨兵管理界面：战斗设置标签、模式/优先级按钮及巡逻锚点与范围控制（黄框标出）](/ui/patrol.png)
 
+战斗哨兵继承部署者身上适用于武器和机体的药水效果。详见[药水加成表](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/combat-sentinel.md#potion-effects)。
+
 ## 升级 {#upgrades}
 
 ### 机体升级与槽位 {#chassis}

@@ -29,6 +29,8 @@ The Fishing Sentinel casts from shore and collects catches automatically. For pl
 
 <RobotDemo kind="angler" />
 
+The closest living player to the fishing spot supplies potion bonuses. Fishing Potion adds 15 fishing power and Crate Potion increases crate chances. Turn in quest fish yourself.
+
 ## Status and diagnostics {#status}
 
 Open **Manage → Fishing power** and **Status** to inspect live readings:

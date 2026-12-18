@@ -51,3 +51,27 @@ All five folded recipes call `RobotRecipes.Specialize`. A blank chassis is a cra
 `RobotCargo` saves empty slots too, so old inventory lengths determine capacity. Preserve excess items separately. `RobotMovement` defines speed percentages. `UpgradeBars` checks costs before consuming eligible stacks. Mining supplies its own station storage and persists fleet levels per world. Combat retains its equipment, fixed backpack and retrofit tiers.
 
 The mining station owns one serialized Item. Single-player cursor exchange and multiplayer commands both use `ExchangePickaxe`. The station reads pick power and use time directly. A separate player object isolates the hit buffer for Terraria's internal `GetPickaxeDamage` method. Recheck that signature when upgrading tModLoader. Normal terrain breaks after the number of hits needed for 100 damage. Fast mining remains a developer test setting.
+
+## Testing
+
+Use a disposable Journey character and world. Enable **Debug logging** for chat summaries and per-planter details in `client.log`. On macOS the usual log folder is `~/Library/Application Support/Steam/steamapps/common/tModLoader/tModLoader-Logs/`.
+
+Use `/vjra get <kit>` in single player. Compatible stacks fill first. If the remaining items do not fit, the inventory stays unchanged. Run `/vjra help` for syntax.
+
+| Kit | Contents |
+| --- | --- |
+| `all` / `robots` / `full` | Starter kits (22 slots), five robots and computer (6), or original loadout (44) |
+| `garden` / `woodland` | Garden with 10 pots and 10 each of Daybloom, Moonglow and Blinkroot seeds, or Woodland with 10 acorns |
+| `fish` / `mine` | Fishing with a reinforced pole and 20 bait, or one miner with a station, pickaxe and supplies |
+| `combat` | MK-I, bow, arrows and Fire Control I. Append `robot`, `weapon`, `ammo` or `chip` for one item type. |
+| `seeds` / `chips` / `upgrade` | 25 of each herb seed, all eight chips, or 70 iron bars, 70 gold bars and both retrofit kits |
+
+`/vjra status` (`s`) and `/vjra recall` (`r`) target the first Garden Sentinel. `/vjra name <name>` targets the nearest within 12 tiles.
+
+## Navigation and fishing
+
+A* routes a robot to a destination. Dijkstra compares mining jobs. Ground movement checks support and jump clearance. Flight checks the whole chassis. Miners compare walking and climbing times and keep a return trail. Searches are bounded, so a blocked route may require a retry.
+
+Fishing calls `Projectile.FishingCheck()` with a simulated angler and copies of the tackle. A quest fish requires the Angler, an unfinished quest and a suitable location. A matching fish in the player’s inventory or the sentinel’s warehouse prevents duplicates. Enemy rolls do not spawn enemies.
+
+The adapter uses internal scene fields. When upgrading tModLoader, check biome detection and the `ModifyFishingAttempt`, `CatchFish`, `ModifyCaughtFish`, stack and bait hooks. Mods requiring a real bobber or local player can behave differently.

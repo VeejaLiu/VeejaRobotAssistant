@@ -38,6 +38,12 @@ Robot Assistant adds five deployable sentinels for gardening, forestry, fishing,
 </div>
 <!-- /specs -->
 
+## Managing workers {#manage}
+
+Use **Warehouse** to drag or Shift-click items. **Upgrades** shows repairs and material costs. **Status** shows the current task and lets you rename the worker. Press Esc to close the panel and hide its overlay.
+
+Garden and Woodland Sentinels can pick up visible drops just beyond the work area, but only work inside it. Recall preserves names and cargo. Redeploying sets a new center.
+
 ## Key terms {#terms}
 
 - **Garden & Woodland vs. Fishing, Mining & Combat**: Garden and Woodland Sentinels handle recurring planting and harvesting, while Fishing, Mining and Combat Sentinels handle specialized tasks and defense.

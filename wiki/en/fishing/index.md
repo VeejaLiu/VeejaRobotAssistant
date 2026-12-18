@@ -38,6 +38,10 @@ All options below are client-side settings and take effect immediately:
 | **Catch filter** | BaitOnly | Choose BaitOnly, All or Selected | Switch to All or Selected for non-bait critters |
 <!-- /specs -->
 
+**Casting and bait.** Normal mode searches ahead first. Fast mode compares both sides. Shimmer is skipped and lava requires suitable gear or bait. Ranked bait modes skip Truffle Worms and check ammo slots, inventory and compatible bags. Choose Game order for Terraria’s usual selection.
+
+**Messages.** Catch notices are private by default. Disabling messages also disables sharing. Filtering common catches hides notices only.
+
 ## Automatic Bug Net {#automaticbugnet}
 
 ![Automatic Bug Net](/AutomaticBugNet.png) **By hand** · ![](/mat-BugNet.svg) Bug Net ×1 · ![](/mat-ChipGem.svg) Any gem ×1
@@ -47,6 +51,8 @@ All options below are client-side settings and take effect immediately:
 - Exclusion lists override capture lists, useful for protecting Truffle Worms.
 
 ![Automatic Bug Net catching critters in-game](/live/net.png)
+
+Selected mode accepts matches from either list. Empty lists catch nothing. The net skips statue spawns, lava bait and the Mystic Frog. Compatible carried androLib bags work, including the Vacuum Bags Fishing Belt. Nets in Magic Storage, banks or the Void Vault stay inactive.
 
 ## Multiplayer {#multiplayer}
 

@@ -50,6 +50,8 @@ Target priority can be set to **nearest**, **strongest** or **boss**.
 
 ![Combat Sentinel management UI: Combat settings tab, mode/priority buttons and patrol anchor/range controls highlighted](/ui/patrol.png)
 
+The deployer’s active potions can boost compatible weapons and chassis defenses. See [potion effects](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/docs/combat-sentinel.md#potion-effects).
+
 ## Upgrades {#upgrades}
 
 ### Chassis upgrades and slots {#chassis}
