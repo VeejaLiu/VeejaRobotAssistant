@@ -3,12 +3,177 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ID;
+using Terraria.Localization;
+using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using VeejaRobotAssistant.Common.Navigation;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Mining;
 
 public sealed partial class MiningStation
 {
+    public override void ClearWorld()
+    {
+        Mouth = Desk = Point.Zero;
+        pendingLayout = null;
+        AwaitingMiner = false;
+        room = null;
+        legacy = false;
+        Fleet.Clear();
+        CancelDispatch();
+        bypassPending = false;
+        obstacleChecks.Clear();
+        ClearTaskPool();
+        Routes.Clear();
+        ropeSegments.Clear();
+        linkRows.Clear();
+        bypasses.Clear();
+        sideDescent = false;
+        progress.Clear();
+        stretches.Clear();
+        repairAt = -1;
+        reservedOre.Clear();
+        deferredOre.Clear();
+        reservedGatherables.Clear();
+        reportedChests.Clear();
+        Supplies = NewSupplies();
+        pending = [];
+        openedDoors.Clear();
+        holdForStart = false;
+        Running = false;
+        pickaxe = new();
+        probe = null;
+        movement = cargoLevel = 1;
+        Depth = 120;
+        Reach = 50;
+        tick = 0;
+        logSamples.Clear();
+        recentLogs.Clear();
+        logWindow = suppressed = nextSummary = 0;
+        budgetTick = -1;
+        reportAfter = slices = completedSearches = 0;
+        peakDispatch = 0;
+    }
+
+    public override void SaveWorldData(TagCompound tag)
+    {
+        if (movement > 1) tag["miningMovement"] = movement;
+        if (cargoLevel > 1) tag["miningCargo"] = cargoLevel;
+        if (!pickaxe.IsAir) tag["miningPickaxe"] = ItemIO.Save(pickaxe);
+        if (!Installed) return;
+        RememberProgress();
+        var data = new TagCompound {
+            ["deskX"] = Desk.X, ["deskY"] = Desk.Y, ["legacy"] = legacy,
+            ["x"] = Mouth.X, ["y"] = Mouth.Y, ["running"] = Running,
+            ["depth"] = Depth, ["reach"] = Reach, ["shaftWidth"] = ShaftWidth, ["interval"] = Interval,
+            ["supplies"] = Supplies.SelectMany(row => row).Select(ItemIO.Save).ToList(),
+            ["miners"] = Fleet.Select(SaveMiner).ToList(),
+            ["holdForStart"] = holdForStart,
+            ["repairAt"] = repairAt,
+            ["lakeBypasses"] = bypasses.Select(b => b.Save()).ToList(),
+            ["sideDescent"] = sideDescent,
+            ["links"] = Routes.Where(r => r.ShortShaft).Select(r => new TagCompound {
+                ["offset"] = r.Offset, ["top"] = r.Level, ["end"] = r.LinkEnd
+            }).ToList(),
+            ["routes"] = progress.Select(r => new TagCompound {
+                ["level"] = r.Key.Level, ["side"] = r.Key.Side, ["done"] = r.Value,
+                ["beyond"] = stretches.TryGetValue(r.Key, out var extra) ? extra.Order().ToList() : new List<int>()
+            }).ToList()
+        };
+        if (pendingLayout != null || AwaitingMiner)
+        {
+            Layout selected = Selected;
+            data["selectedSite"] = selected.Site;
+            data["selectedDepth"] = selected.Depth;
+            data["selectedReach"] = selected.Reach;
+            data["awaitingMiner"] = AwaitingMiner;
+        }
+        if (PendingStacks > 0) data["depot"] = pending.Where(i => !i.IsAir).Select(ItemIO.Save).ToList();
+        tag["mine"] = data;
+    }
+
+    private static Item[] ReadItems(TagCompound tag, string key, int size)
+    {
+        Item[] slots = Empty(size);
+        int i = 0;
+        foreach (var entry in tag.GetList<TagCompound>(key).Take(size))
+            slots[i++] = ItemIO.Load(entry);
+        return slots;
+    }
+
+    public override void LoadWorldData(TagCompound tag)
+    {
+        movement = Math.Clamp(tag.GetInt("miningMovement"), 1, Common.Upgrades.UpgradeBars.LegacyMaxLevel);
+        cargoLevel = Math.Clamp(tag.GetInt("miningCargo"), 1, Common.Upgrades.UpgradeBars.LegacyMaxLevel);
+        pickaxe = tag.ContainsKey("miningPickaxe") ? ItemIO.Load(tag.GetCompound("miningPickaxe")) : new();
+        if (!tag.ContainsKey("mine")) return;
+        var data = tag.GetCompound("mine");
+        Mouth = new Point(data.GetInt("x"), data.GetInt("y"));
+        legacy = !data.ContainsKey("deskX") || data.GetBool("legacy");
+        Desk = legacy ? new Point(Mouth.X - 4, Mouth.Y - 2) : new Point(data.GetInt("deskX"), data.GetInt("deskY"));
+        if (!WorldGen.InWorld(Desk.X, Desk.Y, 1)) { Desk = Point.Zero; return; }
+        if (!WorldGen.InWorld(Mouth.X, Mouth.Y, 20)) Mouth = Point.Zero;
+        Running = HasPickaxe && !legacy && Mouth != Point.Zero && data.GetBool("running") && !Automation.FastMiningTest;
+        Depth = Math.Clamp(data.GetInt("depth"), 10, 2400);
+        Reach = Math.Clamp(data.GetInt("reach"), 5, 500);
+
+        pending = data.ContainsKey("depot") ? ReadItems(data, "depot", 40) : [];
+        Supplies = NewSupplies();
+        if (data.ContainsKey("supplies"))
+        {
+            var saved = ReadItems(data, "supplies", Supplies.Length * SupplyColumns);
+            for (int i = 0; i < Supplies.Length; i++)
+                Array.Copy(saved, i * SupplyColumns, Supplies[i], 0, SupplyColumns);
+        }
+        var miners = data.GetList<TagCompound>("miners").Take(8).ToArray();
+        foreach (var entry in miners)
+            Fleet.Add(new Miner { Position = Home, Cargo = ReadItems(entry, "cargo", CargoSize), Returning = true });
+        Plan();
+        // A different layout must inspect the actual terrain, even at overlapping levels.
+        if (data.GetInt("shaftWidth") != ShaftWidth || data.GetInt("interval") != Interval)
+        {
+            Running = false;
+            StationLog($"layout-replanned interval={Interval} height={TunnelHeight} gap={RockGap}");
+            return;
+        }
+        sideDescent = data.GetBool("sideDescent");
+        foreach (var link in data.GetList<TagCompound>("links"))
+            AddShortShaft(link.GetInt("offset"), link.GetInt("top"), link.GetInt("end"));
+        foreach (Point shaft in data.GetList<Point>("shortShafts"))
+            AddShortShaft(shaft.X, shaft.Y);
+        foreach (var entry in data.GetList<TagCompound>("routes"))
+        {
+            int side = entry.GetInt("side"), level = entry.GetInt("level");
+            // Side shafts are reconstructed from actual ropes, including old saves.
+            if (level == 0 ? side != 0 :
+                side is not (-1 or 1) || level < Interval || level > 2400 || level % Interval != 0) continue;
+            progress[(level, side)] = Math.Clamp(entry.GetInt("done"), 0, level == 0 ? 2400 : 500);
+            if (level > 0 && entry.ContainsKey("beyond"))
+                stretches[(level, side)] = entry.GetList<int>("beyond").Where(d => d is > 0 and <= 500).ToHashSet();
+        }
+        if (data.ContainsKey("repairAt")) repairAt = Math.Clamp(data.GetInt("repairAt"), -1, 2399);
+        foreach (TagCompound saved in data.GetList<TagCompound>("lakeBypasses"))
+            RestoreBypass(saved);
+        RestoreProgress();
+        if (!legacy && data.ContainsKey("selectedSite"))
+        {
+            Point site = data.Get<Point>("selectedSite");
+            if (WorldGen.InWorld(site.X, site.Y, 20) && WorldGen.InWorld(site.X + ShaftWidth - 1, site.Y, 20) &&
+                MaxDepth(site) >= 10)
+            {
+                pendingLayout = new Layout(site, Math.Clamp(data.GetInt("selectedDepth"), 10, MaxDepth(site)),
+                    Math.Clamp(data.GetInt("selectedReach"), 5, 500));
+                AwaitingMiner = HasPickaxe && data.GetBool("awaitingMiner") && !Automation.FastMiningTest && Fleet.Count == 0 && !Running;
+            }
+        }
+        if (legacy || Mouth == Point.Zero) return;
+        holdForStart = data.GetBool("holdForStart") || (Automation.FastMiningTest && data.GetBool("running"));
+        for (int i = 0; i < miners.Length; i++)
+            RestoreMiner(Fleet[i], miners[i]);
+    }
+
     // Save world coordinates and route identities, never NPC slots or references to live drops.
     private TagCompound SaveMiner(Miner m)
     {
