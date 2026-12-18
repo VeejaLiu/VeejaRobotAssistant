@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
 // Visual only. The game has already handled the item, so a trail cannot duplicate a catch.
 public sealed class NetEffects : ModSystem

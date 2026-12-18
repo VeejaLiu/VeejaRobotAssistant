@@ -111,7 +111,7 @@ test('Upgrade amounts, capacity, chassis and chip limits',()=>{
   }
   const mineCfg = read(robot + 'Common/Configs/MiningAutomationConfig.cs')
   for (const opt of configs.mining) assert(mineCfg.includes('public bool ' + opt.key), 'MiningAutomationConfig missing ' + opt.key)
-  const fishCfg = read('ModSources/AutoAngling/AutoAngling.cs')
+  const fishCfg = read('ModSources/AutoFishingByVeeja/AutoFishingByVeeja.cs')
   for (const opt of configs.fishing) assert(fishCfg.includes(opt.key + ' { get; set; }'), 'AnglingConfig missing ' + opt.key)
   const runCfg = read('ModSources/KeepRunning/BackgroundConfig.cs')
   for (const opt of configs.running) assert(runCfg.includes(opt.key + ' { get; set; }'), 'BackgroundConfig missing ' + opt.key)

@@ -55,7 +55,7 @@ $shared = @(
     'VeejaRobotAssistant fr-FR Mining.RouteSection',
     'VeejaRobotAssistant fr-FR Combat.ModeLabel',
     'VeejaRobotAssistant fr-FR Combat.Mode',
-    'AutoAngling fr-FR Configs.AnglingConfig.Headers.Messages'
+    'AutoFishingByVeeja fr-FR Configs.AnglingConfig.Headers.Messages'
 )
 $issues = [System.Collections.Generic.List[string]]::new()
 foreach ($project in Get-ChildItem -LiteralPath "$root/ModSources" -Directory) {

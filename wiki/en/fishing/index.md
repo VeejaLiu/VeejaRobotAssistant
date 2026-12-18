@@ -55,4 +55,4 @@ All options below are client-side settings and take effect immediately:
 
 ---
 
-[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling)
+[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja)

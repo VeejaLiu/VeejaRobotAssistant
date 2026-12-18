@@ -6,7 +6,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
 public sealed class NetPlayer : ModPlayer
 {
@@ -120,7 +120,7 @@ public sealed class NetPlayer : ModPlayer
     private static void Feedback(int itemType, Vector2 from)
     {
         if (Config.NetMessages)
-            Main.NewText(Language.GetTextValue("Mods.AutoAngling.NetCaught",
+            Main.NewText(Language.GetTextValue("Mods.AutoFishingByVeeja.NetCaught",
                 $"[i:{itemType}]", Lang.GetItemNameValue(itemType)), new Color(221, 178, 255));
         ModContent.GetInstance<NetEffects>().Start(itemType, from);
     }

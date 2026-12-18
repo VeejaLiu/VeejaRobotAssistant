@@ -8,7 +8,7 @@ All five robots ship in one `VeejaRobotAssistant` package. Start in [Content/Rob
 | --- | --- | --- |
 | [Garden](../Content/Robots/Garden/) | GardenSentinelRobot, GardenSentinelRemote | Herb harvesting, planting and seeds |
 | [Woodland](../Content/Robots/Woodland/) | WoodlandSentinelRobot, WoodlandSentinelRemote | Tree selection, cutting and replanting |
-| [Fishing](../Content/Robots/Fishing/) | FishingSentinelRobot, FishingSentinelRemote, SentinelFishing | The deployed angler, tackle, cargo and animation. Player fishing belongs to the independent AutoAngling mod. |
+| [Fishing](../Content/Robots/Fishing/) | FishingSentinelRobot, FishingSentinelRemote, SentinelFishing | The deployed angler, tackle, cargo and animation. Player fishing belongs to the independent AutoFishingByVeeja mod. |
 | [Mining](../Content/Robots/Mining/) | MiningTerminal.cs, Station/MiningStation.cs | Station, fleet and supplies. Navigation, Excavation and UI contain the other parts of MiningStation. |
 | [Combat](../Content/Robots/Combat/) | CombatSentinel, CombatFolded | Combat behavior, Equipment and UI. Edit tools/combat_components.py to regenerate Equipment/CombatComponents.cs. |
 | [Shared](../Content/Robots/Shared/) | StorageRobotBase, SentinelRemote, RobotRegistry | Garden, woodland and fishing storage, deployment and recovery. Shared map portraits also live here. |

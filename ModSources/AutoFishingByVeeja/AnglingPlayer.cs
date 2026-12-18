@@ -6,7 +6,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
 public sealed class AnglingPlayer : ModPlayer
 {
@@ -34,7 +34,7 @@ public sealed class AnglingPlayer : ModPlayer
         biteIdentity = -1;
         ticks = 0;
         if (reason != null && Config.ShowMessages)
-            Main.NewText(Language.GetTextValue("Mods.AutoAngling." + reason), new Color(136, 255, 209));
+            Main.NewText(Language.GetTextValue("Mods.AutoFishingByVeeja." + reason), new Color(136, 255, 209));
     }
 
     public override void UpdateDead() => Stop();
@@ -42,7 +42,7 @@ public sealed class AnglingPlayer : ModPlayer
 
     public override void ProcessTriggers(TriggersSet triggersSet)
     {
-        if (Player.whoAmI == Main.myPlayer && AutoAngling.Toggle.JustPressed)
+        if (Player.whoAmI == Main.myPlayer && AutoFishingByVeeja.Toggle.JustPressed)
             Toggle();
     }
 
@@ -262,7 +262,7 @@ public sealed class AnglingPlayer : ModPlayer
 
     private static void Announce(string key, params object[] values)
     {
-        string message = Language.GetTextValue("Mods.AutoAngling." + key, values);
+        string message = Language.GetTextValue("Mods.AutoFishingByVeeja." + key, values);
         if (Config.SharedMessages && Main.netMode == NetmodeID.MultiplayerClient)
             ChatHelper.SendChatMessageFromClient(new ChatMessage(message));
         else

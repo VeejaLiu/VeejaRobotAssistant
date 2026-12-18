@@ -4,6 +4,8 @@
 
 # Auto Fishing by Veeja
 
+The development build now uses `AutoFishingByVeeja` instead of `AutoAngling`. Disable the previous package and the separate `AutoFishing` mod. Use matching packages on clients and servers. Check the K binding and settings after reloading. Existing Automatic Bug Nets may appear as unloaded items. Keep the items and the old package.
+
 [English Wiki](https://veejaliu.github.io/VeejaTerrariaMods/en/fishing.html) · [中文维基](https://veejaliu.github.io/VeejaTerrariaMods/fishing.html)
 
 [简体中文](README.zh-CN.md) · [Build from source](#build-from-source) · [Report a problem](https://github.com/VeejaLiu/VeejaTerrariaMods/issues)
@@ -94,7 +96,7 @@ When reporting a problem, include your tModLoader version, pole, bait, liquid ty
 Use .NET 8 and tModLoader for Terraria 1.4.4.9. From the [collection root](../../README.md), run the following command with PowerShell 7.
 
 ```powershell
-pwsh -File scripts/build.ps1 -Mod AutoAngling
+pwsh -File scripts/build.ps1 -Mod AutoFishingByVeeja
 ```
 
-The package is written to `.artifacts/Mods/AutoAngling.tmod`. For in-game development, link or copy only `ModSources/AutoAngling` into tModLoader’s own `ModSources` folder and select **Build + Reload**. The [artwork guide](docs/workshop/README.md) covers the optional graphics tools.
+The package is written to `.artifacts/Mods/AutoFishingByVeeja.tmod`. For in-game development, link or copy only `ModSources/AutoFishingByVeeja` into tModLoader’s own `ModSources` folder and select **Build + Reload**. The [artwork guide](docs/workshop/README.md) covers the optional graphics tools.

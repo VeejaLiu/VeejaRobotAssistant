@@ -3,5 +3,5 @@ author = Veeja
 version = 1.0.0
 side = Both
 sortAfter = androLib, VacuumBags
-homepage = https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling
+homepage = https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja
 buildIgnore = .git/*, .gitignore, .gitattributes, .github/*, .vs/*, .vscode/*, bin/*, obj/*, *.md, docs/*, tools/*, Properties/*, description_workshop.txt, changelog.txt, *.log, *.user, *.bak*

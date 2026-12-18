@@ -32,7 +32,7 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 默认只捕捉鱼饵。可在模组配置中调整捕捉名单、鱼饵优先级、抛竿速度和通知。请关闭其他自动提竿功能，避免冲突。
 
 [url=https://veejaliu.github.io/VeejaTerrariaMods/fishing/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoAngling]💻 GitHub[/url]
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja]💻 GitHub[/url]
 [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue / 反馈问题[/url]
 
 [h2]More Mods by Veeja · 更多模组[/h2]

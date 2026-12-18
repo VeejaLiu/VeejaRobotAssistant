@@ -25,7 +25,7 @@ item('FishingSentinelRemote','VeejaRobotAssistant','Fishing','robots/angler','�
 item('MiningComputer','VeejaRobotAssistant','Mining','robots/mining','采矿控制电脑','Mining Control Computer',{IronBar:10,BasicMetal:5,Glass:4,FallenStar:1})
 item('MiningRemote','VeejaRobotAssistant','Mining','robots/mining','折叠采矿哨兵','Folded Mining Sentinel',{BlankRobot:1,pickaxe:1,Torch:10})
 item('CombatFolded','VeejaRobotAssistant','Combat','robots/combat','折叠战斗哨兵','Folded Combat Sentinel',{BlankRobot:1,Lens:2})
-item('AutomaticBugNet','AutoAngling','','fishing/index','自动虫网','Automatic Bug Net',{BugNet:1,ChipGem:1})
+item('AutomaticBugNet','AutoFishingByVeeja','','fishing/index','自动虫网','Automatic Bug Net',{BugNet:1,ChipGem:1})
 const part = (id,zh,en,recipe) => item(id,'VeejaRobotAssistant','Combat','robots/combat',zh,en,recipe)
 part('UpgradeII','MK-II 改装套件','MK-II Retrofit',{IronBar:10,SilverTier:5})
 part('UpgradeIII','MK-III 改装套件','MK-III Retrofit',{GoldTier:10,ChipGem:3})

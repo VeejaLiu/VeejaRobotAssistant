@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
 internal static class CastPlanner
 {

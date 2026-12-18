@@ -32,8 +32,8 @@ magick compare -metric AE valley.png roundtrip.png null:
 
 | 机器人 | NPC 幸福度显示 | 后台运行 | 自动钓鱼 |
 | --- | --- | --- | --- |
-| <img src="../ModSources/VeejaRobotAssistant/icon_workshop.png" width="180" alt="机器人"> | <img src="../ModSources/NPCHappinessDisplay/icon_workshop.png" width="180" alt="NPC 幸福度显示"> | <img src="../ModSources/KeepRunning/icon_workshop.png" width="180" alt="后台运行"> | <img src="../ModSources/AutoAngling/icon_workshop.png" width="180" alt="自动钓鱼"> |
-| ![机器人](../ModSources/VeejaRobotAssistant/icon_small.png) | ![NPC 幸福度显示](../ModSources/NPCHappinessDisplay/icon_small.png) | ![后台运行](../ModSources/KeepRunning/icon_small.png) | ![自动钓鱼](../ModSources/AutoAngling/icon_small.png) |
+| <img src="../ModSources/VeejaRobotAssistant/icon_workshop.png" width="180" alt="机器人"> | <img src="../ModSources/NPCHappinessDisplay/icon_workshop.png" width="180" alt="NPC 幸福度显示"> | <img src="../ModSources/KeepRunning/icon_workshop.png" width="180" alt="后台运行"> | <img src="../ModSources/AutoFishingByVeeja/icon_workshop.png" width="180" alt="自动钓鱼"> |
+| ![机器人](../ModSources/VeejaRobotAssistant/icon_small.png) | ![NPC 幸福度显示](../ModSources/NPCHappinessDisplay/icon_small.png) | ![后台运行](../ModSources/KeepRunning/icon_small.png) | ![自动钓鱼](../ModSources/AutoFishingByVeeja/icon_small.png) |
 
 ## 新图标怎么做
 
@@ -48,8 +48,8 @@ magick compare -metric AE valley.png roundtrip.png null:
 Auto Fishing 和 Keep Running 的绘图脚本使用 Node.js 和 pnpm。在仓库根目录运行以下命令，将目录名替换为相应的内部 ID。
 
 ```powershell
-pnpm --dir ModSources/AutoAngling/tools install --frozen-lockfile --ignore-scripts
-pnpm --dir ModSources/AutoAngling/tools render
+pnpm --dir ModSources/AutoFishingByVeeja/tools install --frozen-lockfile --ignore-scripts
+pnpm --dir ModSources/AutoFishingByVeeja/tools render
 pwsh -File scripts/check.ps1
 ```
 

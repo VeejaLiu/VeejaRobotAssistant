@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
 // Both fishing power and consumption must refer to the actual, carried stack.
 // Terraria still owns the consumption roll, item hooks and stack decrement.

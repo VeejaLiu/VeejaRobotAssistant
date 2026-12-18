@@ -5,7 +5,7 @@ using System.Reflection;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
 // Inspect only bags whose physical item is in the player's inventory. Storage
 // providers may have a UI for a closed bank, or hold items without a carried bag.

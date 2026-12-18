@@ -3,11 +3,11 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
 public sealed class AutomaticBugNet : ModItem
 {
-    private const string Gems = "AutoAngling:AnyGem";
+    private const string Gems = "AutoFishingByVeeja:AnyGem";
 
     public override void SetStaticDefaults()
     {
@@ -30,7 +30,7 @@ public sealed class AutomaticBugNet : ModItem
         .Register();
 
     internal static void RegisterGems() => RecipeGroup.RegisterGroup(Gems, new RecipeGroup(
-        () => Language.GetTextValue("Mods.AutoAngling.AnyGem"),
+        () => Language.GetTextValue("Mods.AutoFishingByVeeja.AnyGem"),
         ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald,
         ItemID.Ruby, ItemID.Diamond, ItemID.Amber));
 }

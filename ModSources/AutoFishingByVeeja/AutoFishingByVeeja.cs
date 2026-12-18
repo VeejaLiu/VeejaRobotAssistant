@@ -8,9 +8,9 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
-namespace AutoAngling;
+namespace AutoFishingByVeeja;
 
-public sealed class AutoAngling : Mod
+public sealed class AutoFishingByVeeja : Mod
 {
     internal static ModKeybind Toggle { get; private set; } = null!;
     public override void Load() => Toggle = KeybindLoader.RegisterKeybind(this, "ToggleAngling", "K");
@@ -80,7 +80,7 @@ public sealed class AnglingStatus : ModSystem
 
         Vector2 feet = Vector2.Transform(player.Bottom - Main.screenPosition,
             Main.GameViewMatrix.TransformationMatrix) / Main.UIScale;
-        Utils.DrawBorderString(spriteBatch, Language.GetTextValue("Mods.AutoAngling.Running"),
+        Utils.DrawBorderString(spriteBatch, Language.GetTextValue("Mods.AutoFishingByVeeja.Running"),
             feet + new Vector2(0f, 8f), new Color(128, 255, 217), .9f, .5f);
     }
 }

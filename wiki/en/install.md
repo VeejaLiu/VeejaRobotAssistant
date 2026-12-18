@@ -18,7 +18,7 @@ Open the Mods directory from Workshop → Manage Mods. Copy your `.tmod` file in
 
 1. Extract the [source archive](https://github.com/VeejaLiu/VeejaTerrariaMods/archive/refs/heads/main.zip) and install .NET 8 SDK.
 2. Choose Workshop → Develop Mods → Open Sources.
-3. Copy the individual directory you need from ModSources, such as AutoAngling. Keep the generated tModLoader.targets.
+3. Copy the individual directory you need from ModSources, such as AutoFishingByVeeja. Keep the generated tModLoader.targets.
 4. Select Build + Reload and confirm the mod is enabled. For multiplayer see [Robot Assistant commands](./robots/online.md) and [Auto Fishing multiplayer](./fishing/index.md#multiplayer).
 
 ## Missing mod? {#missing-mod}

@@ -11,7 +11,7 @@ Four independent Terraria mods for tModLoader by Veeja · [English Wiki](https:/
 <td align="center" width="25%"><a href="ModSources/VeejaRobotAssistant/"><img src="ModSources/VeejaRobotAssistant/icon_workshop.png" width="176" alt="Robot Assistant by Veeja"></a></td>
 <td align="center" width="25%"><a href="ModSources/NPCHappinessDisplay/"><img src="ModSources/NPCHappinessDisplay/icon_workshop.png" width="176" alt="NPC Happiness Display by Veeja"></a></td>
 <td align="center" width="25%"><a href="ModSources/KeepRunning/"><img src="ModSources/KeepRunning/icon_workshop.png" width="176" alt="Keep Running – No Pause on Focus Loss by Veeja"></a></td>
-<td align="center" width="25%"><a href="ModSources/AutoAngling/README.zh-CN.md"><img src="ModSources/AutoAngling/icon_workshop.png" width="176" alt="Auto Fishing by Veeja"></a></td>
+<td align="center" width="25%"><a href="ModSources/AutoFishingByVeeja/README.zh-CN.md"><img src="ModSources/AutoFishingByVeeja/icon_workshop.png" width="176" alt="Auto Fishing by Veeja"></a></td>
 </tr>
 <tr>
 <td align="center"><b>机器人助手</b><br><a href="https://veejaliu.github.io/VeejaTerrariaMods/robots.html">中文指南</a> · <a href="https://veejaliu.github.io/VeejaTerrariaMods/en/robots.html">English</a><br>种植、伐木、钓鱼、采矿和战斗</td>
@@ -26,7 +26,7 @@ Four independent Terraria mods for tModLoader by Veeja · [English Wiki](https:/
 | [Robot Assistant by Veeja](ModSources/VeejaRobotAssistant/) | `VeejaRobotAssistant` | 单人或多人，联机时服务端与客户端均需安装 |
 | [NPC Happiness Display by Veeja](ModSources/NPCHappinessDisplay/) | `NPCHappinessDisplay` | 客户端 |
 | [Keep Running – No Pause on Focus Loss by Veeja](ModSources/KeepRunning/) | `KeepRunning` | 客户端，仅影响单人世界 |
-| [Auto Fishing by Veeja](ModSources/AutoAngling/) · [中文说明](ModSources/AutoAngling/README.zh-CN.md) | `AutoAngling` | 单人或多人，联机时服务端与客户端均需安装 |
+| [Auto Fishing by Veeja](ModSources/AutoFishingByVeeja/) · [中文说明](ModSources/AutoFishingByVeeja/README.zh-CN.md) | `AutoFishingByVeeja` | 单人或多人，联机时服务端与客户端均需安装 |
 
 ## 游戏语言
 
@@ -34,13 +34,13 @@ Four independent Terraria mods for tModLoader by Veeja · [English Wiki](https:/
 
 ## 只安装一个模组
 
-已有安装包时，把对应的 `.tmod` 文件放入 tModLoader 的 `Mods` 目录，在「创意工坊 → 管理模组」中启用并重载。自动钓鱼的文件名是 `AutoAngling.tmod`，保留这个 ID 可以沿用之前的配置和快捷键。
+已有安装包时，把对应的 `.tmod` 文件放入 tModLoader 的 `Mods` 目录，在「创意工坊 → 管理模组」中启用并重载。自动钓鱼的文件名是 `AutoFishingByVeeja.tmod`。请停用旧包和其他自动钓鱼模组，重载后检查快捷键与配置。
 
 从源码安装时，打开「创意工坊 → 开发模组 → 打开源码目录」，将本仓库 `ModSources` 下需要的**单个模组文件夹**复制进去。保留游戏生成的 `tModLoader.targets`，然后选择「构建并重载」。四个项目互相独立。
 
 ## 本地开发
 
-机器人助手的开发入口是 [ModSources/VeejaRobotAssistant](ModSources/VeejaRobotAssistant/)。五种机器人集中在 [Content/Robots](ModSources/VeejaRobotAssistant/Content/Robots/)，详见[代码目录说明](ModSources/VeejaRobotAssistant/docs/architecture.md)。玩家按键自动钓鱼由独立的 [AutoAngling](ModSources/AutoAngling/) 提供。核对开发版本时请使用合集的 Git 提交号。
+机器人助手的开发入口是 [ModSources/VeejaRobotAssistant](ModSources/VeejaRobotAssistant/)。五种机器人集中在 [Content/Robots](ModSources/VeejaRobotAssistant/Content/Robots/)，详见[代码目录说明](ModSources/VeejaRobotAssistant/docs/architecture.md)。玩家按键自动钓鱼由独立的 [AutoFishingByVeeja](ModSources/AutoFishingByVeeja/) 提供。核对开发版本时请使用合集的 Git 提交号。
 
 开发环境为 .NET 8、tModLoader 和 PowerShell 7。先运行一次 tModLoader 并打开开发模组界面。将仓库克隆到游戏目录以外的位置。
 
@@ -49,7 +49,7 @@ git clone https://github.com/VeejaLiu/VeejaTerrariaMods.git
 cd VeejaTerrariaMods
 pwsh -File scripts/check.ps1
 pwsh -File scripts/check-localization.ps1
-pwsh -File scripts/build.ps1 -Mod AutoAngling
+pwsh -File scripts/build.ps1 -Mod AutoFishingByVeeja
 ```
 
 语言检查使用 tModLoader 自带的 Hjson.dll，按英文基准检查键名、非空文本、参数和聊天标记。用 `TMLTargets` 指定游戏生成的目标文件，或用 `HJSON_DLL` 直接指定该程序集。运行 `scripts/check.ps1 -Packages` 时也会执行语言检查。
@@ -64,8 +64,8 @@ pwsh -File scripts/check.ps1 -Packages
 **Windows 游戏内开发**可用目录联接让游戏读取仓库源码。先预览，再创建。省略 `-Mod` 可连接全部项目。脚本遇到同名实体目录会停止，不会删除原有项目。macOS 和 Linux 可为所需目录创建符号链接。
 
 ```powershell
-pwsh -File scripts/link.ps1 -Mod AutoAngling -WhatIf
-pwsh -File scripts/link.ps1 -Mod AutoAngling
+pwsh -File scripts/link.ps1 -Mod AutoFishingByVeeja -WhatIf
+pwsh -File scripts/link.ps1 -Mod AutoFishingByVeeja
 ```
 
 ## 维护与发布

@@ -18,7 +18,7 @@ description: "从本地 .tmod 文件或 GitHub 源码安装 Veeja 模组，检�
 
 1. 下载[仓库源码](https://github.com/VeejaLiu/VeejaTerrariaMods/archive/refs/heads/main.zip)并解压。安装 .NET 8 SDK。
 2. 进入「创意工坊 → 开发模组 → 打开源码目录」。
-3. 从仓库的 ModSources 复制需要的单个文件夹，例如 AutoAngling。保留游戏生成的 tModLoader.targets。
+3. 从仓库的 ModSources 复制需要的单个文件夹，例如 AutoFishingByVeeja。保留游戏生成的 tModLoader.targets。
 4. 选择「构建并重载」，在管理模组中确认启用。联机请查看[机器人联机命令](./robots/online.md)与[自动钓鱼联机说明](./fishing/index.md#multiplayer)。
 
 ## 找不到模组？ {#missing-mod}
