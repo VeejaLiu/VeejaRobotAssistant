@@ -59,8 +59,8 @@ Mining: {
 	Upgraded: Flota upgrade · {0} poziom {1}
 	Stalled: Passage blocked, retry
 	ClearingFall: Usuwanie upadłych bloków
-	Command: /vjra mine Komputer górniczy, trzech górników i zaopatrzenie (jeden gracz)
-	Solo: Tylko gra jednoosobowa → /vjra mine · Gra wieloosobowa → /robot mine status
+	Command: /vjra get mine — komputer, jeden górnik, złoty kilof i zapasy
+	Solo: Tylko gra jednoosobowa → /vjra get mine · Gra wieloosobowa → /robot mine status
 	Exists: Komputer sterujący jest już zainstalowany na tym świecie.
 	RoomRequired: Umieść ten komputer w sterowni górniczej. Sprawdź następujące wymagania.
 	Enclose: Zamknąć pokój ścianami, podłogą i dachem. Skanowanie zatrzymuje się na 8.192 płytek wewnętrznych.
@@ -334,8 +334,8 @@ Fishing: {
 	Ready: Przygotowuję się do obsady.
 	Reeling: Wciągam się w haczyk!
 	BaitCount: Aktywna przynęta × {0}
-	Solo: Tylko gra jednoosobowa → /vjra fish · Gra wieloosobowa → /robot status
-	Command: /vjra fish udziela Strażnika Rybołówstwa, pręta i przynęty 50.
+	Solo: Tylko gra jednoosobowa → /vjra get fish · Gra wieloosobowa → /robot status
+	Command: /vjra get fish — robot wędkarski, wędka i 20 przynęt
 }
 
 NPCs: {
@@ -639,14 +639,14 @@ Combat: {
 	WoodlandGranted: Otrzymano złożonego strażnika lasu.
 	CommandInventoryFull: Zwolnij {0} zwykłych miejsc w ekwipunku, aby odebrać zestaw. Nic nie wydano.
 	CommandDescription: Wybierz sprzęt testowy robota, materiały rolnicze lub działania robotów w ramach /vjra.
-	CommandKits: Tylko w grze jednoosobowej · /vjra all (pięć typów robotów i zapasy) | /vjra init garden | /vjra init woodland
+	CommandKits: Tylko w grze jednoosobowej · /vjra get all (zestaw podstawowy · 22) | robots (roboty i komputer · 6) | full (pełny zestaw · 44)
 	TestSolo: Tylko w grze jednoosobowej
 	KitGranted: Przyznano zestaw testowy dla {0}.
-	CommandUsage: /vjra garden (domyślnie) | woodland | seeds | init (Oba roboty i zapasy)
+	CommandUsage: /vjra get garden (ogrodnictwo) | woodland (wyrąb) | seeds (7 rodzajów nasion) | chips (8 chipów) | upgrade (ulepszenia)
 	CommandGarden: Pierwszy strażnik ogrodu → /vjra status (s) | recall (r) · Najbliższy w zasięgu 12 bloków → name <name>
-	CommandCombat: /vjra combat kit (domyślnie, Tylko gra jednoosobowa) | robot (MK-I)
-	CommandSupplies: /vjra combat weapon (łuk) | ammo (strzały) | chip (Układ kierowania ogniem I)
-	ChassisGranted: Uzyskałem składany MK-I Combat Sentinel. Użyj /vjra combat do pełnego zestawu startowego.
+	CommandCombat: /vjra get combat kit (domyślnie, Tylko gra jednoosobowa) | robot (MK-I)
+	CommandSupplies: /vjra get combat weapon (łuk) | ammo (strzały) | chip (Układ kierowania ogniem I)
+	ChassisGranted: Uzyskałem składany MK-I Combat Sentinel. Użyj /vjra get combat do pełnego zestawu startowego.
 	StarterKitGranted: Otrzymano · MK-I, drewniany łuk, 200 drewnianych strzał, Układ kierowania ogniem I. Rozstaw robota i otwórz zarządzanie, aby wyposażyć go w łuk i amunicję.
 	Tier: Poziom tarczy podwoziowej: MK- {0}
 	Title: Strażnik bojowy / MK-{0}

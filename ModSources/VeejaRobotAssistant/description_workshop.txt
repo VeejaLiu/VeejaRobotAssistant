@@ -3,7 +3,7 @@
 
 [h1]Robot Assistant by Veeja[/h1]
 Build robots to harvest herbs, cut trees, fish, mine or guard you.
-Single-player test kits: /vjra all (44 free slots), /vjra init garden, /vjra init woodland.
+Single-player test kits: /vjra get all (22 slots), /vjra get robots (6), /vjra get full (44).
 
 [b]v0.2.1  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
@@ -29,7 +29,7 @@ Single-player test kits: /vjra all (44 free slots), /vjra init garden, /vjra ini
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/]📖 Wiki[/url]
 
 [h1]机器人助手[/h1]
-单人测试套装：/vjra all（预留 44 格）、/vjra init garden、/vjra init woodland。
+单人测试套装：/vjra get all（22 格）、/vjra get robots（6 格）、/vjra get full（44 格）。
 让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。
 
 [b]v0.2.1 · 公开测试版 · 单人和多人 · 九种语言[/b]

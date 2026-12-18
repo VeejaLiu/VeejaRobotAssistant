@@ -12,14 +12,14 @@ In multiplayer, the server manages equipment, targeting and formations. Use the 
 
 ## Test commands (single player)
 
-- Use `/vjra combat robot` repeatedly and deploy several from the same position. Check separate guard anchors. Set three or more to Escort and turn around in open space, then enter a two-tile shaft. Check that the formation spreads out again when you emerge. Recall one and save/reload to verify the rest keep their own settings.
+- Use `/vjra get combat robot` repeatedly and deploy several from the same position. Check separate guard anchors. Set three or more to Escort and turn around in open space, then enter a two-tile shaft. Check that the formation spreads out again when you emerge. Recall one and save/reload to verify the rest keep their own settings.
 
 Single-player test commands use the `/vjra` prefix. Use `/vjra help` to see the available choices.
 
-- `/vjra combat` (or `/vjra combat kit`): folded MK-I, wooden bow, 200 wooden arrows and a Fire Control Chip I.
-- `/vjra combat robot`: folded MK-I only. Use `weapon`, `ammo`, or `chip` after `combat` to claim the bow, arrows, or chip separately.
-- `/vjra` and `/vjra garden` give the Garden Sentinel; `/vjra woodland` gives the Woodland Sentinel; `/vjra seeds` gives seeds; `/vjra init` remains the garden/woodland test kit. Existing status, recall, and rename subcommands are unchanged.
-- Deploy the combat chassis, right-click **Manage**, then put the bow in the weapon slot and arrows into an ammo slot. Combat grants require free regular inventory slots (four for the full kit, one for other grants). They never drop items on the ground.
+- `/vjra get combat` (or `/vjra get combat kit`): folded MK-I, wooden bow, 200 wooden arrows and a Fire Control Chip I.
+- `/vjra get combat robot`: folded MK-I only. Use `weapon`, `ammo`, or `chip` after `combat` to claim the bow, arrows, or chip separately.
+- Single-player test kits now use `/vjra get <kit>`. Use `/vjra get all` for five starter kits (up to 22 slots), `/vjra get robots` for the five robots and computer (6), or `/vjra get full` for the original loadout (44). Compatible stacks fill first. If the rest cannot fit, nothing is granted. Use `/vjra help` for individual kits.
+- Deploy the combat chassis, right-click **Manage**, then put the bow in the weapon slot and arrows into an ammo slot. Combat grants use up to four regular inventory slots. They never drop items on the ground.
 
 ## Progression and compatibility
 

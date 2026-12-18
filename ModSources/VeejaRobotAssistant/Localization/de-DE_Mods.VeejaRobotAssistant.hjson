@@ -59,8 +59,8 @@ Mining: {
 	Upgraded: Flotten-Upgrade · {0} Ebene {1}
 	Stalled: Passage blockiert, Wiederholen
 	ClearingFall: Räumung gefallener Blöcke
-	Command: /vjra mine — Mining-Computer, drei Miner und Zubehör (Einzelspieler)
-	Solo: Nur Einzelspieler → /vjra mine · Mehrspieler → /robot mine status
+	Command: /vjra get mine — Computer, ein Bergbauroboter, Goldspitzhacke und Vorräte
+	Solo: Nur Einzelspieler → /vjra get mine · Mehrspieler → /robot mine status
 	Exists: Ein Steuerungscomputer ist bereits in dieser Welt installiert.
 	RoomRequired: Stellen Sie diesen Computer in einen Minenkontrollraum. Überprüfen Sie die folgenden Anforderungen.
 	Enclose: Schließen Sie den Raum mit Wänden, einem Boden und einem Dach ein. Der Scan endet bei 8.192 Innenkacheln.
@@ -334,8 +334,8 @@ Fishing: {
 	Ready: Vorbereitung auf den Cast.
 	Reeling: Reeling in einem Fang!
 	BaitCount: Aktiver Köder ×{0}
-	Solo: Nur Einzelspieler → /vjra fish · Mehrspieler → /robot status
-	Command: /vjra fish gewährt einen Angelwächter, eine Angel und 50 Köder.
+	Solo: Nur Einzelspieler → /vjra get fish · Mehrspieler → /robot status
+	Command: /vjra get fish — Angelroboter, Angel und 20 Köder
 }
 
 NPCs: {
@@ -633,14 +633,14 @@ Combat: {
 	WoodlandGranted: Zusammengeklappten Waldwächter erhalten.
 	CommandInventoryFull: Für das Set {0} normale Inventarplätze freimachen. Nichts erhalten.
 	CommandDescription: Wählen Sie Robotertestgeräte, Landwirtschaftszubehör oder Roboteraktionen unter /vjra.
-	CommandKits: Nur im Einzelspielermodus · /vjra all (alle fünf Robotertypen und Vorräte) | /vjra init garden | /vjra init woodland
+	CommandKits: Nur im Einzelspielermodus · /vjra get all (Startpaket · 22) | robots (Roboter und Computer · 6) | full (Komplettpaket · 44)
 	TestSolo: Nur im Einzelspielermodus
 	KitGranted: Testpaket für {0} erhalten.
-	CommandUsage: /vjra garden (Standard) | woodland | seeds | init (Beide Roboter und Vorräte)
+	CommandUsage: /vjra get garden (Garten) | woodland (Forst) | seeds (7 Samenarten) | chips (8 Chips) | upgrade (Upgrades)
 	CommandGarden: Erster Gartenwächter → /vjra status (s) | recall (r) · Nächster im Umkreis von 12 Blöcken → name <name>
-	CommandCombat: /vjra combat kit (Standard, Nur Einzelspieler) | robot (MK-I)
-	CommandSupplies: /vjra combat weapon (Bogen) | ammo (Pfeile) | chip (Feuerleitchip I)
-	ChassisGranted: Zusammengeklappten Kampfwächter MK-I erhalten. Verwenden Sie /vjra combat für das volle Starter-Kit.
+	CommandCombat: /vjra get combat kit (Standard, Nur Einzelspieler) | robot (MK-I)
+	CommandSupplies: /vjra get combat weapon (Bogen) | ammo (Pfeile) | chip (Feuerleitchip I)
+	ChassisGranted: Zusammengeklappten Kampfwächter MK-I erhalten. Verwenden Sie /vjra get combat für das volle Starter-Kit.
 	StarterKitGranted: Erhalten · MK-I, Holzbogen, 200 Holzpfeile, Feuerleitchip I. Roboter aufstellen und unter „Verwalten“ Bogen und Munition einsetzen.
 	Tier: Chassis-Tier: MK-{0}
 	Title: Kampfwächter / MK-{0}

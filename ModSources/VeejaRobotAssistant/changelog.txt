@@ -1,8 +1,8 @@
 0.2.1 (Unreleased / 未发布)
 
-In single player, use `/vjra all` for all five robot types, a blank chassis, all eight combat chips, both upgrades and supplies. Leave 44 regular inventory slots empty. Use `/vjra init garden` or `/vjra init woodland` for one farming kit. Plain `/vjra init` still gives both. The mining kit (`/vjra mine`) includes a shared Gold Pickaxe and 30 each of Iron Bars and Gold Bars for both fleet upgrades.
+Single-player test kits now use `/vjra get <kit>`. Use `/vjra get all` for five starter kits (up to 22 slots), `/vjra get robots` for the five robots and computer (6), or `/vjra get full` for the original loadout (44). Compatible stacks fill first. If the rest cannot fit, nothing is granted. Use `/vjra help` for individual kits.
 
-单人模式输入 `/vjra all` 领取五类机器人、空白机器人、全部八种战斗芯片、两级改装套件和补给。请预留 44 个普通背包空格。用 `/vjra init garden` 或 `/vjra init woodland` 单领种植或伐木套装，`/vjra init` 仍可同时领取两套。`/vjra mine` 包含一把全队共享的金镐和各 30 个铁锭、金锭，可将移动与仓储两项升满。
+单人测试统一用 `/vjra get <套装>`。输入 `/vjra get all` 领取五类基础套装（最多 22 格），`/vjra get robots` 只领五台机器人和采矿电脑（6 格），`/vjra get full` 领取原完整套装（44 格）。优先合并同类物品，剩余空间不足时整套不发。用 `/vjra help` 查看分类指令。
 
 0.2.0 (2026-12-16)
 

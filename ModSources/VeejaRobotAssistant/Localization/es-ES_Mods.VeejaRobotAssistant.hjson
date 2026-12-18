@@ -59,8 +59,8 @@ Mining: {
 	Upgraded: Actualización de la flota · {0} nivel {1}
 	Stalled: Pasaje bloqueado, retrying
 	ClearingFall: Borrar bloques caídos
-	Command: /vjra mine — ordenador minero, tres mineros y suministros (single player)
-	Solo: Solo para un jugador → /vjra mine · Multijugador → /robot mine status
+	Command: /vjra get mine — ordenador, un minero, pico de oro y suministros
+	Solo: Solo para un jugador → /vjra get mine · Multijugador → /robot mine status
 	Exists: Un ordenador de control ya está instalado en este mundo.
 	RoomRequired: Coloque esta computadora en una sala de control minero. Compruebe los siguientes requisitos.
 	Enclose: Encierra la habitación con paredes, un suelo y un techo. El escaneo se detiene en 8,192 azulejos interiores.
@@ -334,8 +334,8 @@ Fishing: {
 	Ready: Preparándose para fundir.
 	Reeling: ¡Entrando en una trampa!
 	BaitCount: Cebo activo ×{0}
-	Solo: Solo para un jugador → /vjra fish · Multijugador → /robot status
-	Command: /vjra fish otorga un centinela de pesca, una caña y 50 cebos.
+	Solo: Solo para un jugador → /vjra get fish · Multijugador → /robot status
+	Command: /vjra get fish — robot pescador, caña y 20 cebos
 }
 
 NPCs: {
@@ -639,14 +639,14 @@ Combat: {
 	WoodlandGranted: Concedía un centinela forestal plegado.
 	CommandInventoryFull: Libera {0} espacios normales del inventario para pedir el kit. No se entregó nada.
 	CommandDescription: Seleccione el equipo de prueba robot, los suministros agrícolas o las acciones robot bajo /vjra.
-	CommandKits: Solo para un jugador · /vjra all (los cinco tipos de robots y suministros) | /vjra init garden | /vjra init woodland
+	CommandKits: Solo para un jugador · /vjra get all (kit básico · 22) | robots (robots y ordenador · 6) | full (kit completo · 44)
 	TestSolo: Solo para un jugador
 	KitGranted: Has recibido el kit de prueba de {0}.
-	CommandUsage: /vjra garden (por defecto) | woodland | seeds | init (Ambos robots y suministros)
+	CommandUsage: /vjra get garden (jardinería) | woodland (tala) | seeds (7 semillas) | chips (8 chips) | upgrade (mejoras)
 	CommandGarden: Primer centinela del jardín → /vjra status (s) | recall (r) · Más cercano en 12 bloques → name <name>
-	CommandCombat: /vjra combat kit (por defecto, Solo para un jugador) | robot (MK-I)
-	CommandSupplies: /vjra combat weapon (arco) | ammo (flechas) | chip (Chip de control de tiro I)
-	ChassisGranted: Has recibido un centinela de combate MK-I plegado. Utilice /vjra combat para el kit de arranque completo.
+	CommandCombat: /vjra get combat kit (por defecto, Solo para un jugador) | robot (MK-I)
+	CommandSupplies: /vjra get combat weapon (arco) | ammo (flechas) | chip (Chip de control de tiro I)
+	ChassisGranted: Has recibido un centinela de combate MK-I plegado. Utilice /vjra get combat para el kit de arranque completo.
 	StarterKitGranted: Recibido · MK-I, arco de madera, 200 flechas de madera, Chip de control de tiro I. Despliega el robot y abre Gestionar para equipar el arco y la munición.
 	Tier: Tigre de chasis de combate: MK-{0}
 	Title: Sentinel de combate / MK-{0}

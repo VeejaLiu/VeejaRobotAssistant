@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.Linq;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -25,15 +24,33 @@ internal static class TestKits
         (ItemID.ShiverthornSeeds, 25)
     ];
 
-    internal static Supply[] Garden => [
-        One<GardenSentinelRemote>(), .. Seeds, (ItemID.ClayPot, 50), (ItemID.DirtRod, 1)
+    internal static Supply[] Robots => [
+        One<GardenSentinelRemote>(), One<WoodlandSentinelRemote>(), One<FishingSentinelRemote>(),
+        One<MiningComputer>(), One<MiningRemote>(), One<CombatFolded>()
     ];
-    internal static Supply[] Woodland => [One<WoodlandSentinelRemote>(), (ItemID.Acorn, 50)];
-    internal static Supply[] Farming => [.. Garden, .. Woodland];
+    internal static Supply[] Garden => [
+        One<GardenSentinelRemote>(), (ItemID.DaybloomSeeds, 10), (ItemID.MoonglowSeeds, 10),
+        (ItemID.BlinkrootSeeds, 10), (ItemID.ClayPot, 10)
+    ];
+    internal static Supply[] Woodland => [One<WoodlandSentinelRemote>(), (ItemID.Acorn, 10)];
     internal static Supply[] Fishing => [
-        One<FishingSentinelRemote>(), (ItemID.ReinforcedFishingPole, 1), (ItemID.EnchantedNightcrawler, 50)
+        One<FishingSentinelRemote>(), (ItemID.ReinforcedFishingPole, 1), (ItemID.EnchantedNightcrawler, 20)
     ];
     internal static Supply[] Mining => [
+        One<MiningComputer>(), One<MiningRemote>(), (ItemID.GoldPickaxe, 1), (ItemID.Chest, 1),
+        (ItemID.Rope, 1000), (ItemID.Torch, 1000), (ItemID.StoneBlock, 100), (ItemID.WoodPlatform, 100)
+    ];
+    internal static Supply[] Chips => ModContent.GetInstance<VeejaRobotAssistant>()
+        .GetContent<CombatChip>().Select(chip => (chip.Type, 1)).ToArray();
+
+    // Five personal upgrade tracks at 8 bars and two fleet tracks at 15 per tier.
+    internal static Supply[] Upgrade => [
+        (ItemID.IronBar, 70), (ItemID.GoldBar, 70), One<UpgradeII>(), One<UpgradeIII>()
+    ];
+    internal static Supply[] All => [.. Garden, .. Woodland, .. Fishing, .. Mining, .. Combat];
+
+    // Keep the original 44-slot test loadout available separately.
+    private static Supply[] FullMining => [
         One<MiningComputer>(), One<MiningRemote>(), One<MiningRemote>(), One<MiningRemote>(),
         (ItemID.Wood, 200), (ItemID.Rope, 200), (ItemID.Torch, 80),
         (ItemID.GoldPickaxe, 1), (ItemID.IronBar, 30), (ItemID.GoldBar, 30),
@@ -44,8 +61,11 @@ internal static class TestKits
     ];
 
     // Include every registered combat component, skipping the starter kit's stabilizer.
-    internal static Supply[] All => [
-        .. Farming, .. Fishing, .. Mining, .. Combat,
+    internal static Supply[] Full => [
+        One<GardenSentinelRemote>(), .. Seeds, (ItemID.ClayPot, 50), (ItemID.DirtRod, 1),
+        One<WoodlandSentinelRemote>(), (ItemID.Acorn, 50),
+        One<FishingSentinelRemote>(), (ItemID.ReinforcedFishingPole, 1), (ItemID.EnchantedNightcrawler, 50),
+        .. FullMining, .. Combat,
         One<BlankRobot>(), (ItemID.IronAxe, 1),
         .. ModContent.GetInstance<VeejaRobotAssistant>().GetContent<CombatComponent>()
             .Where(component => component is not Stabilizer).Select(component => (component.Type, 1))
@@ -53,28 +73,27 @@ internal static class TestKits
 
     internal static bool TryGrant(CommandCaller caller, Supply[] grant, out Item[] items)
     {
-        Player player = caller.Player;
-        items = [];
-        // All or nothing, never spill the kit onto the ground.
-        List<int> freeSlots = new(grant.Length);
-        for (int slot = 0; slot < 50 && freeSlots.Count < grant.Length; slot++)
-            if (player.inventory[slot].IsAir)
-                freeSlots.Add(slot);
-        if (freeSlots.Count < grant.Length)
+        const int slots = 50;
+        var inventory = caller.Player.inventory;
+        items = grant.Select(entry => new Item(entry.Type, entry.Stack)).ToArray();
+
+        // Simulate merges on copies. Extra slots measure overflow without changing the player.
+        var staged = inventory.Take(slots).Select(item => item.Clone())
+            .Concat(grant.Select(_ => new Item())).ToArray();
+        foreach (var item in items)
+            InventoryTransfer.Store(staged, item.Clone());
+
+        int overflow = staged.Skip(slots).Count(item => !item.IsAir);
+        if (overflow > 0)
         {
-            caller.Reply(SentinelText.Get("CommandInventoryFull", grant.Length));
+            int free = inventory.Take(slots).Count(item => item.IsAir);
+            caller.Reply(SentinelText.Get("CommandInventoryFull", free + overflow));
             return false;
         }
 
-        items = new Item[grant.Length];
-        for (int i = 0; i < grant.Length; i++)
-        {
-            items[i] = new Item();
-            items[i].SetDefaults(grant[i].Type);
-            items[i].stack = grant[i].Stack;
-        }
-        for (int i = 0; i < grant.Length; i++)
-            player.inventory[freeSlots[i]] = items[i];
+        for (int i = 0; i < slots; i++)
+            if (inventory[i].stack != staged[i].stack || inventory[i].type != staged[i].type)
+                inventory[i] = staged[i];
         return true;
     }
 }

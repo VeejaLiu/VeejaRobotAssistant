@@ -59,8 +59,8 @@ Mining: {
 	Upgraded: Fleet upgrade · {0} level {1}
 	Stalled: Passage blocked, retrying
 	ClearingFall: Clearing fallen blocks
-	Command: /vjra mine — mining computer, three miners and supplies (single player)
-	Solo: The /vjra mine test kit is for single player. Use /robot mine status in multiplayer.
+	Command: /vjra get mine — computer, one miner, gold pickaxe and supplies
+	Solo: The /vjra get mine test kit is for single player. Use /robot mine status in multiplayer.
 	Exists: A control computer is already installed in this world.
 	RoomRequired: Place this computer in a mining control room. Check the following requirements.
 	Enclose: Enclose the room with walls, a floor and a roof. The scan stops at 8,192 interior tiles.
@@ -334,8 +334,8 @@ Fishing: {
 	Ready: Preparing to cast.
 	Reeling: Reeling in a catch!
 	BaitCount: Active bait ×{0}
-	Solo: The /vjra fish test kit is for single player. Use /robot status in multiplayer.
-	Command: /vjra fish grants a Fishing Sentinel, a rod and 50 bait.
+	Solo: The /vjra get fish test kit is for single player. Use /robot status in multiplayer.
+	Command: /vjra get fish — fishing robot, pole and 20 bait
 }
 
 NPCs: {
@@ -639,14 +639,14 @@ Combat: {
 	WoodlandGranted: Granted a Folded Woodland Sentinel.
 	CommandInventoryFull: Free {0} regular inventory slots before claiming the kit. Nothing was granted.
 	CommandDescription: Select robot test equipment, farming supplies, or robot actions under /vjra.
-	CommandKits: Single player only · /vjra all (all five robot types and supplies) | /vjra init garden | /vjra init woodland
+	CommandKits: Single player only · /vjra get all (starter kit · 22) | robots (robots and computer · 6) | full (full kit · 44)
 	TestSolo: Single player only
 	KitGranted: Test kit granted for {0}.
-	CommandUsage: /vjra garden (default) | woodland | seeds | init (both robots and farming supplies)
+	CommandUsage: /vjra get garden (gardening) | woodland (forestry) | seeds (7 seeds) | chips (8 chips) | upgrade (upgrades)
 	CommandGarden: /vjra status (s) or recall (r) for the first Garden Sentinel | name <name> for the nearest within 12 tiles
-	CommandCombat: /vjra combat kit (default, single player only) | robot for MK-I only
-	CommandSupplies: /vjra combat weapon (bow) | ammo (arrows) | chip (Fire Control I)
-	ChassisGranted: Granted a folded MK-I Combat Sentinel. Use /vjra combat for the full starter kit.
+	CommandCombat: /vjra get combat kit (default, single player only) | robot for MK-I only
+	CommandSupplies: /vjra get combat weapon (bow) | ammo (arrows) | chip (Fire Control I)
+	ChassisGranted: Granted a folded MK-I Combat Sentinel. Use /vjra get combat for the full starter kit.
 	StarterKitGranted: Granted MK-I, a wooden bow, 200 wooden arrows and a Fire Control Chip I. Deploy it and open Manage to fit the bow and ammo.
 	Tier: Combat chassis tier: MK-{0}
 	Title: Combat Sentinel  /  MK-{0}

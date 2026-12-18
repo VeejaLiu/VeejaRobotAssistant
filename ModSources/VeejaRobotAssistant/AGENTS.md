@@ -24,10 +24,9 @@ Run the offline checks listed in [architecture](docs/architecture.md#content), t
 
 1. In tModLoader, open **Workshop → Develop Mods** and use **Build + Reload** for this project. (`dotnet build` also works because of the imported targets, but in-game reload is the normal workflow.)
 2. Debug chat commands (see `Common/Commands/RobotAssistantCommand.cs`):
-   - `/vjra` — receive the remote (Journey Mode testing)
-   - `/vjra seeds` — 25 of each of the seven potion-herb seeds
-   - `/vjra init` — full test kit (both farming remotes, seeds, 50 clay pots, Dirt Rod)
-   - `/vjra combat [kit|robot|weapon|ammo|chip]` — grant single-player combat test equipment; `/vjra help` lists the shared command options.
+   - `/vjra get all` — basic kits, up to 22 slots. `/vjra get full` — original 44-slot kit.
+   - `/vjra get robots` — five robots and a mining computer. Use `/vjra help` for individual kits.
+   - `/vjra get combat [kit|robot|weapon|ammo|chip]` — single-player combat equipment.
    - `/vjra status` or `/vjra s` — status dump (farm center, position, queued work, seed stock)
    - `/vjra recall` or `/vjra r` — recall shortcut (development only)
 3. Debug logging: client config **Veeja Robot Assistant → Enable debug logging** writes scan/task summaries to chat and a full per-planter snapshot to the tModLoader client log. It is disabled by default; automation errors are always logged.

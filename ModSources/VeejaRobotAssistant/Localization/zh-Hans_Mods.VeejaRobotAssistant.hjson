@@ -59,8 +59,8 @@ Mining: {
 	Upgraded: 全队升级完成 · {0} 已升至 {1} 级
 	Stalled: 通路受阻，等待重试
 	ClearingFall: 清理落沙
-	Command: /vjra mine — 采矿控制电脑、三台采矿机器人及补给（仅限单人）
-	Solo: /vjra mine 测试套装仅限单人。联机请使用 /robot mine status。
+	Command: /vjra get mine — 采矿电脑、1 台矿机、金镐和补给
+	Solo: /vjra get mine 测试套装仅限单人。联机请使用 /robot mine status。
 	Exists: 这个世界已经有一台采矿控制电脑。
 	RoomRequired: 采矿电脑需要放在采矿控制室内。请检查以下条件：
 	Enclose: 空间未封闭或超过 8192 格的检查范围。请检查地板、屋顶和两侧是否有缺口。
@@ -334,8 +334,8 @@ Fishing: {
 	Ready: 准备抛竿。
 	Reeling: 鱼上钩了，正在收线！
 	BaitCount: 当前鱼饵 ×{0}
-	Solo: /vjra fish 测试套装仅限单人。联机请使用 /robot status。
-	Command: /vjra fish 领取钓鱼哨兵、鱼竿和 50 份鱼饵。
+	Solo: /vjra get fish 测试套装仅限单人。联机请使用 /robot status。
+	Command: /vjra get fish — 钓鱼哨兵、鱼竿和 20 份鱼饵
 }
 
 NPCs: {
@@ -639,14 +639,14 @@ Combat: {
 	WoodlandGranted: 已发放折叠林地巡卫。
 	CommandInventoryFull: 请先空出 {0} 个普通背包格；本次未发放任何物品。
 	CommandDescription: 使用 /vjra 领取机器人测试装备和农用物品，或执行机器人操作。
-	CommandKits: 仅限单人 · /vjra all (五类机器人和全套补给) | /vjra init garden | /vjra init woodland
+	CommandKits: 仅限单人 · /vjra get all (基础套装 · 22) | robots (五类机器人和电脑 · 6) | full (完整套装 · 44)
 	TestSolo: 仅限单人
 	KitGranted: 已发放 {0} 测试套装。
-	CommandUsage: /vjra garden 园艺机器人（默认） | woodland 伐木机器人 | seeds 种子 | init 农林套装
+	CommandUsage: /vjra get garden (种植) | woodland (伐木) | seeds (七种种子) | chips (八种芯片) | upgrade (升级材料)
 	CommandGarden: /vjra status (s) 查看第一台园艺机器人 | recall (r) 收回第一台 | name <名字> 重命名 12 格内最近的一台
-	CommandCombat: /vjra combat kit 完整套装（默认，仅单人） | robot 仅领取 MK-I 机体
-	CommandSupplies: /vjra combat weapon 木弓 | ammo 木箭 | chip 火控芯片 I
-	ChassisGranted: 已发放折叠战斗哨兵 MK-I。输入 /vjra combat 可领取整套基础装备。
+	CommandCombat: /vjra get combat kit 完整套装（默认，仅单人） | robot 仅领取 MK-I 机体
+	CommandSupplies: /vjra get combat weapon 木弓 | ammo 木箭 | chip 火控芯片 I
+	ChassisGranted: 已发放折叠战斗哨兵 MK-I。输入 /vjra get combat 可领取整套基础装备。
 	StarterKitGranted: 已发放 MK-I、木弓、200 支木箭、火控芯片 I。部署后右键管理，装入武器和弹药。
 	Tier: 战斗机体等级：MK-{0}
 	Title: 战斗哨兵  /  MK-{0}

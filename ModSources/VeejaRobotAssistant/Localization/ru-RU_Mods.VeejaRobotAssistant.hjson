@@ -59,8 +59,8 @@ Mining: {
 	Upgraded: Модернизация флота · {0} уровень {1}
 	Stalled: Проход заблокирован, повторная попытка
 	ClearingFall: Очистка упавших блоков
-	Command: /vjra mine — управляющий компьютер, три шахтёрских робота и припасы (одиночная игра)
-	Solo: Только одиночная игра → /vjra mine · Сетевая игра → /robot mine status
+	Command: /vjra get mine — компьютер, один шахтёр, золотая кирка и припасы
+	Solo: Только одиночная игра → /vjra get mine · Сетевая игра → /robot mine status
 	Exists: В этом мире уже установлен управляющий компьютер.
 	RoomRequired: Поместите этот компьютер в диспетчерскую. Проверьте следующие требования.
 	Enclose: Закройте комнату стенами, полом и крышей. Сканирование останавливается на 8 192 внутренней плитки.
@@ -334,8 +334,8 @@ Fishing: {
 	Ready: Готовимся к кастингу.
 	Reeling: Попался в ловушку!
 	BaitCount: Активная приманка ×{0}
-	Solo: Только одиночная игра → /vjra fish · Сетевая игра → /robot status
-	Command: /vjra fish дарует Рыболовный Страж, удочку и приманку 50.
+	Solo: Только одиночная игра → /vjra get fish · Сетевая игра → /robot status
+	Command: /vjra get fish — робот-рыбак, удочка и 20 наживок
 }
 
 NPCs: {
@@ -639,14 +639,14 @@ Combat: {
 	WoodlandGranted: Получен сложенный лесной страж.
 	CommandInventoryFull: Для набора освободите обычные ячейки инвентаря ({0}). Ничего не выдано.
 	CommandDescription: Выберите оборудование для тестирования роботов, сельскохозяйственные принадлежности или действия роботов в соответствии с /vjra.
-	CommandKits: Только для одиночной игры · /vjra all (все пять типов роботов и припасы) | /vjra init garden | /vjra init woodland
+	CommandKits: Только для одиночной игры · /vjra get all (базовый набор · 22) | robots (роботы и компьютер · 6) | full (полный набор · 44)
 	TestSolo: Только для одиночной игры
 	KitGranted: Выдан тестовый набор по команде {0}.
-	CommandUsage: /vjra garden (по умолчанию) | woodland | seeds | init (Оба робота и припасы)
+	CommandUsage: /vjra get garden (садоводство) | woodland (рубка) | seeds (7 видов семян) | chips (8 чипов) | upgrade (улучшения)
 	CommandGarden: Первый садовый страж → /vjra status (s) | recall (r) · Ближайший в радиусе 12 блоков → name <name>
-	CommandCombat: /vjra combat kit (по умолчанию, Только одиночная игра) | robot (MK-I)
-	CommandSupplies: /vjra combat weapon (лук) | ammo (стрелы) | chip (Чип управления огнём I)
-	ChassisGranted: Предоставили складной MK-I боевой стража. Используйте /vjra combat для полного стартового комплекта.
+	CommandCombat: /vjra get combat kit (по умолчанию, Только одиночная игра) | robot (MK-I)
+	CommandSupplies: /vjra get combat weapon (лук) | ammo (стрелы) | chip (Чип управления огнём I)
+	ChassisGranted: Предоставили складной MK-I боевой стража. Используйте /vjra get combat для полного стартового комплекта.
 	StarterKitGranted: Получено · MK-I, деревянный лук, 200 деревянных стрел, Чип управления огнём I. Разместите робота и откройте управление, чтобы установить лук и боеприпасы.
 	Tier: Боевое шасси: МК-{0}
 	Title: Боевой Страж / МК-{0}

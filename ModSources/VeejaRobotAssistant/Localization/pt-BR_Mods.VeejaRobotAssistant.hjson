@@ -59,8 +59,8 @@ Mining: {
 	Upgraded: Atualização da frota · {0} nível {1}
 	Stalled: Passagem bloqueada, nova tentativa
 	ClearingFall: Limpeza de blocos caídos
-	Command: /vjra mine — computador mineiro, três mineiros e fornecimentos (jogador único)
-	Solo: Apenas um jogador → /vjra mine · Multijogador → /robot mine status
+	Command: /vjra get mine — computador, um minerador, picareta de ouro e suprimentos
+	Solo: Apenas um jogador → /vjra get mine · Multijogador → /robot mine status
 	Exists: Um computador de controle já está instalado neste mundo.
 	RoomRequired: Coloque este computador em uma sala de controle de mineração. Verifique os seguintes requisitos.
 	Enclose: Feche o quarto com paredes, um chão e um telhado. O scan pára em 8.192 azulejos interiores.
@@ -334,8 +334,8 @@ Fishing: {
 	Ready: Preparando-se para lançar.
 	Reeling: Enrolando-se em uma pegadinha!
 	BaitCount: Isca activa ×{0}
-	Solo: Apenas um jogador → /vjra fish · Multijogador → /robot status
-	Command: /vjra fish concede um Sentinela de Pesca, uma vara e 50 iscas.
+	Solo: Apenas um jogador → /vjra get fish · Multijogador → /robot status
+	Command: /vjra get fish — robô de pesca, vara e 20 iscas
 }
 
 NPCs: {
@@ -639,14 +639,14 @@ Combat: {
 	WoodlandGranted: Concedido um sentinela de bosque dobrado.
 	CommandInventoryFull: Libere {0} espaços comuns no inventário para receber o kit. Nada foi entregue.
 	CommandDescription: Selecione equipamentos de teste de robô, suprimentos agrícolas ou ações de robô sob /vjra.
-	CommandKits: Apenas no modo individual · /vjra all (os cinco tipos de robôs e suprimentos) | /vjra init garden | /vjra init woodland
+	CommandKits: Apenas no modo individual · /vjra get all (kit básico · 22) | robots (robôs e computador · 6) | full (kit completo · 44)
 	TestSolo: Apenas no modo individual
 	KitGranted: Você recebeu o kit de teste de {0}.
-	CommandUsage: /vjra garden (padrão) | woodland | seeds | init (Ambos os robôs e suprimentos)
+	CommandUsage: /vjra get garden (jardinagem) | woodland (lenha) | seeds (7 sementes) | chips (8 chips) | upgrade (melhorias)
 	CommandGarden: Primeira sentinela do jardim → /vjra status (s) | recall (r) · Mais próximo em 12 blocos → name <name>
-	CommandCombat: /vjra combat kit (padrão, Apenas um jogador) | robot (MK-I)
-	CommandSupplies: /vjra combat weapon (arco) | ammo (flechas) | chip (Chip de controle de tiro I)
-	ChassisGranted: Concedido um MK-I Sentinel de combate dobrado. Use /vjra combat para o kit de arranque completo.
+	CommandCombat: /vjra get combat kit (padrão, Apenas um jogador) | robot (MK-I)
+	CommandSupplies: /vjra get combat weapon (arco) | ammo (flechas) | chip (Chip de controle de tiro I)
+	ChassisGranted: Concedido um MK-I Sentinel de combate dobrado. Use /vjra get combat para o kit de arranque completo.
 	StarterKitGranted: Itens recebidos · MK-I, arco de madeira, 200 flechas de madeira, Chip de controle de tiro I. Posicione o robô e abra Gerenciar para equipar o arco e a munição.
 	Tier: Nível de chassis de combate: MK-{0}
 	Title: Combate Sentinel / MK-{0}
