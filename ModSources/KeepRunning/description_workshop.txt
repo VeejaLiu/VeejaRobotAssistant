@@ -6,9 +6,6 @@ Switch windows or minimize Terraria and your single-player world keeps running a
 
 [b]v1.0.0 · Single player • Client-side • No dependencies[/b]
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
-Single-player footage with focus loss simulated by a test tool.
-
 Background play is on by default. To restore automatic pausing, turn off [b]Run in background[/b] in Mod Configuration and save.
 
 [b]You can still take damage or die.[/b] Open Settings to pause, or open your inventory with Auto Pause enabled.
@@ -19,9 +16,6 @@ Background play is on by default. To restore automatic pausing, turn off [b]Run 
 切换窗口或最小化游戏后，单人世界仍按正常速度运行。
 
 [b]v1.0.0 · 单人游戏 • 客户端模组 • 无前置依赖[/b]
-
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
-单人实机画面，使用测试工具模拟窗口失焦。
 
 默认开启。想恢复切出时暂停，在模组配置中关闭[b]后台运行[/b]并保存即可。
 

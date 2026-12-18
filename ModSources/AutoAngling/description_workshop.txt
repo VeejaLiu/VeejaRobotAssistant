@@ -6,11 +6,11 @@ Stand near water with bait and press [b]K[/b] to cast, reel and recast automatic
 
 [b]v1.0.0 · Install on server and clients • No required mods • 9 in-game languages[/b]
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/reel.gif[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/auto-cast-10fps.gif[/img]
 Close the map and dialogue and clear your cursor before starting. Press [b]K[/b] again, reel manually or switch items to stop. Fishing stops if you run out of bait or select a Truffle Worm.
 
 [h2]Automatic Bug Net[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/en/guide.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/en/net-framed.png[/img]
 Craft one by hand with a Bug Net and any gem. Keep it in your inventory to catch visible critters within 12 tiles, even when you aren’t fishing.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
 The net catches bait by default. Change the catch list, bait priority, casting speed and notifications in Mod Configuration. Disable other auto-reel features to avoid conflicts.
@@ -22,11 +22,11 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 
 [b]v1.0.0 · 联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/reel.gif[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/s/auto-cast-10fps.gif[/img]
 开始前关闭地图和对话框，放下鼠标上拖着的物品。再按 [b]K[/b]、手动收线或切换物品即可停止。鱼饵耗尽或选中松露虫时会自动停止。
 
 [h2]自动虫网[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/zh/guide.png[/img]
+[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/zh/net-framed.png[/img]
 用一张虫网和任意一颗宝石徒手合成。放进随身物品栏即可捕捉 12 格内视线可达的小生物，无需开启自动钓鱼。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
 默认只捕捉鱼饵。可在模组配置中调整捕捉名单、鱼饵优先级、抛竿速度和通知。请关闭其他自动提竿功能，避免冲突。
