@@ -1,61 +1,35 @@
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/running/en/support.gif[/img]
+[b]AI disclosure[/b] I used AI to help create the artwork and write the code.
+[b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
+
 [h1]Keep Running – No Pause on Focus Loss by Veeja[/h1]
-Alt-Tab to check a recipe, answer a message or work in another window. When you come back, the sun has moved and your farms have kept working.
+Switch windows or minimize Terraria and your single-player world keeps running at normal speed.
 
 [b]v1.0.0 · Single player • Client-side • No dependencies[/b]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
-Watch the clock advance from 11:15 to 11:18 AM. These frames were captured in single player with focus loss simulated by a test tool.
+Single-player footage with focus loss simulated by a test tool.
 
-[h2]How to use it[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/switch-on.png[/img]
-[list]
-[*]Enable Keep Running – No Pause on Focus Loss by Veeja and reload mods. Background play is on by default.
-[*]Switch windows or minimize Terraria while playing.
-[*]To restore pause on focus loss, open [b]Mod Configuration → Keep Running – No Pause on Focus Loss by Veeja[/b], turn off [b]Run in background[/b] and save. The change takes effect immediately.
-[/list]
+Background play is on by default. To restore automatic pausing, turn off [b]Run in background[/b] in Mod Configuration and save.
 
-[h2]When you need a break[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/running/en/guide.png[/img]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/switch-off.png[/img]
-[b]Your character can still take damage or die.[/b] Open Settings to pause before stepping away. Opening your inventory with Auto Pause enabled also pauses the game. Multiplayer and game speed are unchanged.
+[b]You can still take damage or die.[/b] Open Settings to pause, or open your inventory with Auto Pause enabled.
 
-Bug reports need the tModLoader version, game mode and steps to reproduce.
-
-[h2]More Mods by Veeja[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running[/url]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/running/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue[/url]
-Enjoying the mod? A thumbs up or a favorite helps. Thanks for playing!
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/running/zh/support.gif[/img]
 [h1]后台运行[/h1]
-切出去查合成表、回消息，或把游戏最小化。回来时，太阳已经挪了位置，农场也一直在运转。
+切换窗口或最小化游戏后，单人世界仍按正常速度运行。
 
 [b]v1.0.0 · 单人游戏 • 客户端模组 • 无前置依赖[/b]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/time.gif[/img]
-看右上角的时钟，从上午 11:15 走到 11:18。这组单人游戏实机帧由测试工具模拟失焦时截取。
+单人实机画面，使用测试工具模拟窗口失焦。
 
-[h2]使用方法[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/switch-on.png[/img]
-[list]
-[*]启用 「后台运行」 并重载模组，默认开启后台运行。
-[*]进入单人世界，关闭设置后切换窗口或最小化游戏。
-[*]想恢复失焦暂停时，进入 [b]模组配置 → 「后台运行」[/b]，关闭 [b]后台运行[/b] 并保存。无需重载。
-[/list]
+默认开启。想恢复切出时暂停，在模组配置中关闭[b]后台运行[/b]并保存即可。
 
-[h2]需要暂停时怎么办？[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/running/zh/guide.png[/img]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/switch-off.png[/img]
-[b]角色在后台仍可能受伤或死亡。[/b] 需要暂停时，请先打开游戏内设置。开启原版自动暂停后，打开背包也能暂停。模组不会加快游戏时间，也不改变多人游戏规则。
+[b]角色在后台仍可能受伤或死亡。[/b]离开前可打开设置暂停。开启自动暂停后，打开背包也能暂停。
 
-反馈问题，请附上加载器版本、游戏模式和复现步骤。
-
-[h2]Veeja 的更多模组[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 自动钓鱼[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ 后台运行[/url]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/running/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 反馈问题[/url]
-喜欢这个模组的话，欢迎点赞和收藏。感谢支持！
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue / 反馈问题[/url]
+
+[h2]More Mods by Veeja · 更多模组[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]

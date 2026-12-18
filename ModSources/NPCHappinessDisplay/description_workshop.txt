@@ -1,53 +1,41 @@
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/en/support.gif[/img]
+[b]AI disclosure[/b] I used AI to help create the artwork and write the code.
+[b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
+
 [h1]NPC Happiness Display by Veeja[/h1]
-[b]Why does the Goblin Tinkerer charge so much?[/b]
-Talk to a housed NPC. A checklist below the dialogue buttons shows what affects the price and which neighbors might help. The mod only reads the game’s prices.
+Talk to a housed NPC to see buy and sell price multipliers below the dialogue buttons, along with happiness bonuses and penalties.
+The mod leaves prices and housing rules unchanged.
 
 [b]v1.0.0 · Client only · No dependencies · 9 languages[/b]
 
-[h2]Read the price before you move a house[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/en/guide.png[/img]
-[b]Buy[/b] is what you pay. At 79%, an item worth 100 copper costs 79 before other discounts. [b]Sell[/b] is what the NPC pays you. Green checks mark active discounts. Orange crosses show preferences you haven’t met. Red text explains a price increase.
+Green checks show active discounts.
+Orange crosses mark unmet preferences.
+Red text explains price increases.
 
-[h2]One tile changes the price[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/town.gif[/img]
-We moved the Nurse from 25 to 24 tiles away from the Merchant in a test world. His buy price fell from 89% to 84%. With seven neighbors, crowding pushed it up to 107%.
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/crowding.png[/img]
+After moving a housing flag, close and reopen the dialogue to refresh.
 
-[b]A neighbor at 24 tiles counts. At 25 tiles, they don’t.[/b] Move the housing flag, then close and reopen dialogue to refresh the panel. Once you reach 75%, you can ignore the remaining orange crosses.
+See the Wiki below for happiness and distance rules. When reporting a bug, include your tModLoader version, game mode and steps to reproduce.
 
-Bug reports need the tModLoader version, game mode and steps to reproduce.
-
-[h2]More Mods by Veeja[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running[/url]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/town/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue[/url]
-Enjoying the mod? A thumbs up or a favorite helps. Thanks for playing!
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/zh/support.gif[/img]
 [h1]NPC 幸福度显示[/h1]
-[b]哥布林工匠为什么收得这么贵？[/b]
-与已入住的 NPC 对话，按钮下方就会列出哪些条件让你省了钱、哪些邻居值得搬近一点。模组只显示信息，不改交易价格和住房规则。
+与已入住的 NPC 对话时，在按钮下方直接显示当前买卖价格倍率，以及各项幸福度加成和惩罚。
+只显示信息，不修改原版价格与住房规则。
 
 [b]v1.0.0 · 仅客户端安装 · 无前置依赖 · 九种语言[/b]
 
-[h2]搬家前，先看价格清单[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/town/zh/guide.png[/img]
-「买入」是你付给商人的钱。显示 79% 时，原价 100 铜币的商品在其他折扣前只要 79 铜币。「卖出」是商人付给你的钱。绿色对号表示优惠已生效，橙色叉号表示偏好还未满足，红字会说明涨价原因。
+绿色对号表示已生效的优惠，
+橙色叉号表示未满足的偏好，
+红字表示涨价原因。
 
-[h2]只差一格，价格就变了[/h2]
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/town.gif[/img]
-测试世界中，护士和商人的住房间距从 25 格缩短到 24 格，买入价格就从 89% 降到 84%。再看下图，附近挤了七位邻居，价格涨到了 107%。
-[img]https://veejaliu.github.io/VeejaTerrariaMods/s/crowding.png[/img]
+移动住房旗帜后，关闭对话再重新交谈即可刷新。
 
-[b]相距 24 格算邻居，25 格就不算了。[/b]移动住房旗帜后，关闭对话再重新交谈即可刷新。价格已经降到 75% 时，不用再为剩下的橙色叉号搬家。
+想了解完整的 NPC 幸福度与距离规则，请查看下方 Wiki。反馈问题请附上 tModLoader 版本、游戏模式和复现步骤。
 
-反馈问题，请附上加载器版本、游戏模式和复现步骤。
-
-[h2]Veeja 的更多模组[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 自动钓鱼[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ 后台运行[/url]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/town/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 反馈问题[/url]
-喜欢这个模组的话，欢迎点赞和收藏。感谢支持！
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue / 反馈问题[/url]
+
+[h2]More Mods by Veeja · 更多模组[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]

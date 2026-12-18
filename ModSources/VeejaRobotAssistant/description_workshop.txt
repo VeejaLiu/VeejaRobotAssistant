@@ -1,124 +1,59 @@
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/support.gif[/img]
+[b]AI disclosure[/b] I used AI to help create the artwork and write the code.
+[b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
+
 [h1]Robot Assistant by Veeja[/h1]
-[b]Start with three clay pots. Build a mining fleet.[/b]
-Leave a Garden Sentinel in charge of your herbs and take a Combat Sentinel underground. When you get back, check the catch at the lake and see how far your miners have dug.
+Build robots to harvest herbs, cut trees, fish, mine or guard you.
+
 [b]v0.2.0  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
-[h1]Your first robot[/h1]
 [b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/blank.png[/img]
-
 [b]2. Choose a permanent profession at the same anvil.[/b]
-For a Garden Sentinel, add 3 Daybloom Seeds and 3 Clay Pots. No wire needed.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/jobs.png[/img]
+[b]3. Deploy the robot.[/b] In single player, choose Manage to adjust its work area. Recall preserves its name and inventory.
 
-[b]3. Deploy it in the middle of your garden.[/b]
-In single player, talk to it and choose Manage to set the work area and add seeds. Recall it to move it without losing its name or inventory.
-
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/calc.png[/img][/url]
-
-[h1]Meet the team[/h1]
-[h2]Garden Sentinel[/h2]
-Harvests herbs and replants pots and planter boxes using stored seeds.
+[b]Garden Sentinel[/b] harvests herbs and replants using stored seeds.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/garden.html]Guide[/url]
-
-[h2]Woodland Sentinel[/h2]
-Cuts down trees and plants the acorns you supply.
+[b]Woodland Sentinel[/b] cuts trees and replants using supplied acorns.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/woodland.html]Guide[/url]
-
-[h2]Fishing Sentinel[/h2]
-Give it a rod and bait. Come back to collect the catch in bulk.
+[b]Fishing Sentinel[/b] needs a rod and bait. Collect catches in bulk.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/angler.html]Guide[/url]
-
-[h2]Mining Sentinel[/h2]
-Build a mining computer and put a spare pickaxe in Upgrades. The whole fleet shares it. Removing it pauses digging.
+[b]Mining Sentinel[/b] uses the shared pickaxe in the mining computer’s Upgrades tab. Removing it stops the fleet.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/mining.html]Guide[/url]
-
-[h2]Combat Sentinel[/h2]
-Guard your base, patrol a route or bring an escort on your next expedition.
+[b]Combat Sentinel[/b] guards, patrols or escorts you.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/combat.html]Guide[/url]
 
-[h1]Multiplayer[/h1]
-Install the same build on the server and all clients. [b]Nearby players can take items and recall shared robots.[/b] Play with people you trust. Type [b]/robot status[/b] to find a nearby robot’s ID. Wait for the server’s reply before moving items.
-[url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/online.html]Multiplayer commands[/url]
+[b]Multiplayer[/b] Match server and client versions. Nearby players can take items and recall shared robots. Play with trusted friends.
 
-[h2]Feedback[/h2]
-Include your tModLoader version, game mode and steps to reproduce.
-
-[b]Languages[/b]
-English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese and Russian. Some translations are machine-assisted.
-
-[h2]More Mods by Veeja[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running[/url]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue[/url]
-Enjoying the mod? A thumbs up or a favorite helps. Thanks for playing!
 
-[img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/support.gif[/img]
 [h1]机器人助手[/h1]
-[b]从三个粘土盆开始，慢慢组建自己的采矿队。[/b]
-把药草园交给花圃巡卫，带上战斗哨兵下洞探险。回家时，顺路去湖边收鱼，再看看矿队今天挖到了哪儿。
+让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。
+
 [b]v0.2.0 · 公开测试版 · 单人和多人 · 九种语言[/b]
 
-[h1]第一台机器人[/h1]
-[b]1. 制作空白机器人[/b]
-在铁砧或铅砧旁，用铁锭或铅锭 ×10、铜锭或锡锭 ×10、任意木材 ×10、坠落之星 ×1 制作空白机器人。
+[b]1. 在铁砧或铅砧旁制作空白机器人。[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/blank.png[/img]
-
-[b]2. 在同一座砧上选择职业[/b]
-空白机器人加 3 颗太阳花种子和 3 个粘土盆，就能做出折叠花圃巡卫。职业选定后无法更换，全程不用电线。
+[b]2. 在同一座砧上选择职业，选定后无法更换。[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/jobs.png[/img]
+[b]3. 放置机器人。[/b]单人模式下，点「管理」调整工作范围。收回时保留名字和库存。
 
-[b]3. 部署花圃巡卫[/b]
-站在花圃中央使用折叠花圃巡卫。单人模式下，与它对话，点「管理」调整工作范围，再往仓库里放些种子。收回后，名字、库存和职业都会保留。
-
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/craft.html][img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/calc.png[/img][/url]
-
-[h1]五种机器人[/h1]
-[h2]花圃巡卫[/h2]
-收割药草，用库存里的种子补种空花盆和种植箱。
+[b]花圃巡卫[/b]收割药草，用库存里的种子补种。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/garden.html]中文攻略[/url]
-
-[h2]林地巡卫[/h2]
-砍伐树木，给它备好橡实，它还会种下新树苗。
+[b]林地巡卫[/b]砍伐树木，备好橡实还能补种树苗。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/woodland.html]中文攻略[/url]
-
-[h2]钓鱼哨兵[/h2]
-备好钓竿和鱼饵，让它在岸边钓鱼。回来时可以批量取回鱼获。
+[b]钓鱼哨兵[/b]装上钓竿和鱼饵即可钓鱼，渔获可批量取回。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/angler.html]中文攻略[/url]
-
-[h2]采矿哨兵[/h2]
-单独制作采矿控制电脑，在「升级」页放入一把工作镐。整支矿队共用这把镐，取下后就会停工。
+[b]采矿哨兵[/b]共用采矿控制电脑「升级」页里的工作镐，取下后整支矿队停工。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/mining.html]中文攻略[/url]
-
-[h2]战斗哨兵[/h2]
-驻守基地、在指定区域巡逻，或编队护送你深入地下。
+[b]战斗哨兵[/b]可驻守、巡逻或随行护卫。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/combat.html]中文攻略[/url]
 
-[h1]和朋友一起玩[/h1]
-服务器与所有玩家请安装同一版本。[b]附近玩家可以取走仓库物品，也可以召回共享机器人。[/b]建议和信任的朋友一起玩。输入 [b]/robot status[/b] 查询附近的机器人编号，等服务器回复后再移动物品。
-[url=https://veejaliu.github.io/VeejaTerrariaMods/robots/online.html]联机命令速查[/url]
+[b]联机提醒[/b] 服务器与客户端版本须一致。附近玩家可以取走物品、召回共享机器人，建议和信任的朋友一起玩。
 
-[h2]问题反馈[/h2]
-请附上 tModLoader 版本、单人或多人模式，以及重现问题的操作步骤。
-
-[b]语言支持[/b]
-英语、简体中文、德语、西班牙语、法语、意大利语、波兰语、巴西葡萄牙语和俄语。部分译文使用机器辅助翻译。
-
-[h2]Veeja 的更多模组[/h2]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 自动钓鱼[/url]
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ 后台运行[/url]
 [url=https://veejaliu.github.io/VeejaTerrariaMods/robots/]📖 Wiki[/url]
-[url=https://github.com/VeejaLiu/VeejaTerrariaMods]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 反馈问题[/url]
-喜欢这个模组的话，欢迎点赞和收藏。感谢支持！
+[url=https://github.com/VeejaLiu/VeejaTerrariaMods]💻 GitHub[/url] [url=https://github.com/VeejaLiu/VeejaTerrariaMods/issues]🐛 Report an issue / 反馈问题[/url]
+
+[h2]More Mods by Veeja · 更多模组[/h2]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223]🤖 Robot Assistant / 机器人助手[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725]🎣 Auto Fishing / 自动钓鱼[/url]
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220]🏠 NPC Happiness Display / NPC 幸福度显示[/url] · [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647]⏳ Keep Running / 后台运行[/url]
