@@ -160,17 +160,26 @@ public sealed partial class RobotManagementSystem
             Label(14, 8, 254, () => Text("CenterTitle"), Accent, true);
             Label(307, 8, 255, () => Text("SizeTitle"), Accent, true);
 
-            void Row(int x, int y, string key, Func<int> value, string less, string more, Action<int> change)
+            Label(14, 41, 70, () => Text("CenterX"), left: true);
+            Label(86, 41, 46, () => robot.WorkCenter.X.ToString(), Color.Gold);
+            Label(14, 83, 70, () => Text("CenterY"), left: true);
+            Label(86, 83, 46, () => robot.WorkCenter.Y.ToString(), Color.Gold);
+
+            // Match the inverted T of a keyboard. Tile Y increases downwards.
+            Button(184, 36, 40, () => "↑", () => owner.MoveWorkArea(0, -1));
+            Button(138, 78, 40, () => "←", () => owner.MoveWorkArea(-1, 0));
+            Button(184, 78, 40, () => "↓", () => owner.MoveWorkArea(0, 1));
+            Button(230, 78, 40, () => "→", () => owner.MoveWorkArea(1, 0));
+
+            void SizeRow(int y, string key, Func<int> value, Action<int> change)
             {
-                Label(x, y + 5, 88, () => Text(key), left: true);
-                Button(x + 92, y, 39, () => less, () => change(-1));
-                Label(x + 132, y + 5, 83, () => value().ToString(), Color.Gold);
-                Button(x + 216, y, 39, () => more, () => change(1));
+                Label(307, y + 5, 88, () => Text(key), left: true);
+                Button(399, y, 39, () => "−", () => change(-1));
+                Label(439, y + 5, 83, () => value().ToString(), Color.Gold);
+                Button(523, y, 39, () => "+", () => change(1));
             }
-            Row(14, 36, "CenterX", () => robot.WorkCenter.X, "←", "→", d => owner.MoveWorkArea(d, 0));
-            Row(14, 78, "CenterY", () => robot.WorkCenter.Y, "↑", "↓", d => owner.MoveWorkArea(0, d));
-            Row(307, 36, "AreaWidth", () => robot.WorkAreaRadius * 2 + 1, "−", "+", d => owner.AdjustWorkAreaSize(d, 0));
-            Row(307, 78, "AreaHeight", () => robot.WorkAreaHeight * 2 + 1, "−", "+", d => owner.AdjustWorkAreaSize(0, d));
+            SizeRow(36, "AreaWidth", () => robot.WorkAreaRadius * 2 + 1, d => owner.AdjustWorkAreaSize(d, 0));
+            SizeRow(78, "AreaHeight", () => robot.WorkAreaHeight * 2 + 1, d => owner.AdjustWorkAreaSize(0, d));
 
             Button(0, 136, 283, () => Text(robot.ShowWorkArea ? "HideWorkArea" : "ShowWorkArea"), owner.ToggleWorkArea);
             if (robot is GardenSentinelRobot)
