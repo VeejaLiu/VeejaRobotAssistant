@@ -507,13 +507,23 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: "背景マイニングログ"
-			Tooltip: "採掘作業と進捗、障害を client.log に記録します。チャットや速度には影響しません。初期設定はオフです。"
+			Label: "ロボットのバックグラウンドログ"
+			Tooltip: "採掘・菜園・森林ロボットの作業と移動をチャットに出さず client.log に記録します。初期設定はオンです。"
 		}
 
 		EnableDebugLogging: {
-			Label: "デバッグロギングを有効にする"
-			Tooltip: "ロボットのスキャンやタスクイベントをクライアントログに書き出し、チャットへの要約を送信します。デフォルトでは無効になっています。エラーは常に記録されます。背景採掘ログはマイニング診断を個別に制御します。"
+			Label: "デバッグチャットと詳細"
+			Tooltip: "チャットに概要を表示し、ログが有効なら鉢の確認も記録します。初期設定はオフです。"
+		}
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: "サーバー設定"
+		HostOnly: "上限を変更できるのはホストのみです。"
+		DeploymentLimit: {
+			Label: "配置台数の上限"
+			Tooltip: "ワールドごとに1～32台（初期値8台）。上限を下げても配置済みのロボットと荷物は残ります。"
 		}
 	}
 
@@ -563,10 +573,24 @@ Configs: {
 			Label: "鉱山のプレビューを表示する"
 			Tooltip: "鉱山を管理しながら、最初の3つのレベルをオーバーレイします。"
 		}
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: "Veejaロボットアシスタント"
+		Headers: {
+			General: "共通設定"
+			Garden: "園芸ロボット"
+			Woodland: "伐採ロボット"
+		}
+		Mining: {
+			Label: "採掘ロボット"
+			Tooltip: "ロープ、照明、帰還、坑道プレビューを設定します。"
+		}
+		Developer: {
+			Label: "開発者設定"
+			Tooltip: "採掘テストとデバッグログ。"
+		}
+		DisplayName: "ロボット設定"
 		ScanIntervalSeconds: {
 			Label: "スキャン間隔(秒)"
 			Tooltip: "アイドルロボットは、新しい作業のために割り当てられた領域を検査する方法。"

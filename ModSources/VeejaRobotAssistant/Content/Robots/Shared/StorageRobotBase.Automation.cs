@@ -29,6 +29,22 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
             NPC.velocity = Vector2.Zero;
         UpdateRepairs();
         RunAutomationAI();
+#if VEEJA_DEV
+        if (Vector2.DistanceSquared(NPC.Center, lastMotionAnchor) >= 1f)
+        {
+            lastMotionAnchor = NPC.Center;
+            lastMotionTick = Main.GameUpdateCount;
+        }
+        if (Main.netMode != NetmodeID.MultiplayerClient && ++aiHeartbeatTimer >= 300)
+        {
+            aiHeartbeatTimer = 0;
+            string state = Rebuilding ? "rebuilding" : Recovering ? "recovering" :
+                interactionWasOpen ? "interaction" : !enabled ? "paused" :
+                currentJob.HasValue ? "working" : idleResting ? "resting" : "patrolling";
+            Log($"state={state} job={currentJob} queued={jobs.Count} jobTicks={activeJobTimer} stationaryTicks={Main.GameUpdateCount - lastMotionTick} " +
+                $"idleTicksLeft={idleBehaviorTimer} patrolX={idleTargetX / 16f:0.0} velocity={NPC.velocity} collision={NPC.collideX},{NPC.collideY}");
+        }
+#endif
         if (Main.netMode != NetmodeID.MultiplayerClient)
         {
             float pause = !enabled || Recovering || interactionWasOpen ? 1 : 0;
@@ -96,14 +112,6 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         // Nearby drops behave like vanilla player pickups: items visibly fly toward the robot
         // and are only transferred after reaching it. Distant drops still become walk-to jobs.
         AttractNearbyItems();
-
-        // A compact heartbeat makes it clear in the debug log whether this NPC is still receiving
-        // AI ticks, without producing the per-frame noise that hid earlier movement faults.
-        if (++aiHeartbeatTimer >= 300)
-        {
-            aiHeartbeatTimer = 0;
-            Log($"AI heartbeat: position={NPC.Center.ToTileCoordinates().X},{NPC.Center.ToTileCoordinates().Y}; active={DescribeJob(currentJob)}; queued={jobs.Count}; idleResting={idleResting}.");
-        }
 
         if (currentJob is null && jobs.Count == 0 && ++scanTimer >= JobScanFrames)
         {

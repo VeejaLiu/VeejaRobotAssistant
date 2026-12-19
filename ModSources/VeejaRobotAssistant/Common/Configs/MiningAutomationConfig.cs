@@ -1,12 +1,9 @@
 using System.ComponentModel;
-using Terraria.ModLoader.Config;
 
 namespace VeejaRobotAssistant.Common.Configs;
 
-public sealed class MiningAutomationConfig : ModConfig
+public sealed class MiningAutomationConfig
 {
-    public override ConfigScope Mode => ConfigScope.ClientSide;
-
     [DefaultValue(true)]
     public bool Rope { get; set; } = true;
 

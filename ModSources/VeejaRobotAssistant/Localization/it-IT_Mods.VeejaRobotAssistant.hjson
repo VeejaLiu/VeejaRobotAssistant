@@ -530,13 +530,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: Tronchi di estrazione mineraria
-			Tooltip: Registra incarichi, progressi e ostacoli in client.log senza messaggi in chat o cambi di velocità. Disattivato di default.
+			Label: Registro dei robot
+			Tooltip: Salva attività e movimenti dei robot di miniera, giardino e bosco in client.log senza messaggi in chat. Attivo per impostazione predefinita.
 		}
 
 		EnableDebugLogging: {
-			Label: Abilita la registrazione del debug
-			Tooltip: Scrive scansioni dettagliate del robot ed eventi delle attività nel registro del client e invia riepiloghi chiave alla chat. Disabilitato per impostazione predefinita; gli errori vengono sempre registrati.
+			Label: Chat di debug e dettagli
+			Tooltip: Mostra riepiloghi in chat e aggiunge i controlli dei vasi se il registro è attivo. Disattivato per impostazione predefinita.
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: Impostazioni server
+		HostOnly: Solo chi ospita la partita può cambiare il limite.
+
+		DeploymentLimit: {
+			Label: Limite di minatori schierati
+			Tooltip: Da 1 a 32 per mondo, 8 di base. Ridurre il limite mantiene i minatori schierati e il loro carico.
 		}
 	}
 
@@ -587,10 +599,28 @@ Configs: {
 			Label: Mostra la mia anteprima
 			Tooltip: Sovrapporre i primi tre livelli durante la gestione della miniera.
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Veeja Robot Assistente
+		Headers: {
+			General: Generali
+			Garden: Robot giardiniere
+			Woodland: Robot taglialegna
+		}
+
+		Mining: {
+			Label: Robot minatore
+			Tooltip: Configura corde, luci, rientro e anteprima della miniera.
+		}
+
+		Developer: {
+			Label: Impostazioni sviluppatore
+			Tooltip: Test di estrazione e registri di debug.
+		}
+
+		DisplayName: Impostazioni robot
 
 		ScanIntervalSeconds: {
 			Label: Intervallo di scansione (secondi)

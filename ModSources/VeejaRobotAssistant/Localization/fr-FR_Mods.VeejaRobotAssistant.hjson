@@ -530,13 +530,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: Registre de l'exploitation minière de fond
-			Tooltip: Consigne les tâches, la progression et les obstacles dans client.log sans message ni changement de vitesse. Désactivé par défaut.
+			Label: Journal des robots
+			Tooltip: Enregistre les tâches et déplacements des robots de mine, de jardin et de forêt dans client.log sans message. Activé par défaut.
 		}
 
 		EnableDebugLogging: {
-			Label: Activer la journalisation du débogage
-			Tooltip: Écrit des analyses détaillées du robot et des événements de tâches dans le journal du client, et envoie des résumés clés pour discuter. Désactivé par défaut ; les erreurs sont toujours enregistrées.
+			Label: Chat de débogage et détails
+			Tooltip: Affiche des résumés dans le chat et détaille les contrôles des pots si le journal est actif. Désactivé par défaut.
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: Réglages du serveur
+		HostOnly: Seul l’hôte peut modifier la limite.
+
+		DeploymentLimit: {
+			Label: Nombre maximal de mineurs
+			Tooltip: De 1 à 32 par monde, 8 par défaut. Réduire la limite conserve les mineurs déployés et leur cargaison.
 		}
 	}
 
@@ -587,10 +599,28 @@ Configs: {
 			Label: Afficher l'aperçu de la mine
 			Tooltip: Superposez les trois premiers niveaux tout en gérant la mine.
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Assistant robot Veeja
+		Headers: {
+			General: Général
+			Garden: Robot jardinier
+			Woodland: Robot bûcheron
+		}
+
+		Mining: {
+			Label: Robot mineur
+			Tooltip: Régler les cordes, l’éclairage, le retour et l’aperçu de la mine.
+		}
+
+		Developer: {
+			Label: Paramètres de développement
+			Tooltip: Tests miniers et journaux de débogage.
+		}
+
+		DisplayName: Réglages des robots
 
 		ScanIntervalSeconds: {
 			Label: Intervalle d'analyse (secondes)

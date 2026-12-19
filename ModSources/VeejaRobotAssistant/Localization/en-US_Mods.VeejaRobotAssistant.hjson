@@ -530,13 +530,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: Background mining log
-			Tooltip: Write mining tasks, progress and obstacles to client.log without changing speed or posting to chat. Off by default.
+			Label: Robot background log
+			Tooltip: Log mining, garden and woodland tasks and movement to client.log without chat messages. On by default.
 		}
 
 		EnableDebugLogging: {
-			Label: Enable debug logging
-			Tooltip: Write robot scans and task events to the client log and send summaries to chat. Disabled by default. Errors are always logged. Background mining log controls mining diagnostics separately.
+			Label: Debug chat and details
+			Tooltip: Show chat summaries and include extra details such as planter checks when background logging is on. Off by default.
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: Server Settings
+		HostOnly: Only the host can change the deployment limit.
+
+		DeploymentLimit: {
+			Label: Miner deployment limit
+			Tooltip: Per world (1–32, default 8). Lowering the limit keeps deployed miners and their cargo.
 		}
 	}
 
@@ -587,10 +599,28 @@ Configs: {
 			Label: Show mine preview
 			Tooltip: Overlay the first three levels while managing the mine.
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Veeja Robot Assistant
+		Headers: {
+			General: General
+			Garden: Garden Robot
+			Woodland: Woodland Robot
+		}
+
+		Mining: {
+			Label: Mining Robot
+			Tooltip: Configure ropes, lights, return trips and mine previews.
+		}
+
+		Developer: {
+			Label: Developer settings
+			Tooltip: Mining tests and debug logs.
+		}
+
+		DisplayName: Robot Settings
 
 		ScanIntervalSeconds: {
 			Label: Scan interval (seconds)

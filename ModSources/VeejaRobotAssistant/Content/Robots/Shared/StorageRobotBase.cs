@@ -75,7 +75,14 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     private int interactionPauseLogTimer;
     private bool interactionWasOpen;
     private int activeJobTimer;
+#if VEEJA_DEV
     private int aiHeartbeatTimer;
+    private Vector2 lastMotionAnchor;
+    private ulong lastMotionTick;
+    private ulong logWindow;
+    private readonly HashSet<string> recentLogs = new();
+    private int suppressed;
+#endif
     private bool showWorkArea;
     private int workAreaRadius;
     private int workAreaHeight;
@@ -344,7 +351,7 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     protected int QueuedJobCount => Main.netMode == NetmodeID.MultiplayerClient ? syncedJobCount : jobs.Count;
 
 #if VEEJA_DEV
-    protected static bool DebugLogging => ModContent.GetInstance<DeveloperConfig>().EnableDebugLogging;
+    protected static bool DebugLogging => ModContent.GetInstance<RobotAssistantClientConfig>().Developer.EnableDebugLogging;
 #else
     protected static bool DebugLogging => false;
 #endif
@@ -355,8 +362,22 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
     protected void Log(string message)
     {
 #if VEEJA_DEV
-        if (DebugLogging)
-            Mod.Logger.Info($"[{CustomDisplayName} #{NPC.whoAmI}] {message}");
+        if (!ModContent.GetInstance<RobotAssistantClientConfig>().Developer.MiningLogging) return;
+        ulong tick = Main.GameUpdateCount;
+        if (tick >= logWindow)
+        {
+            if (suppressed > 0)
+                Mod.Logger.Info($"[{ErrorLogName}] tick={tick} npc={NPC.whoAmI} log-summary suppressed={suppressed}");
+            recentLogs.Clear();
+            suppressed = 0;
+            logWindow = tick + 300;
+        }
+        if (recentLogs.Count >= 40 || !recentLogs.Add(message))
+        {
+            suppressed++;
+            return;
+        }
+        Mod.Logger.Info($"[{ErrorLogName}] tick={tick} npc={NPC.whoAmI} pos={NPC.Center.ToTileCoordinates()} {message}");
 #endif
     }
 

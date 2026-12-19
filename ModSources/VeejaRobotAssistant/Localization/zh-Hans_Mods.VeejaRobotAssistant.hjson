@@ -530,13 +530,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: 采矿后台日志
-			Tooltip: 将采矿任务、进度和障碍写入 client.log，不发聊天消息，也不改变采矿速度。默认关闭。
+			Label: 机器人后台日志
+			Tooltip: 默认开启。采矿机器人、花圃和林地巡卫的任务与移动写入 client.log，不发聊天消息。
 		}
 
 		EnableDebugLogging: {
-			Label: 启用调试日志
-			Tooltip: 将机器人巡视和任务事件写入客户端日志，在聊天框显示关键摘要。默认关闭，错误始终会记录。采矿日志由“采矿后台日志”单独控制。
+			Label: 调试聊天与详细记录
+			Tooltip: 在聊天框显示调试摘要。开启后台日志时还会记录花盆等细节。默认关闭。
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: 服务器设置
+		HostOnly: 只有房主可以修改部署上限。
+
+		DeploymentLimit: {
+			Label: 采矿机器人部署上限
+			Tooltip: 每个世界可部署 1–32 台，默认 8 台。调低上限会保留已部署的机器人和背包物品。
 		}
 	}
 
@@ -587,10 +599,28 @@ Configs: {
 			Label: 显示矿井预览
 			Tooltip: 打开管理界面时显示前三层矿道。
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Veeja 的机器人助手
+		Headers: {
+			General: 通用设置
+			Garden: 花圃机器人
+			Woodland: 伐木机器人
+		}
+
+		Mining: {
+			Label: 采矿机器人
+			Tooltip: 铺绳、照明、返航和矿井预览等自动化选项。
+		}
+
+		Developer: {
+			Label: 开发者设置
+			Tooltip: 采矿测试和调试日志。
+		}
+
+		DisplayName: 机器人设置
 
 		ScanIntervalSeconds: {
 			Label: 巡视间隔（秒）

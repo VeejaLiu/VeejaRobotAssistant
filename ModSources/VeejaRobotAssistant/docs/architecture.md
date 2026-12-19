@@ -54,15 +54,15 @@ The mining station owns one serialized Item. Single-player cursor exchange and m
 
 ## Testing
 
-Run `python3 tests/mining/run.py "/path/to/tModLoader"` from the repository root with .NET 8 and Python 3. The harness builds a temporary mod copy and starts an isolated server to check drops, sealing, falling sand and shaft routing on synthetic tiles. It loads no saved world.
+Run `python3 tests/mining/run.py "/path/to/tModLoader"` from the repository root with .NET 8 and Python 3. The harness builds a temporary mod copy and starts an isolated server to check drops, sealing, falling sand and shaft routing on synthetic tiles. It also checks the two config entries, legacy import, deployment limits and restores 32 miners with distinct cargo after lowering the limit. It loads no saved world.
 
 For a developer package, run `dotnet run --project scripts -- build --mod VeejaRobotAssistant --dev` and install from `.artifacts/dev/Mods/`. Debug alone does not enable test tools.
 
 In-game **Build + Reload** uses tModLoader’s compiler. To enable test tools locally, add `-define VEEJA_DEV` to `cli-argsConfig.txt` beside `tModLoader.dll`, then fully restart tModLoader and rebuild. Check for `/vjra get` in `/vjra help`. Both builds share the same ID, version and filename. For release, build without `--dev` and verify the package in `.artifacts/Mods/`. Never publish a developer build.
 
-Under **Developer settings**, all four options start off. Fast mining and unlimited supplies are independent and single-player only. Enable both to reproduce the previous fast test. Map updates follow validated steps in batches. Robot debug messages and background mining logs have separate switches. Old switches do not migrate. Normal warnings and errors remain available in either build.
+Under **Developer settings**, background logging starts on and the remaining options start off. Fast mining and unlimited supplies are independent and single-player only. Enable both to reproduce the previous fast test. Map updates follow validated steps in batches. Mining, garden and woodland share the MiningLogging setting. Chat summaries remain opt-in. Normal warnings and errors remain available in either build.
 
-Use a disposable Journey character and world. Enable **Debug logging** for chat summaries and per-planter details in `client.log`. On macOS the usual log folder is `~/Library/Application Support/Steam/steamapps/common/tModLoader/tModLoader-Logs/`.
+Use a disposable Journey character and world. Enable **Debug chat and details** with **Robot background log** for chat summaries and per-planter details in `client.log`. On macOS the usual log folder is `~/Library/Application Support/Steam/steamapps/common/tModLoader/tModLoader-Logs/`.
 
 In the developer build only, use `/vjra get <kit>` in single player. Compatible stacks fill first. If the remaining items do not fit, the inventory stays unchanged. Run `/vjra help` for syntax.
 
@@ -74,7 +74,7 @@ In the developer build only, use `/vjra get <kit>` in single player. Compatible 
 | `combat` | MK-I, bow, arrows and Fire Control I. Append `robot`, `weapon`, `ammo` or `chip` for one item type. |
 | `seeds` / `chips` / `upgrade` | 25 of each herb seed, all eight chips, or 70 iron bars, 70 gold bars and both retrofit kits |
 
-`/vjra get mine robot [1–50]` grants individual miners (default 1). Use `computer`, `pick` or `supplies` instead for the other parts. Only eight miners can deploy at once. `all` keeps the smaller starter kit. In developer single player, `/vjra mine upgrade max` and `/vjra mine upgrade reset` set both fleet levels to 3 or 1 without spending or refunding bars. Empty any cargo slots that would be removed first.
+`/vjra get mine robot [1–50]` grants individual miners (default 1). Use `computer`, `pick` or `supplies` instead for the other parts. The server deployment limit defaults to 8 and ranges from 1 to 32. `all` keeps the smaller starter kit. In developer single player, `/vjra mine upgrade max` and `/vjra mine upgrade reset` set both fleet levels to 3 or 1 without spending or refunding bars. Empty any cargo slots that would be removed first.
 
 In both builds, `/vjra status` (`s`) and `/vjra recall` (`r`) target the first Garden Sentinel. `/vjra name <name>` targets the nearest within 12 tiles.
 
@@ -85,3 +85,9 @@ A* routes a robot to a destination. Dijkstra compares mining jobs. Ground moveme
 Fishing calls `Projectile.FishingCheck()` with a simulated angler and copies of the tackle. A quest fish requires the Angler, an unfinished quest and a suitable location. A matching fish in the player’s inventory or the sentinel’s warehouse prevents duplicates. Enemy rolls do not spawn enemies.
 
 The adapter uses internal scene fields. When upgrading tModLoader, check biome detection and the `ModifyFishingAttempt`, `CatchFish`, `ModifyCaughtFish`, stack and bait hooks. Mods requiring a real bobber or local player can behave differently.
+
+### Woodland flight diagnostics (developer build)
+
+With **Robot background log** on, filter client.log for `[Woodland Sentinel]` and the NPC number. Each scan includes the inclusive soil bounds, eligible trees, blocked trees, planting jobs and acorns. The first three blocked trees and first unreachable planting site per scan include soil and target coordinates. Repeated messages share the existing five-second log limiter. A failed patrol or job also reports its target.
+
+`start-disconnected` or `start-blocked` means the map could not start. `map-limit` denotes the flood area cap. `no-body-space` means no nearby grid position fits the chassis. `line-blocked` means none of the open positions has a clear work line. `disconnected` means usable positions exist outside the reachable component. `route-step-failed` means a position fits but the flight step failed. These are map observations, not proof of an enclosed room. The nearest reachable node uses tile-boundary coordinates. The 5×5 terrain samples run top to bottom with / between rows, # for solid collision, . for clear and ? outside safe bounds.

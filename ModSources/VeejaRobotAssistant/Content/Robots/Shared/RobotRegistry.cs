@@ -45,7 +45,7 @@ public sealed class RobotRegistry : ModSystem
         lock (records)
             records.Remove(id);
 #if VEEJA_DEV
-        if (ModContent.GetInstance<Common.Configs.DeveloperConfig>().EnableDebugLogging)
+        if (ModContent.GetInstance<Common.Configs.RobotAssistantClientConfig>().Developer.MiningLogging)
             Mod.Logger.Info($"[RobotRegistry] Recalled {id}");
 #endif
     }
@@ -65,7 +65,7 @@ public sealed class RobotRegistry : ModSystem
             entry = new Entry { Kind = robot.NPC.ModNPC.Name };
             records.Add(robot.DeploymentId, entry);
 #if VEEJA_DEV
-            if (ModContent.GetInstance<Common.Configs.DeveloperConfig>().EnableDebugLogging)
+            if (ModContent.GetInstance<Common.Configs.RobotAssistantClientConfig>().Developer.MiningLogging)
                 Mod.Logger.Info($"[RobotRegistry] Registered {entry.Kind} {robot.DeploymentId}");
 #endif
         }
@@ -173,7 +173,7 @@ public sealed class RobotRegistry : ModSystem
                 Register(restored);
                 npc.netUpdate = true;
 #if VEEJA_DEV
-                if (ModContent.GetInstance<Common.Configs.DeveloperConfig>().EnableDebugLogging)
+                if (ModContent.GetInstance<Common.Configs.RobotAssistantClientConfig>().Developer.MiningLogging)
                     Mod.Logger.Info($"[RobotRegistry] Restored {entry.Kind} {pair.Key} at {position}");
 #endif
             }

@@ -530,13 +530,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: Logarytm górnictwa tła
-			Tooltip: Zapisuje zadania, postępy i przeszkody w client.log bez wiadomości na czacie i zmian prędkości. Domyślnie wyłączone.
+			Label: Dziennik robotów
+			Tooltip: Zapisuje zadania i ruch robotów górniczych, ogrodowych i leśnych w client.log bez wiadomości na czacie. Domyślnie włączony.
 		}
 
 		EnableDebugLogging: {
-			Label: Włącz rejestrowanie debugowania
-			Tooltip: Zapisuje szczegółowe skany robota i zdarzenia zadań w dzienniku klienta oraz wysyła najważniejsze podsumowania na czat. Domyślnie wyłączone; błędy są zawsze rejestrowane.
+			Label: Czat diagnostyczny i szczegóły
+			Tooltip: Pokazuje podsumowania na czacie i dodaje kontrole doniczek do aktywnego dziennika. Domyślnie wyłączone.
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: Ustawienia serwera
+		HostOnly: Tylko gospodarz może zmienić limit.
+
+		DeploymentLimit: {
+			Label: Limit rozmieszczonych górników
+			Tooltip: Od 1 do 32 na świat, domyślnie 8. Zmniejszenie limitu zachowuje rozmieszczonych górników i ich ładunek.
 		}
 	}
 
@@ -587,10 +599,28 @@ Configs: {
 			Label: Pokaż mój podgląd
 			Tooltip: Zakryj pierwsze trzy poziomy podczas zarządzania kopalnią.
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Asystent robota Veeja
+		Headers: {
+			General: Ogólne
+			Garden: Robot ogrodnik
+			Woodland: Robot drwal
+		}
+
+		Mining: {
+			Label: Robot górnik
+			Tooltip: Ustaw liny, oświetlenie, powroty i podgląd kopalni.
+		}
+
+		Developer: {
+			Label: Ustawienia programisty
+			Tooltip: Testy wydobycia i dzienniki debugowania.
+		}
+
+		DisplayName: Ustawienia robotów
 
 		ScanIntervalSeconds: {
 			Label: Interwał skanowania (sekundy)

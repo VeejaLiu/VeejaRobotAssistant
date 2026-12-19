@@ -530,13 +530,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: Registo de extracção de fundos
-			Tooltip: Registra tarefas, progresso e obstáculos em client.log sem mensagens no chat nem mudanças de velocidade. Desativado por padrão.
+			Label: Registro dos robôs
+			Tooltip: Grava tarefas e movimentos dos robôs de mineração, jardim e floresta em client.log sem mensagens no chat. Ativado por padrão.
 		}
 
 		EnableDebugLogging: {
-			Label: Habilitar registro de depuração
-			Tooltip: Grava varreduras detalhadas do robô e eventos de tarefas no log do cliente e envia resumos importantes para o chat. Desativado por padrão; erros são sempre registrados.
+			Label: Chat de depuração e detalhes
+			Tooltip: Mostra resumos no chat e inclui verificações dos vasos se o registro estiver ativo. Desativado por padrão.
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: Configurações do servidor
+		HostOnly: Só o anfitrião pode alterar o limite.
+
+		DeploymentLimit: {
+			Label: Limite de mineiros em campo
+			Tooltip: De 1 a 32 por mundo, padrão 8. Reduzir o limite mantém os mineiros em campo e suas cargas.
 		}
 	}
 
@@ -587,10 +599,28 @@ Configs: {
 			Label: Mostrar a antevisão da minha
 			Tooltip: Sobreponha os três primeiros níveis enquanto gerencia a mina.
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Assistente Robô Veeja
+		Headers: {
+			General: Geral
+			Garden: Robô jardineiro
+			Woodland: Robô lenhador
+		}
+
+		Mining: {
+			Label: Robô minerador
+			Tooltip: Configure cordas, luzes, retorno e prévia da mina.
+		}
+
+		Developer: {
+			Label: Configurações de desenvolvedor
+			Tooltip: Testes de mineração e registros de depuração.
+		}
+
+		DisplayName: Configurações dos robôs
 
 		ScanIntervalSeconds: {
 			Label: Intervalo de varredura (segundos)

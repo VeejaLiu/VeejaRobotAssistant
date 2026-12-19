@@ -530,13 +530,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: Antecedentes de la explotación minera
-			Tooltip: Registra tareas, progreso y obstáculos en client.log sin mensajes de chat ni cambios de velocidad. Desactivado por defecto.
+			Label: Registro de robots
+			Tooltip: Guarda tareas y movimientos de los robots de minería, jardín y bosque en client.log sin mensajes de chat. Activado por defecto.
 		}
 
 		EnableDebugLogging: {
-			Label: Habilitar el registro de depuración
-			Tooltip: Escribe escaneos detallados del robot y eventos de tareas en el registro del cliente y envía resúmenes clave al chat. Deshabilitado por defecto; Los errores siempre se registran.
+			Label: Chat de depuración y detalles
+			Tooltip: Muestra resúmenes en el chat y añade revisiones de macetas si el registro está activo. Desactivado por defecto.
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: Ajustes del servidor
+		HostOnly: Solo el anfitrión puede cambiar el límite.
+
+		DeploymentLimit: {
+			Label: Límite de mineros desplegados
+			Tooltip: De 1 a 32 por mundo, 8 por defecto. Reducir el límite conserva los mineros desplegados y su carga.
 		}
 	}
 
@@ -587,10 +599,28 @@ Configs: {
 			Label: Mostrar mi vista previa
 			Tooltip: Superar los primeros tres niveles al gestionar la mina.
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Asistente del robot Veeja
+		Headers: {
+			General: Ajustes generales
+			Garden: Robot jardinero
+			Woodland: Robot leñador
+		}
+
+		Mining: {
+			Label: Robot minero
+			Tooltip: Configura cuerdas, luces, regreso y vista previa de la mina.
+		}
+
+		Developer: {
+			Label: Opciones de desarrollo
+			Tooltip: Pruebas de minería y registros de depuración.
+		}
+
+		DisplayName: Ajustes de robots
 
 		ScanIntervalSeconds: {
 			Label: Intervalo de escaneo (segundos)

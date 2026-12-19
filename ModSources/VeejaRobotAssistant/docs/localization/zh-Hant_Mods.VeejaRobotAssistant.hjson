@@ -507,13 +507,23 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: "採礦後臺日誌"
-			Tooltip: "將採礦任務、進度與障礙寫入 client.log，不發送聊天訊息，也不改變採礦速度。預設關閉。"
+			Label: "機器人背景紀錄"
+			Tooltip: "預設開啟。採礦、花圃和林地機器人的任務與移動寫入 client.log，不發聊天訊息。"
 		}
 
 		EnableDebugLogging: {
-			Label: "啟用除錯日誌"
-			Tooltip: "將機器人巡視和任務事件寫入客戶端日誌，在聊天框顯示關鍵摘要。預設關閉，錯誤始終會記錄。採礦日誌由“採礦後臺日誌”單獨控制。"
+			Label: "除錯聊天與詳細紀錄"
+			Tooltip: "在聊天中顯示摘要。開啟背景紀錄時也記錄花盆等細節。預設關閉。"
+		}
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: "伺服器設定"
+		HostOnly: "只有房主可以修改部署上限。"
+		DeploymentLimit: {
+			Label: "採礦機器人部署上限"
+			Tooltip: "每個世界可部署 1–32 臺，預設 8 臺。調低上限會保留已部署的機器人和背包物品。"
 		}
 	}
 
@@ -563,10 +573,24 @@ Configs: {
 			Label: "顯示礦井預覽"
 			Tooltip: "開啟管理介面時顯示前三層礦道。"
 		}
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: "Veeja 的機器人助手"
+		Headers: {
+			General: "一般設定"
+			Garden: "花圃機器人"
+			Woodland: "伐木機器人"
+		}
+		Mining: {
+			Label: "採礦機器人"
+			Tooltip: "鋪繩、照明、返航和礦井預覽等自動化選項。"
+		}
+		Developer: {
+			Label: "開發者設定"
+			Tooltip: "採礦測試和偵錯記錄。"
+		}
+		DisplayName: "機器人設定"
 		ScanIntervalSeconds: {
 			Label: "巡視間隔（秒）"
 			Tooltip: "閒置機器人檢查工作範圍內新任務的固定時間間隔。"

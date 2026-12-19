@@ -1,13 +1,10 @@
 #if VEEJA_DEV
 using System.ComponentModel;
-using Terraria.ModLoader.Config;
 
 namespace VeejaRobotAssistant.Common.Configs;
 
-public sealed class DeveloperConfig : ModConfig
+public sealed class DeveloperConfig
 {
-    public override ConfigScope Mode => ConfigScope.ClientSide;
-
     [DefaultValue(false)]
     public bool FastMiningTest { get; set; }
 
@@ -17,7 +14,8 @@ public sealed class DeveloperConfig : ModConfig
     [DefaultValue(false)]
     public bool EnableDebugLogging { get; set; }
 
-    [DefaultValue(false)]
-    public bool MiningLogging { get; set; }
+    // Preserve the existing saved setting for the shared background log.
+    [DefaultValue(true)]
+    public bool MiningLogging { get; set; } = true;
 }
 #endif

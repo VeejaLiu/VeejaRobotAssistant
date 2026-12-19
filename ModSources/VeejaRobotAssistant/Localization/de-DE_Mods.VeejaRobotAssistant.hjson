@@ -524,13 +524,25 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: Background Mining Log
-			Tooltip: Aufträge, Fortschritt und Hindernisse in client.log protokollieren. Keine Chatnachrichten oder Tempoänderungen. Standardmäßig aus.
+			Label: Roboterprotokoll
+			Tooltip: Protokolliert Aufgaben und Wege der Bergbau-, Garten- und Waldroboter in client.log ohne Chatmeldungen. Standardmäßig aktiv.
 		}
 
 		EnableDebugLogging: {
-			Label: Debug-Protokollierung aktivieren
-			Tooltip: Schreibt detaillierte Scans und Aufgaben in client.log und wichtige Zusammenfassungen in den Chat. Standardmäßig aus; Fehler werden immer protokolliert.
+			Label: Debug-Chat und Details
+			Tooltip: Zeigt Zusammenfassungen im Chat und ergänzt bei aktivem Protokoll Topfprüfungen. Standardmäßig aus.
+		}
+
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: Servereinstellungen
+		HostOnly: Nur der Host kann das Limit ändern.
+
+		DeploymentLimit: {
+			Label: Maximale Anzahl an Bergbaurobotern
+			Tooltip: Pro Welt 1–32, standardmäßig 8. Beim Senken bleiben eingesetzte Roboter und ihre Ladung erhalten.
 		}
 	}
 
@@ -581,10 +593,28 @@ Configs: {
 			Label: Abbauvorschau anzeigen
 			Tooltip: Überlagern Sie die ersten drei Ebenen, während Sie die Mine verwalten.
 		}
+
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: Veeja Roboterassistent
+		Headers: {
+			General: Allgemein
+			Garden: Gartenroboter
+			Woodland: Holzfällerroboter
+		}
+
+		Mining: {
+			Label: Bergbauroboter
+			Tooltip: Seile, Beleuchtung, Rückkehr und Minenvorschau einstellen.
+		}
+
+		Developer: {
+			Label: Entwicklereinstellungen
+			Tooltip: Bergbautests und Debug-Protokolle.
+		}
+
+		DisplayName: Robotereinstellungen
 
 		ScanIntervalSeconds: {
 			Label: Scanintervall (Sekunden)

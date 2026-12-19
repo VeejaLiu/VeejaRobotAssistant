@@ -507,13 +507,23 @@ Configs: {
 		}
 
 		MiningLogging: {
-			Label: "배경 광산 로그"
-			Tooltip: "채굴 작업, 진행 상황과 장애물을 client.log에 기록합니다. 채팅과 속도에는 영향을 주지 않습니다. 기본값은 꺼짐입니다."
+			Label: "로봇 백그라운드 로그"
+			Tooltip: "채팅 없이 채굴, 정원, 숲 로봇의 작업과 이동을 client.log에 기록합니다. 기본값은 켜짐입니다."
 		}
 
 		EnableDebugLogging: {
-			Label: "Enable debug 로깅"
-			Tooltip: "클라이언트 로그에 로봇 스캔 및 작업 이벤트를 작성하고 채팅에 summaries를 보냅니다. 기본적으로 비활성화합니다. 오류는 항상 로그인됩니다. 배경 광산 로그 제어 마이닝 진단 별도로."
+			Label: "디버그 채팅 및 세부 정보"
+			Tooltip: "채팅에 요약을 표시하고 로그가 켜져 있으면 화분 검사도 기록합니다. 기본값은 꺼짐입니다."
+		}
+		Tooltip: ""
+	}
+
+	MiningFleetConfig: {
+		DisplayName: "서버 설정"
+		HostOnly: "호스트만 배치 한도를 변경할 수 있습니다."
+		DeploymentLimit: {
+			Label: "최대 배치 수"
+			Tooltip: "세계당 1~32대(기본 8대). 한도를 낮춰도 배치된 로봇과 적재물은 유지됩니다."
 		}
 	}
 
@@ -563,10 +573,24 @@ Configs: {
 			Label: "내 미리보기"
 			Tooltip: "광산을 관리하면서 첫 3단계를 오버레이합니다."
 		}
+		Tooltip: ""
 	}
 
 	RobotAssistantClientConfig: {
-		DisplayName: "Veeja 로봇 보조"
+		Headers: {
+			General: "일반"
+			Garden: "원예 로봇"
+			Woodland: "벌목 로봇"
+		}
+		Mining: {
+			Label: "채굴 로봇"
+			Tooltip: "로프, 조명, 복귀 및 광산 미리보기를 설정합니다."
+		}
+		Developer: {
+			Label: "개발자 설정"
+			Tooltip: "채굴 테스트 및 디버그 로그입니다."
+		}
+		DisplayName: "로봇 설정"
 		ScanIntervalSeconds: {
 			Label: "검사 간격 (둘째로)"
 			Tooltip: "종종 유휴 로봇은 새로운 일을 위해 할당 된 영역을 검사합니다."

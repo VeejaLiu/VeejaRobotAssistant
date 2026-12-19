@@ -10,14 +10,14 @@ namespace VeejaRobotAssistant.Content.Robots.Mining;
 
 public sealed partial class MiningStation
 {
-    internal static MiningAutomationConfig Automation => ModContent.GetInstance<MiningAutomationConfig>();
+    internal static MiningAutomationConfig Automation => ModContent.GetInstance<RobotAssistantClientConfig>().Mining;
     internal enum Part { Movement = 1, Cargo = 2 }
     internal const int MaxCargoSlots = RobotCargo.MaxSlots;
     private int movement = 1, cargoLevel = 1;
     internal int CargoSize => RobotCargo.Capacity(cargoLevel);
     private static float MoveSpeed(int level) => RobotMovement.Speed(2f, level);
 #if VEEJA_DEV
-    private static DeveloperConfig Developer => ModContent.GetInstance<DeveloperConfig>();
+    private static DeveloperConfig Developer => ModContent.GetInstance<RobotAssistantClientConfig>().Developer;
     internal static bool Accelerated => Main.netMode == NetmodeID.SinglePlayer && Developer.FastMiningTest;
     private static bool FreeMaterials => Main.netMode == NetmodeID.SinglePlayer && Developer.UnlimitedSupplies;
     internal void SetTestLevels(bool max)
