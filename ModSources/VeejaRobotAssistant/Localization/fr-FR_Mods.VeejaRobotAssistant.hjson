@@ -705,6 +705,8 @@ Combat: {
 	Weapons: Armes
 	Ammo: Ampoule
 	Backpack: Sac à dos • Maj-cliquez pour transférer
+	LootOn: Butin auto : oui
+	LootOff: Butin auto : non
 	BackpackRejected: Le sac à dos robot plein ou replié ne peut pas être stocké.
 	Chips: Puces
 	Mode: Mode: {0}

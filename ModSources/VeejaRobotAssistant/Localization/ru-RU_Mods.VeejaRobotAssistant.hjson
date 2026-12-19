@@ -705,6 +705,8 @@ Combat: {
 	Weapons: оружие
 	Ammo: патроны
 	Backpack: Рюкзак • Shift-click to transfer
+	LootOn: Автосбор: вкл.
+	LootOff: Автосбор: выкл.
 	BackpackRejected: Рюкзак, полный или сложенный робот не может быть сохранен.
 	Chips: Микросхемы
 	Mode: Режим: {0}

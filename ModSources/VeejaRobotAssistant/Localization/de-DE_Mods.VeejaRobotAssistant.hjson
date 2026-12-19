@@ -699,6 +699,8 @@ Combat: {
 	Weapons: Waffen
 	Ammo: Munition
 	Backpack: Rucksack • Umschaltklick zum Transfer
+	LootOn: Auto-Beute: Ein
+	LootOff: Auto-Beute: Aus
 	BackpackRejected: Rucksack voller oder gefalteter Roboter kann nicht gelagert werden.
 	Chips: Mikrochips
 	Mode: Betriebsart: {0}

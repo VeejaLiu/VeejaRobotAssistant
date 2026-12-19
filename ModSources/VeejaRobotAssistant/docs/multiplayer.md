@@ -12,6 +12,8 @@ Use the same Robot Assistant build on the server and all clients. Test with a di
 | `/robot 5 take 1` | Withdraw stack 1 into an empty inventory slot. 取回第 1 格整组物品。 |
 | `/robot 5 gear 1` | Remove fishing rod. 取回鱼竿，鱼饵在第 2 至 6 格。 |
 | `/robot 5 take all` / `gear all` | Collect fishing cargo or tackle into empty slots. 背包空位不足时，剩下的整组物品留在钓鱼机器人里。 |
+| `/robot 5 cargo` | Expand combat storage by 20 slots, up to 60. 战斗哨兵背包扩容一级，物品编号为 10–29、30–49、50–69。 |
+| `/robot 5 loot on` / `off` | Toggle combat auto-loot. 开关战斗哨兵自动拾取。 |
 | `/robot 5 range 24` | Set patrol radius from 6 to 40 tiles. 设置战斗机器人的巡逻半径，范围为 6 至 40 格。 |
 | `/robot 5 name Daisy` | Rename a worker. 名称不含空格。 |
 | `/robot 5 move 1 0` / `/robot 5 size 0 -1` | Shift or resize by one tile along one axis. 横纵两个参数中只有一个为 1 或 -1。 |

@@ -22,6 +22,7 @@ internal sealed class CombatLoadout
     public int BackpackSize => Items.Length - BackpackStart;
     public int CargoLevel => BackpackSize / RobotCargo.PageSize;
     public Item[] Items = RobotCargo.Resize([], BackpackStart + RobotCargo.PageSize);
+    public bool AutoLoot = true;
     public int Tier = 1;
     public int Durability = -1;
     public int PatrolTiles = 18;
@@ -70,6 +71,26 @@ internal sealed class CombatLoadout
         return true;
     }
 
+    internal bool HasLootSpace(Item item)
+    {
+        if (item.IsAir || !Accepts(BackpackStart, item)) return false;
+        for (int i = BackpackStart; i < Items.Length; i++)
+        {
+            Item slot = Items[i];
+            if (slot.IsAir || (slot.type == item.type && slot.prefix == item.prefix &&
+                slot.stack < slot.maxStack && ItemLoader.CanStack(slot, item))) return true;
+        }
+        return false;
+    }
+
+    internal int StoreLoot(Item item)
+    {
+        if (!AutoLoot || Disabled || !HasLootSpace(item)) return 0;
+        int before = item.stack;
+        Common.InventoryTransfer.Store(Items.AsSpan(BackpackStart, BackpackSize), item);
+        return before - item.stack;
+    }
+
     internal bool Deposit(ref Item item)
     {
         if (item.IsAir || item.favorited || !Accepts(BackpackStart, item))
@@ -115,6 +136,7 @@ internal sealed class CombatLoadout
 
     public void Save(TagCompound tag)
     {
+        tag["autoLoot"] = AutoLoot;
         tag["tier"] = Tier;
         tag["durability"] = Durability;
         tag["durabilityVersion"] = 1;
@@ -128,6 +150,7 @@ internal sealed class CombatLoadout
     public static CombatLoadout Load(TagCompound tag)
     {
         CombatLoadout result = new();
+        result.AutoLoot = !tag.ContainsKey("autoLoot") || tag.GetBool("autoLoot");
         result.Tier = Math.Clamp(tag.GetInt("tier"), 1, 3);
         if (tag.ContainsKey("durability"))
         {

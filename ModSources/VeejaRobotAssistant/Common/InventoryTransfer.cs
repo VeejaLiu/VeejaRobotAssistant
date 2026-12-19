@@ -8,7 +8,7 @@ namespace VeejaRobotAssistant.Common;
 internal static class InventoryTransfer
 {
     // Moves as much of item.stack into slots as fits; item.stack keeps the leftover.
-    public static void Store(Item[] slots, Item item)
+    public static void Store(Span<Item> slots, Item item)
     {
         for (int i = 0; i < slots.Length && item.stack > 0; i++)
         {

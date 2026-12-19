@@ -236,9 +236,11 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
         NPC? main = TargetFor(0), off = Kit.WeaponCount > 1 ? TargetFor(1) : null;
         int driver = (leadHand == 0 ? main : off) != null ? leadHand : 1 - leadHand;
         NPC? enemy = driver == 0 ? main : off;
+        if (catchingUp || enemy != null) EndSweep();
         if (!catchingUp)
         {
-            Move(player, home, enemy);
+            if (enemy != null || !SweepLoot(player, home, escort, Main.GameUpdateCount))
+                Move(player, home, enemy);
             for (int hand = 0; hand < Kit.WeaponCount; hand++)
             {
                 if (swings[hand] > 0) continue;

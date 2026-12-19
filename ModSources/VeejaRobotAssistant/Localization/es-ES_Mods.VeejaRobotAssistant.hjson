@@ -705,6 +705,8 @@ Combat: {
 	Weapons: Armas
 	Ammo: Munición
 	Backpack: Mochila • Camiseta-clic para transferir
+	LootOn: Botín auto.: Sí
+	LootOff: Botín auto.: No
 	BackpackRejected: Mochila completa o robot plegado no se puede almacenar.
 	Chips: Chips
 	Mode: Modo: {0}

@@ -253,6 +253,8 @@ public sealed class CombatManagementSystem : ModSystem
                 content.Append(new RobotLabel(152, 114, 64, () => $"{bagPage + 1}/{kit.CargoLevel}"));
                 Place(content, new RobotButton(() => "›", () => TurnPage(1)), 216, 110, 36, 30);
             }
+            Place(content, new RobotButton(() => Text(kit.AutoLoot ? "LootOn" : "LootOff"),
+                () => kit.AutoLoot = !kit.AutoLoot), 260, 110, 158, 30);
             content.Append(new RobotLabel(424, 114, 140, () =>
             {
                 int used = 0;

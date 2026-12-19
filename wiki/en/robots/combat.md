@@ -36,6 +36,27 @@ The Combat Sentinel equips weapons, ammo and chips to guard your base, escort yo
 
 ![Combat Sentinel escort and patrol diagram (animated illustration)](/combat.gif)
 
+## Blades and returning weapons {#melee}
+
+- Equip a **Falcon Blade** or another ordinary contact sword. The sentinel closes in and hits enemies along the swing arc. Tools, thrusts, channelled attacks and projectile-based swords are excluded.
+- **Fruitcake Chakram, Thorn Chakram, Wooden Boomerang, Enchanted Boomerang, Ice Boomerang, Flamarang, Trimarang, Bananarang, Light Disc and Bloody Machete** share one return pattern. Each mount throws one at a time and waits for it to return after a hit, tile collision or maximum range. These weapons are reusable. Individual special effects are not simulated.
+
+## Storage upgrades {#storage}
+
+Open **Manage → Upgrades** at any chassis tier. Spend 8 Iron or Lead Bars to expand from 20 to 40 slots, then 8 Gold or Platinum Bars to reach 60. Mix either pair. Use the arrows on the Equipment page to switch between pages of 20 slots. In multiplayer, use `/robot 5 cargo` with the actual NPC ID.
+
+## Auto-loot {#auto-loot}
+
+Combat Sentinels pull in nearby loot during combat. When idle, they fly out to collect enemy drops within 40 tiles, then glide back.
+
+Enabled by default. Toggle it per robot under **Manage → Equipment → Backpack**. Drops fall naturally for half a second. Living players within 4 tiles have priority. Otherwise the nearest eligible sentinel within 14 tiles pulls in visible drops.
+
+Sentinels approach the nearest drop, brake within magnet range and move on to the next. The search also stays within 40 tiles of the guard post, patrol route or escort position. Combat and keeping up with the player take priority. Unreachable drops are skipped temporarily.
+
+All unlocked backpack pages are used. Excess stays on the ground. Player drops, health and mana pickups, boss treasure bags and private drops are excluded.
+
+In multiplayer, use `/robot 5 loot off` or `/robot 5 loot on`. Replace 5 with the robot’s NPC ID.
+
 ## Settings {#settings}
 
 Combat Sentinels start in **Guard** mode. Open **Manage → Combat settings** to switch modes and target priority:

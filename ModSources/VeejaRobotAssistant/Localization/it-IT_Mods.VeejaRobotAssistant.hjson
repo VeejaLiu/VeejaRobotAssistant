@@ -705,6 +705,8 @@ Combat: {
 	Weapons: Armi
 	Ammo: Munizioni
 	Backpack: Zaino • Fare clic su Shift per trasferire
+	LootOn: Bottino auto: sì
+	LootOff: Bottino auto: no
 	BackpackRejected: Zaino robot pieno o piegato non può essere memorizzato.
 	Chips: Microchip
 	Mode: Modalità: {0}

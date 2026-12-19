@@ -22,7 +22,7 @@ public sealed class RobotCommand : ModCommand
 {
     public override CommandType Type => CommandType.Chat;
     public override string Command => "robot";
-    public override string Usage => "/robot [NPC] status|area|put|take|gear|mode|range|priority|recall|upgrade|cargo|repair|name|move|size|plant";
+    public override string Usage => "/robot [NPC] status|area|put|take|gear|loot|mode|range|priority|recall|upgrade|cargo|repair|name|move|size|plant";
     public override void Action(CommandCaller caller, string input, string[] args)
     {
         // Only /vjra can submit mining requests through the shared control packet.
@@ -229,6 +229,9 @@ internal static partial class Network
                 combat?.ClampVitals();
                 slots = worker?.InventoryItems ?? combat!.Kit.Items;
                 break;
+            case "loot" when combat != null && value is "on" or "off":
+                combat.Kit.AutoLoot = value == "on";
+                break;
             case "range" when combat != null && number is >= 6 and <= 40:
                 combat.Kit.PatrolTiles = number;
                 break;
@@ -260,9 +263,10 @@ internal static partial class Network
         NetworkText settings = worker != null
             ? NetworkText.FromFormattable("{0} · {1}/{2}", worker.ActivityMessage(), RobotCargo.Used(slots), slots.Length)
             :
-            NetworkText.FromFormattable("{0} · {1} · {2}",
+            NetworkText.FromFormattable("{0} · {1} · {2} · {3} · {4}",
                 Local("Combat." + combat!.Kit.Mode), Local("Combat." + combat.Kit.Priority),
-                Local("Combat.Range", combat.Kit.PatrolTiles));
+                Local("Combat.Range", combat.Kit.PatrolTiles), Local(combat.Kit.AutoLoot ? "Combat.LootOn" : "Combat.LootOff"),
+                Local("UI.FishCargo", combat.Kit.CargoLevel, combat.Kit.BackpackSize));
         NetworkText gear = fish == null ? NetworkText.FromLiteral("") :
             NetworkText.FromFormattable(" | {0} {1}", Local("UI.TabTackle"), InventoryList(fish.Tackle.Slots));
         Reply(p, NetworkText.FromFormattable("#{0} {1} {2} {3}{4}", npc.whoAmI, name, settings, InventoryList(slots), gear));

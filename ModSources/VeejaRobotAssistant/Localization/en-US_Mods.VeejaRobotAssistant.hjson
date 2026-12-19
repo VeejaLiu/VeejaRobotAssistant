@@ -705,6 +705,8 @@ Combat: {
 	Weapons: Weapons
 	Ammo: Ammo
 	Backpack: Backpack  •  Shift-click to transfer
+	LootOn: Auto-loot: On
+	LootOff: Auto-loot: Off
 	BackpackRejected: Backpack full or folded robot cannot be stored.
 	Chips: Chips
 	Mode: Mode: {0}

@@ -670,6 +670,8 @@ Combat: {
 	Weapons: "武器"
 	Ammo: "弾薬"
 	Backpack: "バックパック •シフトクリックで転送"
+	LootOn: "自動回収：オン"
+	LootOff: "自動回収：オフ"
 	BackpackRejected: "バックパックフルまたは折り畳みロボットは保存できません。"
 	Chips: "チップ"
 	Mode: "モード: {0}"

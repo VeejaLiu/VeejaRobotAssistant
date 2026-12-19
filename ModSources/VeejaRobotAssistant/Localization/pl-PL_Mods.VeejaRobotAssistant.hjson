@@ -705,6 +705,8 @@ Combat: {
 	Weapons: Broń
 	Ammo: Amunicja
 	Backpack: Backpack • Shift- kliknij, aby przenieść
+	LootOn: Autozbieranie: wł.
+	LootOff: Autozbieranie: wył.
 	BackpackRejected: Opakowania pełne lub złożone robota nie mogą być przechowywane.
 	Chips: Układy
 	Mode: Tryb: {0}

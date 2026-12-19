@@ -6,7 +6,7 @@ In multiplayer, the server manages equipment, targeting and formations. Use the 
 
 1. At an Iron/Lead Anvil, craft **Folded Combat Sentinel** (1 Blank Robot and 2 Lenses).
 2. Use one folded chassis per unit. Deploy more to form a group. Each unit needs a clear nearby spot. Right-click a specific unit, choose **Manage**, pick up an item from your inventory and click the appropriate slot. Only that unit pauses while the panel is open.
-3. Try a basic bow and wooden arrows first. Guard is the default. Escort follows the current single-player character; Patrol covers the selected radius around the anchor. Use **Anchor here** to reset that point.
+3. Try a basic bow and wooden arrows first. Escort follows the player by default. Guard stays near the anchor. Patrol covers the selected radius around the anchor. Use **Anchor here** to reset that point.
 4. With no weapon or no matching ammunition for any equipped ranged weapon and no other usable weapon, the built-in laser fires automatically at visible targets closer than 12.5 tiles. The pulse resolves in one tick and fades over nine ticks. It deals 4 base damage every 70 ticks. The Sentinel runs indefinitely without charging. At zero durability it stops attacking and repairs itself to full in 60/30/15 seconds for MK-I/II/III. The wrench animation and Manage countdown indicate progress.
 5. Recall needs one free inventory slot. It does not drop the robot or its equipment into the world. A folded chassis stores exact ItemIO tags, durability, tier, mode and targeting priority. Remaining repair time is preserved while folded.
 
@@ -46,14 +46,16 @@ Combat recovery replaces ordinary recovery until three seconds after the last at
 Old tier III Fire Control, Supply and Armor chips become tier II in the same family. The old Nanorepair chip therefore becomes Armor II. Sonar, Spell Specialist and the retired Melee Specialist become blank templates. Equipped templates move to the robot backpack when possible. If full, remove them from their original slots.
 
 - MK-I **1 / 2 / 1**, MK-II **1 / 4 / 2**, MK-III **2 / 4 / 3** weapon/ammo/chip slots. Use an Iron or Lead Anvil for all combat recipes. MK-II takes 10 Iron/Lead Bars, 5 Silver/Tungsten Bars. MK-III takes 10 Gold/Platinum Bars and 3 gems. Apply each retrofit in order through **Manage** on the deployed robot. Retrofitting keeps equipment, the current durability percentage and repair progress.
-- The **Backpack** tab holds 20 spare items across all tiers. Shift-click to store or retrieve. Only equipped weapons and chips are active. Supply I and II can use backpack ammunition. Backpacks retain slot order through recall and world saves.
+- All tiers start with 20 backpack slots below the equipment slots on the same page. Shift-click to store or retrieve. Only equipped weapons and chips are active. Supply I and II can use backpack ammunition. Backpacks retain slot order through recall and world saves.
 
 ## Supported equipment
 
-The combat robot accepts only vanilla items with a standard Shoot pose and one or more direct native projectiles. The robot aims and extends its own arms. Terraria draws the item texture and handles the projectile's movement, appearance and effects. The robot retains its own cadence, damage scaling and chip bonuses.
+Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Idle sentinels seek drops within 40 tiles and return after collection. See the [equipment guide](../../../wiki/en/robots/combat.md#melee) for storage costs and the returning weapon list. The robot aims and extends its own arms. Terraria draws the item texture and handles the projectile's movement, appearance and effects. The robot retains its own cadence, damage scaling and chip bonuses.
 
 | Group | Accepted items |
 | --- | --- |
+| Contact | Ordinary vanilla swing swords without tool power or projectiles, including Falcon Blade |
+| Returning | Fruitcake and Thorn Chakrams, basic boomerangs, Flamarang, Trimarang, Bananarang, Light Disc and Bloody Machete |
 | Bows | Wooden, Boreal Wood, Palm Wood, Rich Mahogany, Ebonwood, Shadewood, Pearlwood, Ash Wood, Copper, Tin, Iron, Lead, Silver, Tungsten, Gold, Platinum, Demon and Tendon |
 | Special bows | Molten Fury, Marrow, Ice Bow, Pulse Bow, Shadowflame Bow, The Bee’s Knees, Hellwing Bow, Tsunami and Aerial Bane |
 | Repeaters | Cobalt, Palladium, Mythril, Orichalcum, Adamantite, Titanium, Hallowed and Chlorophyte Shotbow |
@@ -72,7 +74,9 @@ The robot accepts standard single-use vanilla bullet weapons. It controls spread
 
 The Bee’s Knees and Hellwing Bow transform wooden arrows, including endless ones. Chlorophyte Shotbow and Tsunami consume at most one arrow per volley and suppress arrow recovery. Aerial Bane fires six native arrows. Channeling, cursor placement and timed bursts are excluded.
 
-Melee, yoyos, flails, thrown items, summoning, scripted attacks and modded equipment are disabled. No generic bolt substitutes for unsupported effects. All chassis scan 25 tiles and require line of sight. The built-in emergency pulse remains available when unarmed or out of ammunition.
+Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. No separate ammunition is required.
+
+Melee, yoyos, flails, other thrown items, summoning, scripted attacks and modded equipment are disabled. No generic bolt substitutes for unsupported effects. All chassis scan 25 tiles and require line of sight. The built-in emergency pulse remains available when unarmed or out of ammunition.
 
 ## Potion effects
 
@@ -82,6 +86,7 @@ Ironskin adds 8 points of flat protection. Endurance reduces the remaining durab
 
 ## tModLoader acceptance (use a copy of the world and character)
 
+- Equip two Shuriken with empty ammo slots. Check that blocked shots cost nothing, two successful throws empty the slot, and the backup weapon or laser takes over. Repeat with both knife types. Verify that bombs are rejected.
 - Open **Workshop → Develop Mods → Build + Reload**; verify no compiler errors. Deploy a basic bow plus a small first stack and a second compatible stack. Check consumption order, no fire through a wall, and the correct empty-ammo bubble.
 - Exercise all 3 modes and target selectors. Test Escort at shoulder height, down a two-tile shaft, through a low tunnel and after a teleport beyond 30 tiles. Check that a blocked escort briefly crosses terrain without attacking and resumes collision in open space. Guard and Patrol should still respect walls. Check MK-I settles without getting stuck on the surface.
 - With a prefixed weapon, 2 ammo stacks and a chip installed, take the robot to zero durability near lava. Save/reload and check that timed repair continues near hazards. Then try recall with full inventory (must refuse); clear one slot, recall, save/reload and redeploy. The weapon must have the same prefix, all equipment must be present once, and no item may have been spilled.

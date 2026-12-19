@@ -670,6 +670,8 @@ Combat: {
 	Weapons: "武器"
 	Ammo: "彈藥"
 	Backpack: "揹包  ·  Shift 點選快速存取"
+	LootOn: "自動拾取：開"
+	LootOff: "自動拾取：關"
 	BackpackRejected: "揹包已滿或無法存放摺疊機器人。"
 	Chips: "晶片"
 	Mode: "模式：{0}"

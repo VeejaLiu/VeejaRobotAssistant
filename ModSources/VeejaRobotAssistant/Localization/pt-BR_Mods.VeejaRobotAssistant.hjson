@@ -705,6 +705,8 @@ Combat: {
 	Weapons: Armas
 	Ammo: Munições
 	Backpack: Mochila • Shift- click para transferir
+	LootOn: Coleta auto: sim
+	LootOff: Coleta auto: não
 	BackpackRejected: Não pode ser armazenado um robot cheio ou dobrado.
 	Chips: Chips
 	Mode: Modo: {0}

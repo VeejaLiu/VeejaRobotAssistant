@@ -670,6 +670,8 @@ Combat: {
 	Weapons: "무기"
 	Ammo: "탄약"
 	Backpack: "배낭 • 이동을 클릭 Shift-click"
+	LootOn: "자동 수집: 켜짐"
+	LootOff: "자동 수집: 꺼짐"
 	BackpackRejected: "배낭 전체 또는 접힌 로봇은 보관할 수 없습니다."
 	Chips: "칩"
 	Mode: "형태: {0}"

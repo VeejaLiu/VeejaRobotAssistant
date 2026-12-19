@@ -705,6 +705,8 @@ Combat: {
 	Weapons: 武器
 	Ammo: 弹药
 	Backpack: 背包  ·  Shift 点击快速存取
+	LootOn: 自动拾取：开
+	LootOff: 自动拾取：关
 	BackpackRejected: 背包已满或无法存放折叠机器人。
 	Chips: 芯片
 	Mode: 模式：{0}
