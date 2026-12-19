@@ -19,7 +19,7 @@ internal static class Checks
                 if (!File.Exists(FilePath(required))) throw new IOException($"Missing {id}/{required}");
             var fields = BuildFields(project);
             string title = fields["displayName"];
-            if (!title.EndsWith(" by Veeja", StringComparison.Ordinal) || fields["author"] != "Veeja")
+            if (string.IsNullOrWhiteSpace(title) || fields["author"] != "Veeja")
                 throw new InvalidDataException($"Check title and author for {id}");
             Png(FilePath("icon.png"), 80);
             Png(FilePath("icon_small.png"), 30);

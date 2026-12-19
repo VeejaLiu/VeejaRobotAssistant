@@ -1,5 +1,12 @@
 # Veeja的泰拉瑞亚 mod 开发约定
 
+## 本地 Mod 交付约定（适用于所有 Mod）
+
+- 修改 Mod 后，只将对应模组的源码和必要资源同步到 `~/Library/Application Support/Terraria/tModLoader/ModSources/<内部 ID>/`。不要同步构建产物。
+- 禁止自行安装 Mod，禁止直接或通过脚本向游戏的 `Mods/` 目录写入、替换或删除 `.tmod`，即使游戏已关闭也一样。
+- 不得启动或操作用户的 Terraria 或 tModLoader 客户端，包括为了测试、截图或重载。由用户本人在游戏内执行「工坊 → 开发 Mod → 构建并重新加载」。
+- 自动检查和编译验证只能在隔离环境中进行，不得改动已安装的 Mod 或用户存档。交付时分别说明源码同步、隔离验证和待用户实机验证的情况。
+
 ## 改动范围
 
 - 每个项目位于 `ModSources/<内部 ID>/`。目录、项目文件名、程序集名、语言文件后缀和模组 ID 保持一致。外部名称可以调整，已发布的 ID、存档键、快捷键和配置类名保持稳定。
@@ -36,7 +43,7 @@
 
 - 游戏、宣传和 Wiki 的像素美术统一遵守[像素素材处理规则](branding/README.md#像素素材处理规则)。生成图必须先按目标逻辑网格做像素化处理，检查色板、轮廓和放大后的色块。
 
-- 完整展示名格式为「英文主名 + 可选功能说明 + by Veeja」，作者字段为 `Veeja`。短标题用于图标，长说明留在标题和介绍中。小图标上的 V 代替整句署名。
+- 新增或更新展示名时采用「英文名（中文名）」，默认不附作者署名，仅与其他模组重名时在标题末尾加 `By veeja`，作者字段为 `Veeja`。短标题用于图标，长说明留在标题和介绍中。小图标上的 V 代替整句署名。
 - 每个模组都要提供 [图标规范](branding/README.md) 中的三种 PNG。复用 [金框与铭牌](branding/gold-frame.png) 和 [小图框](branding/mini-frame.png)。修改公共模板后，检查每个受影响的成品及动图。
 - 游戏素材留在各模组目录内，开发工具和宣传材料用 `buildIgnore` 排除。每个项目在自己的 `build.txt` 中维护版本、运行端和主页。
 
@@ -67,7 +74,7 @@
 
 根目录 `README.md` 默认英文，`README.zh-CN.md` 为简体中文。保持双向链接和命令示例一致。修改开发工具时运行 `dotnet run --project tests/tools`。
 
-1. 执行 `dotnet run --project scripts -- check` 和 `dotnet run --project scripts -- check-localization`，然后用 `dotnet run --project scripts -- build --mod <内部ID>` 验证受影响模组的实际安装包。
+1. 执行 `dotnet run --project scripts -- check` 和 `dotnet run --project scripts -- check-localization`，然后用 `dotnet run --project scripts -- build --mod <内部ID>` 在隔离输出目录验证受影响模组的构建产物。
 2. 涉及公共文件或发布前，构建全部项目并执行 `dotnet run --project scripts -- check --packages`。单独复制项目到游戏的 ModSources 时，也应能独立构建。
-3. 在隔离角色与世界里验证功能。检查默认配置、切换和重载、全部可用语言、缺少可选模组的行为。网络变更另测客户端和服务端。记录未覆盖的场景。
+3. 游戏内验证由用户在隔离角色与世界里进行。检查默认配置、切换和重载、全部可用语言、缺少可选模组的行为。网络变更另测客户端和服务端。记录未覆盖的场景。
 4. 检查 `git diff --check` 和待提交清单。各模组按自己的版本及 Workshop 条目发布。GitHub 推送和 Steam 发布分开处理。
