@@ -106,7 +106,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         }
     }
 
-    // Scan only when idle, then execute a stable nearest-first queue. World changes
+    // Scan only when idle, then prefer the nearest job within each priority. World changes
     // invalidate a job instead of retrying forever.
     private void RunServerAI()
     {
@@ -142,16 +142,21 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         IdlePatrol();
     }
 
+    protected virtual int JobPriority(TJob job) => 0;
+
     private void SelectNearestJob()
     {
         // Nearest-target routing is predictable and inexpensive in these work areas.
         int index = 0;
         float bestDistance = float.MaxValue;
+        int bestPriority = int.MinValue;
         for (int i = 0; i < jobs.Count; i++)
         {
             float distance = Vector2.DistanceSquared(NPC.Center, jobs[i].Position.ToWorldCoordinates());
-            if (distance < bestDistance)
+            int priority = JobPriority(jobs[i]);
+            if (priority > bestPriority || (priority == bestPriority && distance < bestDistance))
             {
+                bestPriority = priority;
                 bestDistance = distance;
                 index = i;
             }

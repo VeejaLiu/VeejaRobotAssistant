@@ -496,9 +496,9 @@ UI: {
 	SpeedBars2: 金锭或铂金锭
 	SpeedHint: 点击将移速提升至 {0}%。背包中可用的{1}为 {2}/{3}，不消耗收藏物品。
 	PlantBalanced: 播种策略：均衡
-	PlantBalancedHint: 从库存种子中选出工作区内种得最少的品种，株数相同时随机选择。点击切换为原位种植。
+	PlantBalancedHint: 用余种优先补种数量最少的品种。收获某品种最后一株时，原盆留给同种药草。点击切换并清空预留。
 	PlantOriginal: 播种策略：原位种植
-	PlantOriginalHint: 收割后补种同种药草，缺种时等待。新空盆均衡播种。点击切换为均衡并清除原位记录。
+	PlantOriginalHint: 每个收获的盆预留一颗同种种子，缺种时等待。其他空盆只用余种。点击切换并清空预留。
 	Rename: 重命名
 	Close: 关闭
 	GardenLegend: 蓝色为工作区，绿色为可接管的花盆和种植箱，红色为无法到达的区域或花盆。

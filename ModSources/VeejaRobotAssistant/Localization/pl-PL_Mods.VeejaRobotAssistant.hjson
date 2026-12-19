@@ -496,9 +496,9 @@ UI: {
 	SpeedBars2: Sztaby złote lub platynowe
 	SpeedHint: Kliknij, aby osiągnąć {0}% prędkości. {1} w stanie inwentarza · {2} / {3} (z wyłączeniem ulubionych).
 	PlantBalanced: Sadzenie • Zrównoważone
-	PlantBalancedHint: Zasadzić najmniej powszechne zioła z nasionami w magazynie. Kliknij, aby ponownie zasadzić na miejscu.
+	PlantBalancedHint: Wyrównuje liczebność gatunków nadmiarem nasion. Doniczka ostatniej rośliny pozostaje zarezerwowana dla jej gatunku. Kliknij, aby zmienić tryb i usunąć rezerwacje.
 	PlantOriginal: Sadzenie • Odsadzanie na miejscu
-	PlantOriginalHint: Poczekać na dopasowanie nasion po zbiorach. Równowaga nowych garnków. Kliknij, aby wyczyścić rezerwacje i przełączyć na Balanced.
+	PlantOriginalHint: Po zbiorze rezerwuje jedno nasiono tego samego gatunku na doniczkę. Pozostałe doniczki korzystają tylko z nadwyżki. Kliknij, aby zmienić tryb i usunąć rezerwacje.
 	Rename: Przemianować
 	Close: Zamknąć
 	GardenLegend: Niebieski oznacza obszar roboczy, zielone znaki dostępne plantatory oraz czerwone znaki nieosiągalne miejsce lub plantatory.

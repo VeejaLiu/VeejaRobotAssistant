@@ -496,9 +496,9 @@ UI: {
 	SpeedBars2: Bares de oro o platino
 	SpeedHint: Haga clic para alcanzar la velocidad del {0}%. {1} en inventario · {2}/{3} (excluye favoritos).
 	PlantBalanced: Planteo • Equilibrado
-	PlantBalancedHint: Plantar la hierba menos común con semillas en stock. Haga clic para replantar en su lugar.
+	PlantBalancedHint: Equilibra las especies con semillas sobrantes. Reserva la maceta de la última planta para su especie. Haz clic para cambiar y borrar las reservas.
 	PlantOriginal: Planteamiento • Replantación en su lugar
-	PlantOriginalHint: Espera a emparejar las semillas después de la cosecha. Equilibrar nuevas ollas. Haga clic para aclarar las reservas y cambiar a Balanced.
+	PlantOriginalHint: Reserva una semilla de la misma especie por maceta cosechada. Las demás solo usan sobrantes. Haz clic para cambiar y borrar las reservas.
 	Rename: Rebautizar
 	Close: Cerca
 	GardenLegend: El azul marca el área de trabajo, marcas verdes plantas accesibles, y marcas rojas espacio inalcanzable o plantadores.

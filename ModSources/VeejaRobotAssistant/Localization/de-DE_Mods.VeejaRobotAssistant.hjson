@@ -490,9 +490,9 @@ UI: {
 	SpeedBars2: Gold- oder Platinbarren
 	SpeedHint: Klicken Sie, um {0}% Geschwindigkeit zu erreichen. {1} im Inventar · {2}/{3} (ausgenommen Favoriten).
 	PlantBalanced: Pflanzung • Ausgewogen
-	PlantBalancedHint: Pflanzen Sie das am wenigsten verbreitete Kraut mit Samen auf Lager.
+	PlantBalancedHint: Übrige Samen gleichen den Bestand aus. Der Topf der letzten Pflanze bleibt ihrer Art vorbehalten. Klicken zum Wechseln und Aufheben der Reservierungen.
 	PlantOriginal: Pflanzung • Replantation an Ort und Stelle
-	PlantOriginalHint: Warten Sie auf passende Samen nach der Ernte. Balancieren Sie neue Töpfe. Klicken Sie, um Reservierungen zu löschen und wechseln Sie zu Balanced.
+	PlantOriginalHint: Pro abgeerntetem Topf bleibt ein passender Samen reserviert. Andere Töpfe erhalten nur übrige Samen. Klicken zum Wechseln und Aufheben der Reservierungen.
 	Rename: Umbenennen
 	Close: Schließen
 	GardenLegend: Blau markiert den Arbeitsbereich, grüne Markierungen zugängliche Pflanzgefäße und rote Markierungen unerreichbaren Raum oder Pflanzgefäße.

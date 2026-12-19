@@ -496,9 +496,9 @@ UI: {
 	SpeedBars2: Barre in oro o platino
 	SpeedHint: Fare clic per raggiungere la velocità del {0}%. {1} in inventario · {2}/{3} (esclusi i preferiti).
 	PlantBalanced: Piantatura • Equilibrato
-	PlantBalancedHint: Piantare l'erba meno comune con semi in magazzino. Fare clic per ripiantare al posto.
+	PlantBalancedHint: Bilancia le specie con i semi in eccesso. Riserva il vaso dell’ultima pianta alla stessa specie. Fai clic per cambiare e annullare le prenotazioni.
 	PlantOriginal: Piantatura • Reimpianto in posizione
-	PlantOriginalHint: Attendere i semi di corrispondenza dopo la raccolta. Equilibrio nuovi vasi. Clicca per cancellare le prenotazioni e passare a Equilibrato.
+	PlantOriginalHint: Riserva un seme della stessa specie per ogni vaso raccolto. Gli altri vasi usano solo i semi in eccesso. Fai clic per cambiare e annullare le prenotazioni.
 	Rename: Rinominare
 	Close: Vicino
 	GardenLegend: Blu segna l'area di lavoro, i marchi verdi piantatori accessibili, e segni rossi spazio o piantatori inaccettabili.

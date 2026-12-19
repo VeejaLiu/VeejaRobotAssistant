@@ -14,7 +14,7 @@ using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Garden;
 
-public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.FarmJob>
+public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.FarmJob>
 {
     private readonly GardenNavigator flight = new();
     private ulong mapExpiry;
@@ -98,7 +98,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         foreach (TagCompound entry in tag.GetList<TagCompound>("pendingHerbs"))
         {
             int style = entry.GetInt("style");
-            if (ReplantInPlace && Herbs.Any(h => h.PlantStyle == style))
+            if (Herbs.Any(h => h.PlantStyle == style))
                 pendingStyles[entry.Get<Point16>("anchor")] = style;
         }
     }
@@ -130,16 +130,16 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
     // Keeping this table avoids accidental dependence on the ItemID declaration order.
     private static readonly HerbDefinition[] Herbs =
     {
-        new(ItemID.DaybloomSeeds, 0),
-        new(ItemID.MoonglowSeeds, 1),
-        new(ItemID.BlinkrootSeeds, 2),
-        new(ItemID.DeathweedSeeds, 3),
-        new(ItemID.WaterleafSeeds, 4),
-        new(ItemID.FireblossomSeeds, 5),
-        new(ItemID.ShiverthornSeeds, 6)
+        new(ItemID.DaybloomSeeds, ItemID.Daybloom, 0),
+        new(ItemID.MoonglowSeeds, ItemID.Moonglow, 1),
+        new(ItemID.BlinkrootSeeds, ItemID.Blinkroot, 2),
+        new(ItemID.DeathweedSeeds, ItemID.Deathweed, 3),
+        new(ItemID.WaterleafSeeds, ItemID.Waterleaf, 4),
+        new(ItemID.FireblossomSeeds, ItemID.Fireblossom, 5),
+        new(ItemID.ShiverthornSeeds, ItemID.Shiverthorn, 6)
     };
 
-    private readonly record struct HerbDefinition(int SeedType, int PlantStyle);
+    private readonly record struct HerbDefinition(int SeedType, int ProductType, int PlantStyle);
 
     protected override int DefaultWorkRadius => RobotConfig.GardenWorkRadius;
     // Potion-herb planters are normally arranged in a shallow band. Start compact and let the
@@ -175,7 +175,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
     {
         RefreshMap(true);
         foreach (Point16 anchor in pendingStyles.Keys.ToArray())
-            if (!WorldGen.InWorld(anchor.X, anchor.Y, 1) ||
+            if (!WorldGen.InWorld(anchor.X, anchor.Y, 1) || !IsWithinFarm(new Point(anchor.X, anchor.Y)) ||
                 (!IsEmptyPlanter(anchor) && !IsUnwantedPlanterPlant(anchor)))
                 pendingStyles.Remove(anchor);
         if (DebugLogging)
@@ -194,7 +194,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
                 if (point.Y == workCenter.Y - WorkHeight)
                 {
                     Point16 above = new(point.X, point.Y - 1);
-                    if (IsSupportedMatureHerb(Framing.GetTileSafely(above.X, above.Y)) &&
+                    if (ReadyToHarvest(Framing.GetTileSafely(above.X, above.Y)) &&
                         !HasQueuedJob(JobType.Harvest, above))
                     {
                         jobs.Add(new FarmJob(JobType.Harvest, above));
@@ -203,11 +203,11 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
                 }
             }
 
-            if (IsSupportedMatureHerb(tile) && Accessible(point.ToWorldCoordinates()) && !HasQueuedJob(JobType.Harvest, point))
+            if (ReadyToHarvest(tile) && Accessible(point.ToWorldCoordinates()) && !HasQueuedJob(JobType.Harvest, point))
             {
                 jobs.Add(new FarmJob(JobType.Harvest, point));
                 added++;
-                Log($"Found harvestable herb at {point.X},{point.Y}: {DescribeHerb(tile)}.");
+                if (DebugLogging) Log($"Found harvestable herb at {point.X},{point.Y}: {DescribeHerb(tile)}.");
                 continue;
             }
 
@@ -312,8 +312,9 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             int style = plant.TileFrameX / 18;
             bool supported = Herbs.Any(herb => herb.PlantStyle == style);
             decision = !supported ? "ClearWeed (unsupported alchemy plant)"
-                : WorldGen.IsHarvestableHerbWithSeed(plant.TileType, style) ? "Harvest (supported mature herb)"
-                : "Preserve (supported growing herb)";
+                : !IsSupportedMatureHerb(plant) ? "Preserve (supported growing herb)"
+                : ReadyToHarvest(plant) ? "Harvest (supported mature herb)"
+                : "Wait (insufficient space for herb and seeds)";
         }
         else
         {
@@ -421,20 +422,6 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
     protected override void OnJobFinishing(FarmJob job)
     {
         workApplied = workCompleted = false;
-    }
-
-    private bool TryHarvest(Point16 point)
-    {
-        if (!IsSupportedMatureHerb(Framing.GetTileSafely(point.X, point.Y)))
-            return false;
-
-        int style = Framing.GetTileSafely(point.X, point.Y).TileFrameX / 18;
-        WorldGen.KillTile(point.X, point.Y);
-        Point16 anchor = new(point.X, point.Y + 1);
-        if (ReplantInPlace && IsEmptyPlanter(anchor))
-            pendingStyles[anchor] = style;
-        NetMessage.SendTileSquare(-1, point.X, point.Y, 1);
-        return true;
     }
 
     private bool TryClearWeed(Point16 anchor)
@@ -575,62 +562,6 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
 
         int style = tile.TileFrameX / 18;
         return Herbs.Any(herb => herb.PlantStyle == style) && WorldGen.IsHarvestableHerbWithSeed(tile.TileType, style);
-    }
-
-    private static bool IsCollectibleFarmItem(Item item)
-    {
-        return Herbs.Any(herb => herb.SeedType == item.type) || item.type is ItemID.Daybloom or ItemID.Moonglow or ItemID.Blinkroot
-            or ItemID.Deathweed or ItemID.Waterleaf or ItemID.Fireblossom or ItemID.Shiverthorn;
-    }
-
-    private bool HasSeed(HerbDefinition herb) =>
-        inventory.Any(item => !item.IsAir && item.type == herb.SeedType && item.stack > 0);
-
-    private bool CanPlant(Point16 anchor) =>
-        pendingStyles.TryGetValue(anchor, out int style)
-            ? Herbs.Any(h => h.PlantStyle == style && HasSeed(h))
-            : Herbs.Any(HasSeed);
-
-    private HerbDefinition? SelectHerb(Point16 anchor)
-    {
-        if (pendingStyles.TryGetValue(anchor, out int style))
-        {
-            HerbDefinition original = Herbs.First(h => h.PlantStyle == style);
-            return HasSeed(original) ? original : null;
-        }
-
-        // Count live seedlings and mature herbs at planting time, including earlier jobs.
-        int[] counts = new int[Herbs.Length];
-        foreach (Point16 pot in FarmTiles())
-        {
-            if (!IsPlanterBase(Framing.GetTileSafely(pot.X, pot.Y)))
-                continue;
-            Tile plant = Framing.GetTileSafely(pot.X, pot.Y - 1);
-            if (plant.HasTile && Main.tileAlch[plant.TileType])
-            {
-                int plantedStyle = plant.TileFrameX / 18;
-                if ((uint)plantedStyle < counts.Length)
-                    counts[plantedStyle]++;
-            }
-        }
-
-        HerbDefinition? choice = null;
-        int minimum = int.MaxValue;
-        int ties = 0;
-        foreach (HerbDefinition herb in Herbs)
-        {
-            int count = counts[herb.PlantStyle];
-            if (count > minimum || !HasSeed(herb))
-                continue;
-            if (count < minimum)
-            {
-                minimum = count;
-                ties = 0;
-            }
-            if (Main.rand.Next(++ties) == 0)
-                choice = herb;
-        }
-        return choice;
     }
 
     protected override NetworkText GetActivityMessage()

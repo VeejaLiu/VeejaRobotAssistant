@@ -30,17 +30,20 @@ The Garden Sentinel harvests mature potion herbs inside its work area and uses s
 
 ## Settings {#settings}
 
-Open **Manage → Work area**, adjust the bounds with the arrows, and click the planting button to switch strategies:
+Open **Manage → Work area**. Click an arrow to shift the center by one tile. The up arrow sits above the row of left, down and right arrows. Use − and + on the right to resize the area.
+
+Use the planting button to switch strategies:
 
 | Strategy | Seed choice |
 | --- | --- |
 | **Balanced (default)** | Picks the least planted available herb. Counts seedlings and mature plants, breaking ties randomly |
 | **Replant in place** | Reserves harvested pots for the same herb and waits for missing seeds. Other pots use Balanced |
 
+- The sentinel collects harvest drops first and gives reserved pots priority. If storage cannot hold one herb and up to three seeds, the plant stays intact. Existing stack space counts.
+- **Balanced** reserves the pot when the last potted plant of a species in the work area is harvested. It waits for a matching seed if necessary. Other empty pots use only spare seeds.
+- **Replant in place** sets aside one matching seed per harvested pot. If two pots need Blinkroot and only two seeds remain, ordinary pots cannot use them. Reservations govern only this sentinel’s planting. Players can still withdraw seeds.
 - Switching strategies or recalling clears existing pot reservations.
 - The folded item remembers your selected strategy.
-
-![Garden Sentinel management UI: Work area tab, size controls and planting strategy button highlighted](/ui/area.png)
 
 ## Upgrades {#upgrades}
 

@@ -496,9 +496,9 @@ UI: {
 	SpeedBars2: Gold or Platinum Bars
 	SpeedHint: Click to reach {0}% speed. {1} in inventory · {2}/{3} (excludes favorites).
 	PlantBalanced: Planting • Balanced
-	PlantBalancedHint: Plant the least common herb with seeds in stock. Click to replant in place.
+	PlantBalancedHint: Balance herbs using spare seeds. Reserve the last plant’s pot for its own species. Click to switch and clear reservations.
 	PlantOriginal: Planting • Replant in place
-	PlantOriginalHint: Wait for matching seeds after harvest. Balance new pots. Click to clear reservations and switch to Balanced.
+	PlantOriginalHint: Reserve one matching seed per harvested pot. Only spare seeds go to other pots. Click to switch and clear reservations.
 	Rename: Rename
 	Close: Close
 	GardenLegend: Blue marks the work area, green marks accessible planters, and red marks unreachable space or planters.

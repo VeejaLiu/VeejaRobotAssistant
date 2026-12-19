@@ -496,9 +496,9 @@ UI: {
 	SpeedBars2: Barras de ouro ou platina
 	SpeedHint: Clique para atingir a velocidade de {0}%. {1} em inventário · {2}/{3} (exclui favoritos).
 	PlantBalanced: Plantação • Salda
-	PlantBalancedHint: Plante a erva menos comum com sementes em estoque. Clique para replantar no lugar.
+	PlantBalancedHint: Equilibra as espécies com as sementes restantes. O vaso da última planta fica reservado para a mesma espécie. Clique para mudar e cancelar as reservas.
 	PlantOriginal: Plantação • Replantação no local
-	PlantOriginalHint: Aguarde por sementes correspondentes após a colheita. Balance potenciômetros novos. Clique para limpar as reservas e mude para Balanceado.
+	PlantOriginalHint: Reserva uma semente da mesma espécie por vaso colhido. Os outros vasos usam só as sobras. Clique para mudar e cancelar as reservas.
 	Rename: Renomear
 	Close: Fechar
 	GardenLegend: O azul marca a área de trabalho, marcas verdes plantadores acessíveis, e marcas vermelhas inalcançáveis espaço ou plantadores.

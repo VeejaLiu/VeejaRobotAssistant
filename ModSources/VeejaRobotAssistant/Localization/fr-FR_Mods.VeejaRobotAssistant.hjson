@@ -496,9 +496,9 @@ UI: {
 	SpeedBars2: Barres en or ou en platine
 	SpeedHint: Cliquez pour atteindre {0}% de vitesse. {1} en inventaire · {2}/{3} (exclut les favoris).
 	PlantBalanced: Plantation • Équilibré
-	PlantBalancedHint: Plantez l'herbe la moins commune avec des graines en stock. Cliquez pour replanter en place.
+	PlantBalancedHint: Équilibre les espèces avec les graines restantes. Le pot du dernier plant reste réservé à son espèce. Cliquez pour changer et annuler les réservations.
 	PlantOriginal: Plantation • Replantation en place
-	PlantOriginalHint: Attendez les graines correspondantes après la récolte. Équilibrez les nouveaux pots. Cliquez pour effacer les réservations et passer à Balanced.
+	PlantOriginalHint: Réserve une graine de la même espèce par pot récolté. Seul le surplus sert aux autres pots. Cliquez pour changer et annuler les réservations.
 	Rename: Rebaptiser
 	Close: Fermer
 	GardenLegend: Le bleu marque la zone de travail, le vert marque les planteurs accessibles, et les marques rouges l'espace inaccessible ou les planteurs.
