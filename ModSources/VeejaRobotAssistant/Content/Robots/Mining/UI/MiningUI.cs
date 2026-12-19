@@ -170,22 +170,23 @@ internal sealed class MinePanel(Action close) : UIState
     }
 
     private void NumberRow(UIElement parent, int y, string title, Func<string> detail,
-        Func<int> value, Action<int> set, int min, Func<int> maximum, int step)
+        Func<int> value, Action<int> set, int min, Func<int> maximum)
     {
-        void Change(int sign)
+        void Change(int delta)
         {
             int max = maximum();
             if (max < min) return;
-            int next = Math.Clamp(value() + sign * step, min, max);
+            int next = Math.Clamp(value() + delta, min, max);
             if (next == value()) return;
             set(next);
             if (!following && Site == mine.Selected.Site) mine.ResizeSelected(Proposal);
         }
         parent.Append(new MineLabel(22, y + 6, 112, () => Text(title), alignLeft: true));
-        parent.Append(new MineLabel(146, y + 6, 200, detail, color: new Color(187, 210, 246), alignLeft: true));
-        Button(parent, 366, y, 40, () => "−", () => Change(-1), 34);
-        parent.Append(new MineLabel(406, y + 6, 108, () => value().ToString(), color: Color.Gold));
-        Button(parent, 514, y, 40, () => "+", () => Change(1), 34);
+        parent.Append(new MineLabel(140, y + 6, 164, detail, color: new Color(187, 210, 246), alignLeft: true));
+        Button(parent, 312, y, 54, () => "−10", () => Change(-10), 34);
+        parent.Append(new MineLabel(366, y + 6, 60, () => value().ToString(), color: Color.Gold));
+        Button(parent, 426, y, 54, () => "+10", () => Change(10), 34);
+        Button(parent, 488, y, 66, () => "+100", () => Change(100), 34);
     }
 
     private RobotButton? workButton, packButton;
@@ -319,9 +320,9 @@ internal sealed class MinePanel(Action close) : UIState
         content.Append(plan);
         int LimitAtSite() => MaxDepth(Site);
         NumberRow(plan, 34, "Depth", () => Text("PlanSize", LimitAtSite()),
-            () => Proposal.Depth, v => requestedDepth = v, 10, LimitAtSite, 10);
+            () => Proposal.Depth, v => requestedDepth = v, 10, LimitAtSite);
         NumberRow(plan, 78, "Reach", () => Text("TotalWidth", requestedReach * 2 + ShaftWidth),
-            () => requestedReach, v => requestedReach = v, 5, () => 500, 5);
+            () => requestedReach, v => requestedReach = v, 5, () => 500);
 
         var shaft = new MineSection(0, 134, 576, 184, "ShaftSection");
         content.Append(shaft);
