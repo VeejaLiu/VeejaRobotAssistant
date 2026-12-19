@@ -8,13 +8,15 @@
 
 Craft a **Blank Robot** at an Iron or Lead Anvil. Add materials at the same anvil to choose a permanent specialty. Deploy the folded robot and open **Manage** in single player.
 
+Drag the title bar to save a window position for each robot type on this device. Adjust mine depth and length per side with −10, +10 and +100 buttons. With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it. Robot Settings groups local preferences and mining automation. Server Settings allows 1–32 deployed miners per world (default 8). In single player, right-click a miner and choose Pack to inspect its cargo. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
+
 | Robot | Getting started |
 | --- | --- |
-| Garden | Place pots or planters and supply herb seeds. |
-| Woodland | Supply acorns for replanting. |
+| Garden | Place pots or planters and supply herb seeds. Garden Sentinels collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot. |
+| Woodland | The default area is 41 × 21 tiles. Leave a clear flight path over slopes and supply acorns for replanting. |
 | Fishing | Deploy by a pond and check the rod and bait in **Tackle**. |
-| Mining | Connect a Mining Control Computer in a room with a chest. Insert one shared pickaxe and stock stone for sealing water and lava before mining Hellstone. |
-| Combat | Equip a bow and arrows or use the built-in laser. |
+| Mining | Craft with a spare standard pickaxe. Connect a Mining Control Computer in a room with a chest. Insert one shared pickaxe and stock stone for sealing water and lava before mining Hellstone. |
+| Combat | Equip a bow and arrows or use the built-in laser. New Combat Sentinels follow you in Escort mode by default. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels pull in nearby loot during combat. When idle, they fly out to collect enemy drops within 40 tiles, then glide back. |
 
 **Check the mining area first.** Miners can dismantle buildings and wiring.
 

@@ -2,7 +2,9 @@
 [b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
 
 [h1]Robot Assistant by Veeja[/h1]
-Build robots to harvest herbs, cut trees, fish, mine or guard you.
+
+Drag the title bar to save a window position for each robot type on this device. Adjust mine depth and length per side with −10, +10 and +100 buttons. With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it. Robot Settings groups local preferences and mining automation. Server Settings allows 1–32 deployed miners per world (default 8). In single player, right-click a miner and choose Pack to inspect its cargo. Craft miners with spare standard pickaxes, from Copper to endgame tiers.
+Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
 
 [b]v0.2.1  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
@@ -12,15 +14,15 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/jobs.png[/img]
 [b]3. Deploy the robot.[/b] In single player, choose Manage to adjust its work area. Recall preserves its name and inventory.
 
-[b]Garden Sentinel[/b] harvests herbs and replants using stored seeds.
+[b]Garden Sentinel[/b] harvests herbs and replants using stored seeds. Garden Sentinels collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
-[b]Woodland Sentinel[/b] cuts trees and replants using supplied acorns.
+[b]Woodland Sentinel[/b] covers 41 × 21 tiles by default and flies over slopes to cut trees and replant using supplied acorns.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [b]Fishing Sentinel[/b] needs a rod and bait. Collect catches in bulk.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
 [b]Mining Sentinel[/b] uses the shared pickaxe in the mining computer’s Upgrades tab. Removing it stops the fleet. Check the fleet with /vjra mine status in single player or multiplayer. With flood prevention enabled, stock stone to plug lava released by Hellstone.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
-[b]Combat Sentinel[/b] guards, patrols or escorts you.
+[b]Combat Sentinel[/b] guards, patrols or escorts you. New Combat Sentinels follow you in Escort mode by default. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. Combat Sentinels pull in nearby loot during combat. When idle, they fly out to collect enemy drops within 40 tiles, then glide back.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 
 [b]Multiplayer[/b] Match server and client versions. Nearby players can take items and recall shared robots. Play with trusted friends.
@@ -28,7 +30,9 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you.
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/robots/]📖 Wiki[/url]
 
 [h1]机器人助手[/h1]
-让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。
+
+拖动标题栏后，各类机器人会在本机分别记住管理窗口的位置。矿道规划中的挖掘深度和单侧长度都可用「−10」「+10」「+100」调整。开启追踪矿脉和防洪绕行后，矿工采集可安全替换的临水矿石，每格立即原位回填一块石料。「机器人设置」集中管理本地偏好和采矿自动化。「服务器设置」可调整采矿机器人部署上限，默认 8 台，范围 1–32 台。单人模式下右键采矿机器人，选择「背包」查看其携带的物品。铜镐等普通镐都能用于制作矿工，合成时会消耗所选的镐。
+让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。飞行机器人的喷焰会照亮周围地形，悬停时光线变柔。
 
 [b]v0.2.1 · 公开测试版 · 单人和多人 · 九种语言[/b]
 
@@ -38,15 +42,15 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/jobs.png[/img]
 [b]3. 放置机器人。[/b]单人模式下，点「管理」调整工作范围。收回时保留名字和库存。
 
-[b]花圃巡卫[/b]收割药草，用库存里的种子补种。
+[b]花圃巡卫[/b]收割药草，用库存里的种子补种。花圃巡卫优先收取草药和种子，仓库空间不足时暂缓收割。均衡模式保留每种药草最后一株的盆位，原位模式为每个收获的盆预留一颗同种种子。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/garden.png[/img]
-[b]林地巡卫[/b]砍伐树木，备好橡实还能补种树苗。
+[b]林地巡卫[/b]默认管理 41 × 21 格，会飞越坡坎砍伐树木，备好橡实还能补种树苗。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/forest.png[/img]
 [b]钓鱼哨兵[/b]装上钓竿和鱼饵即可钓鱼，渔获可批量取回。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/angler.png[/img]
 [b]采矿哨兵[/b]共用采矿控制电脑「升级」页里的工作镐，取下后整支矿队停工。单人和多人均可用 /vjra mine status 查看矿队状态。开启防洪绕行时，请备好石材，用于封堵挖掘狱石时释放的岩浆。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/mining.png[/img]
-[b]战斗哨兵[/b]可驻守、巡逻或随行护卫。
+[b]战斗哨兵[/b]可驻守、巡逻或随行护卫。 新战斗机器人默认以护卫模式跟随玩家。背包可独立从 20 格扩至 40 格、60 格。可装猎鹰刃近身挥砍，也可装水果蛋糕旋刃或回旋镖，收回后再投。投刀、毒刀和手里剑可直接放入武器槽，每成功投出一次消耗一枚。战斗哨兵在战斗中吸取附近战利品，空闲时主动飞出去收集 40 格内的怪物掉落物，收完后平滑返航。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/guard.png[/img]
 
 [b]联机提醒[/b] 服务器与客户端版本须一致。附近玩家可以取走物品、召回共享机器人，建议和信任的朋友一起玩。
