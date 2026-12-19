@@ -6,6 +6,8 @@ description: "Learn about flight over slopes. Harvest forest and Hallow trees, s
 
 The Woodland Sentinel harvests forest and Hallow trees, collects Wood, Pearlwood and acorns, and replants suitable ground.
 
+Idle sentinels descend with the terrain after crossing hills. Stop within 12 tiles of an idle sentinel inside its work area. It will try to hover two or three tiles beside you for interaction. New jobs take priority.
+
 The Woodland Sentinel flies over slopes, routes around obstacles and skips targets inside sealed rooms.
 
 <div class="recipe-card">

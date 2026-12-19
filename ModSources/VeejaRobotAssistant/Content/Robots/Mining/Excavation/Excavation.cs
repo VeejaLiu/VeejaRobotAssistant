@@ -544,6 +544,11 @@ public sealed partial class MiningStation
             return;
         }
         if (!Automation.Track) ClearVein(m);
+        if (route.ShortShaft && m.PendingLoot.Count == 0 && m.CutTarget == null && ObsoleteAccess(route))
+        {
+            Release(m);
+            return;
+        }
         if (!Approach(m, route, face)) return;
         if (m.PendingLoot.Count > 0 && !CollectPending(m)) return;
         if (Automation.PreventFlooding && tick < m.WaterCheckAt) return;

@@ -13,19 +13,22 @@ public sealed partial class MiningStation
         (x % RopeSpacing == 0 || ((x & 1) == 0 && (SegmentAt(x, depth - 1) != null ||
             (Routes[0].Detour is LakeBypass path && path.Top == depth && path.Offset == x)))));
 
-    private bool AddShortShaft(int offset, int top, int end = 0)
+    private bool AddShortShaft(int offset, int top, int end = 0, int target = 0)
     {
         if (end == 0) end = top + Interval;
         if (offset < -Reach || offset > Reach || (offset & 1) != 0 || offset % RopeSpacing == 0 ||
             top < Interval || top > Depth - Interval || top % Interval != 0 ||
             end < top + Interval || end > Depth) return false;
-        for (int row = top - TunnelHeight; row < end; row++)
+        // A continuation starts below the landing already owned by the upper link.
+        bool shared = linkRows.TryGetValue((offset, top - 1), out var above) && above.LinkEnd == top;
+        int start = shared ? top : top - TunnelHeight;
+        for (int row = start; row < end; row++)
             if (linkRows.ContainsKey((offset, row))) return false;
         // Suspended detours do not yet have a registered rope segment.
         foreach (var path in bypasses)
             if (path.Offset == offset && top <= path.Bottom && end >= path.Top) return false;
-        Route link = new(top, 0, offset) { LinkEnd = end };
-        for (int row = top - TunnelHeight; row < end; row++)
+        Route link = new(top, 0, offset) { LinkEnd = end, LinkTarget = target, SharedLanding = shared };
+        for (int row = start; row < end; row++)
             linkRows.Add((offset, row), link);
         ropeSegments.Add((offset, top), link);
         Routes.Add(link);
@@ -76,7 +79,7 @@ public sealed partial class MiningStation
                 int first = 0;
                 for (int d = branch.Done + 1; d <= Reach + 1; d++)
                 {
-                    bool stop = branch.Fronts.TryGetValue(d, out Route? front) && front.Obstacle != null;
+                    bool stop = BlockedCut(branch, d);
                     if (first != 0 && (stop || d > Reach || branch.Cleared(d)))
                     {
                         if ((stop || d > Reach) && d - first >= ShaftWidth + 2)
@@ -100,9 +103,9 @@ public sealed partial class MiningStation
     // must not keep a whole bank waiting if pathfinding cannot reach its face.
     private bool PendingLink(Route link) =>
         link.ShortShaft && link.Obstacle == null && link.Done < Limit(link) &&
-        (link.Owner != null || (link.Reachable && link.PassageRetryAt <= tick &&
-            link.Waiting == SupplyNeed.None && tick >= link.LavaDeadline &&
-            (link.PublishedAt < 0 || tick - link.PublishedAt < 600)));
+        (link.Owner != null || link.Reachable &&
+            (link.Waiting != SupplyNeed.None || link.PassageRetryAt > tick || tick < link.LavaDeadline ||
+                link.PublishedAt < 0 || tick - link.PublishedAt < 600));
 
     // A reachable work in progress is not yet in the set of completed landings.
     // Only reuse it across a continuous, reachable corridor on the same bank.
@@ -166,7 +169,7 @@ public sealed partial class MiningStation
                 bestTop = top;
                 bestOffset = offset;
             }
-            if (bestOffset != 0 && AddShortShaft(bestOffset, bestTop, bestEnd))
+            if (bestOffset != 0 && AddShortShaft(bestOffset, bestTop, bestEnd, target: -1))
                 StationLog($"side-descent offset={bestOffset} top={bestTop} end={bestEnd} main={ShaftCursor}");
         }
     }
@@ -186,8 +189,7 @@ public sealed partial class MiningStation
             for (int d = branch.Done + 1; d <= Reach + 1; d++)
             {
                 bool closed = d > Reach || branch.Cleared(d) ||
-                    (branch.Fronts != null && branch.Fronts.TryGetValue(d, out Route? front) &&
-                        (front.Obstacle != null || front.Waiting != SupplyNeed.None || front.PassageRetryAt > tick));
+                    BlockedCut(branch, d);
                 if (!closed)
                 {
                     if (first == 0) first = d;
@@ -201,8 +203,40 @@ public sealed partial class MiningStation
         }
     }
 
+    private static bool BlockedCut(Route branch, int distance) =>
+        branch.Fronts?.GetValueOrDefault(distance) is { Obstacle: not null } front &&
+        front.Waiting == SupplyNeed.None &&
+        front.BlockReason is not ("rope-not-secured" or "placement-denied" or "sand-unstable") &&
+        front.ProblemKey is not ("NoLightSite" or "ChestBusy" or "NeedPower" or "NeedGoldKey" or "NeedShadowKey");
+
+    private bool NeedsEntrance(Route branch, int distance)
+    {
+        // PlanSideDescent owns levels below a stopped main shaft. Its existence
+        // alone does not make every unfinished stretch on those levels an island.
+        if (InMainGap(branch.Level)) return true;
+        // The dry edge found by FindLakeGap can be several columns past the blocked face.
+        if (branch.Fronts == null) return false;
+        for (int d = distance - 1; d > branch.Done; d--)
+        {
+            if (BlockedCut(branch, d)) return true;
+            if (branch.Cleared(d) && branch.Cleared(d - 1)) break;
+        }
+        return false;
+    }
+
     private bool TryConnectGap(Route branch, int first, int last, HashSet<Point>? landings = null)
     {
+        // An unfinished face, a supply wait or a pathfinding timeout is not a barrier.
+        if (!NeedsEntrance(branch, first)) return false;
+        if (landings != null)
+        {
+            // WalkLevel records even offsets; the last step to a face can be odd.
+            bool Reached(int d) => landings.Contains(new(branch.Side * d, branch.Level));
+            bool fromInside = !BlockedCut(branch, first - 1) &&
+                (Reached(first - 1) || first > 1 && Reached(first - 2));
+            bool fromOutside = !BlockedCut(branch, last + 1) && (Reached(last + 2) || Reached(last + 3));
+            if (fromInside || fromOutside) return false;
+        }
         // A different route may have reached the island while we waited for an entrance.
         for (int d = first + 1; d <= last; d++)
         {
@@ -218,11 +252,19 @@ public sealed partial class MiningStation
         // Even offsets keep the two shaft columns aligned on either side of the main shaft.
         int middle = (first + last + 1) / 2;
         for (int span = Interval; span <= (landings == null ? 1 : 4) * Interval; span += Interval)
-        for (int delta = 0; delta <= last - first; delta++)
         {
-            int d = middle + (delta % 2 == 0 ? delta / 2 : -(delta + 1) / 2);
-            if ((d & 1) != 0 || d <= first || d > last) continue;
-            if (TryFrom(branch.Level - span, d) || TryFrom(branch.Level + span, d)) return true;
+            // Reuse a completed vertical line before opening another column.
+            int upper = branch.Level - span;
+            if (upper >= Interval)
+                for (int d = first + 1; d <= last; d++)
+                    if (SegmentAt(branch.Side * d, upper - 1) is { ShortShaft: true } above &&
+                        above.LinkEnd == upper && above.Done == Limit(above) && TryFrom(upper, d)) return true;
+            for (int delta = 0; delta <= last - first; delta++)
+            {
+                int d = middle + (delta % 2 == 0 ? delta / 2 : -(delta + 1) / 2);
+                if ((d & 1) != 0 || d <= first || d > last) continue;
+                if (TryFrom(branch.Level - span, d) || TryFrom(branch.Level + span, d)) return true;
+            }
         }
         return false;
 
@@ -235,6 +277,8 @@ public sealed partial class MiningStation
             int offset = branch.Side * d;
             int top = Math.Min(level, branch.Level);
             int end = Math.Max(level, branch.Level);
+            if (SegmentAt(offset, top - 1) is { ShortShaft: true } previous &&
+                (previous.LinkEnd != top || previous.Done < Limit(previous))) return false;
             for (int row = top - TunnelHeight; row < end; row++)
             for (int col = 0; col < ShaftWidth; col++)
             {
@@ -242,7 +286,7 @@ public sealed partial class MiningStation
             }
             if (landings != null && level == top && DescentPending(offset, top, end, landings))
                 return true;
-            if (!AddShortShaft(offset, top, end)) return false;
+            if (!AddShortShaft(offset, top, end, branch.Level)) return false;
             StationLog($"{(landings == null ? "lake-shaft" : "access-shaft")} offset={offset} top={top} end={end} entry={level} gap={first}..{last}");
             return true;
         }

@@ -106,6 +106,8 @@ If stone runs out, the ore stays intact until the crew can resume the work face 
 
 ### How do miners detour around underground lakes? {#lake-detour}
 
+Miners skip unnecessary access shafts when supplies run out or another crew opens the tunnel.
+
 Keep both **Prevent flooding** and **Main and side ropes** enabled, stock enough rope in the reserve or linked chests, and leave an upper horizontal tunnel clear so miners can route through a side shaft.
 
 With flood prevention enabled, stock stone to plug lava released by Hellstone. Miners reuse active descents and can choose another route if a shaft is blocked.

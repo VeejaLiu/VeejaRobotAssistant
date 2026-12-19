@@ -42,6 +42,9 @@ internal sealed class Route(int level, int side, int offset = 0, Route? branch =
     internal LakeBypass? Detour;
     internal int BypassEnd;
     internal int LinkEnd;
+    // Positive = access destination, -1 = side descent, 0 = legacy link.
+    internal int LinkTarget;
+    internal bool SharedLanding;
     internal bool ShortShaft => Auxiliary && BypassEnd == 0 && Offset % MiningStation.RopeSpacing != 0;
     internal readonly int Level = level, Side = side;
     internal readonly int Offset = offset;

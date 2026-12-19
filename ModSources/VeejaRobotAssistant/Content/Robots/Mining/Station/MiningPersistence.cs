@@ -78,7 +78,7 @@ public sealed partial class MiningStation
             ["lakeBypasses"] = bypasses.Select(b => b.Save()).ToList(),
             ["sideDescent"] = sideDescent,
             ["links"] = Routes.Where(r => r.ShortShaft).Select(r => new TagCompound {
-                ["offset"] = r.Offset, ["top"] = r.Level, ["end"] = r.LinkEnd
+                ["offset"] = r.Offset, ["top"] = r.Level, ["end"] = r.LinkEnd, ["target"] = r.LinkTarget
             }).ToList(),
             ["routes"] = progress.Select(r => new TagCompound {
                 ["level"] = r.Key.Level, ["side"] = r.Key.Side, ["done"] = r.Value,
@@ -144,7 +144,7 @@ public sealed partial class MiningStation
         }
         sideDescent = data.GetBool("sideDescent");
         foreach (var link in data.GetList<TagCompound>("links"))
-            AddShortShaft(link.GetInt("offset"), link.GetInt("top"), link.GetInt("end"));
+            AddShortShaft(link.GetInt("offset"), link.GetInt("top"), link.GetInt("end"), link.GetInt("target"));
         foreach (Point shaft in data.GetList<Point>("shortShafts"))
             AddShortShaft(shaft.X, shaft.Y);
         foreach (var entry in data.GetList<TagCompound>("routes"))

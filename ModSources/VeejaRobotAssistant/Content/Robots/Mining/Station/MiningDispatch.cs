@@ -228,6 +228,7 @@ public sealed partial class MiningStation
         taskPool.Clear();
         noDockWork = false;
         maxBonus = 0;
+        RetireUnusedAccess();
         foreach (Route r in Routes)
         {
             bool eligible = r.Owner == null && r.Obstacle == null && tick >= r.PassageRetryAt &&
@@ -289,6 +290,7 @@ public sealed partial class MiningStation
         bool CanStart(Route r, Point face, int direction, bool upward)
         {
             if (r == Routes[0] && Repairing && !RepairAccessClear()) return false;
+            if (r.ShortShaft && ObsoleteAccess(r)) return false;
             if (r.Owner != null || !InBounds(face) || SiteTaken(r, face, direction) || !Ready(r)) return false;
             if (r.Auxiliary &&
                 !(Main.tile[face.X, face.Y].HasTile && RopeTile(Main.tile[face.X, face.Y].TileType)) &&

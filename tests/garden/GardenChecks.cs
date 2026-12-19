@@ -80,6 +80,40 @@ public sealed partial class GardenSentinelRobot
         Check(r.TryHarvest(new Point16(792, 499)) && r.pendingStyles.ContainsKey(clay) && r.TryPlant(clay),
             "clay pot harvest and matching replant");
         Console.WriteLine("checked mixed herb beds, reserved seeds, storage, harvest, reload and replant");
+        // A job on the half-length upper row interrupted a long idle rest.
+        r.workCenter = new Point16(900, 400);
+        for (int x = 880; x <= 920; x++)
+        {
+            Main.tile[x, 403].ResetToType(TileID.PlanterBox);
+            if (x >= 900) Main.tile[x, 397].ResetToType(TileID.PlanterBox);
+        }
+        n.Center = new Microsoft.Xna.Framework.Vector2(904 * 16, 395 * 16);
+        r.idleResting = true;
+        r.idleBehaviorTimer = 900;
+        void Idle(int frames)
+        {
+            for (int i = 0; i < frames; i++)
+            {
+                n.velocity = default;
+                r.IdlePatrol();
+                n.position += n.velocity;
+                Check(!Collision.SolidCollision(n.position, n.width, n.height), "idle collision");
+            }
+        }
+        Idle(120);
+        Check(n.Center.Y == 401 * 16, "return to lower planter while resting");
+        Player nearby = Main.player[0];
+        nearby.active = true;
+        nearby.dead = false;
+        nearby.velocity = default;
+        nearby.Center = new Microsoft.Xna.Framework.Vector2(896 * 16, 403 * 16 - 21);
+        n.Center = new Microsoft.Xna.Framework.Vector2(904 * 16, 395 * 16);
+        Idle(200);
+        Check(nearby.WithinRange(n.Center, 56) && n.velocity == default, "hover within interaction range");
+        nearby.active = false;
+        Check(r.IdleFlight.FlyTo(n, new Microsoft.Xna.Framework.Vector2(904 * 16, 396 * 16), r.TravelSpeed) &&
+            n.velocity.Y < 0, "upper row still accessible");
+        Console.WriteLine("checked two-row idle descent, player greeting and upper row access");
         n.active = false;
     }
 }

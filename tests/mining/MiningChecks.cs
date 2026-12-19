@@ -18,6 +18,7 @@ public sealed partial class MiningStation
             CheckMiningRecipes();
             CheckFleetLimit();
             CheckMine();
+            CheckAccessShafts();
             CheckCoins();
             FlightChecks.Run();
             WindowChecks.Run();
@@ -233,6 +234,13 @@ public sealed partial class MiningStation
         link.PublishedAt = tick;
         tick += 601;
         Check(!DescentPending(2,6,30,reachable), "stalled link permits retry");
+        link.Waiting = SupplyNeed.Rope;
+        _ = PlanSideDescent(reachable).ToArray();
+        Check(Routes.Count == 2, "no parallel shaft while waiting for rope");
+        link.Waiting = SupplyNeed.None;
+        link.PassageRetryAt = tick + 60;
+        Check(DescentPending(2,6,30,reachable), "defer parallel shaft during retry");
+        link.PassageRetryAt = 0;
         link.PublishedAt = -1;
         link.Obstacle = p;
         _ = PlanSideDescent(reachable).ToArray();
@@ -247,5 +255,97 @@ public sealed partial class MiningStation
         link.Obstacle = p;
         _ = PlanSideDescent(new HashSet<Point> { new(6, 6) }).ToArray();
         Check(Routes.Last().Offset == 6, "allow narrow bypass when needed");
+    }
+
+    private static void CheckAccessShafts()
+    {
+        static void Check(bool ok, string name)
+        {
+            if (!ok) throw new Exception("access shaft: " + name);
+        }
+        var mine = Current;
+        mine.ClearWorld();
+        mine.Desk = new Point(706, 418);
+        mine.Mouth = new Point(710, 420);
+        mine.Depth = 30;
+        mine.Reach = 100;
+        mine.pickaxe = new Item(ItemID.SolarFlarePickaxe);
+        mine.Plan();
+        mine.Routes[0].Done = 30;
+        Route upper = mine.Routes[2], branch = mine.Routes[4];
+        upper.Done = 100;
+        var landings = new HashSet<Point>();
+        for (int x = 0; x <= 100; x += 2) landings.Add(new(x, 6));
+        int original = mine.Routes.Count;
+        void Review() => _ = mine.PlanMissingLinks(landings).ToArray();
+        branch.Done = 10;
+        Review();
+        Check(mine.Routes.Count == original, "ordinary uncut ground");
+        var front = branch.FrontAt(11, 0);
+        front.Waiting = SupplyNeed.Rope;
+        Review();
+        front.Waiting = SupplyNeed.None;
+        front.PassageRetryAt = 100;
+        Review();
+        Check(mine.Routes.Count == original, "missing supplies and retry");
+        front.PassageRetryAt = 0;
+        front.Obstacle = new Point(722,431);
+        front.ProblemKey = "NoLightSite";
+        Review();
+        Check(mine.Routes.Count == original, "temporary lighting failure");
+        front.ProblemKey = "TempleProtected";
+        branch.Beyond.UnionWith([61,62]);
+        landings.Add(new(62,12));
+        Review();
+        Check(mine.Routes.Count == original, "reachable opposite bank");
+        landings.Remove(new(62,12));
+        Review();
+        Check(mine.Routes.Count == original + 1, "protected barrier");
+        Route pending = mine.Routes.Last();
+        pending.Waiting = SupplyNeed.Rope;
+        Review();
+        Check(mine.Routes.Count == original + 1 && !mine.ObsoleteAccess(pending), "one pending entrance");
+        branch.Done = 60;
+        mine.RetireUnusedAccess();
+        Check(mine.Routes.Count == original && mine.SegmentAt(pending.Offset, 8) == null, "stale resupply");
+        Check(mine.AddShortShaft(20, 6, 12), "legacy access");
+        Route old = mine.Routes.Last();
+        old.Done = 2;
+        mine.RetireUnusedAccess();
+        Check(!mine.Routes.Contains(old) && mine.SegmentAt(100, 6) != null, "keep fixed shafts");
+        Check(mine.AddShortShaft(24, 6, 12, -1), "side descent");
+        Route descent = mine.Routes.Last();
+        mine.RetireUnusedAccess();
+        Check(mine.Routes.Contains(descent), "preserve side descent");
+        descent.Done = mine.Limit(descent);
+        Route bottom = mine.Routes[6];
+        bottom.Done = 10;
+        bottom.FrontAt(11,0).Obstacle = new Point(722,437);
+        Check(mine.TryConnectGap(bottom, 12, 50), "extend above");
+        Route extension = mine.Routes.Last();
+        Check(extension.Offset == 24 && extension.SharedLanding && mine.SegmentAt(24,11) == descent &&
+            mine.SegmentAt(24,12) == extension && mine.Limit(extension) == Interval, "aligned, no overlap");
+        mine.Plan(preserveProgress: true);
+        Check(mine.SegmentAt(24,11)?.LinkTarget == -1 && mine.SegmentAt(24,12)?.LinkTarget == 18 &&
+            mine.SegmentAt(24,12)?.SharedLanding == true, "replan");
+        Check(mine.AddShortShaft(-20, 6, 12), "legacy left link");
+        Check(mine.AddShortShaft(-30, 6, 12), "partly built link");
+        Tile rope = Main.tile[mine.Mouth.X - 30, mine.Mouth.Y + 7];
+        rope.HasTile = true;
+        rope.TileType = TileID.Rope;
+        var save = new Terraria.ModLoader.IO.TagCompound();
+        mine.SaveWorldData(save);
+        foreach (var entry in save.GetCompound("mine").GetList<Terraria.ModLoader.IO.TagCompound>("links"))
+            if (entry.GetInt("offset") < 0) entry.Remove("target");
+        mine.ClearWorld();
+        mine.LoadWorldData(save);
+        Check(mine.SegmentAt(24,11)?.LinkTarget == -1 && mine.SegmentAt(24,12)?.SharedLanding == true &&
+            mine.SegmentAt(-20,7) != null, "restore current and legacy layouts");
+        mine.PublishTasks();
+        Check(mine.SegmentAt(-20,7) == null && mine.SegmentAt(-30,7) != null && rope.HasTile &&
+            rope.TileType == TileID.Rope, "retire only unused legacy plans");
+        rope.ClearEverything();
+        mine.ClearWorld();
+        Console.WriteLine("checked access shafts, temporary waits, resupply, fixed shafts and aligned continuation");
     }
 }

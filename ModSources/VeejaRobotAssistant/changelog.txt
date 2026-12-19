@@ -1,4 +1,6 @@
 0.2.1 (Unreleased / 未发布)
+- Miners skip unnecessary access shafts when supplies run out or another crew opens the tunnel.
+- 矿工缺料时不会额外开井，其他矿工已打通的矿道会取消多余的待建短井。
 - Combat Sentinels can pull in multiple enemy drops while flying past, even in combat.
 - 战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。
 - In Escort mode, Nearest prioritizes enemies closest to the protected player.
@@ -9,6 +11,8 @@
 - 战斗哨兵空闲时会靠近水下或卡住的掉落物。
 - Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection.
 - 战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。
+- Idle Garden and Woodland Sentinels descend after high jobs and hover beside nearby players who stop in the work area.
+- 花圃和林地巡卫完成高处任务后会降下来，空闲时靠近工作区内停步的玩家，方便右键交互。
 - Garden Sentinels collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot.
 - 花圃巡卫优先收取草药和种子，仓库空间不足时暂缓收割。均衡模式保留每种药草最后一株的盆位，原位模式为每个收获的盆预留一颗同种种子。
 - With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it.

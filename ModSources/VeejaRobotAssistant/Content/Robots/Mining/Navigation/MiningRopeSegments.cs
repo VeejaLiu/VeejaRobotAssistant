@@ -12,7 +12,7 @@ public sealed partial class MiningStation
     // Its two neighbours can also reach it from the opposite direction.
     private readonly Dictionary<(int Offset, int Level), Route> ropeSegments = new();
     private readonly Dictionary<(int Offset, int Row), Route> linkRows = new();
-    private static int SegmentStart(Route r) => r.Level - (r.ShortShaft || (r.Level == Interval && r.BypassEnd == 0) ? TunnelHeight : 2);
+    private static int SegmentStart(Route r) => r.SharedLanding ? r.Level : r.Level - (r.ShortShaft || (r.Level == Interval && r.BypassEnd == 0) ? TunnelHeight : 2);
 
     // Keep a solid two-block floor over liquid in the protected bottom rows.
     // Derive this from the world so reloads and periodic rope scans agree.
@@ -102,6 +102,45 @@ public sealed partial class MiningStation
             next.StandDepth = nextStand;
             next.VerticalStep = direction;
             return true;
+        }
+    }
+
+    // A landing may already have rope from a horizontal crew. Only ropes in
+    // the divider mean that construction of the vertical passage has started.
+    private bool ObsoleteAccess(Route link)
+    {
+        if (!link.ShortShaft || link.LinkTarget < 0 || link.RepairRope ||
+            link.LinkEnd > SideLimit || link.Done >= Limit(link)) return false;
+        int d = Math.Abs(link.Offset);
+        int sideIndex = link.Offset < 0 ? 1 : 0;
+        for (int level = link.Level; level <= link.LinkEnd; level += Interval)
+        {
+            if (link.LinkTarget != 0 && link.LinkTarget != level) continue;
+            Route branch = Routes[level / Interval * 2 - sideIndex];
+            if (NeedsEntrance(branch, d) && !(branch.Cleared(d) && branch.Cleared(d - 1))) return false;
+            if (link.LinkTarget == 0 && (InMainGap(level) || sideDescent && level > ShaftCursor)) return false;
+        }
+        for (int row = link.Level; row < link.LinkEnd; row++)
+        {
+            if (row % Interval >= RockGap) continue;
+            if (!WorldGen.InWorld(Mouth.X + link.Offset, Mouth.Y + row, 1)) return false;
+            Tile t = Main.tile[Mouth.X + link.Offset, Mouth.Y + row];
+            if (t.HasTile && RopeTile(t.TileType)) return false;
+        }
+        return !linkRows.ContainsKey((link.Offset, link.LinkEnd));
+    }
+
+    private void RetireUnusedAccess()
+    {
+        for (int i = Routes.Count - 1; i > 0; i--)
+        {
+            Route link = Routes[i];
+            if (!link.ShortShaft || link.Owner != null || !ObsoleteAccess(link)) continue;
+            for (int row = SegmentStart(link); row < link.LinkEnd; row++)
+                linkRows.Remove((link.Offset, row));
+            ropeSegments.Remove((link.Offset, link.Level));
+            Routes.RemoveAt(i);
+            StationLog($"access-cancel offset={link.Offset} top={link.Level} end={link.LinkEnd}");
         }
     }
 

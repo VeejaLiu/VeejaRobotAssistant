@@ -252,11 +252,22 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         NPC.netUpdate = true;
     }
 
+    private protected virtual GardenNavigator? IdleFlight => null;
+
     protected virtual void IdlePatrol()
     {
+        GardenNavigator? flight = IdleFlight;
+        Point center = new(workCenter.X, workCenter.Y);
+        if (flight != null && flight.TryGreeting(NPC, center, WorkRadius, WorkHeight, out Vector2 nearby))
+        {
+            flight.FlyTo(NPC, nearby, TravelSpeed);
+            return;
+        }
         if (idleResting)
         {
             NPC.velocity.X = 0f;
+            // An upper-row job can interrupt a rest. Descend even if no walk is due.
+            if (flight != null) FlyLow(flight, center, NPC.Center.X);
             if (--idleBehaviorTimer <= 0)
                 ChooseIdleWalk();
             return;
@@ -273,17 +284,20 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
             return;
         }
 
-        if (Flies)
-            FlyPatrol();
+        if (flight != null)
+            FlyLow(flight, center, idleTargetX);
         else
             MoveToward(new Vector2(idleTargetX, workCenter.Y * 16), float.PositiveInfinity);
     }
 
-    protected virtual void FlyPatrol()
+    private void FlyLow(GardenNavigator flight, Point center, float x)
     {
-        NPC.velocity.X = Math.Clamp(idleTargetX - NPC.Center.X, -TravelSpeed, TravelSpeed);
-        NPC.direction = NPC.spriteDirection = patrolDirection;
-        if (NPC.collideX) idleBehaviorTimer = 0;
+        Vector2 target = flight.PatrolTarget(x, center, WorkRadius, WorkHeight, !IsWoodlandArt);
+        if (!flight.FlyTo(NPC, target, TravelSpeed))
+        {
+            NPC.velocity = Vector2.Zero;
+            if (!idleResting) idleBehaviorTimer = 0;
+        }
     }
 
     private void ChooseIdleWalk(bool preferOppositeDirection = false)

@@ -494,21 +494,13 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     private bool HasPickup(int index) => (currentJob is Job active && active.Type == JobType.Pickup && active.ItemIndex == index) || jobs.Any(job => job.Type == JobType.Pickup && job.ItemIndex == index);
     private bool HasAcorn() => CountItem(ItemID.Acorn) > 0;
 
-    protected override void FlyPatrol()
+    private protected override GardenNavigator IdleFlight
     {
-        if (Main.GameUpdateCount >= mapExpiry) MapForest();
-        // Prefer the current altitude, then climb over rising ground.
-        for (int up = 0; up <= WorkHeight * 2 + 2; up++)
+        get
         {
-            Vector2 target = new(idleTargetX, NPC.Center.Y - up * 16);
-            if (!flight.TryStand(target, out Point goal)) continue;
-            if (flight.FlyTo(NPC, new Vector2(goal.X * 16, goal.Y * 16), TravelSpeed)) return;
-            LogBlocked($"patrol-step-failed goal={goal}", target);
-            idleBehaviorTimer = 0;
-            return;
+            if (Main.GameUpdateCount >= mapExpiry) MapForest();
+            return flight;
         }
-        LogBlocked($"patrol-no-stand climbLimit={WorkHeight * 2 + 2}", new Vector2(idleTargetX, NPC.Center.Y));
-        idleBehaviorTimer = 0;
     }
 
     protected override void OnIdleRestStarted()

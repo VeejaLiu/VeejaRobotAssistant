@@ -53,6 +53,11 @@ public sealed partial class GardenSentinelRobot : StorageRobotBase<GardenSentine
     protected override bool Flies => true;
     public override bool? CanFallThroughPlatforms() => true;
 
+    private protected override GardenNavigator IdleFlight
+    {
+        get { RefreshMap(); return flight; }
+    }
+
     private void RefreshMap(bool force = false)
     {
         var area = (workCenter, WorkRadius, WorkHeight);

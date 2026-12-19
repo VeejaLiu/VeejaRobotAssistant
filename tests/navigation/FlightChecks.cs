@@ -39,6 +39,8 @@ internal static class FlightChecks
             Block(x, y);
         Travel(310, 200);
         Travel(332, 188);
+        Vector2 downhill = map.PatrolTarget(302 * 16, new Point(320, 200), 35, 30, false);
+        if (downhill.Y != 198 * 16) throw new Exception("Patrol stayed at hilltop height");
         Travel(302, 200);
         for (int x = 306; x <= 314; x++)
         {
@@ -49,6 +51,14 @@ internal static class FlightChecks
         map.Map(robot, new Point(320, 200), 35, 30);
         if (map.TryStand(new Vector2(310 * 16 + 8, 200 * 16 - 8), out _))
             throw new Exception("Closed room reachable");
+        Player enclosed = Main.player[0];
+        enclosed.active = true;
+        enclosed.dead = false;
+        enclosed.velocity = Vector2.Zero;
+        enclosed.Center = new Vector2(310 * 16, 198 * 16);
+        if (map.TryGreeting(robot, new Point(320, 200), 35, 30, out _))
+            throw new Exception("Patrol followed player into closed room");
+        enclosed.active = false;
         string report = map.Diagnose(robot, new Vector2(310 * 16 + 8, 200 * 16 - 8));
         if (!report.Contains("reason=disconnected") || !report.Contains("nearTarget="))
             throw new Exception(report);

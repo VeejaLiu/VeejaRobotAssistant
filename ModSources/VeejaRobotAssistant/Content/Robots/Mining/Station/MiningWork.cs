@@ -92,7 +92,7 @@ public sealed partial class MiningStation
             ropeSegments.Add((x, level), segment);
             Routes.Add(segment);
         }
-        foreach (Route shaft in shortShafts) AddShortShaft(shaft.Offset, shaft.Level, shaft.LinkEnd);
+        foreach (Route shaft in shortShafts) AddShortShaft(shaft.Offset, shaft.Level, shaft.LinkEnd, shaft.LinkTarget);
         if (preserveProgress) RestoreProgress();
     }
 

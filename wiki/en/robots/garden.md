@@ -6,6 +6,8 @@ description: "Deploy a Garden Sentinel, compare Balanced with Replant in place, 
 
 The Garden Sentinel harvests mature potion herbs inside its work area and uses stored seeds to replant.
 
+After working on the upper row, an idle sentinel prefers the lower planters. Stop within 12 tiles of an idle sentinel inside its work area. It will try to hover two or three tiles beside you for interaction. New jobs take priority.
+
 <div class="recipe-card">
 
 ![Folded Garden Sentinel sprite](/GardenSentinelRemote.png) **[Folded Garden Sentinel recipe and total cost](./craft.md#gardensentinelremote)** — 1 Blank Robot, 3 Daybloom Seeds, 3 Clay Pots

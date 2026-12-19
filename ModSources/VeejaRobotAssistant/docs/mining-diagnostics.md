@@ -75,7 +75,7 @@
 
 主井遇湖时同时开启自动隔水和铺绳。查看 `bypass-plan` 的 lake（水域格数）、top（出发层深度）、offset（左负右正）和 bottom（接回深度）。机器人从已开通的上层矿道打副井，在湖底横挖回原井，铺好接入口的绳子后记录 `bypass-complete` 并解锁下层。`bypass-rope-gap` 表示施工期间发现缺绳，退回缺口补铺。`bypass-unavailable` 表示规划范围内未找到安全路线，检查上层通道、单侧长度和剩余深度后重试。巡检会跳过未开挖的湖区。植物残骸（`PlantDetritus`）占用施工格时按装饰物清除，仍保护世纪之花花苞和蜂王幼虫。
 
-开启自动隔水时，同种液体上下左右连通超过 32 格会触发 `lake-protected`。日志中 `liquid=0` 代表水，1 代表岩浆，2 代表蜂蜜。同一段内两片湖泊间至少有 4 列安全空间时，开启铺绳的矿工会尝试从相邻已开通的矿层接入。查看 `lake-shaft` 的 offset、top、entry 和 gap 确认位置，查看 `landing-open` 和后续 `transfer-plan` 确认从哪一侧继续施工。短井只连接两层，保留绳子供返程使用。
+开启自动隔水时，同种液体上下左右连通超过 32 格会触发 `lake-protected`。日志中 `liquid=0` 代表水，1 代表岩浆，2 代表蜂蜜。同一段内两片湖泊间至少有 4 列安全空间时，开启铺绳的矿工会尝试从相邻已开通的矿层接入。查看 `lake-shaft` 的 offset、top、entry 和 gap 确认位置，查看 `landing-open` 和后续 `transfer-plan` 确认从哪一侧继续施工。补给等待和临时寻路失败不会触发新井。查看 `access-shaft` 确认补通位置，`access-cancel` 表示已取消多余的待建短井。下层需要继续绕行时优先沿用已完工的井列。
 
 积水、蜂蜜和岩浆的封堵仅处理工作面。水、蜂蜜和岩浆按同种液体上下左右连通计数，超过 32 格时绕行。每步间隔 12 刻，快速测试也保留该间隔。`water-seal`、`honey-seal` 和 `lava-seal` 的 fill、wall、cap 分别表示填充通道、侧壁封边、前方封堵。岩浆只用石块。成功放置实心方块并消耗材料后才处理该格残液。`water-reopen` 表示逐格挖通。返程通道每格不超过 32/255 的少量积水触发 `seep-wait`，每 12 刻复查，最多等待 300 刻。超过时限、水量增加或退路有岩浆时，`water-stop` 记录 open-back。缺石块时查看 `supply-missing need=Stone`。
 
