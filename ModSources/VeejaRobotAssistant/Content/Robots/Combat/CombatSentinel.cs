@@ -232,7 +232,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
         Vector2 home = escort ? formationHome ?? EscortHome(player) : Anchor;
         bool catchingUp = CatchUp(player, home, escort);
         if (!catchingUp && tick % ScanCadence == 1)
-            SelectTargets(home);
+            SelectTargets(home, player);
         NPC? main = TargetFor(0), off = Kit.WeaponCount > 1 ? TargetFor(1) : null;
         int driver = (leadHand == 0 ? main : off) != null ? leadHand : 1 - leadHand;
         NPC? enemy = driver == 0 ? main : off;
@@ -383,19 +383,22 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
             ? WeaponKind.Unsupported : kind;
     }
 
-    private void SelectTargets(Vector2 home)
+    private void SelectTargets(Vector2 home, Player player)
     {
+        // Only ranking follows the protected player. Range and visibility stay on the chassis.
+        Vector2 origin = Kit.Priority == TargetPriority.Nearest && Escorting(player)
+            ? player.Center : NPC.Center;
         WeaponKind a = ReadyKind(0), b = ReadyKind(1);
         // Keep an unarmed target for the chassis pulse when both hands are empty.
         int first = a == WeaponKind.Unsupported && b != WeaponKind.Unsupported ? 1 : 0;
         leadHand = first;
         int second = 1 - first;
-        targets[first] = SelectTarget(home, first, -1);
+        targets[first] = SelectTarget(home, origin, first, -1);
         targets[second] = a != WeaponKind.Unsupported && b != WeaponKind.Unsupported
-            ? SelectTarget(home, second, targets[first]) : -1;
+            ? SelectTarget(home, origin, second, targets[first]) : -1;
     }
 
-    private int SelectTarget(Vector2 home, int hand, int reserved)
+    private int SelectTarget(Vector2 home, Vector2 origin, int hand, int reserved)
     {
         const float radius = 400f;
         int best = -1, shared = -1;
@@ -416,7 +419,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
                 shared = reserved;
                 continue;
             }
-            float value = distance;
+            float value = Vector2.DistanceSquared(origin, enemy.Center);
             if (Kit.Priority == TargetPriority.Boss && enemy.boss)
                 value -= 1_000_000;
             if (Kit.Priority == TargetPriority.Strongest)

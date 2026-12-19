@@ -148,6 +148,7 @@ internal static class CombatLootChecks
             NPC dummy = Main.npc[2];
             dummy.SetDefaults(NPCID.BlueSlime);
             dummy.active = true;
+            ai.CheckTargetPriority(owner, dummy);
             ai.CheckBanners(owner, dummy);
             robot.velocity = Vector2.Zero;
             foreach (int id in new[] { ItemID.FruitcakeChakram, ItemID.WoodenBoomerang, ItemID.FalconBlade })
@@ -190,5 +191,50 @@ internal static class CombatLootChecks
         finally { Main.netMode = mode; }
         robot.active = false;
         Console.WriteLine("checked combat loot, grace, wall, speed, capacity, persistence and source");
+    }
+}
+
+namespace VeejaRobotAssistant.Content.Robots.Combat
+{
+    public sealed partial class CombatSentinel
+    {
+        internal void CheckTargetPriority(Player player, NPC nearRobot)
+        {
+            NPC nearPlayer = Main.npc[3];
+            nearPlayer.SetDefaults(NPCID.BlueSlime);
+            nearPlayer.active = true;
+            nearRobot.Center = NPC.Center + new Vector2(32, 0);
+            nearPlayer.Center = NPC.Center + new Vector2(160, 0);
+            player.Center = NPC.Center + new Vector2(180, 0);
+            void Expect(CombatMode mode, TargetPriority priority, NPC expected)
+            {
+                Kit.Mode = mode;
+                Kit.Priority = priority;
+                SelectTargets(NPC.Center, player);
+                if (TargetFor(leadHand) != expected)
+                    throw new Exception($"target {mode} {priority}: expected {expected.whoAmI}, got {targets[leadHand]}");
+            }
+
+            Expect(CombatMode.Escort, TargetPriority.Nearest, nearPlayer);
+            Expect(CombatMode.Guard, TargetPriority.Nearest, nearRobot);
+            Expect(CombatMode.Patrol, TargetPriority.Nearest, nearRobot);
+            nearRobot.life = nearPlayer.life + 1;
+            Expect(CombatMode.Escort, TargetPriority.Strongest, nearRobot);
+            nearRobot.boss = true;
+            Expect(CombatMode.Escort, TargetPriority.Boss, nearRobot);
+            nearRobot.boss = false;
+            Tile wall = Main.tile[(int)NPC.Center.X / 16 + 5, (int)NPC.Center.Y / 16];
+            wall.HasTile = true;
+            wall.TileType = TileID.Stone;
+            Expect(CombatMode.Escort, TargetPriority.Nearest, nearRobot);
+            wall.ClearEverything();
+            player.Center = nearPlayer.Center = NPC.Center + new Vector2(416, 0);
+            Expect(CombatMode.Escort, TargetPriority.Nearest, nearRobot);
+            player.Center = NPC.Center;
+            nearPlayer.active = false;
+            Kit.Mode = CombatMode.Guard;
+            Array.Fill(targets, -1);
+            Console.WriteLine("checked escort targeting, guard, patrol, strongest, boss, wall and range");
+        }
     }
 }
