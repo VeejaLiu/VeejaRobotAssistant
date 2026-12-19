@@ -9,7 +9,14 @@ with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
     project = root / 'ModSources' / source.name
     shutil.copytree(source, project, ignore=shutil.ignore_patterns('bin', 'obj', 'tools', 'docs'))
+    # Include the read-only flight diagnostics in this isolated test assembly.
+    diagnostics = project / 'Common/Navigation/GardenNavigator.Diagnostics.cs'
+    diagnostics.write_text('#define VEEJA_DEV\n' + diagnostics.read_text())
     shutil.copy(here / 'MiningChecks.cs', project)
+    shutil.copy(here.parent / "navigation" / "FlightChecks.cs", project)
+    shutil.copy(here.parent / "ui" / "WindowChecks.cs", project)
+    shutil.copy(here.parent / "combat" / "CombatLootChecks.cs", project)
+    shutil.copy(here.parent / "garden" / "GardenChecks.cs", project)
     env = dict(os.environ, VEEJA_MINING_CHECK='1')
     if sys.platform == 'darwin':
         native = game / 'Libraries/Native/OSX'
@@ -25,9 +32,9 @@ with tempfile.TemporaryDirectory() as folder:
         try:
             for _ in range(180):
                 text = log.read_text(errors='replace')
-                if 'MINING-CHECK ' in text or proc.poll() is not None: break
+                if 'MINING-CHECK ' in text or 'An error occurred while loading' in text or proc.poll() is not None: break
                 time.sleep(0.25)
         finally:
             if proc.poll() is None: proc.kill()
-    print(text[-1250:])
+    print(text[-2300:])
     if 'MINING-CHECK PASS' not in text: sys.exit(1)

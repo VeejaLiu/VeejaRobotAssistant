@@ -10,15 +10,74 @@ namespace VeejaRobotAssistant.Content.Robots.Mining;
 
 public sealed partial class MiningStation
 {
-    public override void PostSetupContent()
+    public override void PostSetupRecipes()
     {
         if (!Main.dedServ || Environment.GetEnvironmentVariable("VEEJA_MINING_CHECK") != "1") return;
         try
         {
+            CheckMiningRecipes();
+            CheckFleetLimit();
             CheckMine();
+            FlightChecks.Run();
+            WindowChecks.Run();
+            CombatLootChecks.Run();
+            global::VeejaRobotAssistant.Content.Robots.Garden.GardenSentinelRobot.CheckSeeds();
             Console.WriteLine("MINING-CHECK PASS");
         }
         catch (Exception ex) { Console.WriteLine("MINING-CHECK FAIL " + ex); }
+    }
+
+    private static void CheckMiningRecipes()
+    {
+        int result = Terraria.ModLoader.ModContent.ItemType<MiningRemote>();
+        var picks = new HashSet<int>();
+        foreach (var recipe in Main.recipe.Take(Recipe.numRecipes).Where(r => r.createItem.type == result))
+        {
+            Item pick = recipe.requiredItem.Single(item => item.pick > 0);
+            if (pick.stack != 1 || pick.axe != 0 || pick.hammer != 0 || pick.useStyle != ItemUseStyleID.Swing ||
+                !picks.Add(pick.type) || recipe.requiredItem.Count != 3 ||
+                !recipe.requiredItem.Any(i => i.type == ItemID.Torch && i.stack == 10) ||
+                !recipe.requiredItem.Any(i => i.ModItem is Shared.BlankRobot && i.stack == 1) ||
+                !recipe.requiredTile.Contains(TileID.Anvils))
+                throw new Exception($"Invalid miner recipe for {pick.type}");
+        }
+        foreach (int type in new[] { ItemID.CopperPickaxe, ItemID.TinPickaxe, ItemID.IronPickaxe,
+            ItemID.LeadPickaxe, ItemID.GoldPickaxe, ItemID.MoltenPickaxe, ItemID.SolarFlarePickaxe })
+            if (!picks.Contains(type)) throw new Exception($"Missing pickaxe {type}");
+        if (picks.Contains(ItemID.CobaltDrill) || picks.Contains(ItemID.PickaxeAxe))
+            throw new Exception("Unexpected drill or hybrid");
+        Console.WriteLine($"checked {picks.Count} miner recipes");
+    }
+
+    private static void CheckFleetLimit()
+    {
+        var config = Terraria.ModLoader.ModContent.GetInstance<Common.Configs.MiningFleetConfig>();
+        int previous = config.DeploymentLimit;
+        try
+        {
+            if (previous != 8 || !config.CanDeploy(7) || config.CanDeploy(8))
+                throw new Exception("Default deployment limit");
+            config.DeploymentLimit = 33;
+            if (config.DeploymentLimit != 32 || !config.CanDeploy(31) || config.CanDeploy(32))
+                throw new Exception("Maximum deployment limit");
+            var station = new MiningStation { Desk = new Point(100, 100), Mouth = new Point(104, 102) };
+            for (int i = 1; i <= 32; i++)
+            {
+                var miner = new Miner { Cargo = Empty(20), Position = station.Home };
+                miner.Cargo[0] = new Item(ItemID.StoneBlock, i);
+                station.Fleet.Add(miner);
+            }
+            var tag = new Terraria.ModLoader.IO.TagCompound();
+            station.SaveWorldData(tag);
+            config.DeploymentLimit = 0;
+            var restored = Current;
+            restored.LoadWorldData(tag);
+            if (config.DeploymentLimit != 1 || config.CanDeploy(restored.Fleet.Count) ||
+                !restored.Fleet.Select(m => m.Cargo[0].stack).SequenceEqual(Enumerable.Range(1, 32)))
+                throw new Exception("Lower limit must preserve 32 miners and cargo");
+            Console.WriteLine("checked deployment limits and 32 miners with cargo after reload");
+        }
+        finally { config.DeploymentLimit = previous; Current.ClearWorld(); }
     }
 
     private void CheckMine()
@@ -44,6 +103,74 @@ public sealed partial class MiningStation
             t.ClearEverything();
             if (type >= 0) { t.HasTile = true; t.TileType = (ushort)type; }
         }
+        Point underworld = Mouth;
+        Mouth = new(100, 400); // Water evaporates in the Underworld.
+        foreach (int liquid in new[] { LiquidID.Water, LiquidID.Lava, LiquidID.Honey })
+        {
+            // A 12 x 4 lake against a one-tile gold wall. The last cell is beyond direct tool reach.
+            Point top = Mouth + new Point(30, 8);
+            for (int dx = -13; dx <= 2; dx++)
+            for (int dy = -1; dy <= 4; dy++)
+            {
+                Point q = top + new Point(dx, dy);
+                Set(q, dy is -1 or 4 || dx == -13 ? TileID.Stone : dx == 0 ? TileID.Gold : -1);
+                Tile t = Main.tile[q.X, q.Y];
+                if (dx is >= -12 and < 0 && dy is >= 0 and < 4)
+                {
+                    t.LiquidType = liquid;
+                    t.LiquidAmount = 255;
+                }
+            }
+            miner.Position = (top + new Point(2, 0)).ToWorldCoordinates();
+            miner.Cargo = Empty(20);
+            miner.Job = Routes[0];
+            FindOre(miner, top);
+            OrderExposedOre(miner);
+            Check(miner.Vein.Count == 3, "discover exposed shore ore");
+            WorkVein(miner, miner.Vein.Peek(), Face(Routes[0]));
+            Check(Routes[0].Waiting == SupplyNeed.Stone && miner.Job == null &&
+                Main.tile[top.X,top.Y].TileType == TileID.Gold, "shore waits without breach");
+            miner.Cargo[0] = new Item(ItemID.StoneBlock, 2);
+            miner.Job = Routes[0];
+            Routes[0].Waiting = SupplyNeed.None;
+            ResumeShore(miner, Routes[0], Face(Routes[0]));
+            int steps = 0;
+            bool restocked = false;
+            for (int row = 0; row < 4; row++) Liquid.AddWater(top.X - 1, top.Y + row);
+            while (miner.Vein.Count > 0 && ++steps < 500)
+            {
+                WorkVein(miner, miner.Vein.Peek(), Face(Routes[0]));
+                tick += WaterWorkTicks;
+                if (miner.Job == null)
+                {
+                    Check(!restocked && Routes[0].Waiting == SupplyNeed.Stone &&
+                        Main.tile[top.X, top.Y + 1].TileType == TileID.Gold, "mid-vein safe wait");
+                    restocked = true;
+                    miner.Cargo[0] = new Item(ItemID.StoneBlock, 3);
+                    miner.Job = Routes[0];
+                    Routes[0].Waiting = SupplyNeed.None;
+                    ResumeShore(miner, Routes[0], Face(Routes[0]));
+                }
+                for (int n = 0; n < 8; n++) Liquid.UpdateLiquid();
+                for (int row = 0; row < 4; row++)
+                {
+                    int y = top.Y + row;
+                    Tile barrier = Main.tile[top.X, y];
+                    if (!WorldGen.SolidTile(top.X,y) || barrier.LiquidAmount != 0 ||
+                        Main.tile[top.X-1,y].LiquidAmount != 255 || Main.tile[top.X+1,y].LiquidAmount != 0 ||
+                        (barrier.TileType == TileID.Stone && row < 3 && Main.tile[top.X,y+1].TileType != TileID.Stone))
+                        throw new Exception($"shore {liquid} row={row} step={steps} tile={barrier.TileType} source={Main.tile[top.X-1,y].LiquidAmount} inside={barrier.LiquidAmount} lane={Main.tile[top.X+1,y].LiquidAmount}");
+                }
+            }
+            Check(restocked && steps > 4 && steps < 500 && miner.Cargo[0].stack == 1 &&
+                miner.Cargo.Sum(i => i.type == ItemID.GoldOre ? i.stack : 0) == 4 &&
+                reservedOre.Count == 0, $"shore {liquid} deep first, four drops, four stones steps={steps} stock={miner.Cargo[0].stack}");
+            ClearVein(miner);
+        }
+        Mouth = underworld;
+        miner.Position = (p - new Point(2, 1)).ToWorldCoordinates();
+        miner.Cargo = Empty(20);
+        miner.Cargo[0] = new Item(ItemID.StoneBlock, 4);
         Set(p, TileID.Hellstone);
         for (int i = 0; i < 100 && miner.Job != null && Main.tile[p.X,p.Y].TileType == TileID.Hellstone; i++)
             Dig(miner, p);
