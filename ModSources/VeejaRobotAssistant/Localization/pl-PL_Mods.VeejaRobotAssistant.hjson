@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: Strażnik kopalni (złożony)
-		Tooltip: Użyj w pobliżu komputera górniczego, aby dołączyć do jego floty.
+		Tooltip:
+			'''
+			Użyj w pobliżu komputera górniczego, aby dołączyć do jego floty.
+			Wytworzenie zużywa jeden zwykły kilof. O sile wydobycia decyduje wspólny kilof w komputerze.
+			'''
 	}
 
 	CombatFolded: {

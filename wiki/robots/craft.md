@@ -55,7 +55,7 @@ description: "查阅 18 种机器人模组成品的像素图标、制作站和�
 
 ![折叠采矿哨兵](/MiningRemote.png) **铁砧或铅砧** · [使用指南](./mining.md) · [计算总量](#calc-miningremote)
 
-[空白机器人](#blankrobot) ×1、![](/mat-pickaxe.svg) 铁镐或铅镐 ×1、![](/mat-Torch.svg) 火把 ×10
+[空白机器人](#blankrobot) ×1、![](/mat-pickaxe.svg) 普通镐 ×1、![](/mat-Torch.svg) 火把 ×10
 
 ### 折叠战斗哨兵 {#combatfolded}
 

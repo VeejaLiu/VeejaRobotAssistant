@@ -215,7 +215,7 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: "摺疊採礦哨兵"
-		Tooltip: "在採礦控制電腦附近使用，加入採礦隊。"
+		Tooltip: "在採礦控制電腦附近使用，加入採礦隊。\n製作會消耗一把普通鎬。挖掘能力取決於電腦裡的共用鎬。"
 	}
 
 	CombatFolded: {

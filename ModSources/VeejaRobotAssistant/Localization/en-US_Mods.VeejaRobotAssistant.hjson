@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: Folded Mining Sentinel
-		Tooltip: Use near the mining computer to join its fleet.
+		Tooltip:
+			'''
+			Use near the mining computer to join its fleet.
+			Crafting consumes one standard pickaxe. The computer’s shared pickaxe determines mining power.
+			'''
 	}
 
 	CombatFolded: {

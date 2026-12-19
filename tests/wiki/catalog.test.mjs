@@ -44,7 +44,7 @@ test('Every concrete item and registered recipe has a bilingual catalog entry',(
     }
   }
   assert.equal(checked,ids.length+1,'Supply I has two recipes')
-  for (const token of ['ItemID.CopperAxe, ItemID.TinAxe','ItemID.IronPickaxe, ItemID.LeadPickaxe',
+  for (const token of ['ItemID.CopperAxe, ItemID.TinAxe','.Where(IsCraftingPickaxe)',
     'ItemID.CopperBar, ItemID.TinBar','ItemID.SilverBar, ItemID.TungstenBar','ItemID.GoldBar, ItemID.PlatinumBar',
     'recipe.AddIngredient<BlankRobot>().AddTile(TileID.Anvils)','ItemID.WoodenArrow, 25','ItemID.MusketBall, 25',
     'Gems("FireGem", ItemID.Ruby, ItemID.Diamond)','Gems("SupplyGem", ItemID.Topaz, ItemID.Amber, ItemID.Diamond)',

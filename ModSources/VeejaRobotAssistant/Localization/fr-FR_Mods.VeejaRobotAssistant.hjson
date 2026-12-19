@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: Sentinelle minière repliée
-		Tooltip: Utilisez près de l'ordinateur minier pour rejoindre sa flotte.
+		Tooltip:
+			'''
+			Utilisez près de l'ordinateur minier pour rejoindre sa flotte.
+			La fabrication consomme une pioche ordinaire. La pioche partagée de l’ordinateur détermine la puissance de minage.
+			'''
 	}
 
 	CombatFolded: {

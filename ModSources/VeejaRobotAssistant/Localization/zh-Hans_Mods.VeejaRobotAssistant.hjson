@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: 折叠采矿哨兵
-		Tooltip: 在采矿控制电脑附近使用，加入采矿队。
+		Tooltip:
+			'''
+			在采矿控制电脑附近使用，加入采矿队。
+			制作会消耗一把普通镐。挖掘能力由电脑里的共享镐决定。
+			'''
 	}
 
 	CombatFolded: {

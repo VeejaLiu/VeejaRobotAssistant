@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: Zusammengeklappt · Bergbauwächter
-		Tooltip: Verwenden Sie in der Nähe des Mining-Computers, um sich seiner Flotte anzuschließen.
+		Tooltip:
+			'''
+			Verwenden Sie in der Nähe des Mining-Computers, um sich seiner Flotte anzuschließen.
+			Die Herstellung verbraucht eine normale Spitzhacke. Die gemeinsame Spitzhacke im Computer bestimmt die Abbaukraft.
+			'''
 	}
 
 	CombatFolded: {

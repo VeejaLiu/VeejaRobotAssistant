@@ -233,9 +233,18 @@ public sealed class MiningRemote : MiningKit
             mine.PickPower, mine.Level(Part.Movement), mine.Level(Part.Cargo), mine.CargoSize)));
     }
 
+    // Keep separate recipes so the selected tool type is visible before it is consumed.
+    private static bool IsCraftingPickaxe(Item tool) =>
+        tool.pick > 0 && tool.axe == 0 && tool.hammer == 0 && tool.useStyle == ItemUseStyleID.Swing;
+
     public override void AddRecipes()
     {
-        foreach (int pickaxe in new[] { ItemID.IronPickaxe, ItemID.LeadPickaxe })
+        var picks = ContentSamples.ItemsByType.Values
+            .Where(IsCraftingPickaxe)
+            .OrderBy(tool => tool.pick)
+            .ThenBy(tool => tool.type)
+            .Select(tool => tool.type);
+        foreach (int pickaxe in picks)
         {
             CreateRecipe().Specialize().AddIngredient(pickaxe).AddIngredient(ItemID.Torch, 10).Register();
         }

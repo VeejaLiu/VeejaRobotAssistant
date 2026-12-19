@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: Sentinela de mineração dobrada
-		Tooltip: Use perto do computador de mineração para se juntar à sua frota.
+		Tooltip:
+			'''
+			Use perto do computador de mineração para se juntar à sua frota.
+			A fabricação consome uma picareta comum. A picareta compartilhada no computador determina a potência de mineração.
+			'''
 	}
 
 	CombatFolded: {

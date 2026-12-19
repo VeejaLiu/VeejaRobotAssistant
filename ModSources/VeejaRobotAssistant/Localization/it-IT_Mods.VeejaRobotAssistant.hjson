@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: Sentinella mineraria ripiegata
-		Tooltip: Utilizzare vicino al computer minerario per unirsi alla sua flotta.
+		Tooltip:
+			'''
+			Utilizzare vicino al computer minerario per unirsi alla sua flotta.
+			La creazione consuma un piccone normale. Il piccone condiviso nel computer determina la potenza di scavo.
+			'''
 	}
 
 	CombatFolded: {

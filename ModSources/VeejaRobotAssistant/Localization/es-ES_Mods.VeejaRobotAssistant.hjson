@@ -229,7 +229,11 @@ Items: {
 
 	MiningRemote: {
 		DisplayName: Centinela minero plegado
-		Tooltip: Utilice cerca de la computadora minera para unirse a su flota.
+		Tooltip:
+			'''
+			Utilice cerca de la computadora minera para unirse a su flota.
+			La fabricación consume un pico normal. El pico compartido del ordenador determina la potencia de minería.
+			'''
 	}
 
 	CombatFolded: {

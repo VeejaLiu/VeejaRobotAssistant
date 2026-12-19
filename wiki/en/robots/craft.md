@@ -55,7 +55,7 @@ Mod items use their original sprites. Vanilla materials use illustrative symbols
 
 ![Folded Mining Sentinel](/MiningRemote.png) **Iron or Lead Anvil** · [Guide](./mining.md) · [Calculate](#calc-miningremote)
 
-[Blank Robot](#blankrobot) ×1 · ![](/mat-pickaxe.svg) Iron or Lead Pickaxe ×1 · ![](/mat-Torch.svg) Torch ×10
+[Blank Robot](#blankrobot) ×1 · ![](/mat-pickaxe.svg) standard pickaxe ×1 · ![](/mat-Torch.svg) Torch ×10
 
 ### Folded Combat Sentinel {#combatfolded}
 
