@@ -33,4 +33,4 @@ description: "单人世界切换窗口后如何继续运行、如何手动暂停
 
 ---
 
-[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning)
+[安装指南](./install.md) · [常见问题](./faq.md) · [更新日志](./updates.md) · [源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning)

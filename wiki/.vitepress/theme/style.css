@@ -10,9 +10,12 @@
   --vp-c-brand-2:#6cbce9; --vp-c-brand-3:#3176b4; --vp-c-divider:#314262;
   --gold:#ffd477; --rim:#3c5076; --card:#1b2948; --lift:#090e1d;
 }
-.VPNavBar .title {font:26px 'Jersey 10',sans-serif}
 .VPNavBar .logo,.wiki img,.vp-doc img {image-rendering:pixelated}
-.VPNavBar .logo {height:32px}
+.VPLocalSearchBox .result .titles > .title:first-of-type > .text {
+  display:inline-block; padding:1px 7px; border-radius:4px;
+  background:var(--vp-c-bg-soft); border:1px solid var(--rim);
+  color:var(--gold); font-size:12px; font-weight:700; line-height:1.45;
+}
 .valley {
   background: url('/valley.png') center 55% /cover;
   image-rendering:pixelated; position:relative; isolation:isolate;
@@ -43,7 +46,7 @@
 .wiki h2 {margin:36px 0 20px; font-size:23px; font-weight:700}
 .wiki h2:after {content:"";height:1px;background:var(--rim);flex:1;margin-left:8px}
 .wiki h2 svg,.guide svg:first-child,.mod:hover h3 {color:var(--gold)}
-.tiles {display:grid; grid-template-columns:repeat(4,1fr);gap:18px}
+.tiles {display:grid; grid-template-columns:repeat(3,1fr);gap:18px}
 .tiles a {
   border:2px solid var(--rim); background:var(--card); border-radius:8px;
   box-shadow:inset 0 2px #ffffff0b,0 4px var(--lift); padding:20px;

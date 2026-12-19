@@ -9,6 +9,7 @@ export function copySprites() {
   }
   for (const name of ['Combat/CombatFoldedTier2','Combat/CombatFoldedTier3','Fishing/FishingSentinelRobot'])
     cpSync(robots + name + '.png','public/' + name.split('/')[1] + '.png')
+  cpSync('../ModSources/SuckUpAngler/AnglerToken.png', 'public/AnglerToken.png')
   mkdirSync('public/live', { recursive: true })
   const gallery = '../ModSources/VeejaRobotAssistant/docs/workshop/gallery/'
   for (const shot of ['area','catch','equipment','patrol','power','service','tackle','upgrade','warehouse']) {

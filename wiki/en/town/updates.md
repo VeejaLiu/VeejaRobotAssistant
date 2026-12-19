@@ -8,8 +8,8 @@ description: "Track NPC Happiness Display releases and feature updates."
 
 ## 1.0.0 · 2026-12-17 {#v1-0-0}
 
-Dialogue now shows buy and sell prices, nearby neighbors and housing tips. Supports [nine game languages](../install.md#languages).
+Dialogue now shows buy and sell prices, nearby neighbors and housing tips. Supports [nine game languages](./install.md#languages).
 
 ---
 
-[Guide](./index.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)
+[Guide](./index.md) · [Installation](./install.md) · [FAQ](./faq.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)

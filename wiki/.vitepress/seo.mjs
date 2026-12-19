@@ -12,10 +12,12 @@ export function metadata(page, mods, versions) {
   const path = slug === 'index' ? '' : slug.endsWith('/index') ? slug.slice(0, -5) : slug + '.html'
   const home = root + languages[lang]
   const url = home + path
-  const title = page.title + ' | Veeja Mods Wiki'
+  const mod = mods.find(m => slug === m.slug + '/index' || slug.startsWith(m.slug + '/'))
+  const modName = mod ? (en ? mod.en : mod.zh) : null
+  const title = modName ? `${page.title} · ${modName}` : `${page.title} | Veeja Mods Wiki`
   const description = page.description
-  const mod = mods.find(([, key]) => slug === key + '/index' || slug.startsWith(key + '/'))
-  const image = root + (mod ? mod[1] : 'valley') + '.png'
+  const image = root + (mod ? mod.slug : 'valley') + '.png'
+  const iconHref = '/VeejaTerrariaMods/' + (mod ? mod.slug : 'valley') + '.png'
   const author = {'@type':'Person', name:'Veeja', url:'https://github.com/VeejaLiu'}
   const graph = [{
     '@type': path ? 'WebPage' : 'WebSite',
@@ -23,43 +25,55 @@ export function metadata(page, mods, versions) {
     dateModified:page.lastUpdated ? new Date(page.lastUpdated).toISOString() : undefined
   }]
   if (path) {
-    graph[0].isPartOf = {'@type':'WebSite', url:home, name:'Veeja Mods Wiki'}
+    const modHomeUrl = mod ? home + mod.slug + '/' : home
+    graph[0].isPartOf = {'@type':'WebSite', url:modHomeUrl, name:modName || 'Veeja Mods Wiki'}
     graph[0].isBasedOn = repo + '/blob/main/wiki/' + page.relativePath
-    if (slug === 'faq') {
+    if (slug.endsWith('/faq')) {
       graph[0]['@type'] = 'FAQPage'
       graph[0].mainEntity = questions(page.relativePath, url)
     }
-    const crumbs = [{'@type':'ListItem', position:1, name:'Veeja Mods Wiki', item:home}]
-    if (mod && slug !== mod[1] + '/index') {
-      crumbs.push({'@type':'ListItem', position:2, name:mod[en ? 3 : 2], item:home + mod[1] + '/'})
-      crumbs.push({'@type':'ListItem', position:3, name:page.title, item:url})
-    } else {
-      crumbs.push({'@type':'ListItem', position:2, name:page.title, item:url})
-    }
+    const crumbs = mod
+      ? (slug === mod.slug + '/index'
+          ? [
+              {'@type':'ListItem', position:1, name:'Veeja Mods Wiki', item:home},
+              {'@type':'ListItem', position:2, name:modName, item:url}
+            ]
+          : [
+              {'@type':'ListItem', position:1, name:modName, item:modHomeUrl},
+              {'@type':'ListItem', position:2, name:page.title, item:url}
+            ])
+      : [
+          {'@type':'ListItem', position:1, name:'Veeja Mods Wiki', item:home},
+          {'@type':'ListItem', position:2, name:page.title, item:url}
+        ]
     graph.push({'@type':'BreadcrumbList', itemListElement:crumbs})
   }
   if (mod) {
-    const [id, key, zhName, enName] = mod
-    const appId = root + key + '/#mod'
-    if (slug === key + '/index') {
+    const appId = root + mod.slug + '/#mod'
+    if (slug === mod.slug + '/index') {
       graph[0].mainEntity = {'@id':appId}
       graph.push({
-        '@type':'SoftwareApplication', '@id':appId, name:en ? enName : zhName, author, description,
+        '@type':'SoftwareApplication', '@id':appId, name:modName, author, description,
         applicationCategory:'GameApplication', softwareRequirements:'Terraria, tModLoader',
-        softwareVersion:versions[key], url:repo + '/tree/main/ModSources/' + id, image
+        softwareVersion:versions[mod.slug], url:repo + '/tree/main/ModSources/' + mod.id, image
       })
     } else {
       graph[0].about = {'@id':appId}
     }
   }
   const social = {
-    'og:title':title, 'og:description':description, 'og:site_name':'Veeja Mods Wiki',
-    'og:url':url, 'og:type':path ? 'article' : 'website',
-    'og:locale':lang.replace('-', '_'), 'og:image':root+'valley.png',
-    'og:image:alt':en ? 'Moonlit valley and cottage' : '月光下的山谷与木屋'
+    'og:title':title,
+    'og:description':description,
+    'og:site_name':modName || 'Veeja Mods Wiki',
+    'og:url':url,
+    'og:type':path ? 'article' : 'website',
+    'og:locale':lang.replace('-', '_'),
+    'og:image':image,
+    'og:image:alt':modName || (en ? 'Moonlit valley and cottage' : '月光下的山谷与木屋')
   }
   page.frontmatter.head = [
     ...(page.frontmatter.head || []),
+    ['link',{rel:'icon', href:iconHref}],
     ['link',{rel:'canonical', href:url}],
     ['link',{rel:'sitemap', type:'application/xml', href:root + 'sitemap.xml'}],
     ...[['google-site-verification', process.env.GOOGLE_SITE_VERIFICATION],

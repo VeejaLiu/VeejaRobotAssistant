@@ -63,4 +63,4 @@ description: "按 K 自动抛竿与收线，配置鱼饵优先级、极速模式
 
 ---
 
-[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja)
+[安装指南](./install.md) · [常见问题](./faq.md) · [更新日志](./updates.md) · [源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja)

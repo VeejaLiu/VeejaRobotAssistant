@@ -16,8 +16,8 @@ description: "Track Auto Fishing and Automatic Bug Net releases and Steam Worksh
 
 ## 1.0.0 · 2026-12-16 {#v1-0-0}
 
-Automatic casts, reeling, bait priorities and catch filters for the automatic net. Supports [nine game languages](../install.md#languages).
+Automatic casts, reeling, bait priorities and catch filters for the automatic net. Supports [nine game languages](./install.md#languages).
 
 ---
 
-[Guide](./index.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja)
+[Guide](./index.md) · [Installation](./install.md) · [FAQ](./faq.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja)

@@ -33,4 +33,4 @@ Keeps single-player worlds running when you switch windows, with instant pause c
 
 ---
 
-[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning)
+[Installation](./install.md) · [FAQ](./faq.md) · [Updates](./updates.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/KeepRunning)

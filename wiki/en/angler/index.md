@@ -1,26 +1,31 @@
 ---
-title: "The Suck-Up Angler · Repeat fishing quests in one day"
-description: "Earn Angler Tokens, check gear prices and repeat fishing quests in multiplayer."
+title: "The Suck-Up Angler – repeat quests and token shop prices"
+description: "Complete multiple Angler quests per day, earn Angler Tokens, check token prices for all 11 vanilla fishing rods and accessories, and review multiplayer rules."
 ---
 # The Suck-Up Angler
 
-[Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · 1.0.0
+Gives the Angler polite, flattering dialogue, removes the daily fishing quest cap, and adds an Angler Token shop stocked with fishing rods, armor, accessories, bait and potions. Multiplayer requires matching builds on the server and all clients.
 
-Select Quest, catch the requested fish and return it to the Angler. Select Quest again after collecting your reward. If dialogue pauses your world, close it briefly before talking again.
+<ReleaseBadge mod="angler" />
 
-Vanilla handles rewards and completion counts. The next quest can ask for the same fish. Unfinished quests still refresh at dawn.
+<div class="recipe-card">
 
-Enable the mod on the server and all clients. One turn-in changes the quest for everyone, so agree on who will deliver the fish first.
+![Angler Token sprite](/AnglerToken.png) **[Angler Token rewards and shop](#shop)** — Earn 1 extra token per completed Angler quest and trade tokens for rods, armor and accessories
 
-Repeat quests is enabled by default in the server settings. Turn it off and save to restore the daily limit starting with the next turn-in.
+</div>
 
-[Quest logic](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/SuckUpAngler/QuestSystem.cs)
+## Repeat quests and multiplayer {#quests}
 
-## Angler Tokens and the shop
+1. Talk to the Angler and select **Quest**. He addresses you as prince or princess and announces the target fish and catch location.
+2. Deliver the quest fish to collect normal vanilla rewards and completion progress plus **1** extra **Angler Token**.
+3. Select **Quest** again right away for the next order. If single-player Autopause freezes world ticks during dialogue, close the window briefly and talk to him again.
 
-The Angler calls you prince or princess. Select Quest for the fish and location. The player who delivers it receives one extra Angler Token, even with repeat quests disabled. Earlier quests do not award tokens retroactively.
+- New quests follow vanilla selection rules and can request the same fish consecutively; unfinished quests still reset at dawn.
+- In multiplayer, everyone shares the active quest: one delivery refreshes the quest for the whole world, while only the player who turns in the fish receives the **1** Angler Token. Coordinate with teammates before turning in.
 
-Select Shop to exchange tokens. Rods with equal base fishing power cost the same. Above 30 power, successive five-point upgrades add 3, 4, 5 and 7 tokens to the price. Wearable bonuses cost one per point. Shimmer can turn the three accessories into each other, so all cost the same.
+## Angler Tokens and shop prices {#shop}
+
+Select **Shop** when speaking with the Angler to spend tokens. Rods with equal base fishing power share the same price; above **30** fishing power, each five-point step adds **3, 4, 5 and 7** tokens. Wearable bonuses cost **1** token per fishing power point, and the three Shimmer-interchangeable accessories each cost **10** tokens.
 
 | Gear | Effect | Tokens each |
 | --- | --- | --- |
@@ -40,8 +45,19 @@ Select Shop to exchange tokens. Rods with equal base fishing power cost the same
 | High Test Fishing Line | Prevents line breaks | 10 |
 | Tackle Box | Saves bait | 10 |
 
-Apprentice, Journeyman and Master Bait cost 10, 30 and 80 silver before discounts. Fishing and Sonar Potions cost 1 gold each. Crate Potions cost 1 gold 50 silver.
+- **Coin supplies**: Apprentice, Journeyman and Master Bait cost **10**, **30** and **80 Silver** before happiness discounts. Fishing and Sonar Potions cost **1 Gold** each, and Crate Potions cost **1 Gold 50 Silver**.
+- **Compatibility**: The Golden Fishing Rod costs **30** tokens while remaining available as a vanilla milestone reward. If another mod already occupies the Angler's second dialogue button, its button takes priority.
 
-The Golden Fishing Rod costs 30 tokens and remains a quest reward. If another mod uses the second dialogue button, its button takes priority.
+## Mod configuration {#settings}
 
-[Fishing power](https://terraria.wiki.gg/wiki/Fishing) · [Accessories](https://terraria.wiki.gg/wiki/Fishing_Accessories) · [Shop source](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/SuckUpAngler/AnglerShop.cs)
+<!-- specs:angler-settings -->
+| Option | Default | Effect | When to change |
+| --- | --- | --- | --- |
+| **Repeat quests** | On | Refreshes a new quest for everyone right after any turn-in (server config, applies from next turn-in) | Turn off to restore the daily quest limit while keeping Angler Token rewards |
+<!-- /specs -->
+
+[Vanilla fishing power](https://terraria.wiki.gg/wiki/Fishing) · [Fishing accessories](https://terraria.wiki.gg/wiki/Fishing_Accessories) · [Quest logic source](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/SuckUpAngler/QuestSystem.cs) · [Shop pricing source](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/SuckUpAngler/AnglerShop.cs)
+
+---
+
+[Installation](./install.md) · [FAQ](./faq.md) · [Updates](./updates.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/SuckUpAngler)

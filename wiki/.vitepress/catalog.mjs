@@ -82,6 +82,64 @@ export function shoppingList(parts, count) {
   return totals(parts,count)
 }
 
+export const modCatalog = [
+  {
+    id: 'VeejaRobotAssistant',
+    slug: 'robots',
+    zh: '机器人助手',
+    en: 'Robot Assistant',
+    gifs: 'garden woodland mining combat',
+    summary: [
+      '部署五种机器人，打理花圃、林地、钓鱼、采矿和战斗。',
+      'Deploy five sentinels for gardening, forestry, fishing, mining and combat.'
+    ]
+  },
+  {
+    id: 'AutoFishingByVeeja',
+    slug: 'fishing',
+    zh: '自动钓鱼',
+    en: 'Auto Fishing',
+    gifs: 'bobber',
+    summary: [
+      '一键抛竿、收线和选饵，用自动虫网补充鱼饵。',
+      'Cast, reel and pick bait with one key. Restock with the automatic bug net.'
+    ]
+  },
+  {
+    id: 'SuckUpAngler',
+    slug: 'angler',
+    zh: '舔狗渔夫',
+    en: 'The Suck-Up Angler',
+    gifs: '',
+    summary: [
+      '一天连续完成渔夫任务，赚取渔夫之证兑换钓竿、套装与配饰。',
+      'Repeat Angler quests all day and spend Angler Tokens on rods and gear.'
+    ]
+  },
+  {
+    id: 'NPCHappinessDisplay',
+    slug: 'town',
+    zh: 'NPC 幸福度显示',
+    en: 'NPC Happiness Display',
+    gifs: 'neighbors',
+    summary: [
+      '查看邻居距离与商店折扣，找出最合适的住房安排。',
+      'Check housing distances and shop discounts before moving your NPCs.'
+    ]
+  },
+  {
+    id: 'KeepRunning',
+    slug: 'running',
+    zh: '后台运行',
+    en: 'Keep Running',
+    gifs: 'alt-tab',
+    summary: [
+      '切换窗口时让单人世界继续运转，随时控制暂停。',
+      'Keep your world moving while you switch windows in single player.'
+    ]
+  }
+]
+
 export const releases = {
   robots: {
     workshopVersion: '0.3.0',
@@ -96,6 +154,14 @@ export const releases = {
     status: 'published',
     date: '2026-12-20',
     workshopUrl: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725',
+    videoUrl: null,
+    statusText: ['已上架', 'Published']
+  },
+  angler: {
+    workshopVersion: '1.0.0',
+    status: 'published',
+    date: '2026-12-20',
+    workshopUrl: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133',
     videoUrl: null,
     statusText: ['已上架', 'Published']
   },
@@ -268,6 +334,9 @@ export const configs = {
     { key: 'FastMode', name: ['极速模式', 'Fast mode'], defaultVal: ['关', 'Off'], effect: ['省去咬钩和收线后的额外等待间隔', 'Skips extra waits after bites and retrieval'], when: ['追求最高钓鱼效率时开启', 'Turn on for maximum catch speed'] },
     { key: 'NetEnabled', name: ['启用自动虫网', 'Enable automatic net'], defaultVal: ['开', 'On'], effect: ['背包携带自动虫网时自动捕捉附近小动物', 'Catches nearby critters when carried in inventory'], when: ['不想自动抓小动物时关闭', 'Turn off when you want to leave critters untouched'] },
     { key: 'CatchMode', name: ['虫网捕捉模式', 'Catch filter'], defaultVal: ['仅捕捉鱼饵', 'BaitOnly'], effect: ['可选仅捕捉鱼饵、全部小动物或仅指定列表', 'Choose BaitOnly, All or Selected'], when: ['需要收集非鱼饵小动物时切换为全部或指定', 'Switch to All or Selected for non-bait critters'] }
+  ],
+  angler: [
+    { key: 'RepeatQuests', name: ['连续发布任务', 'Repeat quests'], defaultVal: ['开', 'On'], effect: ['任意玩家交鱼后立即为全服刷新下一单（服务端配置，保存后从下一次交鱼生效）', 'Refreshes a new quest for everyone right after any turn-in (server config, applies from next turn-in)'], when: ['想恢复每天仅一次任务但保留渔夫之证奖励时关闭', 'Turn off to restore the daily quest limit while keeping Angler Token rewards'] }
   ],
   running: [
     { key: 'RunInBackground', name: ['后台运行', 'Run in background'], defaultVal: ['开', 'On'], effect: ['单人世界切出窗口时保持游戏运转（客户端配置，保存后即时生效）', 'Keeps single-player worlds running while unfocused (client-side, live toggle)'], when: ['希望恢复原版切窗自动暂停时关闭', 'Turn off to restore vanilla pause-on-unfocus'] }

@@ -4,7 +4,7 @@ description: "Equip a Fishing Sentinel, check liquid range and pool size, then u
 ---
 # Fishing Sentinel
 
-The Fishing Sentinel casts from shore and collects catches automatically. For player casting with `K`, use [Auto Fishing](../fishing/index.md).
+The Fishing Sentinel casts from shore and collects catches automatically using the rod and bait equipped in its own Tackle tab.
 
 <div class="recipe-card">
 
@@ -80,7 +80,7 @@ Nearby players can run `/robot status` to find the ID, then use `/robot <id> tak
 
 ## Related pages {#related}
 
-[Crafting](./craft.md) · [Robot Assistant](./index.md) · [Multiplayer](./online.md) · [Auto Fishing](../fishing/index.md)
+[Crafting](./craft.md) · [Robot Assistant](./index.md) · [Multiplayer](./online.md) · [FAQ](./faq.md)
 
 ---
 

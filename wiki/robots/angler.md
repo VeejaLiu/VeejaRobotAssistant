@@ -4,7 +4,7 @@ description: "为钓鱼哨兵配备鱼竿和鱼饵，检查抛竿距离、水池
 ---
 # 钓鱼哨兵
 
-钓鱼哨兵会在岸边自动抛竿钓鱼并收集渔获。想让角色按 `K` 亲自自动钓鱼，请查看[自动钓鱼](../fishing/index.md)。
+钓鱼哨兵会在岸边自动抛竿钓鱼并收集渔获，独立使用自身渔具栏中的鱼竿与鱼饵。
 
 <div class="recipe-card">
 
@@ -80,7 +80,7 @@ description: "为钓鱼哨兵配备鱼竿和鱼饵，检查抛竿距离、水池
 
 ## 相关页面 {#related}
 
-[合成配方](./craft.md) · [机器人助手](./index.md) · [联机命令](./online.md) · [自动钓鱼](../fishing/index.md)
+[合成配方](./craft.md) · [机器人助手](./index.md) · [联机命令](./online.md) · [常见问题](./faq.md)
 
 ---
 

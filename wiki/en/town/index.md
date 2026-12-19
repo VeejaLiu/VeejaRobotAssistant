@@ -24,17 +24,6 @@ Shows live buy/sell multipliers, nearby neighbors and housing tips whenever you 
 
 ![NPC housing distance diagram (animated illustration)](/neighbors.gif)
 
-## Troubleshooting {#troubleshooting}
-
-### Why did moving an NPC have no effect? {#price-unchanged}
-
-- Verify the two housing flags are less than **25 tiles** apart and reopen NPC dialogue.
-- Buy prices cap at **75%**; adding more liked neighbors once you reach 75% will not lower prices further.
-
-### Does a multiplayer server need this mod? {#server-not-needed}
-
-No. It is a display-only client mod and does not modify world or player saves.
-
 ---
 
-[Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)
+[Installation](./install.md) · [FAQ](./faq.md) · [Updates](./updates.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)

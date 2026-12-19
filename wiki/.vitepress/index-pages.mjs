@@ -1,4 +1,5 @@
 import { guide } from './guides.mjs'
+import { modCatalog } from './catalog.mjs'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { parse } from 'parse5'
@@ -13,7 +14,9 @@ const anchors = new Map()
 const references = []
 const illustrations = new Map()
 const structure = new Map()
-const full = ['# Veeja Mods Wiki', '', 'Terraria / tModLoader · Source builds may differ from Steam Workshop releases.', '']
+const modSlugsPattern = new RegExp(`^(${modCatalog.map(m => m.slug).join('|')})/`)
+const full = ['# Veeja Mods Wiki', '', 'Terraria / tModLoader · Independent mod wikis. Source builds may differ from Steam Workshop releases.', '']
+
 function visible(node) {
   if (node.nodeName === '#text') return node.value
   if (node.tagName && attribute(node, 'class') === 'header-anchor') return ''
@@ -29,6 +32,14 @@ function attribute(node, name) {
   return node.attrs.find(attr => attr.name === name)?.value
 }
 
+function hasClass(node, cls) {
+  return (attribute(node, 'class') || '').split(/\s+/).includes(cls)
+}
+
+for (const retired of ['install.html', 'faq.html', 'updates.html', 'en/install.html', 'en/faq.html', 'en/updates.html']) {
+  assert(!files.has(retired), 'Coupled global page must not be built: ' + retired)
+}
+
 for (const file of [...files].sort()) {
   if (!file.endsWith('.html') || file === '404.html') continue
   const nodes = [...elements(parse(readFileSync(new URL(file, dist), 'utf8')))]
@@ -39,8 +50,9 @@ for (const file of [...files].sort()) {
   const description = meta('description')
   const url = root + file.replace(/(^|\/)index\.html$/, '$1')
   const localPath = file.replace(/^en\//,'')
-  const lang = file.startsWith('en/') ? 'en-US' : 'zh-CN'
-  assert(title && !titles.has(title), file + ': missing or duplicate title')
+  const en = file.startsWith('en/')
+  const lang = en ? 'en-US' : 'zh-CN'
+  assert(title && !titles.has(title), file + ': missing or duplicate title: ' + title)
   assert(description && !descriptions.has(description), file + ': missing or duplicate description')
   titles.add(title)
   descriptions.add(description)
@@ -66,17 +78,17 @@ for (const file of [...files].sort()) {
   if (localPath !== 'index.html')
     assert(graph.some(node => node['@type'] === 'BreadcrumbList'), file)
   assert(links.some(link => attribute(link,'rel') === 'sitemap' && attribute(link,'href') === root + 'sitemap.xml'))
-  if (localPath === 'faq.html') {
-    assert.equal(graph[0]['@type'], 'FAQPage')
+  if (localPath.endsWith('/faq.html')) {
+    assert.equal(graph[0]['@type'], 'FAQPage', file + ': expected FAQPage schema')
     const faq = graph[0].mainEntity
     const main = tags('main')[0]
     const headings = [...elements(main)].filter(node => node.tagName === 'h2')
-    assert.equal(faq.length, headings.length)
-    assert(faq.length > 0)
+    assert.equal(faq.length, headings.length, file + ': FAQ question count mismatch')
+    assert(faq.length > 0, file + ': empty FAQ')
     const content = visible(main).replace(/\s+/g,' ')
     faq.forEach((item, index) => {
       assert.equal(item.name, visible(headings[index]).trim())
-      assert(content.includes(item.acceptedAnswer.text), item.name)
+      assert(content.includes(item.acceptedAnswer.text), file + ': FAQ answer mismatch for ' + item.name)
     })
   }
   if (localPath !== 'index.html') {
@@ -92,13 +104,38 @@ for (const file of [...files].sort()) {
     const explicitIds = [...h2, ...h3].map(node => attribute(node, 'id')).filter(id => id && /^[a-z0-9-]+$/.test(id))
     structure.set(file, { h2: h2.length, h3: h3.length, explicitIds })
   }
-  const modMatch = localPath.match(/^(robots|fishing|town|running)\//)
+  const modMatch = localPath.match(modSlugsPattern)
   if (modMatch) {
-    const modPrefix = new URL(root).pathname + (file.startsWith('en/') ? 'en/' : '') + modMatch[1] + '/'
+    const modSlug = modMatch[1]
+    const modInfo = modCatalog.find(m => m.slug === modSlug)
+    const modPrefix = new URL(root).pathname + (en ? 'en/' : '') + modSlug + '/'
+
+    const navTitleWrap = nodes.find(node => hasClass(node, 'VPNavBarTitle'))
+    const navTitleLink = navTitleWrap && [...elements(navTitleWrap)].find(node => node.tagName === 'a')
+    assert.equal(attribute(navTitleLink, 'href'), modPrefix, file + ': navbar title must link to mod home')
+    assert.equal(visible(navTitleLink).trim(), en ? modInfo.en : modInfo.zh, file + ': navbar title must show mod name')
+
+    const sidebarEl = nodes.find(node => hasClass(node, 'VPSidebar'))
+    assert(sidebarEl, file + ': missing mod sidebar')
+    for (const sideLink of [...elements(sidebarEl)].filter(node => node.tagName === 'a')) {
+      const href = attribute(sideLink, 'href') || ''
+      assert(href.startsWith(modPrefix), file + ': sidebar link crosses mod boundary -> ' + href)
+    }
+
     const pagers = tags('a').filter(node => (attribute(node, 'class') || '').includes('pager-link'))
     for (const pager of pagers) {
       const href = attribute(pager, 'href') || ''
       assert(href.startsWith(modPrefix), file + ': pager link crosses mod boundary -> ' + href)
+    }
+
+    if (mainEl) {
+      for (const link of [...elements(mainEl)].filter(node => node.tagName === 'a')) {
+        const href = attribute(link, 'href')
+        if (!href || href.startsWith('#')) continue
+        const target = new URL(href, url)
+        if (target.origin !== new URL(root).origin) continue
+        assert(target.pathname.startsWith(modPrefix), file + ': content link crosses mod boundary -> ' + target.pathname)
+      }
     }
   }
   const sprites = tags('img').map(node=>attribute(node,'src')).filter(src=>src && !src.startsWith('data:'))
@@ -116,7 +153,8 @@ for (const file of [...files].sort()) {
     if (target.hash.length>1 && dest.endsWith('.html'))
       references.push([file,dest,decodeURIComponent(target.hash.slice(1))])
   }
-  pages.push({url, lang, description, title:title.replace(' | Veeja Mods Wiki',''), date:graph[0].dateModified})
+  const cleanTitle = title.replace(/ \| Veeja Mods Wiki$/, '')
+  pages.push({url, lang, mod: modMatch?.[1] || null, description, title:cleanTitle, date:graph[0].dateModified})
 }
 
 for (const [file,dest,id] of references)
@@ -146,7 +184,7 @@ writeFileSync(new URL('sitemap.xml',dist), [
 ].join('\n'))
 
 const lines = ['# Veeja Mods Wiki', '',
-  '> Terraria mods by Veeja for tModLoader. Source versions can differ from Steam Workshop releases.', '']
+  '> Independent Terraria mods by Veeja for tModLoader. Source versions can differ from Steam Workshop releases.', '']
 lines.push('## Guides', '', '- [Full bilingual guides](' + root + 'llms-full.txt)', '')
 const llmsFull = full.join('\n')
 for (const token of ['1600', '60 格', '60 slots', '防洪绕行', 'Prevent flooding']) {
@@ -155,8 +193,13 @@ for (const token of ['1600', '60 格', '60 slots', '防洪绕行', 'Prevent floo
 writeFileSync(new URL('llms-full.txt', dist), llmsFull)
 for (const [lang,heading] of [['zh-CN','简体中文'],['en-US','English']]) {
   lines.push('## ' + heading,'')
-  for (const page of pages.filter(page => page.lang === lang))
-    lines.push('- [' + page.title + '](' + page.url + '): ' + page.description)
+  const portal = pages.find(p => p.lang === lang && !p.mod)
+  if (portal) lines.push('- [' + portal.title + '](' + portal.url + '): ' + portal.description)
+  for (const mod of modCatalog) {
+    lines.push('', '### ' + (lang === 'en-US' ? mod.en : mod.zh), '')
+    for (const page of pages.filter(p => p.lang === lang && p.mod === mod.slug))
+      lines.push('- [' + page.title + '](' + page.url + '): ' + page.description)
+  }
   lines.push('')
 }
 writeFileSync(new URL('llms.txt',dist), lines.join('\n'))
@@ -172,7 +215,10 @@ const legacyRedirects = [
   ['fishing.html', './fishing/'],
   ['town.html', './town/'],
   ['running.html', './running/'],
-  ['craft.html', './robots/craft.html']
+  ['craft.html', './robots/craft.html'],
+  ['install.html', './'],
+  ['faq.html', './'],
+  ['updates.html', './']
 ]
 for (const prefix of ['', 'en/']) {
   for (const [oldFile, relPath] of legacyRedirects) {
@@ -196,4 +242,19 @@ for (const prefix of ['', 'en/']) {
     ].join('\n'))
   }
 }
+const searchChunks = [...files].filter(f => f.startsWith('assets/chunks/@localSearchIndex') && f.endsWith('.js'))
+assert.equal(searchChunks.length, 2, 'Expected zh and en local search index chunks')
+for (const chunk of searchChunks) {
+  const isEn = chunk.includes('@localSearchIndexen.')
+  const validMods = new Set(modCatalog.map(m => (isEn ? m.en : m.zh)))
+  const mod = await import(new URL(chunk, dist).href)
+  const idx = JSON.parse(mod.default)
+  const stored = Object.values(idx.storedFields)
+  assert(stored.length > 0, chunk + ': empty search index')
+  for (const entry of stored) {
+    assert(entry.titles?.length >= 1 && validMods.has(entry.titles[0]),
+      `${chunk}: search entry "${entry.title}" missing mod badge in titles: ${JSON.stringify(entry.titles)}`)
+  }
+}
+
 console.log('Verified and indexed ' + pages.length + ' pages')

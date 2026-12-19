@@ -50,4 +50,4 @@ Old tier III Fire Control, Supply and Armor chips convert to tier II in the same
 
 ---
 
-[Guide](./index.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/VeejaRobotAssistant)
+[Guide](./index.md) · [Installation](./install.md) · [FAQ](./faq.md) · [Source and documentation · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/VeejaRobotAssistant)

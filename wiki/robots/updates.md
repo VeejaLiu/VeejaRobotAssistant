@@ -50,4 +50,4 @@ description: "查看机器人助手的版本历史、创意工坊发布状态、
 
 ---
 
-[使用指南](./index.md) · [源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/VeejaRobotAssistant)
+[使用指南](./index.md) · [安装指南](./install.md) · [常见问题](./faq.md) · [源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/VeejaRobotAssistant)

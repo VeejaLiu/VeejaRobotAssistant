@@ -24,17 +24,6 @@ description: "用 NPC Happiness Display 查看房屋间距和邻居偏好，了�
 
 ![NPC 搬家与邻居距离示意（示意动画，含英文标题）](/neighbors.gif)
 
-## 常见问题 {#troubleshooting}
-
-### 为什么搬家后商店价格没变？ {#price-unchanged}
-
-- 确认两间房屋的住房旗帜距离小于 **25 格**，并重新打开 NPC 对话。
-- 买入价最低为 **75%**；达到下限后继续增加喜欢邻居不会再降价。
-
-### 联机需要服务器安装吗？ {#server-not-needed}
-
-不需要。本模组仅在本地显示信息，不修改世界或存档数据。
-
 ---
 
-[源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)
+[安装指南](./install.md) · [常见问题](./faq.md) · [更新日志](./updates.md) · [源码与说明 · Veeja](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/NPCHappinessDisplay)

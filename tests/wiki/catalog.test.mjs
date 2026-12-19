@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
-import { items, questRewards, materials, totals, plan, tracks, chips, shoppingList, sentinels, upgradeTiers, combatChassis, combatChips, releases, configs, releaseLabel } from '../../wiki/.vitepress/catalog.mjs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
+import { modCatalog, items, questRewards, materials, totals, plan, tracks, chips, shoppingList, sentinels, upgradeTiers, combatChassis, combatChips, releases, configs, releaseLabel } from '../../wiki/.vitepress/catalog.mjs'
 import { recipes } from '../../wiki/.vitepress/recipes.mjs'
 import { replaceSpecs } from '../../wiki/.vitepress/specs.mjs'
 
@@ -108,18 +108,29 @@ test('Upgrade amounts, capacity, chassis and chip limits',()=>{
     assert(read(dir + 'robots/index.md').includes('<!-- specs:overview -->'))
     assert(read(dir + 'robots/mining.md').includes('<!-- specs:mining-settings -->'))
     assert(read(dir + 'fishing/index.md').includes('<!-- specs:fishing-settings -->'))
+    assert(read(dir + 'angler/index.md').includes('<!-- specs:angler-settings -->'))
     assert(read(dir + 'running/index.md').includes('<!-- specs:running-settings -->'))
     const combatDoc = read(dir + 'robots/combat.md')
     for (const mode of ['combat-chassis', 'combat-chip-effects'])
       assert(combatDoc.includes('<!-- specs:' + mode + ' -->'), dir + 'robots/combat.md missing ' + mode)
+    for (const retired of ['install.md', 'faq.md', 'updates.md']) {
+      assert(!existsSync(new URL(dir + retired, root)), dir + retired + ' must not exist as a coupled global page')
+    }
+    for (const mod of modCatalog) {
+      for (const pillar of ['index.md', 'install.md', 'faq.md', 'updates.md']) {
+        assert(existsSync(new URL(`${dir}${mod.slug}/${pillar}`, root)), `Missing ${dir}${mod.slug}/${pillar}`)
+      }
+    }
   }
-  for (const modKey of ['robots', 'fishing', 'town', 'running']) {
-    assert(releaseLabel(modKey, 0) && releaseLabel(modKey, 1), modKey + ' release metadata')
+  for (const mod of modCatalog) {
+    assert(releaseLabel(mod.slug, 0) && releaseLabel(mod.slug, 1), mod.slug + ' release metadata')
   }
   const mineCfg = read(robot + 'Common/Configs/MiningAutomationConfig.cs')
   for (const opt of configs.mining) assert(mineCfg.includes('public bool ' + opt.key), 'MiningAutomationConfig missing ' + opt.key)
   const fishCfg = read('ModSources/AutoFishingByVeeja/AutoFishingByVeeja.cs')
   for (const opt of configs.fishing) assert(fishCfg.includes(opt.key + ' { get; set; }'), 'AnglingConfig missing ' + opt.key)
+  const anglerCfg = read('ModSources/SuckUpAngler/QuestConfig.cs')
+  for (const opt of configs.angler) assert(anglerCfg.includes(opt.key + ' { get; set; }'), 'QuestConfig missing ' + opt.key)
   const runCfg = read('ModSources/KeepRunning/BackgroundConfig.cs')
   for (const opt of configs.running) assert(runCfg.includes(opt.key + ' { get; set; }'), 'BackgroundConfig missing ' + opt.key)
   assert.deepEqual(plan('FishingSentinelRemote',{speed:3,storage:2}),{FishingSentinelRemote:1,IronBar:8})
