@@ -1,58 +1,60 @@
-0.2.1 (Unreleased / 未发布)
-- Miners skip unnecessary access shafts when supplies run out or another crew opens the tunnel.
-- 矿工缺料时不会额外开井，其他矿工已打通的矿道会取消多余的待建短井。
-- Combat Sentinels can pull in multiple enemy drops while flying past, even in combat.
-- 战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。
-- In Escort mode, Nearest prioritizes enemies closest to the protected player.
-- 护卫模式下，「最近目标」优先攻击离被护卫玩家最近的敌人。
-- All five robots exchange every 100 coins for one of the next denomination on deposit, up to platinum. If change needs more space, they keep the original coins.
-- 五种机器人在钱币入库时自动按 100 进位，铜币、银币、金币依次兑换，最高到铂金币。空间不足以找零时保留原币。
-- Idle sentinels move closer to submerged or stuck drops.
-- 战斗哨兵空闲时会靠近水下或卡住的掉落物。
-- Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection.
-- 战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。
-- Idle Garden and Woodland Sentinels descend after high jobs and hover beside nearby players who stop in the work area.
-- 花圃和林地巡卫完成高处任务后会降下来，空闲时靠近工作区内停步的玩家，方便右键交互。
-- Garden Sentinels collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot.
-- 花圃巡卫优先收取草药和种子，仓库空间不足时暂缓收割。均衡模式保留每种药草最后一株的盆位，原位模式为每个收获的盆预留一颗同种种子。
-- With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it.
-- 开启追踪矿脉和防洪绕行后，矿工采集可安全替换的临水矿石，每格立即原位回填一块石料。
-- Adjust mine depth and length per side with −10, +10 and +100 buttons.
-- 矿道规划中的挖掘深度和单侧长度都可用「−10」「+10」「+100」调整。
-- New Combat Sentinels follow you in Escort mode by default. Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack.
-- 新战斗机器人默认以护卫模式跟随玩家。背包可独立从 20 格扩至 40 格、60 格。可装猎鹰刃近身挥砍，也可装水果蛋糕旋刃或回旋镖，收回后再投。投刀、毒刀和手里剑可直接放入武器槽，每成功投出一次消耗一枚。
-- Combat Sentinels pull in nearby loot during combat. When idle, they fly out to collect enemy drops within 40 tiles, then glide back.
-- 战斗哨兵在战斗中吸取附近战利品，空闲时主动飞出去收集 40 格内的怪物掉落物，收完后平滑返航。
+0.3.0 (Unreleased / 未发布)
 
-The default Woodland Sentinel area shrinks from 121 × 61 to 41 × 21 tiles. Saved areas stay unchanged.
-林地巡卫的默认工作区从 121 × 61 格缩小到 41 × 21 格。已保存的工作区保持不变。
+- All five robots now exchange every 100 coins deposited for one coin of the next denomination, up to platinum. They keep the original coins if there is no room for change.
+- Drag the title bar to save a separate window position for each robot type.
+- Robot thrusters now light nearby terrain during flight and dim while hovering.
+- Garden and Woodland Sentinels now descend after working overhead and approach stationary players in their work area.
+- Garden Sentinels now collect herbs and seeds first and pause harvesting when storage is full.
+- Balanced mode now protects the last pot of each herb type. Replant in place reserves one matching seed per harvested pot.
+- Woodland Sentinels now fly over slopes, steer around obstacles and skip unreachable targets in sealed rooms.
+- Reduced the default Woodland Sentinel work area from 121 × 61 to 41 × 21 tiles. Saved areas are unchanged.
+- Rearranged work area controls for Garden and Woodland Sentinels into an inverted T.
+- Each Mining Sentinel now costs one standard pickaxe to craft. The shared pickaxe in the Mining Computer still determines mining power and speed.
+- In single player, right-click a Mining Sentinel and select Pack to inspect its cargo.
+- Added pages to the miner list and a server setting for deployed miners per world. The default is 8, adjustable from 1 to 32.
+- Added −10, +10 and +100 buttons for mine depth and tunnel length on each side.
+- Miners now reuse active shafts, avoid starting extra shafts when supplies run out and cancel redundant shafts once a tunnel opens.
+- With ore tracking and flood prevention enabled, miners now replace each safe shoreline ore tile with one stone block as they mine it.
+- Miners now check for water and lava above loose sand and seal freshly exposed lava with stone.
+- New Combat Sentinels now follow the player in Escort mode by default.
+- In Escort mode, Nearest now prioritizes enemies closest to the protected player.
+- Combat Sentinels now inherit the deploying player’s active enemy banner bonuses to damage and defense.
+- Combined equipment and inventory in one panel. Combat Sentinel packs can now be upgraded independently from 20 to 40 and then 60 slots.
+- Combat Sentinels can now use the Falcon Blade, Fruitcake Chakram and boomerangs. They wait for returning weapons before throwing again.
+- Throwing Knives, Poisoned Knives and Shuriken now go directly in the weapon slot. Each successful throw consumes one.
+- Combat Sentinels can now collect multiple drops while flying or fighting. When idle, they retrieve enemy drops within 40 tiles.
+- Improved collection of submerged drops and items stuck near obstacles.
+- Single player and multiplayer now use /vjra mine. Robot Settings groups local preferences and mining automation.
+- Standard builds retain automatic exploration and robot management. Fast mining, unlimited supplies, diagnostic logs and test commands require a developer build. Standard builds ignore old debug settings.
+- Developer builds now log garden, woodland and mining activity in the background, with optional chat summaries. Developers can grant individual supplies and adjust fleet levels.
 
-Garden and Woodland Sentinels now use a keyboard-style arrow pad to move the work area.
-花圃和林地巡卫的工作区方向按钮改为键盘式倒 T 排列。
-
-Each Mining Sentinel consumes one standard pickaxe, including Copper, Iron, Lead, Gold or Molten. Check the selected recipe before crafting. The computer’s shared pickaxe still sets mining power and speed.
-制作每台采矿哨兵会消耗一把普通镐。铜镐、铁镐、铅镐、金镐和熔岩镐等都可以。合成前请确认配方中的镐，矿队的镐力和速度仍由电脑里的共享镐决定。
-
-Drag the title bar to save a window position for each robot type on this device. Robot Settings groups local preferences and mining automation. Server Settings allows 1–32 deployed miners per world (default 8). In single player, right-click a miner and choose Pack to inspect its cargo.
-拖动标题栏后，各类机器人会在本机分别记住管理窗口的位置。「机器人设置」集中管理本地偏好和采矿自动化。「服务器设置」可调整采矿机器人部署上限，默认 8 台，范围 1–32 台。单人模式下右键采矿机器人，选择「背包」查看其携带的物品。
-
-Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
-飞行机器人的喷焰会照亮周围地形，悬停时光线变柔。
-
-The Woodland Sentinel flies over slopes, routes around obstacles and skips targets inside sealed rooms. Developer builds log mining, garden and woodland activity by default without chat messages.
-林地巡卫会飞越坡坎、绕开障碍，跳过封闭房间内无法到达的目标。开发版默认在后台记录采矿、花圃和林地任务，聊天提示独立开关。
-
-Miners reuse active descents, check for liquid above loose sand and plug freshly released lava before continuing.
-
-矿机会优先复用在建辅助井，检查沙柱上方的积水和岩浆，并在挖出岩浆时立即用石材封堵。
-
-Use /vjra mine in single player and multiplayer. Developer builds add individual mining supplies and fleet level controls.
-
-单人和多人统一使用 /vjra mine。开发版支持分项领取采矿物资和调整全队等级。
-
-Standard builds retain automatic map exploration and robot management. Fast mining, unlimited supplies, diagnostic logs and test kits are exclusive to developer builds. Standard builds ignore old debug settings.
-
-正式版保留自动探索和正常的机器人管理。快速采矿、无限采矿耗材、调试日志和测试物品指令仅在开发版中提供。旧配置里的调试开关在正式版中无效。
+- 新增钱币自动进位功能，五种机器人入库时每满 100 枚钱币自动兑换为 1 枚高一级钱币，最高兑换至铂金币。空间不足时保留原币。
+- 新增管理窗口位置记忆功能，拖动标题栏后，各类机器人分别保存窗口位置。
+- 新增飞行照明效果，机器人飞行时会照亮周围地形，悬停时亮度降低。
+- 优化花圃和林地巡卫的待机位置，完成高处任务后会下降并靠近工作区内停步的玩家。
+- 优化花圃巡卫的收割顺序，优先拾取草药和种子，仓库空间不足时暂停收割。
+- 调整花圃补种规则，均衡模式保留每种药草最后一株的盆位，原位模式为每个收割后的花盆预留一颗同种种子。
+- 优化林地巡卫的飞行路线，自动绕开坡坎和障碍物，跳过封闭房间内无法到达的目标。
+- 将林地巡卫的默认工作区从 121 × 61 格缩小到 41 × 21 格，已保存的工作区不变。
+- 将花圃和林地巡卫的工作区方向按钮调整为倒 T 形排列。
+- 调整采矿哨兵的合成配方，每台消耗一把普通镐。采矿速度和镐力仍由矿队电脑中的共享镐决定。
+- 新增单人模式背包查看功能，右键采矿哨兵并选择「背包」即可查看物品。
+- 新增矿工列表分页和部署上限设置，每个世界默认 8 台，可在服务器设置中调整为 1～32 台。
+- 新增「−10」「+10」「+100」按钮，可调整挖掘深度和矿道单侧长度。
+- 优化矿井规划，优先复用在建辅助井。缺料时不再额外开井，矿道打通后自动取消多余的短井。
+- 优化采矿防洪，开启追踪矿脉和防洪绕行后，矿工每挖掉一格可安全替换的临水矿石，就用一块石料原位回填。
+- 新增沙柱上方积水和岩浆检查，挖出岩浆时立即用石料封堵。
+- 调整战斗哨兵的默认行为，新部署的哨兵会以护卫模式跟随玩家。
+- 优化护卫模式的「最近目标」选敌规则，优先攻击距离被护卫玩家最近的敌人。
+- 新增怪物旗帜加成，战斗哨兵可继承部署者当前生效的旗帜增伤和减伤效果。
+- 合并战斗哨兵的装备和背包面板，背包可独立从 20 格扩充至 40 格、60 格。
+- 新增猎鹰刃、水果蛋糕旋刃和回旋镖支持，战斗哨兵会等待回旋类武器返回后再投掷。
+- 新增投刀、毒刀和手里剑支持，可直接放入武器槽，每次成功投掷消耗一枚。
+- 优化战斗哨兵的拾取功能，飞行和战斗中可同时吸取多件掉落物，空闲时主动收集 40 格内的怪物掉落物。
+- 修复战斗哨兵难以拾取水下和障碍物附近掉落物的问题。
+- 统一单人和多人模式的采矿指令为 /vjra mine，将本地偏好和采矿自动化选项集中到「机器人设置」。
+- 保留正式版的自动探索和机器人管理功能。快速采矿、无限耗材、调试日志和测试物品指令仅限开发版，正式版忽略旧调试设置。
+- 调整开发版日志，默认在后台记录花圃、林地和采矿任务，聊天摘要可单独开启。开发版可分项领取采矿物资和调整矿队等级。
 
 0.2.0 (2026-12-16)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 5c5e2c4](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/5c5e2c413c1cea784ab7f04fa961b184e2b0176f)

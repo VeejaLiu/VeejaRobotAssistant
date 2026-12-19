@@ -1,6 +1,6 @@
-displayName = Robot Assistant by Veeja
+displayName = Robot Assistant（机器人助手）
 author = Veeja
-version = 0.2.1
+version = 0.3.0
 homepage = https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/VeejaRobotAssistant
 buildIgnore = .git/*, .gitignore, .gitattributes, .github/*, .vs/*, .vscode/*, bin/*, obj/*, *.md, docs/*, tools/*, Properties/*, description_workshop.txt, changelog.txt, *.log, *.user, *.bak*
 description = Deploy garden, woodland, fishing, mining and combat robots. Multiplayer management via /robot.

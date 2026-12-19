@@ -1,14 +1,14 @@
 [b]AI disclosure[/b] I used AI to help create the artwork and write the code.
 [b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
 
-[h1]Robot Assistant by Veeja[/h1]
+[h1]Robot Assistant（机器人助手）[/h1]
 
 All five robots exchange every 100 coins for one of the next denomination on deposit, up to platinum. If change needs more space, they keep the original coins.
 
 Drag the title bar to save a window position for each robot type on this device. Miners skip unnecessary access shafts when supplies run out or another crew opens the tunnel. Adjust mine depth and length per side with −10, +10 and +100 buttons. With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it. Robot Settings groups local preferences and mining automation. Server Settings allows 1–32 deployed miners per world (default 8). In single player, right-click a miner and choose Pack to inspect its cargo. Craft miners with spare standard pickaxes, from Copper to endgame tiers.
 Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots light up nearby terrain with their thrusters. The glow softens while hovering.
 
-[b]v0.2.1  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
+[b]v0.3.0  •  Public beta  •  Single player & multiplayer  •  9 languages[/b]
 
 [b]1. Craft a Blank Robot at an Iron or Lead Anvil.[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/blank.png[/img]
@@ -38,7 +38,7 @@ Build robots to harvest herbs, cut trees, fish, mine or guard you. Flying robots
 拖动标题栏后，各类机器人会在本机分别记住管理窗口的位置。矿工缺料时不会额外开井，其他矿工已打通的矿道会取消多余的待建短井。矿道规划中的挖掘深度和单侧长度都可用「−10」「+10」「+100」调整。开启追踪矿脉和防洪绕行后，矿工采集可安全替换的临水矿石，每格立即原位回填一块石料。「机器人设置」集中管理本地偏好和采矿自动化。「服务器设置」可调整采矿机器人部署上限，默认 8 台，范围 1–32 台。单人模式下右键采矿机器人，选择「背包」查看其携带的物品。铜镐等普通镐都能用于制作矿工，合成时会消耗所选的镐。
 让机器人帮你收药草、砍树、钓鱼、采矿，或随行作战。飞行机器人的喷焰会照亮周围地形，悬停时光线变柔。
 
-[b]v0.2.1 · 公开测试版 · 单人和多人 · 九种语言[/b]
+[b]v0.3.0 · 公开测试版 · 单人和多人 · 九种语言[/b]
 
 [b]1. 在铁砧或铅砧旁制作空白机器人。[/b]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/robot/zh/blank.png[/img]

@@ -2,7 +2,7 @@
   <img src="docs/workshop/robot-assistant.gif" width="192" alt="Robot Assistant animated logo">
 </p>
 
-<h1 align="center">Robot Assistant by Veeja</h1>
+<h1 align="center">Robot Assistant（机器人助手）</h1>
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/robots/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/robots/)
 
