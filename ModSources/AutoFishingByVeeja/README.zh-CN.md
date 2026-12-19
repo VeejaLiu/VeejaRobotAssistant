@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/workshop/auto-fishing.gif" width="792" alt="Auto Fishing by Veeja，落日下的红白浮漂随鱼咬钩下沉">
+  <img src="docs/workshop/auto-fishing.gif" width="792" alt="Auto Fishing（自动钓鱼） By veeja，落日下的红白浮漂随鱼咬钩下沉">
 </p>
 
-# 自动钓鱼 · Auto Fishing by Veeja
+# Auto Fishing（自动钓鱼） By veeja
 
 [English](README.md) · [Steam 创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · [使用指南](https://veejaliu.github.io/VeejaTerrariaMods/fishing/)
 

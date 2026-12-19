@@ -1,12 +1,14 @@
 [b]AI disclosure[/b] I used AI to help create the artwork and write the code.
 [b]AI 使用声明[/b] 本模组使用 AI 辅助美术创作和编程。
 
-[h1]Auto Fishing by Veeja[/h1]
+[h1]Auto Fishing（自动钓鱼） By veeja[/h1]
+Changed the mod ID from AutoAngling to AutoFishingByVeeja. Back up saves, disable the old package and the separate AutoFishing mod, and use matching versions on clients and servers.
+
 Stand near water with bait and press [b]K[/b] to cast, reel and recast automatically. Hold a rod or let the mod pick the strongest one on your hotbar.
 
 The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing.
 
-[b]v1.0.0 · Install on server and clients • No required mods • 9 in-game languages[/b]
+[b]v2.0.0 · Install on server and clients • No required mods • 9 in-game languages[/b]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/auto-cast-10fps.gif[/img]
 Close the map and dialogue and clear your cursor before starting. Press [b]K[/b] again, reel manually or switch items to stop. Fishing stops if you run out of bait or select a Truffle Worm.
@@ -20,11 +22,13 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 [url=https://veejaliu.github.io/VeejaTerrariaMods/en/fishing/]📖 Wiki[/url]
 
 [h1]自动钓鱼[/h1]
+将模组内部 ID 从 AutoAngling 改为 AutoFishingByVeeja。升级前请备份存档，停用旧版和另一款 AutoFishing，联机双方使用相同版本。
+
 带上鱼饵，在岸边按 [b]K[/b] 自动抛竿、提竿和重抛。可手持鱼竿，或让模组选择快捷栏里渔力最高的鱼竿。
 
 浮漂首次入水时会显示有效水量，并提示是否有渔力惩罚。水量不足以钓鱼时，抛竿前就会提示当前格数和缺口。
 
-[b]v1.0.0 · 联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
+[b]v2.0.0 · 联机时服务端与客户端均需安装 • 无需前置模组 • 支持 9 种游戏语言[/b]
 
 [img]https://veejaliu.github.io/VeejaTerrariaMods/s/auto-cast-10fps.gif[/img]
 开始前关闭地图和对话框，放下鼠标上拖着的物品。再按 [b]K[/b]、手动收线或切换物品即可停止。鱼饵耗尽或选中松露虫时会自动停止。

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/workshop/auto-fishing.gif" width="792" alt="Auto Fishing by Veeja. A red and white float dips into a lake at sunset.">
+  <img src="docs/workshop/auto-fishing.gif" width="792" alt="Auto Fishing（自动钓鱼） By veeja. A red and white float dips into a lake at sunset.">
 </p>
 
-# Auto Fishing by Veeja
+# Auto Fishing（自动钓鱼） By veeja
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · [Guide](https://veejaliu.github.io/VeejaTerrariaMods/en/fishing/) · [中文指南](https://veejaliu.github.io/VeejaTerrariaMods/fishing/) · [简体中文](README.zh-CN.md)
 

@@ -1,6 +1,6 @@
-displayName = Auto Fishing by Veeja
+displayName = Auto Fishing（自动钓鱼） By veeja
 author = Veeja
-version = 1.0.0
+version = 2.0.0
 side = Both
 sortAfter = androLib, VacuumBags
 homepage = https://github.com/VeejaLiu/VeejaTerrariaMods/tree/main/ModSources/AutoFishingByVeeja

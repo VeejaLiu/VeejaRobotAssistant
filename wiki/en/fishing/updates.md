@@ -6,9 +6,13 @@ description: "Track Auto Fishing and Automatic Bug Net releases and Steam Worksh
 
 <ReleaseBadge mod="fishing" />
 
-## Development build
+## 2.0.0 · Unreleased {#v2-0-0}
 
-The development build now uses `AutoFishingByVeeja` instead of `AutoAngling`. Disable the previous package and the separate `AutoFishing` mod. Use matching packages on clients and servers. Check the K binding and settings after reloading. Existing Automatic Bug Nets may appear as unloaded items. Keep the items and the old package.
+- Changed the mod ID from AutoAngling to AutoFishingByVeeja. Back up saves, disable the old package and the separate AutoFishing mod, and use matching versions on clients and servers.
+- Check the K binding and mod settings after reloading. Existing Automatic Bug Nets may appear as unloaded items. Keep the original items and package.
+- Added a pool size and fishing power penalty display when the bobber first lands.
+- Added a warning before casting in a pool that is too small. It shows the current tile count and how many more tiles are needed.
+- Updated the Automatic Bug Net to skip town NPCs in every capture mode.
 
 ## 1.0.0 · 2026-12-16 {#v1-0-0}
 
