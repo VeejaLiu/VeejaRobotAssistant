@@ -666,8 +666,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: Wyposażenie
-	TabBackpack: Plecak
+	TabEquipment: Wyposażenie / Plecak
 	TabSettings: Ustawienia walki
 	TabUpgrades: Ulepszenia
 	EquipmentHelp: Przeciągnij pozycje z inwentarza do pasujących szczelin.

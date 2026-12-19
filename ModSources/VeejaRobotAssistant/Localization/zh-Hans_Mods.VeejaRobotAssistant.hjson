@@ -666,8 +666,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: 装备
-	TabBackpack: 背包
+	TabEquipment: 装备 / 背包
 	TabSettings: 战斗设置
 	TabUpgrades: 机体升级
 	EquipmentHelp: 从玩家背包拖动物品到对应的装备槽。

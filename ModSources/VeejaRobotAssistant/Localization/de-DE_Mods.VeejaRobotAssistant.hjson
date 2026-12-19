@@ -660,8 +660,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: Ausrüstung
-	TabBackpack: Rucksack
+	TabEquipment: Ausrüstung / Rucksack
 	TabSettings: Kampfeinstellungen
 	TabUpgrades: Verbesserungen
 	EquipmentHelp: Ziehen Sie Elemente aus Ihrem Inventar in die passenden Slots.

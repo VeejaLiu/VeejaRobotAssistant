@@ -81,7 +81,7 @@ public sealed class CombatFolded : ModItem
         AddSection("Weapons", 0, Kit.WeaponCount);
         AddSection("Ammo", CombatLoadout.AmmoStart, Kit.AmmoCount);
         AddSection("Chips", CombatLoadout.ChipStart, Kit.ChipCount);
-        AddSection("Backpack", CombatLoadout.BackpackStart, CombatLoadout.BackpackSize, false);
+        AddSection("Backpack", CombatLoadout.BackpackStart, Kit.BackpackSize, false);
     }
 
     public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame,

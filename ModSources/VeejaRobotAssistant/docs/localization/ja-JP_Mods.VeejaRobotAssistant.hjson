@@ -631,8 +631,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: "装備"
-	TabBackpack: "バックパック"
+	TabEquipment: "装備 / バックパック"
 	TabSettings: "戦闘設定"
 	TabUpgrades: "強化"
 	EquipmentHelp: "在庫からアイテムを一致するスロットにドラッグします。"

@@ -1,5 +1,6 @@
 using VeejaRobotAssistant.Content.Robots.Shared;
 using System;
+using VeejaRobotAssistant.Common.Upgrades;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -30,7 +31,7 @@ public sealed class CombatManagementSystem : ModSystem
     internal bool IsOpenFor(CombatSentinel robot) => ReferenceEquals(current, robot);
     internal bool HandleShiftDeposit(ref Item item)
     {
-        if (userInterface?.CurrentState is not CombatState { InBackpack: true } ||
+        if (userInterface?.CurrentState is not CombatState { UsesInventory: true } ||
             current is not CombatSentinel robot || !Main.playerInventory || !robot.CanManage(Main.LocalPlayer))
             return false;
         if (robot.Kit.Deposit(ref item))
@@ -139,14 +140,13 @@ public sealed class CombatManagementSystem : ModSystem
 
     private sealed class CombatState(CombatManagementSystem owner, CombatSentinel robot) : UIState
     {
-        private enum Page { Equipment, Backpack, Settings, Upgrades }
+        private enum Page { Equipment, Settings, Upgrades }
         private readonly UIElement content = new();
         private readonly CombatLoadout kit = robot.Kit;
         private static readonly Color Accent = new(128, 226, 255);
         private Page? page;
         private bool openedInventory;
-        internal bool UsesInventory => page is Page.Equipment or Page.Backpack;
-        internal bool InBackpack => page == Page.Backpack;
+        internal bool UsesInventory => page == Page.Equipment;
         private static string Text(string key, params object[] args) => SentinelText.Get(key, args);
 
         internal void RestoreInventory()
@@ -178,19 +178,21 @@ public sealed class CombatManagementSystem : ModSystem
             Place(window, new DurabilityMeter(robot), 260, 6, 220, 30);
             foreach (Page target in Enum.GetValues<Page>())
                 Place(window, new RobotTab(() => Text("Tab" + target), () => page == target,
-                    () => Select(target)), (int)target * 146, 43, 138, 36);
+                    () => Select(target)), (int)target * 194, 43, 188, 36);
             Place(window, content, 0, 89, 576, 190);
-            window.Append(new RobotLabel(8, 296, 428, () => "", alignLeft: true)
+            var footer = new UIElement { VAlign = 1f };
+            Place(window, footer, 0, 0, 576, 36);
+            footer.Append(new RobotLabel(8, 6, 428, () => "", alignLeft: true)
             {
                 Status = () => owner.noticeTicks > 0 ? new(RobotState.Idle, owner.notice) : robot.Report
             });
-            Place(window, new RobotButton(() => Text("Recall"), () => owner.RequestRecall(robot)), 448, 290, 128, 32);
+            Place(footer, new RobotButton(() => Text("Recall"), () => owner.RequestRecall(robot)), 448, 0, 128, 32);
             Select(Page.Equipment);
         }
 
-        private void Select(Page next)
+        private void Select(Page next, bool refresh = false)
         {
-            if (page == next) return;
+            if (page == next && !refresh) return;
             bool hadInventory = UsesInventory;
             page = next;
             if (!UsesInventory) RestoreInventory();
@@ -200,15 +202,16 @@ public sealed class CombatManagementSystem : ModSystem
                 Main.playerInventory = true;
             }
             owner.noticeTicks = 0;
+            content.Parent.Height.Set(next == Page.Settings ? 350 : 492, 0);
+            content.Height.Set(next == Page.Settings ? 190 : 332, 0);
             content.RemoveAllChildren();
             switch (next)
             {
-                case Page.Equipment: Equipment(); break;
-                case Page.Backpack: Backpack(); break;
+                case Page.Equipment: Equipment(); Backpack(); break;
                 case Page.Settings: Settings(); break;
                 case Page.Upgrades: Upgrades(); break;
             }
-            content.Recalculate();
+            content.Parent.Recalculate();
         }
 
         private void Section(int x, int y, int width, int height) =>
@@ -219,34 +222,48 @@ public sealed class CombatManagementSystem : ModSystem
         {
             void Group(string key, int x, int width, int start, int count, int unlocked)
             {
-                Section(x, 0, width, 123);
+                Section(x, 0, width, 104);
                 content.Append(new RobotLabel(x + 4, 10, width - 8,
                     () => Text(key) + $"  {unlocked}/{count}", color: Accent));
                 int first = x + (width - count * 56 + 4) / 2;
                 for (int i = 0; i < count; i++)
-                    Place(content, new EquipmentSlot(owner, robot, start + i), first + i * 56, 49, 52, 52);
+                    Place(content, new EquipmentSlot(owner, robot, start + i), first + i * 56, 40, 52, 52);
             }
             Group("Weapons", 0, 134, 0, 2, kit.WeaponCount);
             Group("Ammo", 142, 242, CombatLoadout.AmmoStart, 4, kit.AmmoCount);
             Group("Chips", 392, 184, CombatLoadout.ChipStart, 3, kit.ChipCount);
-            content.Append(new RobotLabel(8, 135, 560, () => Text("EquipmentHelp")));
-            content.Append(new RobotLabel(8, 163, 560, () => Text("SlotHelp"), color: Accent));
+            content.Append(new RobotLabel(8, 284, 560, () => Text("EquipmentHelp")));
+            content.Append(new RobotLabel(8, 308, 560, () => Text("SlotHelp"), color: Accent));
+        }
+
+        private int bagPage;
+
+        private void TurnPage(int step)
+        {
+            bagPage = (bagPage + step + kit.CargoLevel) % kit.CargoLevel;
+            Select(Page.Equipment, true);
         }
 
         private void Backpack()
         {
-            content.Append(new RobotLabel(10, 4, 405, () => Text("Backpack"), color: Accent, alignLeft: true));
-            content.Append(new RobotLabel(424, 4, 140, () =>
+            content.Append(new RobotLabel(10, 114, 104, () => Text("Backpack"), color: Accent, alignLeft: true));
+            if (kit.CargoLevel > 1)
+            {
+                Place(content, new RobotButton(() => "‹", () => TurnPage(-1)), 116, 110, 36, 30);
+                content.Append(new RobotLabel(152, 114, 64, () => $"{bagPage + 1}/{kit.CargoLevel}"));
+                Place(content, new RobotButton(() => "›", () => TurnPage(1)), 216, 110, 36, 30);
+            }
+            content.Append(new RobotLabel(424, 114, 140, () =>
             {
                 int used = 0;
-                for (int i = CombatLoadout.BackpackStart; i < CombatLoadout.Slots; i++)
+                for (int i = CombatLoadout.BackpackStart; i < kit.Items.Length; i++)
                     if (!kit.Items[i].IsAir) used++;
-                return Text("BagUsed", used, CombatLoadout.BackpackSize);
+                return Text("BagUsed", used, kit.BackpackSize);
             }));
-            Section(0, 36, 576, 134);
-            for (int i = 0; i < CombatLoadout.BackpackSize; i++)
-                Place(content, new EquipmentSlot(owner, robot, CombatLoadout.BackpackStart + i),
-                    10 + i % 10 * 56, 49 + i / 10 * 56, 52, 52);
+            Section(0, 146, 576, 134);
+            for (int i = 0; i < RobotCargo.PageSize; i++)
+                Place(content, new EquipmentSlot(owner, robot, CombatLoadout.BackpackStart + bagPage * RobotCargo.PageSize + i),
+                    10 + i % 10 * 56, 159 + i / 10 * 56, 52, 52);
         }
 
         private void Settings()
@@ -281,6 +298,27 @@ public sealed class CombatManagementSystem : ModSystem
                 ChipRules.Recovery(kit.RecoveryPercent, kit.Level(ChipBranch.Repair), false),
                 ChipRules.RepairTime(kit.RepairDuration, kit.Level(ChipBranch.Repair)) / 60f), color: Color.LightGreen));
             content.Append(new RobotLabel(10, 56, 556, () => Text("Capacity", kit.WeaponCount, kit.AmmoCount, kit.ChipCount)));
+            string Cargo(string key, params object[] args) =>
+                Terraria.Localization.Language.GetTextValue("Mods.VeejaRobotAssistant.UI." + key, args);
+            int level = kit.CargoLevel;
+            Section(0, 202, 576, 98);
+            content.Append(new RobotLabel(14, 219, 270, () => Cargo("FishCargo", level, kit.BackpackSize), color: Accent));
+            if (level < UpgradeBars.MaxLevel)
+            {
+                Place(content, new RobotButton(() => Cargo("FishExpand", RobotCargo.Capacity(level + 1)), () =>
+                {
+                    if (kit.CargoLevel != level || !robot.UpgradeCargo(Main.LocalPlayer))
+                    {
+                        SoundEngine.PlaySound(SoundID.MenuClose);
+                        return;
+                    }
+                    SoundEngine.PlaySound(SoundID.Item37);
+                    Select(Page.Upgrades, true);
+                }), 290, 212, 270, 36);
+                content.Append(new RobotLabel(14, 259, 548, () => Cargo("FishCost", Cargo("SpeedBars" + level),
+                    UpgradeBars.Available(Main.LocalPlayer, level), UpgradeBars.Cost(level))));
+            }
+            else content.Append(new RobotLabel(290, 219, 270, () => Cargo("FishMax"), color: Color.Gold));
             if (kit.Tier >= 3)
             {
                 content.Append(new RobotLabel(10, 125, 556, () => Text("MaxTier"), color: Color.Gold));

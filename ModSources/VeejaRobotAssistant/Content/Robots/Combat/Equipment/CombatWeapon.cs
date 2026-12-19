@@ -133,7 +133,7 @@ internal static class CombatWeapon
         int supply = kit.Level(ChipBranch.Supply);
         if (supply < 1 || (empty < 0 && supply < 2))
             return -1;
-        for (int slot = CombatLoadout.BackpackStart; slot < CombatLoadout.Slots; slot++)
+        for (int slot = CombatLoadout.BackpackStart; slot < kit.Items.Length; slot++)
         {
             Item ammo = kit.Items[slot];
             if (ammo.IsAir || ammo.favorited || ammo.ammo != weapon.useAmmo || !SupportsAmmo(ammo))

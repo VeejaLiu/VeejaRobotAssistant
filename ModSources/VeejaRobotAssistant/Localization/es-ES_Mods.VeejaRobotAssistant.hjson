@@ -666,8 +666,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: Equipo
-	TabBackpack: Mochila
+	TabEquipment: Equipo / Mochila
 	TabSettings: Ajustes de combate
 	TabUpgrades: Mejoras
 	EquipmentHelp: Arrastre los artículos de su inventario a las ranuras que coincidan.

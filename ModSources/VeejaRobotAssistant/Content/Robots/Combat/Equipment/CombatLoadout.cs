@@ -19,13 +19,13 @@ internal sealed class CombatLoadout
     public const int ChipStart = 6;
     // Keep the original nine indices stable for existing saves and equipped-item checks.
     public const int BackpackStart = 9;
-    public const int BackpackSize = RobotCargo.PageSize;
-    public const int Slots = BackpackStart + BackpackSize;
-    public Item[] Items = Enumerable.Range(0, Slots).Select(_ => new Item()).ToArray();
+    public int BackpackSize => Items.Length - BackpackStart;
+    public int CargoLevel => BackpackSize / RobotCargo.PageSize;
+    public Item[] Items = RobotCargo.Resize([], BackpackStart + RobotCargo.PageSize);
     public int Tier = 1;
     public int Durability = -1;
     public int PatrolTiles = 18;
-    public CombatMode Mode;
+    public CombatMode Mode = CombatMode.Escort;
     public TargetPriority Priority;
     public int BaseDurability => Tier switch { 1 => 600, 2 => 1000, _ => 1600 };
     public float RecoveryPercent => Tier * .5f;
@@ -42,7 +42,7 @@ internal sealed class CombatLoadout
 
     public bool IsUnlocked(int slot) => slot switch
     {
-        < 0 or >= Slots => false,
+        _ when slot < 0 || slot >= Items.Length => false,
         < AmmoStart => slot < WeaponCount,
         < ChipStart => slot < AmmoStart + AmmoCount,
         < BackpackStart => slot < ChipStart + ChipCount,
@@ -77,7 +77,7 @@ internal sealed class CombatLoadout
 
         int before = item.stack;
         int empty = -1;
-        for (int i = BackpackStart; i < Slots && item.stack > 0; i++)
+        for (int i = BackpackStart; i < Items.Length && item.stack > 0; i++)
         {
             Item stored = Items[i];
             if (stored.IsAir)
@@ -139,7 +139,8 @@ internal sealed class CombatLoadout
                 result.Durability = (int)Math.Min(int.MaxValue, stored * scale);
             }
         }
-        result.Mode = (CombatMode)Math.Clamp(tag.GetInt("mode"), 0, 2);
+        if (tag.ContainsKey("mode"))
+            result.Mode = (CombatMode)Math.Clamp(tag.GetInt("mode"), 0, 2);
         result.Priority = (TargetPriority)Math.Clamp(tag.GetInt("priority"), 0, 2);
         if (tag.ContainsKey("patrol"))
             result.PatrolTiles = Math.Clamp(tag.GetInt("patrol"), 6, 40);
@@ -150,7 +151,11 @@ internal sealed class CombatLoadout
         if (tag.ContainsKey("items"))
         {
             IList<TagCompound> saved = tag.GetList<TagCompound>("items");
-            for (int i = 0; i < Math.Min(saved.Count, Slots); i++)
+            // Slot count includes empty pages. Older loadouts retain their nine equipment indices.
+            int pages = Math.Clamp((saved.Count - BackpackStart + RobotCargo.PageSize - 1) / RobotCargo.PageSize,
+                1, Common.Upgrades.UpgradeBars.MaxLevel);
+            result.Items = RobotCargo.Resize(result.Items, BackpackStart + RobotCargo.Capacity(pages));
+            for (int i = 0; i < Math.Min(saved.Count, result.Items.Length); i++)
             {
                 // Retired chips must leave their original slot empty without shifting other equipment.
                 if (i >= ChipStart && i < BackpackStart && saved[i].GetString("mod") == "VeejaRobotAssistant" &&

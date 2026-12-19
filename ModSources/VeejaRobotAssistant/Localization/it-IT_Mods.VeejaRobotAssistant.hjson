@@ -666,8 +666,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: Attrezzatura
-	TabBackpack: Zaino
+	TabEquipment: Attrezzatura / Zaino
 	TabSettings: Impostazioni di combattimento
 	TabUpgrades: Potenziamenti
 	EquipmentHelp: Trascina gli elementi dal tuo inventario alle slot corrispondenti.

@@ -631,8 +631,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: "장비"
-	TabBackpack: "(주)"
+	TabEquipment: "장비 / (주)"
 	TabSettings: "전투 설정"
 	TabUpgrades: "강화"
 	EquipmentHelp: "당신의 재고목록에서 일치하는 구멍에 끌기 품목."

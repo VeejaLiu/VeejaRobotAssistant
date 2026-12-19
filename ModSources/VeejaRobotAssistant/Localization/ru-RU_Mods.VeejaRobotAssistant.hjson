@@ -666,8 +666,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: оборудование
-	TabBackpack: Рюкзак
+	TabEquipment: оборудование / Рюкзак
 	TabSettings: Боевые настройки
 	TabUpgrades: Улучшения
 	EquipmentHelp: Перетащите предметы из вашего инвентаря в соответствующие слоты.

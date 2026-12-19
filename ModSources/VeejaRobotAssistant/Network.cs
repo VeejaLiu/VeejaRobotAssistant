@@ -237,6 +237,7 @@ internal static partial class Network
                 combat.FollowName = p.name;
                 combat.Reanchor();
                 break;
+            case "cargo" when combat != null: combat.UpgradeCargo(p); break;
             case "cargo" when worker != null: worker.UpgradeCargo(p, worker.CargoLevel); break;
             case "priority" when combat != null && value is "nearest" or "strongest" or "boss":
                 combat.Kit.Priority = Enum.Parse<TargetPriority>(value, true);

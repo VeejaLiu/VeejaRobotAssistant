@@ -631,8 +631,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: "裝備"
-	TabBackpack: "揹包"
+	TabEquipment: "裝備 / 揹包"
 	TabSettings: "戰鬥設定"
 	TabUpgrades: "機體升級"
 	EquipmentHelp: "從玩家揹包拖動物品到對應的裝備槽。"

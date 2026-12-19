@@ -666,8 +666,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: Matériel
-	TabBackpack: Sac à dos
+	TabEquipment: Matériel / Sac à dos
 	TabSettings: Cadres de combat
 	TabUpgrades: Améliorations
 	EquipmentHelp: Faites glisser les articles de votre inventaire vers les fentes correspondantes.

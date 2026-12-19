@@ -1,4 +1,6 @@
 using System;
+using VeejaRobotAssistant.Common.Upgrades;
+using VeejaRobotAssistant.Content.Robots.Shared;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -13,6 +15,16 @@ public sealed partial class CombatSentinel
     internal bool HasUpgradeKit(Player player) => Kit.Tier < 3 &&
         Array.FindIndex(player.inventory, 0, 50, item => !item.IsAir && !item.favorited &&
             (Kit.Tier == 1 ? item.ModItem is UpgradeII : item.ModItem is UpgradeIII)) >= 0;
+
+    internal bool UpgradeCargo(Player player)
+    {
+        int level = Kit.CargoLevel;
+        if (!CanManage(player) || level >= UpgradeBars.MaxLevel || !UpgradeBars.TrySpend(player, level))
+            return false;
+        Kit.Items = RobotCargo.Resize(Kit.Items, CombatLoadout.BackpackStart + RobotCargo.Capacity(level + 1));
+        NPC.netUpdate = true;
+        return true;
+    }
 
     internal bool Upgrade(Player player)
     {

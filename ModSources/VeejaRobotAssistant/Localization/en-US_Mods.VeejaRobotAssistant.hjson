@@ -666,8 +666,7 @@ Messages: {
 }
 
 Combat: {
-	TabEquipment: Equipment
-	TabBackpack: Backpack
+	TabEquipment: Equipment / Backpack
 	TabSettings: Combat settings
 	TabUpgrades: Upgrades
 	EquipmentHelp: Drag items from your inventory to the matching slots.
