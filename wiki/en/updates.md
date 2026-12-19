@@ -18,27 +18,34 @@ Source versions and Steam Workshop status for each mod. Each mod is versioned an
 
 [Guide and prices](./angler/index.md).
 
-## Robot Assistant 0.2.1 · Unreleased {#robots}
+## Robot Assistant 0.3.0 · Unreleased {#robots}
 
 <ReleaseBadge mod="robots" />
 
-- Idle Garden and Woodland Sentinels approach stationary players. Miners skip unnecessary access shafts.
-- Craft miners with spare pickaxes. Keep the strongest one for the shared slot. [Inspect each miner’s pack](./robots/mining.md#cargo) in single player.
-- Drag a window by its title bar to save its position for that robot type.
-- Woodland Sentinels can fly over slopes and around obstacles. Flying robots illuminate nearby terrain.
-- Developer builds log garden, woodland and mining activity by default. Chat summaries remain optional.
+- All five robots now exchange every 100 coins deposited for one coin of the next denomination, up to platinum. They keep the original coins if there is no room for change.
+- Garden and Woodland Sentinels now descend after working overhead and approach stationary players in their work area.
+- Miners now reuse active shafts, avoid starting extra shafts when supplies run out and cancel redundant shafts once a tunnel opens.
+- Combat Sentinels now inherit the deploying player’s active enemy banner bonuses to damage and defense.
+- Combat Sentinels can now collect multiple drops while flying or fighting. When idle, they retrieve enemy drops within 40 tiles.
 
-Standard builds retain automatic map exploration and robot management. Fast mining, unlimited supplies, diagnostic logs and test kits are exclusive to developer builds. Standard builds ignore old debug settings.
+[Full changelog](./robots/updates.md)
 
 0.2.0 · 2026-12-16
 
 Fishing, Mining and Combat Sentinels join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included. [Changelog and migration](./robots/updates.md).
 
-## Auto Fishing 1.0.0 · 2026-12-16 {#fishing}
+## Auto Fishing 2.0.0 · Unreleased {#fishing}
 
 <ReleaseBadge mod="fishing" />
 
-The development build shows pool size and fishing power penalties. The Automatic Bug Net skips town NPCs.
+- Changed the mod ID from AutoAngling to AutoFishingByVeeja. Back up saves, disable the old package and the separate AutoFishing mod, and use matching versions on clients and servers.
+- Added a pool size and fishing power penalty display when the bobber first lands.
+- Added a warning before casting in a pool that is too small. It shows the current tile count and how many more tiles are needed.
+- Updated the Automatic Bug Net to skip town NPCs in every capture mode.
+
+[Full changelog](./fishing/updates.md)
+
+1.0.0 · 2026-12-16
 
 Automatic casts, reeling, bait priorities and catch filters for the automatic net. [Changelog](./fishing/updates.md).
 
