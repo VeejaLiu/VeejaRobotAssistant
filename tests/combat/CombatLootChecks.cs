@@ -148,6 +148,7 @@ internal static class CombatLootChecks
             NPC dummy = Main.npc[2];
             dummy.SetDefaults(NPCID.BlueSlime);
             dummy.active = true;
+            ai.CheckBanners(owner, dummy);
             robot.velocity = Vector2.Zero;
             foreach (int id in new[] { ItemID.FruitcakeChakram, ItemID.WoodenBoomerang, ItemID.FalconBlade })
             {

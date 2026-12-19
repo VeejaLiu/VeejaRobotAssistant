@@ -497,23 +497,24 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
         {
             if (hostile.friendly || hostile.damage <= 0 || !hostile.Hitbox.Intersects(NPC.Hitbox))
                 continue;
-            Hurt(player, hostile.damage, Math.Sign(NPC.Center.X - hostile.Center.X));
+            Hurt(player, hostile.damage, Math.Sign(NPC.Center.X - hostile.Center.X), Item.NPCtoBanner(hostile.BannerID()));
             return;
         }
         foreach (Projectile shot in Main.ActiveProjectiles)
         {
             if (!shot.hostile || shot.damage <= 0 || !shot.Hitbox.Intersects(NPC.Hitbox))
                 continue;
-            Hurt(player, shot.damage, Math.Sign(shot.velocity.X));
+            Hurt(player, shot.damage, Math.Sign(shot.velocity.X), shot.bannerIdToRespondTo);
             return;
         }
     }
 
-    private void Hurt(Player player, int damage, int direction)
+    private void Hurt(Player player, int damage, int direction, int banner = 0)
     {
         int armor = Kit.Level(ChipBranch.Armor);
         int defense = armor * 10 + (HasPotion(player, BuffID.Ironskin) ? 8 : 0);
-        int loss = Math.Min(damage, 1000) - defense;
+        float taken = BannerBonus.For(player, FollowName, banner).Received;
+        int loss = (int)(Math.Min(damage, 1000) * taken) - defense;
         if (HasPotion(player, BuffID.Endurance)) loss = (int)(loss * .9f);
         Kit.Durability = Math.Max(0, Kit.Durability - Math.Max(1, loss));
         if (armor < 2)

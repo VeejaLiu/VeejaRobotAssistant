@@ -17,6 +17,7 @@ with tempfile.TemporaryDirectory() as folder:
     shutil.copy(here.parent / "navigation" / "FlightChecks.cs", project)
     shutil.copy(here.parent / "ui" / "WindowChecks.cs", project)
     shutil.copy(here.parent / "combat" / "CombatLootChecks.cs", project)
+    shutil.copy(here.parent / "combat" / "BannerChecks.cs", project)
     shutil.copy(here.parent / "garden" / "GardenChecks.cs", project)
     env = dict(os.environ, VEEJA_MINING_CHECK='1')
     if sys.platform == 'darwin':
@@ -27,6 +28,12 @@ with tempfile.TemporaryDirectory() as folder:
     result = subprocess.run(cmd + ['-build', str(project)], cwd=game, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=90)
     if result.returncode:
         sys.exit('\n'.join(line for line in result.stdout.splitlines() if 'warning CS' not in line)[-1500:])
+    if len(sys.argv) > 2:
+        import json
+        packages = [Path(path) for path in sys.argv[2:]]
+        for package in packages:
+            shutil.copy(package, root / 'Mods' / package.name)
+        (root / 'Mods/enabled.json').write_text(json.dumps([source.name] + [p.stem for p in packages]))
     log = root / 'server.txt'
     with log.open('w') as out, subprocess.Popen(cmd + ['-server', '-nosteam'], cwd=game, env=env, stdin=subprocess.PIPE,
                                                stdout=out, stderr=subprocess.STDOUT) as proc:

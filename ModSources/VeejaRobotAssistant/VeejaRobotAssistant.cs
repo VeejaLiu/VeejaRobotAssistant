@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using System.IO;
+using VeejaRobotAssistant.Content.Robots.Combat;
 using VeejaRobotAssistant.Content.Robots.Garden;
 using VeejaRobotAssistant.Content.Robots.Shared;
 
@@ -23,7 +24,8 @@ public sealed class VeejaRobotAssistant : Mod
 		Slot,
 		Control,
 		Console,
-		UpgradeCargo
+		UpgradeCargo,
+		CombatBanners
 	}
 
 	// Recall/rename are dialogue interactions; anything beyond normal NPC chat range is rejected.
@@ -41,6 +43,11 @@ public sealed class VeejaRobotAssistant : Mod
 			return;
 
 		Player sender = Main.player[whoAmI];
+		if (type == PacketType.CombatBanners)
+		{
+			sender.GetModPlayer<CombatBannerPlayer>().Receive(reader);
+			return;
+		}
 		if (!sender.active || sender.dead) return;
 		if (type is PacketType.Control or PacketType.Console)
 		{
