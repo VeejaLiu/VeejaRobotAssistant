@@ -20,6 +20,7 @@ namespace VeejaRobotAssistant.Content.Robots.Shared;
 
 public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISentinelJob
 {
+    protected virtual int JobTimeoutTicks => 1200;
     protected virtual bool Flies => false;
     protected float TravelSpeed => RobotMovement.Speed(1.25f, MovementLevel);
 
@@ -126,9 +127,9 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         {
             // A malformed item/tile state must never hold the sole active-job slot forever.
             // This is a last-resort guard; normal walking, chopping, and pickup work finish far sooner.
-            if (++activeJobTimer >= 1200)
+            if (++activeJobTimer >= JobTimeoutTicks)
             {
-                Log($"Timed out after 20s while executing {DescribeJob(job)}; discarded the job and resumed patrol.");
+                Log($"Timed out after {activeJobTimer} ticks while executing {DescribeJob(job)}; discarded the job and resumed patrol.");
                 FinishJob(job, false);
                 return;
             }
@@ -268,13 +269,16 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         }
 
         if (Flies)
-        {
-            NPC.velocity.X = Math.Clamp(idleTargetX - NPC.Center.X, -TravelSpeed, TravelSpeed);
-            NPC.direction = NPC.spriteDirection = patrolDirection;
-            if (NPC.collideX) idleBehaviorTimer = 0;
-        }
+            FlyPatrol();
         else
             MoveToward(new Vector2(idleTargetX, workCenter.Y * 16), float.PositiveInfinity);
+    }
+
+    protected virtual void FlyPatrol()
+    {
+        NPC.velocity.X = Math.Clamp(idleTargetX - NPC.Center.X, -TravelSpeed, TravelSpeed);
+        NPC.direction = NPC.spriteDirection = patrolDirection;
+        if (NPC.collideX) idleBehaviorTimer = 0;
     }
 
     private void ChooseIdleWalk(bool preferOppositeDirection = false)

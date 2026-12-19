@@ -215,7 +215,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             {
                 jobs.Add(new FarmJob(JobType.ClearWeed, point));
                 added++;
-                Log($"Found unwanted planter growth at {point.X},{point.Y}: {DescribeHerb(Framing.GetTileSafely(point.X, point.Y - 1))}; queued a cleanup job.");
+                if (DebugLogging) Log($"Found unwanted planter growth at {point.X},{point.Y}: {DescribeHerb(Framing.GetTileSafely(point.X, point.Y - 1))}; queued a cleanup job.");
                 continue;
             }
 
@@ -223,7 +223,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             {
                 jobs.Add(new FarmJob(JobType.Plant, point));
                 added++;
-                Log($"Found empty planter at {point.X},{point.Y}; queued a planting job.");
+                if (DebugLogging) Log($"Found empty planter at {point.X},{point.Y}; queued a planting job.");
             }
         }
 
@@ -245,7 +245,7 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
             if (!Accessible(item.Center)) continue;
             jobs.Add(new FarmJob(JobType.Pickup, item.Center.ToTileCoordinates16(), itemIndex));
             added++;
-            Log($"Found pickup item #{itemIndex} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}: {item.stack}x {Lang.GetItemNameValue(item.type)}.");
+            if (DebugLogging) Log($"Found pickup item #{itemIndex} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}: {item.stack}x {Lang.GetItemNameValue(item.type)}.");
         }
 
         if (added > 0)
@@ -377,11 +377,11 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
         {
             ResetWorkAnimation();
             RefreshMap();
-            if (!FlyTo(target))
+            if (!flight.FlyTo(NPC, target, TravelSpeed))
             {
                 // A new wall may have split the component since the last overlay refresh.
                 RefreshMap(true);
-                if (!FlyTo(target)) FinishJob(job, false);
+                if (!flight.FlyTo(NPC, target, TravelSpeed)) FinishJob(job, false);
             }
             return;
         }
@@ -421,18 +421,6 @@ public sealed class GardenSentinelRobot : StorageRobotBase<GardenSentinelRobot.F
     protected override void OnJobFinishing(FarmJob job)
     {
         workApplied = workCompleted = false;
-    }
-
-    private bool FlyTo(Vector2 target)
-    {
-        if (!flight.TryStand(target, out Point goal) || !flight.Step(NPC, goal, out Vector2 waypoint))
-            return false;
-        Vector2 delta = waypoint - NPC.Center;
-        NPC.velocity = delta.LengthSquared() <= TravelSpeed * TravelSpeed
-            ? delta : Vector2.Normalize(delta) * TravelSpeed;
-        if (System.Math.Abs(delta.X) > .1f)
-            NPC.direction = NPC.spriteDirection = System.Math.Sign(delta.X);
-        return true;
     }
 
     private bool TryHarvest(Point16 point)

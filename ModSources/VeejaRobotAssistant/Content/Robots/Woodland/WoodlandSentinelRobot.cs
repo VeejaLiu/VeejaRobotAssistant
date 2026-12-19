@@ -10,6 +10,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using VeejaRobotAssistant.Common;
+using VeejaRobotAssistant.Common.Navigation;
 using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Woodland;
@@ -19,7 +20,32 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 {
     private const int MinimumSaplingClearance = 9;
     private const int MaximumTreeTrunkSearchHeight = 60;
-    private const float TaskReachVerticalDistance = 96f;
+    private readonly GardenNavigator flight = new();
+    private ulong mapExpiry;
+    // Allow a full crossing plus a climb and descent before the normal work timeout.
+    protected override int JobTimeoutTicks => 1200 + (int)(32f * (WorkRadius + WorkHeight) / TravelSpeed);
+    protected override bool Flies => true;
+    public override bool? CanFallThroughPlatforms() => true;
+
+    [System.Diagnostics.Conditional("VEEJA_DEV")]
+    private void LogBlocked(string context, Vector2 target)
+    {
+#if VEEJA_DEV
+        if (ModContent.GetInstance<Common.Configs.RobotAssistantClientConfig>().Developer.MiningLogging)
+            Log($"{context} {flight.Diagnose(NPC, target)}");
+#endif
+    }
+
+    private void MapForest()
+    {
+        flight.Map(NPC, new Point(workCenter.X, workCenter.Y), WorkRadius, WorkHeight);
+        mapExpiry = Main.GameUpdateCount + 45;
+    }
+
+    // Jobs store the soil coordinate. Approach the trunk or sapling above it.
+    private static Vector2 WorkTarget(Point16 soil) => soil.ToWorldCoordinates() - new Vector2(0, 16);
+    private bool Accessible(Vector2 target) =>
+        GardenNavigator.InReach(NPC.Center, target) || flight.TryStand(target, out _);
 
     public enum JobType : byte { ChopTree, PlantAcorn = 2, Pickup = 3 }
 
@@ -36,7 +62,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     protected override bool IsWoodlandArt => true;
 
     protected override int DefaultWorkRadius => RobotConfig.WoodlandWorkRadius;
-    protected override int DefaultWorkAreaHeight => 30;
+    protected override int DefaultWorkAreaHeight => 10;
     protected override string CenterTagKey => "forestCenter";
     protected override string ErrorLogName => "Woodland Sentinel";
     protected override string LogKeyPrefix => "Logs.Woodland";
@@ -46,6 +72,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         NPC.width = 28;
         NPC.height = 30;
         NPC.aiStyle = -1;
+        NPC.noGravity = true;
         NPC.damage = 0;
         NPC.defense = 14;
         NPC.lifeMax = 300;
@@ -64,7 +91,8 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 
     protected override void DiscoverJobs()
     {
-        int trees = 0;
+        MapForest();
+        int trees = 0, blockedTrees = 0;
         int added = 0;
         Log(Text("Logs.Woodland.ScanStarted", workCenter.X, workCenter.Y, CountItem(ItemID.Acorn)));
         DebugChat(Text("Logs.Woodland.ScanStarted", workCenter.X, workCenter.Y, CountItem(ItemID.Acorn)));
@@ -75,6 +103,13 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             if (TryGetTreeRoot(point, out int height))
             {
                 trees++;
+                if (!Accessible(WorkTarget(point)))
+                {
+                    blockedTrees++;
+                    if (blockedTrees <= 3)
+                        LogBlocked($"tree-blocked soil={x},{y} height={height}", WorkTarget(point));
+                    continue;
+                }
                 if (!HasJob(JobType.ChopTree, point))
                 {
                     jobs.Add(new Job(JobType.ChopTree, point));
@@ -92,7 +127,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         for (int i = 0; i < Main.maxItems; i++)
         {
             Item item = Main.item[i];
-            if (!item.active || item.IsAir || !IsForestItem(item) || !IsWithinPickupRange(item.Center.ToTileCoordinates()) || HasPickup(i))
+            if (!item.active || item.IsAir || !IsForestItem(item) || !IsWithinPickupRange(item.Center.ToTileCoordinates()) || HasPickup(i) || !Accessible(item.Center))
                 continue;
             jobs.Add(new Job(JobType.Pickup, item.Center.ToTileCoordinates16(), i));
             added++;
@@ -100,9 +135,9 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
                 Log($"Queued pickup #{i}: {item.stack}x {Lang.GetItemNameValue(item.type)} at {item.Center.ToTileCoordinates().X},{item.Center.ToTileCoordinates().Y}.");
         }
 
+        int plantingSites = 0, blockedSites = 0;
         if (HasAcorn())
         {
-            int plantingSites = 0;
             // Do not queue thousands of bare tiles when the robot only owns a handful of acorns.
             // A later idle scan fills the next batch after pickups or new seed stock arrive.
             int plantingBudget = CountItem(ItemID.Acorn) - jobs.Count(job => job.Type == JobType.PlantAcorn);
@@ -112,6 +147,11 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
                     break;
                 if (!CanQueueSaplingAt(point) || HasJob(JobType.PlantAcorn, point))
                     continue;
+                if (!Accessible(WorkTarget(point)))
+                {
+                    if (++blockedSites == 1) LogBlocked($"plant-blocked soil={point.X},{point.Y}", WorkTarget(point));
+                    continue;
+                }
 
                 jobs.Add(new Job(JobType.PlantAcorn, point));
                 plantingSites++;
@@ -122,8 +162,9 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
                 Log($"Reforestation scan found {plantingSites} open dirt/grass site(s) for acorns.");
         }
 
-        if (DebugLogging)
-            Log($"Scan inspected {trees} eligible tree root(s), added {added} job(s).");
+        Log($"scan trees={trees} blocked={blockedTrees} added={added} queued={jobs.Count} " +
+            $"plant={plantingSites} plantBlocked={blockedSites} acorns={CountItem(ItemID.Acorn)} " +
+            $"bounds={workCenter.X - WorkRadius},{workCenter.Y - WorkHeight}..{workCenter.X + WorkRadius},{workCenter.Y + WorkHeight}");
         if (added > 0)
         {
             idleResting = false;
@@ -198,7 +239,7 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
 
         // Terraria Wiki's tree rules: ordinary saplings need suitable open ground on both
         // sides, a five-tile-wide branch column, 9+ tiles of height, and surface elevation.
-        if (point.Y >= Main.worldSurface || Math.Abs(point.Y * 16f - NPC.Center.Y) > TaskReachVerticalDistance)
+        if (point.Y >= Main.worldSurface)
             return false;
 
         for (int x = point.X - 2; x <= point.X + 2; x++)
@@ -274,15 +315,22 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
             return;
         }
 
-        Vector2 target = job.IsPickup && IsValidPickupIndex(job.ItemIndex) ? Main.item[job.ItemIndex].Center : job.Position.ToWorldCoordinates();
-        // Forest terrain is uneven. Requiring the robot's center to overlap a soil tile makes
-        // it endlessly reverse on slopes, even though it can work from beside the target.
-        if (!IsWithinWorkReach(target))
+        Vector2 target = job.IsPickup ? Main.item[job.ItemIndex].Center : WorkTarget(job.Position);
+        if (!GardenNavigator.InReach(NPC.Center, target))
         {
-            MoveToward(target, TaskReachVerticalDistance);
+            bool refreshed = Main.GameUpdateCount >= mapExpiry;
+            if (refreshed) MapForest();
+            if (flight.FlyTo(NPC, target, TravelSpeed)) return;
+            if (!refreshed)
+            {
+                MapForest();
+                if (flight.FlyTo(NPC, target, TravelSpeed)) return;
+            }
+            LogBlocked($"job-blocked job={DescribeJob(job)}", target);
+            FinishJob(job, false);
             return;
         }
-        NPC.velocity.X = 0f;
+        NPC.velocity = Vector2.Zero;
         if (job.IsPickup)
         {
             AnimatePickup(job);
@@ -299,14 +347,6 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
         FinishJob(job, completed);
     }
 
-    private bool IsWithinWorkReach(Vector2 target)
-    {
-        return Math.Abs(NPC.Center.X - target.X) <= TaskReachHorizontalDistance
-            && Math.Abs(NPC.Center.Y - target.Y) <= TaskReachVerticalDistance;
-    }
-
-    // A normal tree still uses vanilla's final break logic, but the robot visibly works at the
-    // trunk first. This prevents a queued tree from vanishing the moment the robot arrives.
     private void AnimateChop(Job job)
     {
         if (!HasFreeStorage() || !TryGetTreeRoot(job.Position, out _))
@@ -453,6 +493,23 @@ public sealed class WoodlandSentinelRobot : StorageRobotBase<WoodlandSentinelRob
     private bool HasJob(JobType type, Point16 position) => (currentJob is Job active && active.Type == type && active.Position.Equals(position)) || jobs.Any(job => job.Type == type && job.Position.Equals(position));
     private bool HasPickup(int index) => (currentJob is Job active && active.Type == JobType.Pickup && active.ItemIndex == index) || jobs.Any(job => job.Type == JobType.Pickup && job.ItemIndex == index);
     private bool HasAcorn() => CountItem(ItemID.Acorn) > 0;
+
+    protected override void FlyPatrol()
+    {
+        if (Main.GameUpdateCount >= mapExpiry) MapForest();
+        // Prefer the current altitude, then climb over rising ground.
+        for (int up = 0; up <= WorkHeight * 2 + 2; up++)
+        {
+            Vector2 target = new(idleTargetX, NPC.Center.Y - up * 16);
+            if (!flight.TryStand(target, out Point goal)) continue;
+            if (flight.FlyTo(NPC, new Vector2(goal.X * 16, goal.Y * 16), TravelSpeed)) return;
+            LogBlocked($"patrol-step-failed goal={goal}", target);
+            idleBehaviorTimer = 0;
+            return;
+        }
+        LogBlocked($"patrol-no-stand climbLimit={WorkHeight * 2 + 2}", new Vector2(idleTargetX, NPC.Center.Y));
+        idleBehaviorTimer = 0;
+    }
 
     protected override void OnIdleRestStarted()
     {

@@ -5,8 +5,8 @@ using Terraria;
 
 namespace VeejaRobotAssistant.Common.Navigation;
 
-// Flood once for all pots. A* then routes individual jobs on that same connected component.
-internal sealed class GardenNavigator
+// Flood once for all work sites. A* then routes individual jobs on that same connected component.
+internal sealed partial class GardenNavigator
 {
     private readonly HashSet<Point> reachable = new();
     private readonly HashSet<Point> visited = new();
@@ -93,7 +93,19 @@ internal sealed class GardenNavigator
         return best < float.MaxValue;
     }
 
-    public bool Step(NPC npc, Point goal, out Vector2 waypoint)
+    public bool FlyTo(NPC npc, Vector2 target, float speed)
+    {
+        if (!TryStand(target, out Point goal) || !Step(npc, goal, out Vector2 waypoint))
+            return false;
+        Vector2 delta = waypoint - npc.Center;
+        npc.velocity = delta.LengthSquared() <= speed * speed
+            ? delta : Vector2.Normalize(delta) * speed;
+        if (System.Math.Abs(delta.X) > .1f)
+            npc.direction = npc.spriteDirection = System.Math.Sign(delta.X);
+        return true;
+    }
+
+    private bool Step(NPC npc, Point goal, out Vector2 waypoint)
     {
         waypoint = Center(goal);
         if (Clear(npc, waypoint)) { path.Clear(); return true; }
@@ -105,7 +117,8 @@ internal sealed class GardenNavigator
                 !new RobotSearch(start, reachable.Count).Grid(goal, (_, p) => reachable.Contains(p), path))
                 return false;
         }
-        while (path.Count > 0 && Vector2.DistanceSquared(npc.Center, Center(path[^1])) < .01f)
+        // Even a subpixel gap can block a turn at a tight corner. FlyTo lands exactly.
+        while (path.Count > 0 && npc.Center == Center(path[^1]))
             path.RemoveAt(path.Count - 1);
         // Shortcuts are valid only when the complete body fits between waypoints.
         for (int i = Math.Max(0, path.Count - 8); i < path.Count; i++)

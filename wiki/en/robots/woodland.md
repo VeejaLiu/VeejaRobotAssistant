@@ -1,10 +1,12 @@
 ---
 title: "Woodland Sentinel – automatic logging and replanting"
-description: "Harvest forest and Hallow trees, stock acorns, check sapling clearance, and upgrade Woodland Sentinel speed and storage."
+description: "Learn about flight over slopes. Harvest forest and Hallow trees, stock acorns, check sapling clearance, and upgrade Woodland Sentinel speed and storage."
 ---
 # Woodland Sentinel
 
 The Woodland Sentinel harvests forest and Hallow trees, collects Wood, Pearlwood and acorns, and replants suitable ground.
+
+The Woodland Sentinel flies over slopes, routes around obstacles and skips targets inside sealed rooms.
 
 <div class="recipe-card">
 
@@ -14,9 +16,11 @@ The Woodland Sentinel harvests forest and Hallow trees, collects Wood, Pearlwood
 
 ## Deployment {#deploy}
 
+The default Woodland Sentinel area shrinks from 121 × 61 to 41 × 21 tiles. Saved areas stay unchanged.
+
 1. Craft a [Folded Woodland Sentinel](./craft.md#woodlandsentinelremote) at an Iron or Lead Anvil.
 2. Stand at the center of your grove and use the folded item to deploy.
-3. Talk to it and open **Manage → Work area** to adjust the logging bounds with the arrows.
+3. Talk to the sentinel and open **Manage → Work area**. Click an arrow to shift the center by one tile. The up arrow sits above the row of left, down and right arrows. Use − and + on the right to resize the area.
 
 ## Daily use {#daily-use}
 
@@ -55,7 +59,7 @@ Open **Manage → Upgrades** to upgrade speed and storage separately. Maxing bot
 
 ### Why does the sentinel chop but never replant? {#no-replant}
 
-1. Check acorn stock and verify the ground is inside the work area and vertical reach.
+1. Check acorn stock and verify the ground is inside the work area with a clear flight path.
 2. Confirm **5 adjacent** suitable surface tiles with **9 tiles** of clearance above; nearby saplings or buildings can block a site.
 3. Only weeds on the exact planting tile are cleared; other obstacles must be cleared manually.
 
