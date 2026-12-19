@@ -18,6 +18,8 @@
 [*]The server and all clients must have the mod enabled.
 [/list]
 
+[i]The happiness panel in the screenshots comes from the separate NPC Happiness Display mod.[/i]
+
 [h1]舔狗渔夫（The Suck-Up Angler）[/h1]
 [list]
 [*]优化渔夫的对话语气，让他保持礼貌和谄媚，并称呼玩家为「王子殿下」或「公主殿下」。
@@ -34,3 +36,5 @@
 [*]仅完成任务的玩家获得渔夫之证。
 [*]服务器和客户端均需启用本模组。
 [/list]
+
+[i]截图中的幸福度面板来自独立模组「NPC 幸福度显示」。[/i]

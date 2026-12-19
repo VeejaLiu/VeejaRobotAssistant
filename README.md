@@ -10,7 +10,7 @@ Five independent tModLoader mods. For published mods, **players** can subscribe 
 | [![NPC](ModSources/NPCHappinessDisplay/icon_small.png) NPC Happiness Display](ModSources/NPCHappinessDisplay/) — prices and neighbors | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) | Client |
 | [![Clock](ModSources/KeepRunning/icon_small.png) Keep Running](ModSources/KeepRunning/) — keep a single-player world running in the background | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) | Client, single player |
 | [![Fishing](ModSources/AutoFishingByVeeja/icon_small.png) Auto Fishing](ModSources/AutoFishingByVeeja/) — press K to fish and use the automatic bug net for bait | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) | Client and server |
-| [![Angler](ModSources/SuckUpAngler/icon_small.png) The Suck-Up Angler](ModSources/SuckUpAngler/) — repeat Angler quests in one day | Local build | Client and server |
+| [![Angler](ModSources/SuckUpAngler/icon_small.png) The Suck-Up Angler](ModSources/SuckUpAngler/) — repeat Angler quests in one day | [Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) | Client and server |
 
 ## Install a local build
 

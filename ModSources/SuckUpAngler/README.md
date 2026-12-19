@@ -17,7 +17,7 @@
 
 **Upgrading from `PopularAngler`?** Back up your player and world. Spend any remaining tokens before switching, as the new mod ID may leave them unrecognized. Disable the old mod before enabling `SuckUpAngler`.
 
-[Install](../../README.md#install-a-local-build) · [Shop prices](../../wiki/en/angler/index.md)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · [Install](../../README.md#install-a-local-build) · [Shop prices](../../wiki/en/angler/index.md)
 
 ## 舔狗渔夫（The Suck-Up Angler）
 
@@ -36,4 +36,4 @@
 
 **从旧版 `PopularAngler` 升级**　先备份角色和世界，建议用完旧版渔夫之证再切换。新 ID 可能无法识别旧凭证。请先停用旧版，再启用 `SuckUpAngler`。
 
-[安装说明](../../README.zh-CN.md) · [商店价目表](../../wiki/angler/index.md)
+[创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · [安装说明](../../README.zh-CN.md) · [商店价目表](../../wiki/angler/index.md)

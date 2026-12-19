@@ -6,7 +6,7 @@ description: "Compare source versions, Steam Workshop status and changes to Robo
 
 Source versions and Steam Workshop status for each mod. Each mod is versioned and released independently and supports [nine game languages](./install.md#languages).
 
-## The Suck-Up Angler 1.0.0 · Unreleased {#angler}
+## The Suck-Up Angler 1.0.0 · 2026-12-20 {#angler}
 
 Repeat quests throughout the day. Earn one Angler Token per turn-in and exchange tokens for rods and gear. [Guide and prices](./angler/index.md).
 

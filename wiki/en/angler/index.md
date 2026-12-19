@@ -4,6 +4,8 @@ description: "Earn Angler Tokens, check gear prices and repeat fishing quests in
 ---
 # The Suck-Up Angler
 
+[Subscribe](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · 1.0.0
+
 Select Quest, catch the requested fish and return it to the Angler. Select Quest again after collecting your reward. If dialogue pauses your world, close it briefly before talking again.
 
 Vanilla handles rewards and completion counts. The next quest can ask for the same fish. Unfinished quests still refresh at dawn.
