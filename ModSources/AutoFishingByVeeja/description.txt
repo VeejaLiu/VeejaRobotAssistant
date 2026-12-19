@@ -2,10 +2,10 @@ Press K near a fishing spot. Auto Fishing by Veeja aims, casts, reels in bites a
 
 The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing.
 
-Craft an Automatic Bug Net by hand with a Bug Net and any gem. Carry it to catch visible critters within 12 tiles, even when fishing is off. Defaults to bait only. Choose all or select creatures or catch items in Mod Configuration. Multiplayer requires the same version on the server and clients.
+Craft an Automatic Bug Net by hand with a Bug Net and any gem. Carry it to catch visible critters within 12 tiles, even when fishing is off. Defaults to bait only. The Automatic Bug Net skips town NPCs in every mode. Choose all or select creatures or catch items in Mod Configuration. Multiplayer requires the same version on the server and clients.
 
 站在水边按 K，Auto Fishing by Veeja 会自动选点、抛竿、提竿并重抛。默认先找角色面朝方向的钓点，只使用随身鱼饵。手持鱼竿或将鱼竿放入快捷栏即可。整理背包时浮漂仍留在水里，咬钩后照常提竿。再按 K 停止，可在控制设置中改键。渔获消息默认仅自己可见，可在模组配置中调整消息、开启极速模式，或选择最高饵力优先（默认）、最低饵力优先和沿用游戏顺序。
 
 浮漂首次入水时会显示有效水量，并提示是否有渔力惩罚。水量不足以钓鱼时，抛竿前就会提示当前格数和缺口。
 
-虫网和任意一颗宝石可徒手合成自动虫网。放进随身物品栏，平时走路也能捕捉 12 格内看得见的小生物。默认只抓鱼饵，可在模组配置中改为全部或自选生物和捕获物品。联机时服务端与客户端都需安装相同版本。
+虫网和任意一颗宝石可徒手合成自动虫网。放进随身物品栏，平时走路也能捕捉 12 格内看得见的小生物。默认只抓鱼饵，可在模组配置中改为全部或自选生物和捕获物品。自动虫网在所有捕捉模式下都会跳过城镇 NPC。联机时服务端与客户端都需安装相同版本。

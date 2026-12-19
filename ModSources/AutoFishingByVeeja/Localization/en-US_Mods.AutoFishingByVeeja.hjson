@@ -55,7 +55,7 @@ Configs: {
 
 		CatchMode: {
 			Label: Catch filter
-			Tooltip: Bait checks the captured item's bait power. Selected matches either list below. Empty lists catch nothing in Selected mode.
+			Tooltip: All modes skip town NPCs. Bait checks the captured item's bait power. Selected matches either list below. Empty lists catch nothing in Selected mode.
 		}
 
 		Creatures: {
@@ -135,9 +135,9 @@ NoRod: Hold a fishing pole or put one on the hotbar.
 Busy: Put down any dragged item, close dialogue and the full-screen map, and finish your current action.
 Disabled: Enable automatic fishing in the Auto Fishing by Veeja config first.
 NoWater: No reachable fishing spot. Move closer to the water or clear the casting path.
-PoolTooSmall: "This pool is too small to catch fish. It has {0} tiles and needs {1} more."
-PoolSize: "This fishing spot has {0} tiles of water."
-PoolPenalty: "This fishing spot has {0} tiles of water. Low water reduces fishing power."
+PoolTooSmall: This pool is too small to catch fish. It has {0} tiles and needs {1} more.
+PoolSize: This fishing spot has {0} tiles of water.
+PoolPenalty: This fishing spot has {0} tiles of water. Low water reduces fishing power.
 NoCast: Cast or retrieval failed. Automatic fishing has stopped.
 
 Items: {

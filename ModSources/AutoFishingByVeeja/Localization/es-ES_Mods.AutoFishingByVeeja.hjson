@@ -55,7 +55,7 @@ Configs: {
 
 		CatchMode: {
 			Label: Filtro de captura
-			Tooltip: El modo de cebo comprueba el poder del objeto obtenido. En el modo de selección basta con que coincida una de las dos listas. Si ambas están vacías, no se captura nada.
+			Tooltip: Todos los modos excluyen a los NPC de la ciudad. El modo de cebo comprueba el poder del objeto obtenido. En el modo de selección basta con que coincida una de las dos listas. Si ambas están vacías, no se captura nada.
 		}
 
 		Creatures: {
@@ -135,9 +135,9 @@ NoRod: Equipa una caña o ponla en la barra de acceso rápido.
 Busy: Dejar cualquier elemento arrastrado, cerrar el diálogo y el mapa de pantalla completa, y terminar su acción actual.
 Disabled: Permitir la pesca automática en el config Auto Fishing by Veeja primero.
 NoWater: No hay agua al alcance. Acércate a la orilla o despeja el camino para lanzar.
-PoolTooSmall: "Hay muy poca agua para pescar aquí. Hay {0} bloques de agua y faltan {1}."
-PoolSize: "Aquí hay {0} bloques de agua."
-PoolPenalty: "Aquí hay {0} bloques de agua. La falta de agua reduce el poder de pesca."
+PoolTooSmall: Hay muy poca agua para pescar aquí. Hay {0} bloques de agua y faltan {1}.
+PoolSize: Aquí hay {0} bloques de agua.
+PoolPenalty: Aquí hay {0} bloques de agua. La falta de agua reduce el poder de pesca.
 NoCast: No se pudo lanzar o recoger el sedal. Se detuvo la pesca automática.
 
 Items: {

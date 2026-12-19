@@ -55,7 +55,7 @@ Configs: {
 
 		CatchMode: {
 			Label: Filtr łapania
-			Tooltip: Tryb przynęt sprawdza moc zdobytego przedmiotu. W trybie wyboru wystarczy zgodność z jedną z list. Gdy obie są puste, nic nie zostanie złapane.
+			Tooltip: Każdy tryb pomija miejskich NPC. Tryb przynęt sprawdza moc zdobytego przedmiotu. W trybie wyboru wystarczy zgodność z jedną z list. Gdy obie są puste, nic nie zostanie złapane.
 		}
 
 		Creatures: {
@@ -135,9 +135,9 @@ NoRod: Weź wędkę do ręki lub umieść ją na pasku szybkiego dostępu.
 Busy: Umieść dowolny przeciągnięty element, ściśnij dialog i pełną mapę ekranu i zakończ bieżącą akcję.
 Disabled: Włącz automatyczne połowy w konfiguracji Auto Fishing by Veeja najpierw.
 NoWater: Brak dostępnego łowiska. Podejdź do wody lub usuń przeszkody na drodze rzutu.
-PoolTooSmall: "Jest tu za mało wody, żeby łowić ryby. Liczba bloków wody to {0}. Brakuje jeszcze {1}."
-PoolSize: "Liczba bloków wody w łowisku to {0}."
-PoolPenalty: "Liczba bloków wody w łowisku to {0}. Mało wody obniża moc wędkowania."
+PoolTooSmall: Jest tu za mało wody, żeby łowić ryby. Liczba bloków wody to {0}. Brakuje jeszcze {1}.
+PoolSize: Liczba bloków wody w łowisku to {0}.
+PoolPenalty: Liczba bloków wody w łowisku to {0}. Mało wody obniża moc wędkowania.
 NoCast: Nie udało się zarzucić lub zwinąć żyłki. Automatyczne łowienie zatrzymane.
 
 Items: {

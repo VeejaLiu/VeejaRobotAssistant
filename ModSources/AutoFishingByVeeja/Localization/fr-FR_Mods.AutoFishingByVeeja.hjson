@@ -55,7 +55,7 @@ Configs: {
 
 		CatchMode: {
 			Label: Filtre de capture
-			Tooltip: Le mode appâts vérifie la puissance de l’objet obtenu. En mode sélection, une seule correspondance dans l’une des deux listes suffit. Si les deux sont vides, rien n’est capturé.
+			Tooltip: Tous les modes excluent les PNJ de ville. Le mode appâts vérifie la puissance de l’objet obtenu. En mode sélection, une seule correspondance dans l’une des deux listes suffit. Si les deux sont vides, rien n’est capturé.
 		}
 
 		Creatures: {
@@ -135,9 +135,9 @@ NoRod: Prenez une canne à pêche en main ou placez-la dans la barre de raccourc
 Busy: Posez n'importe quel élément traîné, fermez le dialogue et la carte en plein écran, et terminez votre action actuelle.
 Disabled: Activer la pêche automatique dans la Auto Fishing by Veeja config d'abord.
 NoWater: Aucun point de pêche accessible. Approchez-vous de l’eau ou dégagez la trajectoire du lancer.
-PoolTooSmall: "Il n’y a pas assez d’eau pour pêcher ici. Sur les cases nécessaires, il y en a {0} et il en manque {1}."
-PoolSize: "Ce coin de pêche contient {0} blocs d’eau."
-PoolPenalty: "Ce coin de pêche contient {0} blocs d’eau. Le manque d’eau réduit la puissance de pêche."
+PoolTooSmall: Il n’y a pas assez d’eau pour pêcher ici. Sur les cases nécessaires, il y en a {0} et il en manque {1}.
+PoolSize: Ce coin de pêche contient {0} blocs d’eau.
+PoolPenalty: Ce coin de pêche contient {0} blocs d’eau. Le manque d’eau réduit la puissance de pêche.
 NoCast: Impossible de lancer ou de ramener la ligne. Pêche automatique arrêtée.
 
 Items: {

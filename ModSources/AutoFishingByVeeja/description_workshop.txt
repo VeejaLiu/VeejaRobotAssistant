@@ -13,7 +13,7 @@ Close the map and dialogue and clear your cursor before starting. Press [b]K[/b]
 
 [h2]Automatic Bug Net[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/en/net-framed.png[/img]
-Craft one by hand with a Bug Net and any gem. Keep it in your inventory to catch visible critters within 12 tiles, even when you aren’t fishing.
+Craft one by hand with a Bug Net and any gem. Keep it in your inventory to catch visible critters within 12 tiles, even when you aren’t fishing. The Automatic Bug Net skips town NPCs in every mode.
 [img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
 The net catches bait by default. Change the catch list, bait priority, casting speed and notifications in Mod Configuration. Disable other auto-reel features to avoid conflicts.
 
@@ -31,7 +31,7 @@ The net catches bait by default. Change the catch list, bait priority, casting s
 
 [h2]自动虫网[/h2]
 [img]https://veejaliu.github.io/VeejaTerrariaMods/workshop/fishing/zh/net-framed.png[/img]
-用一张虫网和任意一颗宝石徒手合成。放进随身物品栏即可捕捉 12 格内视线可达的小生物，无需开启自动钓鱼。
+用一张虫网和任意一颗宝石徒手合成。放进随身物品栏即可捕捉 12 格内视线可达的小生物，无需开启自动钓鱼。自动虫网在所有捕捉模式下都会跳过城镇 NPC。
 [img]https://veejaliu.github.io/VeejaTerrariaMods/live/net.png[/img]
 默认只捕捉鱼饵。可在模组配置中调整捕捉名单、鱼饵优先级、抛竿速度和通知。请关闭其他自动提竿功能，避免冲突。
 

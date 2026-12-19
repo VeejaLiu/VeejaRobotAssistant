@@ -1,5 +1,8 @@
 Unreleased / 未发布
 
+The Automatic Bug Net skips town NPCs in every mode.
+自动虫网在所有捕捉模式下都会跳过城镇 NPC。
+
 The first time the bobber lands, you’ll see the pool size and any fishing power penalty. If the pool is too small to fish, you’ll see how many tiles are missing.
 浮漂首次入水时会显示有效水量，并提示是否有渔力惩罚。水量不足以钓鱼时，抛竿前就会提示当前格数和缺口。
 

@@ -20,7 +20,7 @@ public sealed class NetPlayer : ModPlayer
     {
         int item = npc.catchItem;
         return player.active && !player.dead && !player.ghost && !player.CCed && !player.noItems &&
-            npc.active && !npc.SpawnedFromStatue && npc.type != NPCID.BoundTownSlimeYellow &&
+            npc.active && !npc.townNPC && !npc.SpawnedFromStatue && npc.type != NPCID.BoundTownSlimeYellow &&
             item > 0 && item < ItemLoader.ItemCount && !ItemID.Sets.IsLavaBait[item] &&
             Vector2.DistanceSquared(npc.Center, player.Center) <= Radius * Radius &&
             Collision.CanHitLine(player.Center, 1, 1, npc.Center, 1, 1);
