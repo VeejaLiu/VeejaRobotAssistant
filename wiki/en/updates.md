@@ -8,7 +8,15 @@ Source versions and Steam Workshop status for each mod. Each mod is versioned an
 
 ## The Suck-Up Angler 1.0.0 · 2026-12-20 {#angler}
 
-Repeat quests throughout the day. Earn one Angler Token per turn-in and exchange tokens for rods and gear. [Guide and prices](./angler/index.md).
+- Updated the Angler’s dialogue to be polite and flattering. He now addresses you as prince or princess.
+- Added a new quest item, the Angler Token. Each completed quest grants 1 token in addition to the usual rewards.
+- Removed the daily quest limit. You can accept another quest as soon as you turn in a fish.
+- Added the Repeat quests setting. Turn it off to restore the one-quest-per-day limit.
+- Added an Angler shop where you can exchange tokens for fishing rods, Angler armor and fishing accessories.
+- Stocked all 11 vanilla fishing rods. Prices range from 1 to 30 tokens based on fishing power.
+- Added three types of bait and Fishing, Sonar and Crate Potions to the shop. You can buy them with coins.
+
+[Guide and prices](./angler/index.md).
 
 ## Robot Assistant 0.2.1 · Unreleased {#robots}
 

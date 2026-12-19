@@ -1,11 +1,19 @@
 1.0.0 (Submitted / 提交于 2026-12-20)
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · tModLoader 2026.10.3.1 · [Source c771b67](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/c771b67d6496ef7e595688de6c9a2809452a72df)
 SHA-256 `336c8a35350fbf1f2858b24d11c6d3b2b2c1d1d3dae5e82a566628638d423f17`
-- Added repeatable Angler quests with a server setting.
-- 新增渔夫连续任务，可在服务端配置中关闭。
-- Added royal greetings, quest dialogue and a 23-item fishing shop.
-- 新增殿下称谓、谄媚对话和出售 23 种商品的渔夫商店。
-- Added one Angler Token per quest. Gear costs tokens. Bait and potions cost coins.
-- 每单额外奖励 1 枚渔夫之证，装备改用凭证兑换，鱼饵和药水用钱币购买。
-- Priced all 11 vanilla rods by fishing power, from 1 token for wood to 30 for gold.
-- 全部 11 把原版钓竿按渔力分档定价，木钓竿 1 枚证，金钓竿 30 枚证。
+
+- Updated the Angler’s dialogue to be polite and flattering. He now addresses you as prince or princess.
+- Added a new quest item, the Angler Token. Each completed quest grants 1 token in addition to the usual rewards.
+- Removed the daily quest limit. You can accept another quest as soon as you turn in a fish.
+- Added the Repeat quests setting. Turn it off to restore the one-quest-per-day limit.
+- Added an Angler shop where you can exchange tokens for fishing rods, Angler armor and fishing accessories.
+- Stocked all 11 vanilla fishing rods. Prices range from 1 to 30 tokens based on fishing power.
+- Added three types of bait and Fishing, Sonar and Crate Potions to the shop. You can buy them with coins.
+
+- 优化渔夫的对话语气，让他保持礼貌和谄媚，称呼玩家为「王子殿下」或「公主殿下」。
+- 新增任务物品「渔夫之证」。每完成一个渔夫任务，可在原版奖励之外获得 1 枚渔夫之证。
+- 取消渔夫任务的每日次数限制，交鱼后即可接取下一个任务。
+- 新增「连续发布任务」开关，关闭后恢复每天一次的任务限制。
+- 新增渔夫商店，可用渔夫之证兑换钓竿、渔夫套装和钓鱼配饰。
+- 上架全部 11 种原版钓竿，按渔力高低定价，每把需 1～30 枚渔夫之证。
+- 上架三种鱼饵和钓鱼药水、声呐药水、宝匣药水，可用钱币购买。
