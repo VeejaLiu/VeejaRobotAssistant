@@ -4,7 +4,7 @@ using Terraria.ID;
 
 namespace VeejaRobotAssistant.Content.Robots.Combat;
 
-internal enum WeaponKind { Unsupported, Ranged, Magic }
+internal enum WeaponKind { Unsupported, Ranged, Magic, Returning, Blade }
 
 internal static class CombatWeapon
 {
@@ -12,8 +12,29 @@ internal static class CombatWeapon
     // ammo conversion or multishot. Only admit simple vanilla Shoot poses.
     public static WeaponKind For(Item item)
     {
-        if (item.IsAir || item.type <= ItemID.None || item.type >= ItemID.Count || item.damage <= 0 || item.useTime <= 0 || item.channel || item.consumable ||
-            item.useStyle != ItemUseStyleID.Shoot || item.noUseGraphic)
+        if (item.IsAir || item.type <= ItemID.None || item.type >= ItemID.Count || item.damage <= 0 || item.useTime <= 0 || item.channel)
+            return WeaponKind.Unsupported;
+
+        if (!item.consumable && item.useAmmo == AmmoID.None)
+        {
+            if (item.type is ItemID.FruitcakeChakram or ItemID.ThornChakram or ItemID.WoodenBoomerang
+                or ItemID.EnchantedBoomerang or ItemID.IceBoomerang or ItemID.Flamarang or ItemID.Trimarang
+                or ItemID.Bananarang or ItemID.LightDisc or ItemID.BloodyMachete)
+                return WeaponKind.Returning;
+
+            // Only ordinary contact swings. Exclude tools, spears and projectile-driven swords.
+            if (item.useStyle == ItemUseStyleID.Swing && !item.noMelee && !item.noUseGraphic &&
+                item.shoot == ProjectileID.None && item.pick == 0 && item.axe == 0 && item.hammer == 0 &&
+                item.CountsAsClass(Terraria.ModLoader.DamageClass.Melee))
+                return WeaponKind.Blade;
+        }
+
+        // These stacks supply their own projectile and use a throwing animation.
+        if (item.type is ItemID.ThrowingKnife or ItemID.PoisonedKnife or ItemID.Shuriken)
+            return item.consumable && item.useAmmo == AmmoID.None && HasNativeShot(item)
+                ? WeaponKind.Ranged : WeaponKind.Unsupported;
+
+        if (item.consumable || item.useStyle != ItemUseStyleID.Shoot || item.noUseGraphic)
             return WeaponKind.Unsupported;
 
         // Read timing from the unprefixed sample. Only one immediate volley per use is supported.

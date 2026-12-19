@@ -740,6 +740,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: Bullone di fase di combattimento
+	CombatBlade.DisplayName: Lama della sentinella
 	CombatReturnDisc.DisplayName: Combattere il disco di ritorno
 	CombatSpark.DisplayName: Combattimento scintilla
 }

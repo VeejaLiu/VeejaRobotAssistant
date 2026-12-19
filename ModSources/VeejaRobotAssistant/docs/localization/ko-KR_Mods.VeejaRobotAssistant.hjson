@@ -705,6 +705,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: "Combat 단계 놀이쇠"
+	CombatBlade.DisplayName: "파수꾼의 검"
 	CombatReturnDisc.DisplayName: "Combat 반환 디스크"
 	CombatSpark.DisplayName: "Combat 불꽃"
 }

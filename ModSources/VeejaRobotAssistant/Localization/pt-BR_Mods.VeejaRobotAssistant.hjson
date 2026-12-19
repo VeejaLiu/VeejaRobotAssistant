@@ -740,6 +740,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: Parafusos de Fase de Combate
+	CombatBlade.DisplayName: Lâmina da sentinela
 	CombatReturnDisc.DisplayName: Disco de Retorno de Combate
 	CombatSpark.DisplayName: Faísca de Combate
 }

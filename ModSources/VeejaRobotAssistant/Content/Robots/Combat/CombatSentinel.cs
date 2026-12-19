@@ -440,12 +440,13 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
             if (Math.Abs(goal.X - NPC.Center.X) < 24 || (NPC.collideX && tick % 60 == 1))
                 patrol = -patrol;
         }
+        bool blade = enemy != null && ReadyKind(TargetFor(leadHand) == enemy ? leadHand : 1 - leadHand) == WeaponKind.Blade;
         if (enemy is not null)
         {
             Vector2 offset = NPC.Center - enemy.Center;
-            const float standoff = 154f;
+            float standoff = blade ? 32f + Math.Min(enemy.width, enemy.height) * .5f : 154f;
             goal = enemy.Center + offset.SafeNormalize(Vector2.UnitX) * standoff;
-            float leash = Leash;
+            float leash = blade ? Math.Max(Leash, Kit.Mode == CombatMode.Escort ? 320f : 400f) : Leash;
             Vector2 delta = goal - home;
             if (delta.LengthSquared() > leash * leash)
                 goal = home + delta.SafeNormalize(Vector2.Zero) * leash;
@@ -458,7 +459,7 @@ public sealed partial class CombatSentinel : ModNPC, IRobotStatus
 
         bool escort = Escorting(player);
         bool following = escort && (enemy is null || player.velocity.Y > 2 ||
-            Vector2.DistanceSquared(player.Center, NPC.Center) > 200 * 200);
+            Vector2.DistanceSquared(player.Center, NPC.Center) > (blade ? 400 * 400 : 200 * 200));
         goal = Bound(following ? home : goal);
         float maxSpeed = Kit.Mode == CombatMode.Patrol && enemy is null
             ? 1.25f

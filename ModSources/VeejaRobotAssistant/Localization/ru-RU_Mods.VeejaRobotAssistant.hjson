@@ -740,6 +740,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: Боевая фаза Bolt
+	CombatBlade.DisplayName: Клинок часового
 	CombatReturnDisc.DisplayName: Боевой диск Return Disc
 	CombatSpark.DisplayName: Бойцовская искра
 }

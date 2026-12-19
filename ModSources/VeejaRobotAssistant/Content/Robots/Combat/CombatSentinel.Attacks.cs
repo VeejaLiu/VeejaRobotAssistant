@@ -29,7 +29,7 @@ public sealed partial class CombatSentinel
                 continue;
             compatible = true;
             int reloadInto = -1;
-            bool needsAmmo = kind == WeaponKind.Ranged;
+            bool needsAmmo = kind == WeaponKind.Ranged && weapon.useAmmo != AmmoID.None;
             int ammoSlot = needsAmmo ? CombatWeapon.AmmoSlot(Kit, weapon, out reloadInto) : -1;
             if (needsAmmo && ammoSlot < 0)
                 continue;
@@ -54,7 +54,7 @@ public sealed partial class CombatSentinel
             float speed = Math.Clamp(weapon.shootSpeed + (ammo?.shootSpeed ?? 0), 3f, 32f);
             if (archery && speed < 20f) speed = Math.Min(20f, speed * 1.2f);
             Vector2 position = enemy.Center;
-            if (fire > 0)
+            if (fire > 0 && kind != WeaponKind.Blade)
             {
                 float leadTicks = Math.Min(Vector2.Distance(muzzle, position) / speed, 24f);
                 position += enemy.velocity * leadTicks;
@@ -66,7 +66,12 @@ public sealed partial class CombatSentinel
                 direction = direction.RotatedBy(Main.rand.NextFloat(-.045f, .045f));
 
             int shotType = CombatWeapon.ShotType(weapon, ammo);
-            if (!FireVolley(weapon.type, player, muzzle, direction * speed, shotType, damage, knockback, armor, crit))
+            if (kind is WeaponKind.Blade or WeaponKind.Returning)
+            {
+                if (!LaunchMounted(hand, kind, player, enemy, muzzle,
+                    direction * speed, damage, knockback, armor, crit)) continue;
+            }
+            else if (!FireVolley(weapon.type, player, muzzle, direction * speed, shotType, damage, knockback, armor, crit))
                 continue;
 
             // Commit the transfer only after a successful shot. Keep the original item and its metadata.
@@ -85,6 +90,9 @@ public sealed partial class CombatSentinel
             lastCombat = 180;
             fired = true;
             SoundEngine.PlaySound(weapon.UseSound ?? SoundID.Item1, NPC.Center);
+            // Spend last so the final throw keeps its original timing and sound.
+            if (weapon.consumable)
+                Spend(weapon);
             break;
         }
         if (fired)

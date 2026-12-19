@@ -740,6 +740,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: Combate de Fase Bolt
+	CombatBlade.DisplayName: Hoja del centinela
 	CombatReturnDisc.DisplayName: Combatir el disco de retorno
 	CombatSpark.DisplayName: Chispa de combate
 }

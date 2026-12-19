@@ -740,6 +740,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: 战斗相位弹
+	CombatBlade.DisplayName: 哨兵刀刃
 	CombatReturnDisc.DisplayName: 战斗回旋盘
 	CombatSpark.DisplayName: 战斗火花
 }

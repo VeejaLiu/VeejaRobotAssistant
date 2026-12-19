@@ -734,6 +734,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: Kampfphase Bolt
+	CombatBlade.DisplayName: Wächterklinge
 	CombatReturnDisc.DisplayName: Kampfrückkehrdisplay
 	CombatSpark.DisplayName: Kampffunken
 }

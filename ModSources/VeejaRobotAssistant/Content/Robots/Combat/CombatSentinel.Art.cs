@@ -241,6 +241,13 @@ public sealed partial class CombatSentinel
         if (Item.staff[item.type]) rotation += MathHelper.PiOver4 * side;
         if (DualMounts)
             DrawArm(sb, center, source, mountSides[hand], hand, firing, color, open);
+        if (MountedAttack(hand)) return;
+        if (CombatWeapon.For(item) == WeaponKind.Blade)
+        {
+            sb.Draw(weapon, source, frame, color * open, rotation + MathHelper.PiOver4,
+                new Vector2(0, frame.Height), CombatBlade.Scale(item) * open, SpriteEffects.None, 0);
+            return;
+        }
         var flip = side < 0 ? SpriteEffects.FlipVertically : SpriteEffects.None;
         sb.Draw(weapon, source, frame, color * (Math.Min(1f, open * 4f) * (hand == 1 ? .85f : 1f)), rotation,
             new Vector2(Math.Min(10, frame.Width * .25f), frame.Height * .5f),

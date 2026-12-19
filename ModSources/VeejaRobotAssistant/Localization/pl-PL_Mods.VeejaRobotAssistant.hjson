@@ -740,6 +740,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: Faza walki Śruba
+	CombatBlade.DisplayName: Ostrze strażnika
 	CombatReturnDisc.DisplayName: Dysk powrotny do walki
 	CombatSpark.DisplayName: Iskra bojowa
 }

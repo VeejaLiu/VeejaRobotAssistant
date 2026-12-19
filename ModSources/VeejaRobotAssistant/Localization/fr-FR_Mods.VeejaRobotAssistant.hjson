@@ -740,6 +740,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: Phase de combat Bolt
+	CombatBlade.DisplayName: Lame de sentinelle
 	CombatReturnDisc.DisplayName: Disque de retour de combat
 	CombatSpark.DisplayName: Spark de combat
 }

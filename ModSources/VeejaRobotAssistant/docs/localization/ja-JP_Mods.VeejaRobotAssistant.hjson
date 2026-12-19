@@ -705,6 +705,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: "戦闘の段階のボルト"
+	CombatBlade.DisplayName: "センチネルの剣"
 	CombatReturnDisc.DisplayName: "戦闘のリターン ディスク"
 	CombatSpark.DisplayName: "コンバットスパーク"
 }

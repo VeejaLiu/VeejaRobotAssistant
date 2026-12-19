@@ -705,6 +705,7 @@ Combat: {
 
 Projectiles: {
 	CombatPhaseBolt.DisplayName: "戰鬥相位彈"
+	CombatBlade.DisplayName: "哨兵刀刃"
 	CombatReturnDisc.DisplayName: "戰鬥迴旋盤"
 	CombatSpark.DisplayName: "戰鬥火花"
 }
