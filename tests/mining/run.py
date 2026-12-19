@@ -13,6 +13,7 @@ with tempfile.TemporaryDirectory() as folder:
     diagnostics = project / 'Common/Navigation/GardenNavigator.Diagnostics.cs'
     diagnostics.write_text('#define VEEJA_DEV\n' + diagnostics.read_text())
     shutil.copy(here / 'MiningChecks.cs', project)
+    shutil.copy(here / "CoinChecks.cs", project)
     shutil.copy(here.parent / "navigation" / "FlightChecks.cs", project)
     shutil.copy(here.parent / "ui" / "WindowChecks.cs", project)
     shutil.copy(here.parent / "combat" / "CombatLootChecks.cs", project)

@@ -348,7 +348,7 @@ public sealed partial class MiningStation
             return;
         }
         if (!native && !Main.tile[p.X, p.Y].HasTile && !leave)
-            InventoryTransfer.Store(m.Cargo, new Item(drop));
+            InventoryTransfer.StoreCargo(m.Cargo, new Item(drop));
         SealReleasedLiquid(m, p, vein, seal);
         if (m.Job == null) return;
         m.WorkAdvanced = !Main.tile[p.X, p.Y].HasTile;

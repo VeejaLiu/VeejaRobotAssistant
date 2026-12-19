@@ -84,7 +84,13 @@ public sealed partial class RobotManagementSystem
                             SoundEngine.PlaySound(SoundID.Grab);
                             continue;
                         }
-                        else ItemSlot.Handle(ref item, ItemSlot.Context.BankItem);
+                        else
+                        {
+                            int type = item.type, stack = item.stack;
+                            ItemSlot.Handle(ref item, ItemSlot.Context.BankItem);
+                            if (!Equipment && !item.IsAir && (item.type != type || item.stack > stack))
+                                RobotCoins.Compress(items, item.type);
+                        }
                     }
                     ItemSlot.Draw(spriteBatch, ref item, ItemSlot.Context.BankItem, position);
                 }

@@ -132,7 +132,7 @@ public sealed partial class RobotManagementSystem : ModSystem
             item.fishingPole > 0 || item.bait > 0))
             return angler.Tackle.Deposit(item);
         int originalStack = item.stack;
-        InventoryTransfer.Store(robot.InventoryItems, item);
+        InventoryTransfer.StoreCargo(robot.InventoryItems, item);
         if (item.stack <= 0)
             item.TurnToAir();
         return item.stack != originalStack;

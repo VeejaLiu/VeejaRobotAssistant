@@ -216,7 +216,12 @@ public sealed partial class MiningStation
         if (Automation.FullReturn) ReturnHome(m, "cargo-full");
     }
 
-    private static void Stow(Miner m, Item item) => Stow(m.Cargo, item);
+    private static void Stow(Miner m, Item item)
+    {
+        int type = item.type, before = item.stack;
+        Stow(m.Cargo, item);
+        if (item.IsAir || item.stack < before) Common.RobotCoins.Compress(m.Cargo, type);
+    }
 
     private static void Stow(Item[] slots, Item item)
     {

@@ -87,16 +87,19 @@ internal sealed class CombatLoadout
     {
         if (!AutoLoot || Disabled || !HasLootSpace(item)) return 0;
         int before = item.stack;
-        Common.InventoryTransfer.Store(Items.AsSpan(BackpackStart, BackpackSize), item);
+        Common.InventoryTransfer.StoreCargo(Items.AsSpan(BackpackStart, BackpackSize), item);
         return before - item.stack;
     }
+
+    internal void CompressCoins(int type) =>
+        Common.RobotCoins.Compress(Items.AsSpan(BackpackStart, BackpackSize), type);
 
     internal bool Deposit(ref Item item)
     {
         if (item.IsAir || item.favorited || !Accepts(BackpackStart, item))
             return false;
 
-        int before = item.stack;
+        int before = item.stack, type = item.type;
         int empty = -1;
         for (int i = BackpackStart; i < Items.Length && item.stack > 0; i++)
         {
@@ -113,10 +116,13 @@ internal sealed class CombatLoadout
         {
             Items[empty] = item;
             item = new Item();
+            CompressCoins(type);
             return true;
         }
         if (item.stack <= 0) item.TurnToAir();
-        return before != item.stack;
+        if (before == item.stack) return false;
+        CompressCoins(type);
+        return true;
     }
 
     public int Level(ChipBranch branch)

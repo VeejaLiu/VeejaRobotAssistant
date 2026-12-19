@@ -214,7 +214,7 @@ internal static partial class Network
                     if (target >= 0) { slots[target] = held; p.inventory[slot] = new(); }
                     else combat.Kit.Deposit(ref p.inventory[slot]);
                 }
-                else InventoryTransfer.Store(slots, held);
+                else InventoryTransfer.StoreCargo(slots, held);
                 if (held.stack <= 0) held.TurnToAir();
                 SyncSlot(p, slot);
                 break;

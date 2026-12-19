@@ -7,6 +7,13 @@ namespace VeejaRobotAssistant.Common;
 // Shared stack-merge used by both robots' storage and the deposit UI.
 internal static class InventoryTransfer
 {
+    public static void StoreCargo(Span<Item> slots, Item item)
+    {
+        int type = item.type, before = item.stack;
+        Store(slots, item);
+        if (item.stack < before) RobotCoins.Compress(slots, type);
+    }
+
     // Moves as much of item.stack into slots as fits; item.stack keeps the leftover.
     public static void Store(Span<Item> slots, Item item)
     {

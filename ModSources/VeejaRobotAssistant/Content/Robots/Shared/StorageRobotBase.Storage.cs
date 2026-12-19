@@ -28,7 +28,7 @@ public abstract partial class StorageRobotBase<TJob> where TJob : struct, ISenti
         if (Main.netMode == NetmodeID.MultiplayerClient) return 0;
         Item item = Main.item[index];
         int before = item.stack;
-        Common.InventoryTransfer.Store(inventory, item);
+        Common.InventoryTransfer.StoreCargo(inventory, item);
         int moved = before - item.stack;
         if (moved <= 0) return 0;
         if (item.stack == 0)

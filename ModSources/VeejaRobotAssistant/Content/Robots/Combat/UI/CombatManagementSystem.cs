@@ -385,6 +385,8 @@ public sealed class CombatManagementSystem : ModSystem
             }
             else
                 (item, Main.mouseItem) = (held, item);
+            if (index >= CombatLoadout.BackpackStart && !item.IsAir)
+                robot.Kit.CompressCoins(item.type);
             robot.ClampVitals();
         }
 

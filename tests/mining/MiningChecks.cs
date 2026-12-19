@@ -18,6 +18,7 @@ public sealed partial class MiningStation
             CheckMiningRecipes();
             CheckFleetLimit();
             CheckMine();
+            CheckCoins();
             FlightChecks.Run();
             WindowChecks.Run();
             CombatLootChecks.Run();

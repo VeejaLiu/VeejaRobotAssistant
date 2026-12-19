@@ -311,6 +311,7 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
             if (caught.IsAir || caught.stack <= 0) break;
         }
         if (!caught.IsAir && caught.stack > 0) inventory[empty] = caught;
+        RobotCoins.Compress(inventory, caughtType);
         lastCatch = name;
         catchType = caughtType;
         NPC.netUpdate = true;
