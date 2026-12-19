@@ -98,7 +98,7 @@ internal static class CombatLootChecks
             return item;
         }
         Item near = Place(420, 0), far = Place(480, 360), outside = Place(670, 0);
-        bool back = false;
+        bool back = false, earlyTurn = false;
         for (ulong i = 200; i < 800; i++)
         {
             var before = robot.velocity;
@@ -108,6 +108,7 @@ internal static class CombatLootChecks
                 Check(sweeping && robot.velocity.X > 0 && robot.velocity.Y == 0, "nearest first");
                 Check(!CombatLoot.CanSeek(near, otherAI, start + i), "exclusive flight");
             }
+            earlyTurn |= near.active && robot.velocity.Y > .1f;
             Check(Vector2.Distance(before, robot.velocity) <= .801f, "smooth turn");
             robot.position += robot.velocity;
             foreach (Item item in new[] { near, far, outside })
@@ -118,6 +119,7 @@ internal static class CombatLootChecks
             }
             if (!sweeping) { back = true; break; }
         }
+        Check(earlyTurn, "turn toward next drop before first reaches backpack");
         Check(back && Vector2.Distance(home, robot.Center) < 6, "return home");
         Check(!near.active && !far.active && outside.active && ai.Kit.Items[first].stack == 14, $"sweep range near={near.active} far={far.active} out={outside.active} count={ai.Kit.Items[first].stack} pos={far.Center}");
         outside.TurnToAir();
@@ -189,6 +191,98 @@ internal static class CombatLootChecks
             owner.active = dummy.active = false;
         }
         finally { Main.netMode = mode; }
+        robot.Center = home;
+        // No sweep calls: a moving sentinel must collect several drops passively.
+        Item[] row = [Place(72, 90), Place(128, -80), Place(192, 64), Place(256, -96)];
+        int initial = ai.Kit.Items[first].stack;
+        robot.velocity = new Vector2(8, 0);
+        bool simultaneous = false;
+        for (ulong i = 0; i < 100; i++)
+        {
+            robot.position += robot.velocity;
+            int moving = 0;
+            foreach (Item item in row)
+            {
+                if (!item.active) continue;
+                hook.UpdateDrop(item, start + 800 + i);
+                if (!item.active) continue;
+                if (item.velocity != Vector2.Zero) moving++;
+                item.position += item.velocity;
+            }
+            simultaneous |= moving > 1;
+        }
+        Check(simultaneous && Array.TrueForAll(row, item => !item.active) &&
+            ai.Kit.Items[first].stack == initial + row.Length, "moving multi-pickup");
+        robot.Center = home;
+        robot.velocity = Vector2.Zero;
+        Console.WriteLine("checked simultaneous pickup during uninterrupted flight");
+        Item stalled = Place(140, 0);
+        for (ulong tick = 810; tick < 850; tick++)
+        {
+            hook.UpdateDrop(stalled, start + tick);
+            if (tick == 820)
+                Check(!CombatLoot.NeedsApproach(stalled, ai, start + tick), "normal magnet");
+        }
+        Check(CombatLoot.NeedsApproach(stalled, ai, start + 850), "stalled magnet");
+        stalled.TurnToAir();
+        Item priority = Place(100, 0);
+        Main.player[0].active = true;
+        Main.player[0].Center = priority.Center;
+        Check(!CombatLoot.CanSeek(priority, ai, start + 900), "player first");
+        priority.beingGrabbed = true;
+        Check(!CombatLoot.CanSeek(priority, ai, start + 961), "active grab protected");
+        priority.beingGrabbed = false;
+        Check(CombatLoot.CanSeek(priority, ai, start + 962), "idle player releases loot");
+        priority.TurnToAir();
+        Main.player[0].active = false;
+
+        foreach (string shape in new[] { "pool", "corner", "notch", "ledge" })
+        {
+            robot.SetDefaults(ModContent.NPCType<CombatSentinel>());
+            robot.active = true;
+            ai = (CombatSentinel)robot.ModNPC;
+            ai.Deploy(new CombatLoadout(), home);
+            ai.Kit.Mode = CombatMode.Guard;
+            robot.Center = home + new Vector2(34, 156);
+            robot.velocity = Vector2.Zero;
+            void Terrain(bool clear)
+            {
+                Point origin = home.ToTileCoordinates();
+                for (int x = -8; x <= 8; x++)
+                for (int y = 1; y <= 22; y++)
+                {
+                    Tile tile = Main.tile[origin.X + x, origin.Y + y];
+                    tile.ClearEverything();
+                    if (clear) continue;
+                    if (y == 22 || shape == "corner" && x == -1 && y >= 10 ||
+                        shape == "notch" && Math.Abs(x) == 1 && y >= 19 ||
+                        shape == "ledge" && x >= -1 && x <= 2 && y == 19)
+                    {
+                        tile.HasTile = true;
+                        tile.TileType = TileID.Stone;
+                    }
+                    else tile.LiquidAmount = 255;
+                }
+            }
+            Terrain(false);
+            Item coin = Main.item[Item.NewItem(source, robot.Hitbox, ItemID.SilverCoin, 7, noBroadcast: true)];
+            coin.Center = home + new Vector2(0, 352 - coin.height / 2f);
+            coin.velocity = Vector2.Zero;
+            coin.wet = true;
+            if (shape == "ledge") Check(!ai.CanCollect(coin), "submerged wall");
+            for (ulong tick = 0; tick < 240 && coin.active; tick++)
+            {
+                ai.SweepLoot(Main.player[0], home, false, start + tick);
+                robot.position += Collision.TileCollision(robot.position, robot.velocity, robot.width, robot.height);
+                hook.UpdateDrop(coin, start + tick);
+                if (coin.active)
+                    coin.position += Collision.TileCollision(coin.position, coin.velocity * .5f, coin.width, coin.height);
+            }
+            Check(!coin.active && ai.Kit.Items[first].type == ItemID.SilverCoin &&
+                ai.Kit.Items[first].stack == 7, "wet coins " + shape);
+            Terrain(true);
+        }
+        Console.WriteLine("checked wet coins, corner, notch, ledge and player grab");
         robot.active = false;
         Console.WriteLine("checked combat loot, grace, wall, speed, capacity, persistence and source");
     }

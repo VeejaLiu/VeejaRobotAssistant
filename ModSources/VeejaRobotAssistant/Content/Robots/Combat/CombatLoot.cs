@@ -19,7 +19,9 @@ public sealed class CombatLoot : GlobalItem
         public int Index = -1;
         public readonly ulong Created = Main.GameUpdateCount;
         public CombatSentinel? Collector, Seeker;
-        public ulong Lease, Retry;
+        public ulong Lease, Retry, LastProgress;
+        public ulong? PlayerSince;
+        public float BestDistance;
     }
 
     private static readonly ConditionalWeakTable<Item, Drop> drops = new();
@@ -40,13 +42,16 @@ public sealed class CombatLoot : GlobalItem
             drops.Remove(destination);
     }
 
-    internal static Vector2 Pull(Vector2 velocity, Vector2 delta)
+    internal static Vector2 Pull(Vector2 velocity, Vector2 delta, Vector2 robotVelocity)
     {
         // Ease into motion, then slow on approach. Preserve the original drop arc.
         float distance = delta.Length();
         if (distance < .001f) return Vector2.Zero;
-        float speed = Math.Min(10f, distance * .18f);
-        return Vector2.Lerp(velocity, delta * (speed / distance), .19f);
+        Vector2 direction = delta / distance;
+        // Do not brake below the sentinel's receding speed during a fly-by.
+        float receding = Math.Max(0f, Vector2.Dot(robotVelocity, direction));
+        float speed = Math.Min(10f, distance * .18f + receding);
+        return Vector2.Lerp(velocity, direction * speed, .19f);
     }
 
     private static bool Unavailable(Item item, ulong age) =>
@@ -60,10 +65,31 @@ public sealed class CombatLoot : GlobalItem
             Unavailable(item, now - drop.Created) || !robot.Kit.HasLootSpace(item) ||
             (drop.Collector != null && drop.Collector != robot) ||
             (drop.Lease > now && drop.Seeker != robot)) return false;
-        foreach (Player player in Main.ActivePlayers)
-            if (!player.dead && player.WithinRange(item.Center, 64f)) return false;
-        return true;
+        return !PlayerPriority(item, drop, now);
     }
+
+    private static bool PlayerPriority(Item item, Drop drop, ulong now)
+    {
+        foreach (Player player in Main.ActivePlayers)
+        {
+            if (player.dead || !player.WithinRange(item.Center, 64f)) continue;
+            drop.PlayerSince ??= now;
+            return now - drop.PlayerSince.Value < 60;
+        }
+        drop.PlayerSince = null;
+        return false;
+    }
+
+    internal static bool NeedsApproach(Item item, CombatSentinel robot, ulong now) =>
+        item.wet || (drops.TryGetValue(item, out var drop) && drop.Collector == robot &&
+            now - drop.LastProgress >= 30);
+
+    // Leave enough range for the magnet to keep its lock through a turn.
+    internal static bool CanMoveOn(Item item, CombatSentinel robot, ulong now) =>
+        drops.TryGetValue(item, out var drop) && drop.Collector == robot &&
+        !item.wet && now - drop.LastProgress < 30 &&
+        Vector2.DistanceSquared(item.Center, robot.NPC.Center) <= 128f * 128f &&
+        robot.CanCollect(item);
 
     internal static void Reserve(Item item, CombatSentinel robot, ulong now)
     {
@@ -91,7 +117,7 @@ public sealed class CombatLoot : GlobalItem
             return;
         }
         ulong age = now - drop.Created;
-        if (Unavailable(item, age))
+        if (Unavailable(item, age) || PlayerPriority(item, drop, now))
         {
             drop.Collector = null;
             return;
@@ -116,12 +142,13 @@ public sealed class CombatLoot : GlobalItem
             foreach (NPC npc in Main.ActiveNPCs)
             {
                 if (npc.ModNPC is not CombatSentinel candidate) continue;
-                float distance = Vector2.DistanceSquared(item.Center, npc.Center);
-                if (distance > best || !candidate.CanCollect(item)) continue;
-                best = distance;
+                float distanceSquared = Vector2.DistanceSquared(item.Center, npc.Center);
+                if (distanceSquared > best || !candidate.CanCollect(item)) continue;
+                best = distanceSquared;
                 drop.Collector = candidate;
             }
             if (drop.Collector == null) return;
+            drop.BestDistance = float.MaxValue;
         }
         else if (!drop.Collector.CanCollect(item) ||
             Vector2.DistanceSquared(drop.Collector.NPC.Center, item.Center) > Range * Range)
@@ -130,17 +157,16 @@ public sealed class CombatLoot : GlobalItem
             return;
         }
 
-        foreach (Player player in Main.ActivePlayers)
-            if (!player.dead && player.WithinRange(item.Center, 64f))
-            {
-                drop.Collector = null;
-                return;
-            }
-
         Vector2 delta = drop.Collector.NPC.Center - item.Center;
-        if (delta.LengthSquared() > Contact * Contact)
+        float distance = delta.Length();
+        if (distance < drop.BestDistance - 4f)
         {
-            item.velocity = Pull(item.velocity, delta);
+            drop.BestDistance = distance;
+            drop.LastProgress = now;
+        }
+        if (distance > Contact && !item.Hitbox.Intersects(drop.Collector.NPC.Hitbox))
+        {
+            item.velocity = Pull(item.velocity, delta, drop.Collector.NPC.velocity);
             if (Main.netMode == NetmodeID.Server && age % 6 == 0)
                 NetMessage.SendData(MessageID.SyncItem, number: index);
             return;
@@ -166,8 +192,20 @@ public sealed class CombatLoot : GlobalItem
 
 public sealed partial class CombatSentinel
 {
+    // A coin resting flush against the floor has no spare pixel for rounding.
+    private static bool ClearPull(Item item, Vector2 point)
+    {
+        Vector2 delta = point - item.Center;
+        int steps = Math.Max(1, (int)MathF.Ceiling(delta.Length() / 4f));
+        for (int i = 0; i <= steps; i++)
+            if (Collision.SolidCollision(item.position + delta * (i / (float)steps), item.width, item.height))
+                return false;
+        return true;
+    }
+
     internal bool CanCollect(Item item) =>
         NPC.active && ReferenceEquals(NPC.ModNPC, this) && initialized && phaseTicks <= 0 &&
         !Kit.Disabled && Kit.AutoLoot && Kit.HasLootSpace(item) &&
-        Collision.CanHitLine(item.position, item.width, item.height, NPC.position, NPC.width, NPC.height);
+        (Collision.CanHitLine(item.position, item.width, item.height, NPC.position, NPC.width, NPC.height) ||
+            (item.wet && ClearPull(item, NPC.Center)));
 }

@@ -1,6 +1,7 @@
 using System;
 using Microsoft.Xna.Framework;
 using Terraria;
+using VeejaRobotAssistant.Common.Navigation;
 
 namespace VeejaRobotAssistant.Content.Robots.Combat;
 
@@ -22,6 +23,34 @@ public sealed partial class CombatSentinel
     {
         ReleaseTarget();
         returning = false;
+    }
+
+    // Find room for the chassis while keeping a clear corridor for the smaller item.
+    private Vector2 PickupPoint(Item item)
+    {
+        Vector2 center = item.Center;
+        Vector2 above = center - new Vector2(0, NPC.height / 2f + 4);
+        if (ClearAt(above) && ClearPull(item, above))
+            return above;
+
+        float y = MathF.Floor((center.Y + item.height * .5f) / 16f) * 16f - 16f;
+        Vector2? fallback = null;
+        int side = NPC.Center.X < center.X ? -1 : 1;
+        for (int radius = 16; radius <= CombatLoot.Range - 16; radius += 16)
+        {
+            Vector2 top = above - new Vector2(0, radius);
+            if (ClearAt(top) && ClearPull(item, top))
+                return top;
+            for (int sign = -1; sign <= 1; sign += 2)
+            {
+                Vector2 point = new(center.X - sign * side * radius, y);
+                if (!ClearAt(point) || !ClearPull(item, point)) continue;
+                fallback ??= point;
+                if (FlightNavigator.Clear(NPC.Center, point, NPC.width, NPC.height))
+                    return point;
+            }
+        }
+        return fallback ?? above;
     }
 
     internal bool SweepLoot(Player player, Vector2 home, bool escort, ulong now)
@@ -47,6 +76,10 @@ public sealed partial class CombatSentinel
         if (sweepTarget != null && (!Eligible(sweepTarget) || now >= deadline))
             ReleaseTarget(now >= deadline ? now + 300 : 0);
 
+        // Release only the flight reservation. Each drop keeps its own magnet lock.
+        if (sweepTarget != null && CombatLoot.CanMoveOn(sweepTarget, this, now))
+            ReleaseTarget();
+
         if (sweepTarget == null && now >= nextSearch)
         {
             nextSearch = now + 12;
@@ -56,7 +89,8 @@ public sealed partial class CombatSentinel
                 float d = Vector2.DistanceSquared(item.Center, NPC.Center);
                 if (d > best || !Eligible(item)) continue;
                 // Nearby visible drops already fly to us without a trip.
-                if (d <= CombatLoot.Range * CombatLoot.Range && CanCollect(item)) continue;
+                if (d <= CombatLoot.Range * CombatLoot.Range && CanCollect(item) &&
+                    !CombatLoot.NeedsApproach(item, this, now)) continue;
                 best = d;
                 sweepTarget = item;
             }
@@ -74,11 +108,14 @@ public sealed partial class CombatSentinel
         {
             CombatLoot.Reserve(target, this, now);
             Vector2 delta = target.Center - NPC.Center;
-            // Brake early and let the magnet close the last ten tiles.
-            if (CanCollect(target))
+            bool visible = CanCollect(target);
+            bool close = CombatLoot.NeedsApproach(target, this, now);
+            if (visible && !close)
                 goal = NPC.Center + delta.SafeNormalize(Vector2.Zero) * Math.Max(0, delta.Length() - 160f);
+            else if (visible && FlightNavigator.Clear(NPC.Center, target.Center, NPC.width, NPC.height))
+                goal = NPC.Center + delta.SafeNormalize(Vector2.Zero) * Math.Max(0, delta.Length() - 32f);
             else
-                goal = target.Center - new Vector2(0, NPC.height / 2f + 4);
+                goal = PickupPoint(target);
             if (escort && Vector2.DistanceSquared(goal, player.Center) > 440 * 440)
                 goal = player.Center + (goal - player.Center).SafeNormalize(Vector2.Zero) * 440;
         }
