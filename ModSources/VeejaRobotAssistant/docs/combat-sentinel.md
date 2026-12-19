@@ -6,7 +6,7 @@ In multiplayer, the server manages equipment, targeting and formations. Use the 
 
 1. At an Iron/Lead Anvil, craft **Folded Combat Sentinel** (1 Blank Robot and 2 Lenses).
 2. Use one folded chassis per unit. Deploy more to form a group. Each unit needs a clear nearby spot. Right-click a specific unit, choose **Manage**, pick up an item from your inventory and click the appropriate slot. Only that unit pauses while the panel is open.
-3. Try a basic bow and wooden arrows first. Escort follows the player by default. Guard stays near the anchor. Patrol covers the selected radius around the anchor. Use **Anchor here** to reset that point.
+3. Try a basic bow and wooden arrows first. Escort follows the player by default. In Escort mode, Nearest prioritizes enemies closest to the protected player. Guard stays near the anchor. Patrol covers the selected radius around the anchor. Use **Anchor here** to reset that point.
 4. With no weapon or no matching ammunition for any equipped ranged weapon and no other usable weapon, the built-in laser fires automatically at visible targets closer than 12.5 tiles. The pulse resolves in one tick and fades over nine ticks. It deals 4 base damage every 70 ticks. The Sentinel runs indefinitely without charging. At zero durability it stops attacking and repairs itself to full in 60/30/15 seconds for MK-I/II/III. The wrench animation and Manage countdown indicate progress.
 5. Recall needs one free inventory slot. It does not drop the robot or its equipment into the world. A folded chassis stores exact ItemIO tags, durability, tier, mode and targeting priority. Remaining repair time is preserved while folded.
 
@@ -50,7 +50,7 @@ Old tier III Fire Control, Supply and Armor chips become tier II in the same fam
 
 ## Supported equipment
 
-Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Idle sentinels seek drops within 40 tiles and return after collection. See the [equipment guide](../../../wiki/en/robots/combat.md#melee) for storage costs and the returning weapon list. The robot aims and extends its own arms. Terraria draws the item texture and handles the projectile's movement, appearance and effects. The robot retains its own cadence, damage scaling and chip bonuses.
+Upgrade the backpack independently from 20 to 40 to 60 slots. Equip a Falcon Blade for close combat or a Fruitcake Chakram or boomerang for returning throws. Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. Idle sentinels seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops. See the [equipment guide](../../../wiki/en/robots/combat.md#melee) for storage costs and the returning weapon list. The robot aims and extends its own arms. Terraria draws the item texture and handles the projectile's movement, appearance and effects. The robot retains its own cadence, damage scaling and chip bonuses.
 
 | Group | Accepted items |
 | --- | --- |
@@ -77,6 +77,12 @@ The Bee’s Knees and Hellwing Bow transform wooden arrows, including endless on
 Place Throwing Knives, Poisoned Knives or Shuriken in a weapon slot. Each successful throw uses one from the stack. No separate ammunition is required.
 
 Melee, yoyos, flails, other thrown items, summoning, scripted attacks and modded equipment are disabled. No generic bolt substitutes for unsupported effects. All chassis scan 25 tiles and require line of sight. The built-in emergency pulse remains available when unarmed or out of ammunition.
+
+## Enemy banners
+
+Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Contact hits and enemy projectiles with a banner ID reduce durability according to that banner before armor. Lava and unidentified shots get no reduction. Ordinary single-player projectiles already receive the player’s attack bonus once. Vacuum Bags is optional.
+
+Multiplayer uses the deployer’s local banner state. The server validates IDs and multiplier ranges and expires stale reports after three seconds. It cannot independently inspect a client’s bag contents. Use matching Robot Assistant builds on trusted servers.
 
 ## Potion effects
 

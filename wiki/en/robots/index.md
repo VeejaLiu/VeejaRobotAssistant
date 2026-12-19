@@ -8,6 +8,8 @@ Robot Assistant adds five deployable sentinels for gardening, forestry, fishing,
 
 <ReleaseBadge mod="robots" />
 
+All five robots exchange every 100 coins for one of the next denomination on deposit, up to platinum. If change needs more space, they keep the original coins.
+
 Drag the title bar and release to save the position locally. Each robot type has its own position, shared across worlds. See [individual miner packs](./mining.md#cargo).
 
 <div class="recipe-card">

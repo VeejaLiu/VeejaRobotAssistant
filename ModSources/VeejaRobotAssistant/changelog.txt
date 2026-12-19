@@ -1,4 +1,14 @@
 0.2.1 (Unreleased / 未发布)
+- Combat Sentinels can pull in multiple enemy drops while flying past, even in combat.
+- 战斗哨兵飞过时可同时吸取多件怪物掉落物，战斗中也能拾取。
+- In Escort mode, Nearest prioritizes enemies closest to the protected player.
+- 护卫模式下，「最近目标」优先攻击离被护卫玩家最近的敌人。
+- All five robots exchange every 100 coins for one of the next denomination on deposit, up to platinum. If change needs more space, they keep the original coins.
+- 五种机器人在钱币入库时自动按 100 进位，铜币、银币、金币依次兑换，最高到铂金币。空间不足以找零时保留原币。
+- Idle sentinels move closer to submerged or stuck drops.
+- 战斗哨兵空闲时会靠近水下或卡住的掉落物。
+- Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection.
+- 战斗哨兵继承部署者当前生效的怪物旗帜增伤和减伤。
 - Garden Sentinels collect harvests first and wait for storage space. Balanced protects the last plant of each kind. Replant in place reserves one matching seed per harvested pot.
 - 花圃巡卫优先收取草药和种子，仓库空间不足时暂缓收割。均衡模式保留每种药草最后一株的盆位，原位模式为每个收获的盆预留一颗同种种子。
 - With ore tracking and flood prevention enabled, miners replace safe shoreline ore with one stone block per tile as they mine it.

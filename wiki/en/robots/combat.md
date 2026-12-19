@@ -6,6 +6,8 @@ description: "Compare MK-I to MK-III stats, recommended progression, four chip f
 
 The Combat Sentinel equips weapons, ammo and chips to guard your base, escort you or patrol a defined range.
 
+Combat Sentinels inherit the deployer’s active enemy banner bonuses to damage and protection. Protection covers contact and attributed enemy shots, including when Vacuum Bags is installed. Lava damage is unchanged.
+
 <div class="recipe-card">
 
 ![Folded Combat Sentinel sprite](/CombatFolded.png) **[Folded Combat Sentinel recipe and total cost](./craft.md#combatfolded)** — 1 Blank Robot, 2 Lenses
@@ -47,11 +49,11 @@ Open **Manage → Upgrades** at any chassis tier. Spend 8 Iron or Lead Bars to e
 
 ## Auto-loot {#auto-loot}
 
-Combat Sentinels pull in nearby loot during combat. When idle, they fly out to collect enemy drops within 40 tiles, then glide back.
+Combat Sentinels can pull in multiple enemy drops while flying past, even in combat. When idle, they seek drops within 40 tiles. Idle sentinels move closer to submerged or stuck drops.
 
-Enabled by default. Toggle it per robot under **Manage → Equipment → Backpack**. Drops fall naturally for half a second. Living players within 4 tiles have priority. Otherwise the nearest eligible sentinel within 14 tiles pulls in visible drops.
+Enabled by default. Toggle it per robot under **Manage → Equipment → Backpack**. Drops fall naturally for half a second. Living players within 4 tiles get one second of priority. Items being picked up remain protected. After that, the nearest eligible sentinel within 14 tiles pulls in visible drops.
 
-Sentinels approach the nearest drop, brake within magnet range and move on to the next. The search also stays within 40 tiles of the guard post, patrol route or escort position. Combat and keeping up with the player take priority. Unreachable drops are skipped temporarily.
+Sentinels approach the nearest drop. Once a normal drop is drawn within 8 tiles, they can head to the next one or return home. The search also stays within 40 tiles of the guard post, patrol route or escort position. Combat and keeping up with the player take priority. Unreachable drops are skipped temporarily.
 
 All unlocked backpack pages are used. Excess stays on the ground. Player drops, health and mana pickups, boss treasure bags and private drops are excluded.
 
@@ -59,15 +61,15 @@ In multiplayer, use `/robot 5 loot off` or `/robot 5 loot on`. Replace 5 with th
 
 ## Settings {#settings}
 
-Combat Sentinels start in **Guard** mode. Open **Manage → Combat settings** to switch modes and target priority:
+Combat Sentinels start in **Escort** mode. Open **Manage → Combat settings** to switch modes and target priority:
 
 | Mode | Behavior |
 | --- | --- |
-| **Guard (default)** | Holds position near its deployment point and engages enemies in range |
-| **Escort** | Follows the player and assists in combat |
+| **Guard** | Holds position near its deployment point and engages enemies in range |
+| **Escort (default)** | Follows the player and assists in combat |
 | **Patrol** | Patrols around a custom anchor with a radius of **6–40 tiles** |
 
-Target priority can be set to **nearest**, **strongest** or **boss**.
+Target priority can be set to **nearest**, **strongest** or **boss**. In Escort mode, Nearest prioritizes enemies closest to the protected player. Guard and Patrol measure from the sentinel. Only visible enemies in range qualify.
 
 ![Combat Sentinel management UI: Combat settings tab, mode/priority buttons and patrol anchor/range controls highlighted](/ui/patrol.png)
 
