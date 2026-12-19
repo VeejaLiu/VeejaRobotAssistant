@@ -583,7 +583,7 @@ Configs: {
 
 		Track: {
 			Label: Seguir as veias do minério
-			Tooltip: Siga veios expostos na mina, inclusive minérios de mods. Ignore blocos perigosos ou duros demais para a picareta.
+			Tooltip: Siga veios expostos na mina, inclusive minérios de mods. Ignore blocos perigosos ou duros demais para a picareta. Com a proteção contra inundações, cada bloco de minério do jogo base extraído com segurança junto a líquidos é substituído imediatamente por um bloco de pedra.
 		}
 
 		CollectTerrain: {

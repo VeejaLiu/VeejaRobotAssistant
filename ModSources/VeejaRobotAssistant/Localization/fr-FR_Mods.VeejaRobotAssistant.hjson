@@ -583,7 +583,7 @@ Configs: {
 
 		Track: {
 			Label: Suivre les veines de minerai
-			Tooltip: Suit les filons visibles dans la mine, y compris les minerais des mods. Ignore les blocs dangereux ou trop durs pour la pioche.
+			Tooltip: Suit les filons visibles dans la mine, y compris les minerais des mods. Ignore les blocs dangereux ou trop durs pour la pioche. Avec la protection contre les inondations, chaque minerai du jeu de base extrait sans danger au bord d’un liquide est aussitôt remplacé par un bloc de pierre.
 		}
 
 		CollectTerrain: {

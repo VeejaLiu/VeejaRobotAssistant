@@ -1,6 +1,6 @@
 ---
 title: "Mining Sentinel – control computer and shaft planning"
-description: "Set up the Mining Control Computer, equip a shared pickaxe, plan shafts and compare fleet upgrade costs in Terraria Robot Assistant."
+description: "Inspect individual miner packs. Set up the Mining Control Computer, equip a shared pickaxe, plan shafts and compare fleet upgrade costs in Terraria Robot Assistant."
 ---
 # Mining Sentinel
 
@@ -8,9 +8,13 @@ Mining Sentinels pair with a Mining Control Computer to form a fleet that digs s
 
 Mining robots reveal nearby visible tiles as they travel. Standard builds use the shared pickaxe and consume supplies from stock.
 
+**Which pickaxe should I use?** Craft each miner with one spare pickaxe, such as Copper, Tin, Iron, Lead or Gold. Each type has a separate recipe. A stronger crafting ingredient gives no bonus. Save your best pickaxe for the computer’s shared slot.
+
+The isolated 0.2.1 test registered 28 recipes. Mods can add more. Swing-style pickaxes with no axe or hammer power qualify. Drills and pickaxe axes are excluded from crafting. [Recipe source](https://github.com/VeejaLiu/VeejaTerrariaMods/blob/main/ModSources/VeejaRobotAssistant/Content/Robots/Mining/MiningTerminal.cs)
+
 <div class="recipe-card">
 
-![Folded Mining Sentinel sprite](/MiningRemote.png) **[Folded Mining Sentinel](./craft.md#miningremote) & [Mining Control Computer](./craft.md#miningcomputer) recipes** — crafting a miner consumes one Iron/Lead Pickaxe; bring another pickaxe for the computer
+![Folded Mining Sentinel sprite](/MiningRemote.png) **[Folded Mining Sentinel](./craft.md#miningremote) & [Mining Control Computer](./craft.md#miningcomputer) recipes** — crafting a miner consumes one standard pickaxe; bring another pickaxe for the computer
 
 </div>
 
@@ -18,7 +22,7 @@ Mining robots reveal nearby visible tiles as they travel. Standard builds use th
 
 1. **Craft the computer and miners**: Make a [Mining Control Computer](./craft.md#miningcomputer) and at least one [Folded Mining Sentinel](./craft.md#miningremote) at an Iron or Lead Anvil.
 2. **Build a valid control room**: The computer takes **3×5 tiles** on three flat blocks inside an enclosed room with full background walls, an entrance (door, trapdoor, gate or platform) and at least **1** unlocked chest.
-3. **Connect and deploy**: Right-click the computer to connect the fleet, then deploy folded miners within **15 tiles** (up to **8 miners**).
+3. **Connect and deploy**: Right-click the computer to connect the fleet, then deploy folded miners within **15 tiles** (default **8 miners**, adjustable from 1 to 32 in Server Settings. Lowering the limit keeps existing miners). Open the mining category in **Robot Settings** for ropes, lighting and returns.
 
 <RobotDemo kind="mining" />
 
@@ -36,11 +40,23 @@ Rules and exceptions:
 - No speed buffs: Player equipment and Mining Potions do not accelerate the fleet.
 - Packing the computer: Breaking or packing the computer returns the shared pickaxe.
 
+The three panel captures below use the English 0.2.1 development interface with sample items.
+
 ![Mining Control Computer UI: Upgrades tab, shared pickaxe slot and fleet upgrade buttons highlighted](/ui/pickaxe.png)
 
 ![Mining Sentinel digging shafts diagram (animated illustration)](/mining.gif)
 
+## Inspect a miner’s pack {#cargo}
+
+In single player, talk to a miner and choose **Mine controls** to see its pack. From the computer, open **Miner packs** and select a number.
+
+![Miner packs with miner 1 selected, eight of twenty slots occupied and page arrows highlighted](/ui/cargo.png)
+
+Miner #1 has **8/20** slots in use. Hover for item details. Use the arrows to browse up to 40 slots per page. The view is read-only and updates as miners unload. **Warehouse** holds shared supplies.
+
 ## Settings {#settings}
+
+Adjust mine depth and length per side with −10, +10 and +100 buttons. Values stop at the current limit.
 
 Configure dig depth, length per side and the automation switches below in Mine controls (shown with current defaults):
 
@@ -81,6 +97,12 @@ Fleet movement and storage are paid separately and saved per world; adding more 
 - Running out of rope, torches, stone or wood pauses affected routes with a supply prompt; restock and click **Retry blocked routes** to continue.
 
 ## Troubleshooting {#troubleshooting}
+
+### Can miners recover ore beside a lake? {#shore-ore}
+
+Enable ore tracking and flood prevention. Stock stone in the reserve or linked chests. For safe solid vanilla ore beside water, lava or honey, miners work from deeper branches outward and replace each mined tile with one stone block in the same tick. The lake stays in place.
+
+If stone runs out, the ore stays intact until the crew can resume the work face after restocking. Insufficient pick power, wiring, occupied tiles or unsafe footing can prevent replacement. This runs during vein tracking and does not rescan completed tunnels.
 
 ### How do miners detour around underground lakes? {#lake-detour}
 

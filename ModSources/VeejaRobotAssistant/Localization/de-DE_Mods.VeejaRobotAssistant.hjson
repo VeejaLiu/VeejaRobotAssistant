@@ -577,7 +577,7 @@ Configs: {
 
 		Track: {
 			Label: Folge Erzgängen
-			Tooltip: Folgt freiliegenden Erzadern im Bergwerk, auch Erzblöcken aus Mods. Überspringt unsichere und zu harte Blöcke.
+			Tooltip: Folgt freiliegenden Erzadern im Bergwerk, auch Erzblöcken aus Mods. Überspringt unsichere und zu harte Blöcke. Bei aktivem Hochwasserschutz wird jedes sicher abbaubare Erzfeld des Grundspiels neben Flüssigkeit sofort durch einen Steinblock ersetzt.
 		}
 
 		CollectTerrain: {

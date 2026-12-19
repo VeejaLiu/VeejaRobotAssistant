@@ -583,7 +583,7 @@ Configs: {
 
 		Track: {
 			Label: Podążaj za żyłami rudy
-			Tooltip: Śledź odsłonięte żyły w kopalni, także rudy z modów. Pomijaj bloki niebezpieczne i zbyt twarde dla kilofa.
+			Tooltip: Śledź odsłonięte żyły w kopalni, także rudy z modów. Pomijaj bloki niebezpieczne i zbyt twarde dla kilofa. Przy włączonej ochronie przed zalaniem każdy bezpiecznie wydobyty blok rudy z podstawowej gry przy cieczy jest natychmiast zastępowany blokiem kamienia.
 		}
 
 		CollectTerrain: {

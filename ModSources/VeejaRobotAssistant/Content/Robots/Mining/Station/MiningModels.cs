@@ -17,6 +17,7 @@ internal enum SupplyNeed { None, Rope, Floor, Roof, Wall, Stone, Torch, WaterTor
 internal sealed class Route(int level, int side, int offset = 0, Route? branch = null)
 {
     internal SupplyNeed Waiting;
+    internal (Point Face, Point[] Queue, Dictionary<Point, Point> Links)? ShoreWork;
     internal Point LightFace;
     internal int LightDirection;
     internal bool LightUpward;

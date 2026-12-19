@@ -583,7 +583,7 @@ Configs: {
 
 		Track: {
 			Label: Follow ore veins
-			Tooltip: Follow exposed veins within the mine, including mod tiles marked as ore. Skip unsafe tiles and ores beyond the equipped pickaxe's power.
+			Tooltip: Follow exposed veins within the mine, including mod tiles marked as ore. Skip unsafe tiles and ores beyond the equipped pickaxe's power. With flood prevention on, each safe vanilla ore tile beside liquid is immediately replaced with one stone block.
 		}
 
 		CollectTerrain: {

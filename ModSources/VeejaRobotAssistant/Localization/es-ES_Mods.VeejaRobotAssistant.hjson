@@ -583,7 +583,7 @@ Configs: {
 
 		Track: {
 			Label: Siga las venas de mineral
-			Tooltip: Sigue vetas expuestas en la mina, incluidos minerales de mods. Omite bloques peligrosos o demasiado duros para el pico.
+			Tooltip: Sigue vetas expuestas en la mina, incluidos minerales de mods. Omite bloques peligrosos o demasiado duros para el pico. Con la protección contra inundaciones, cada bloque de mineral básico que se pueda extraer de forma segura junto a líquidos se sustituye de inmediato por uno de piedra.
 		}
 
 		CollectTerrain: {

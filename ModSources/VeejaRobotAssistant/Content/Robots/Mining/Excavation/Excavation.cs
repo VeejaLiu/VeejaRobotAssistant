@@ -405,11 +405,12 @@ public sealed partial class MiningStation
     }
 
     // The drill follows the cleared vein. Recheck its entire path if terrain changes.
-    private static bool DrillConnected(Miner m, Point p)
+    private bool DrillConnected(Miner m, Point p)
     {
         while (m.DrillPath.TryGetValue(p, out Point parent) && parent != p)
         {
-            if (NeedsClearing(Main.tile[parent.X, parent.Y])) return false;
+            if (NeedsClearing(Main.tile[parent.X, parent.Y]) &&
+                !(reservedOre.Contains(parent) && ShoreOre(parent))) return false;
             p = parent;
         }
         return WithinToolReach(m, p);
@@ -554,39 +555,7 @@ public sealed partial class MiningStation
 
         if (m.Vein.Count > 0)
         {
-            SiteWork(m, "vein", target);
-            Tile ore = Main.tile[target.X, target.Y];
-            // Reopen only our own plug, with ordinary drill timing and flood checks.
-            bool plug = m.VeinSeal is { } seal && seal.Site == target && seal.Type == ore.TileType;
-            if (!plug) m.VeinSeal = null;
-            if (!ore.HasTile || (!IsOre(ore.TileType) && !plug) || !Safe(target) || !DrillConnected(m, target) ||
-                (!Automation.Bridge && ExcavatedFloor(target)))
-            {
-                Trace(m, $"vein-skip tile={target} reason=changed-or-protected");
-                reservedOre.Remove(m.Vein.Dequeue());
-                return;
-            }
-            bool allowed = DrillAllows(target, ore.TileType);
-            if (!allowed || !WorldGen.CanKillTile(target.X, target.Y))
-            {
-                LogOreSkip(m, target, ore.TileType, allowed ? "break-denied" : "drill-tier", onRoute: false);
-                reservedOre.Remove(m.Vein.Dequeue());
-                return;
-            }
-            if (WouldFlood(target))
-            {
-                SealCut(m, target, optional: true);
-                return;
-            }
-            Dig(m, target, vein: true);
-            if (m.Job != null && !Main.tile[target.X, target.Y].HasTile)
-            {
-                reservedOre.Remove(m.Vein.Dequeue());
-                m.VeinSeal = null;
-                if (ExcavatedFloor(target)) m.FloorRepairs.Enqueue(target);
-                FindOre(m, target, true);
-                if (m.Vein.Count == 0 && Sample("vein-end")) Trace(m, $"vein-end face={face} last={target}");
-            }
+            WorkVein(m, target, face);
             return;
         }
 
@@ -649,6 +618,8 @@ public sealed partial class MiningStation
             m.Scanned = face;
             m.DrillPath.Clear();
             m.LoggedOreSkips.Clear();
+            ResumeShore(m, route, face);
+            bool resumed = m.Vein.Count > 0;
             for (int i = 0; i < (shaft ? ShaftWidth : TunnelHeight); i++)
             {
                 Point origin = shaft ? new(x + i, y) : new(x, y - i);
@@ -659,6 +630,7 @@ public sealed partial class MiningStation
             }
             if (m.Vein.Count > 0)
             {
+                if (!resumed) OrderExposedOre(m);
                 if (Sample("vein-start")) Trace(m, $"vein-start face={face} exposed={m.Vein.Count}");
                 return;
             }

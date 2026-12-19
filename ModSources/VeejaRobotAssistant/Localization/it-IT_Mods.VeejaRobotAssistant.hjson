@@ -583,7 +583,7 @@ Configs: {
 
 		Track: {
 			Label: Seguire le venature del minerale
-			Tooltip: Segue le vene esposte nella miniera, inclusi i minerali delle mod. Evita i blocchi pericolosi o troppo duri per il piccone.
+			Tooltip: Segue le vene esposte nella miniera, inclusi i minerali delle mod. Evita i blocchi pericolosi o troppo duri per il piccone. Con la protezione dalle inondazioni, ogni minerale del gioco base estratto in sicurezza accanto a un liquido viene subito sostituito con un blocco di pietra.
 		}
 
 		CollectTerrain: {
