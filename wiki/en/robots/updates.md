@@ -6,7 +6,7 @@ description: "Track Robot Assistant releases, Steam Workshop status, new sentine
 
 <ReleaseBadge mod="robots" />
 
-## 0.3.0 · Unreleased {#v0-3-0}
+## 0.3.0 · 2026-12-20 {#v0-3-0}
 
 - All five robots now exchange every 100 coins deposited for one coin of the next denomination, up to platinum. They keep the original coins if there is no room for change.
 - Drag the title bar to save a separate window position for each robot type.

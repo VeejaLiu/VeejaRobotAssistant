@@ -84,20 +84,20 @@ export function shoppingList(parts, count) {
 
 export const releases = {
   robots: {
-    workshopVersion: '0.2.0',
+    workshopVersion: '0.3.0',
     status: 'published',
-    date: '2026-12-16',
+    date: '2026-12-20',
     workshopUrl: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223',
     videoUrl: 'https://youtu.be/OYOBNlyNP2w',
     statusText: ['已上架', 'Published']
   },
   fishing: {
-    workshopVersion: '1.0.0',
-    status: 'review',
-    date: '2026-12-16',
+    workshopVersion: '2.0.0',
+    status: 'published',
+    date: '2026-12-20',
     workshopUrl: 'https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725',
     videoUrl: null,
-    statusText: ['已提交审核', 'Submitted for review']
+    statusText: ['已上架', 'Published']
   },
   town: {
     workshopVersion: '1.0.0',

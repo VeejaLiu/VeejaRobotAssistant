@@ -18,7 +18,7 @@ Source versions and Steam Workshop status for each mod. Each mod is versioned an
 
 [Guide and prices](./angler/index.md).
 
-## Robot Assistant 0.3.0 · Unreleased {#robots}
+## Robot Assistant 0.3.0 · 2026-12-20 {#robots}
 
 <ReleaseBadge mod="robots" />
 
@@ -34,7 +34,7 @@ Source versions and Steam Workshop status for each mod. Each mod is versioned an
 
 Fishing, Mining and Combat Sentinels join the workers. Shared commands, escort formations, mine supplies and potion bonuses are included. [Changelog and migration](./robots/updates.md).
 
-## Auto Fishing 2.0.0 · Unreleased {#fishing}
+## Auto Fishing 2.0.0 · 2026-12-20 {#fishing}
 
 <ReleaseBadge mod="fishing" />
 

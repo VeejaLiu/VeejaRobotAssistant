@@ -1,4 +1,6 @@
-2.0.0 (Unreleased / 未发布)
+2.0.0 (Submitted / 提交于 2026-12-20)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · tModLoader 2026.10.3.1 · [Source 8dad8c1](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/8dad8c188ad561971af08ae654329a017cbe6780) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/AutoFishingByVeeja/v2.0.0)
+SHA-256 `68cde2f404ba924e6e9c27cebbadab819693e57504596b5a1c8034e3a14e5b77`
 
 - Changed the mod ID from AutoAngling to AutoFishingByVeeja. Back up saves, disable the old package and the separate AutoFishing mod, and use matching versions on clients and servers.
 - Check the K binding and mod settings after reloading. Existing Automatic Bug Nets may appear as unloaded items. Keep the original items and package.

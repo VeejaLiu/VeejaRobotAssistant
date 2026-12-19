@@ -18,7 +18,7 @@ description: "按模组核对源码版本、创意工坊发布状态与变更记
 
 [玩家指南和价格表](./angler/index.md)。
 
-## 机器人助手 0.3.0 · 未发布 {#robots}
+## 机器人助手 0.3.0 · 2026-12-20 {#robots}
 
 <ReleaseBadge mod="robots" />
 
@@ -34,7 +34,7 @@ description: "按模组核对源码版本、创意工坊发布状态与变更记
 
 新增钓鱼哨兵、采矿哨兵和战斗哨兵，支持多人共享管理、护卫编队和矿站补给。新增钓鱼和战斗药水加成。[更新日志与迁移说明](./robots/updates.md)。
 
-## 自动钓鱼 2.0.0 · 未发布 {#fishing}
+## 自动钓鱼 2.0.0 · 2026-12-20 {#fishing}
 
 <ReleaseBadge mod="fishing" />
 

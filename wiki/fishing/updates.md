@@ -6,7 +6,7 @@ description: "查看自动钓鱼与自动虫网的版本历史和创意工坊发
 
 <ReleaseBadge mod="fishing" />
 
-## 2.0.0 · 未发布 {#v2-0-0}
+## 2.0.0 · 2026-12-20 {#v2-0-0}
 
 - 将模组内部 ID 从 AutoAngling 改为 AutoFishingByVeeja。升级前请备份存档，停用旧版和另一款 AutoFishing，联机双方使用相同版本。
 - 更新后请检查 K 键和模组设置。旧自动虫网可能显示为未加载物品，请保留原物品和旧安装包。

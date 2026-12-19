@@ -4,13 +4,13 @@
 
 五个模组都能独立使用。已发布的模组在 Steam 订阅后，进入 tModLoader「创意工坊 → 管理模组」，启用并重载即可，无需安装开发工具。
 
-| 模组 | Steam | 安装范围 |
+| 模组 | Steam · GitHub | 安装范围 |
 | --- | --- | --- |
-| [![机器人](ModSources/VeejaRobotAssistant/icon_small.png) 机器人助手](ModSources/VeejaRobotAssistant/) — 种植、伐木、钓鱼、采矿和战斗 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) | 客户端和服务端 |
-| [![NPC](ModSources/NPCHappinessDisplay/icon_small.png) NPC 幸福度显示](ModSources/NPCHappinessDisplay/) — 查看价格和邻居影响 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) | 客户端 |
-| [![时钟](ModSources/KeepRunning/icon_small.png) 后台运行](ModSources/KeepRunning/) — 切换窗口时单人世界继续运行 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) | 客户端，仅单人 |
-| [![钓鱼](ModSources/AutoFishingByVeeja/icon_small.png) 自动钓鱼](ModSources/AutoFishingByVeeja/README.zh-CN.md) — 按 K 钓鱼，自动虫网抓饵 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) | 客户端和服务端 |
-| [![Angler](ModSources/SuckUpAngler/icon_small.png) 舔狗渔夫](ModSources/SuckUpAngler/) — 同一天连续完成渔夫任务 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) | 客户端和服务端 |
+| [![机器人](ModSources/VeejaRobotAssistant/icon_small.png) 机器人助手](ModSources/VeejaRobotAssistant/) — 种植、伐木、钓鱼、采矿和战斗 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · [v0.3.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.3.0) | 客户端和服务端 |
+| [![NPC](ModSources/NPCHappinessDisplay/icon_small.png) NPC 幸福度显示](ModSources/NPCHappinessDisplay/) — 查看价格和邻居影响 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) · [v1.0.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/NPCHappinessDisplay/v1.0.0) | 客户端 |
+| [![时钟](ModSources/KeepRunning/icon_small.png) 后台运行](ModSources/KeepRunning/) — 切换窗口时单人世界继续运行 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) · [v1.0.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/KeepRunning/v1.0.0) | 客户端，仅单人 |
+| [![钓鱼](ModSources/AutoFishingByVeeja/icon_small.png) 自动钓鱼](ModSources/AutoFishingByVeeja/README.zh-CN.md) — 按 K 钓鱼，自动虫网抓饵 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) · [v2.0.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/AutoFishingByVeeja/v2.0.0) | 客户端和服务端 |
+| [![Angler](ModSources/SuckUpAngler/icon_small.png) 舔狗渔夫](ModSources/SuckUpAngler/) — 同一天连续完成渔夫任务 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3859040133) · [v1.0.0](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/SuckUpAngler/v1.0.0) | 客户端和服务端 |
 
 ## 本地安装
 

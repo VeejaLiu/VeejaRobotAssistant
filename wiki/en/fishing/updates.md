@@ -6,7 +6,7 @@ description: "Track Auto Fishing and Automatic Bug Net releases and Steam Worksh
 
 <ReleaseBadge mod="fishing" />
 
-## 2.0.0 · Unreleased {#v2-0-0}
+## 2.0.0 · 2026-12-20 {#v2-0-0}
 
 - Changed the mod ID from AutoAngling to AutoFishingByVeeja. Back up saves, disable the old package and the separate AutoFishing mod, and use matching versions on clients and servers.
 - Check the K binding and mod settings after reloading. Existing Automatic Bug Nets may appear as unloaded items. Keep the original items and package.

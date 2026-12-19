@@ -1,4 +1,6 @@
-0.3.0 (Unreleased / 未发布)
+0.3.0 (Submitted / 提交于 2026-12-20)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3784389223) · tModLoader 2026.10.3.1 · [Source 9b50157](https://github.com/VeejaLiu/VeejaTerrariaMods/tree/9b50157c946c74e1adf26782d2005cffc8ab54d6) · [GitHub Release](https://github.com/VeejaLiu/VeejaTerrariaMods/releases/tag/VeejaRobotAssistant/v0.3.0)
+SHA-256 `0adc8d33b641b19debb47408c3459045216363f7937c68171803cc56eb0588ed`
 
 - All five robots now exchange every 100 coins deposited for one coin of the next denomination, up to platinum. They keep the original coins if there is no room for change.
 - Drag the title bar to save a separate window position for each robot type.
