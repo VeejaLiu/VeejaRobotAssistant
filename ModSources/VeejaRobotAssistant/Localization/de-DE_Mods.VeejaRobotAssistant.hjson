@@ -88,7 +88,7 @@ Mining: {
 	NoAccess: Route Nr. 2×2, Prüfung auf verschlossene oder versperrte Türen.
 	AccessLimit: Route Suchgrenze erreicht. Versuchen Sie eine nähere Seite.
 	Nearby: Bereitstellen innerhalb von 15 Kacheln des Mining-Computers.
-	Limit: Alle acht Miner sind im Einsatz.
+	Limit: Einsatzlimit für Bergbauroboter erreicht.
 	Computer: Hier ist die Schachttiefe und die Länge jedes Seitentunnels eingestellt.
 	Robot: Bergbauwächter
 	Manage: Bergbausteuerung

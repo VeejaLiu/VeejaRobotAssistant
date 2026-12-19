@@ -88,7 +88,7 @@ Mining: {
 	NoAccess: No 2×2 ruta. Compruebe para puertas cerradas o obstruidas.
 	AccessLimit: Límite de búsqueda de ruta alcanzado. Pruebe un sitio más cercano.
 	Nearby: Despliegue dentro de 15 fichas del equipo minero.
-	Limit: Los ocho mineros están desplegados.
+	Limit: Se alcanzó el límite de mineros desplegados.
 	Computer: Ordenador de control de minería en línea. Establecer la profundidad del pozo y la longitud de cada túnel lateral aquí.
 	Robot: Centinela minero
 	Manage: Control de minería

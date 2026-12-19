@@ -88,7 +88,7 @@ Mining: {
 	NoAccess: Nr trasy 2 × 2. Sprawdzić, czy drzwi zamknięte lub zablokowane.
 	AccessLimit: Osiągnięto limit poszukiwań trasy.
 	Nearby: Uruchom 15 płytek komputera górniczego.
-	Limit: Wszystkie osiem górników jest rozmieszczonych.
+	Limit: Osiągnięto limit rozmieszczonych górników.
 	Computer: Komputer sterowania górnictwa online. Ustaw głębokość szybu i długość każdego tunelu bocznego tutaj.
 	Robot: Strażnik kopalni
 	Manage: Sterowanie kopalnią

@@ -88,7 +88,7 @@ Mining: {
 	NoAccess: No 2×2 route. Check for locked or obstructed doors.
 	AccessLimit: Route search limit reached. Try a closer site.
 	Nearby: Deploy within 15 tiles of the mining computer.
-	Limit: All eight miners are deployed.
+	Limit: Miner deployment limit reached.
 	Computer: Mining control computer online. Set the shaft depth and the length of each side tunnel here.
 	Robot: Mining Sentinel
 	Manage: Mine controls

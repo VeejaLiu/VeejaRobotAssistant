@@ -130,7 +130,8 @@ public sealed partial class MiningStation
             for (int i = 0; i < Supplies.Length; i++)
                 Array.Copy(saved, i * SupplyColumns, Supplies[i], 0, SupplyColumns);
         }
-        var miners = data.GetList<TagCompound>("miners").Take(8).ToArray();
+        // A lower deployment limit must never discard existing miners or their cargo.
+        var miners = data.GetList<TagCompound>("miners").ToArray();
         foreach (var entry in miners)
             Fleet.Add(new Miner { Position = Home, Cargo = ReadItems(entry, "cargo", CargoSize), Returning = true });
         Plan();

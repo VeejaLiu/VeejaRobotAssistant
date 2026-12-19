@@ -88,7 +88,7 @@ Mining: {
 	NoAccess: No 2×2 rotta. Controllare per porte chiuse o bloccate.
 	AccessLimit: Limite di ricerca percorso raggiunto. Prova un sito più vicino.
 	Nearby: Distribuire entro 15 piastrelle del computer minerario.
-	Limit: Tutti e otto i minatori sono schierati.
+	Limit: Limite di minatori schierati raggiunto.
 	Computer: Impostare la profondità delil pozzo e la lunghezza di ogni tunnel laterale qui.
 	Robot: Sentinella mineraria
 	Manage: Controlli miniera

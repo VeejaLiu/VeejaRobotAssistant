@@ -88,7 +88,7 @@ Mining: {
 	NoAccess: No 2×2 itinéraire. Vérifier les portes verrouillées ou obstruées.
 	AccessLimit: Limite de recherche de route atteinte. Essayez un site plus proche.
 	Nearby: Déployer dans 15 tuiles de l'ordinateur d'extraction.
-	Limit: Les huit mineurs sont déployés.
+	Limit: Limite de mineurs déployés atteinte.
 	Computer: Ordinateur de contrôle minier en ligne. Réglez la profondeur de le puits et la longueur de chaque tunnel latéral ici.
 	Robot: Sentinelle minière
 	Manage: Commandes de mine

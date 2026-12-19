@@ -412,15 +412,37 @@ internal sealed class MinePanel(Action close) : UIState
         }
     }
 
+    private int fleetPage;
+
+    private void ChangeFleetPage(int pageIndex)
+    {
+        fleetPage = pageIndex;
+        content.RemoveAllChildren();
+        ShowStatus();
+        content.Recalculate();
+    }
+
     private void ShowStatus()
     {
         var fleet = new MineSection(0, 0, 576, 232, "FleetSection");
         content.Append(fleet);
-        fleet.Append(new MineLabel(112, 6, 454, () => mine.Fleet.Count == 0 ? Text(mine.AwaitingMiner ? "WaitingDeployment" : "NoRobots") : Guidance()));
-        int spacing = Math.Min(48, 192 / Math.Max(1, mine.Fleet.Count));
-        for (int i = 0; i < mine.Fleet.Count; i++)
+        const int pageSize = 8;
+        int pages = Math.Max(1, (mine.Fleet.Count + pageSize - 1) / pageSize);
+        fleetPage = Math.Clamp(fleetPage, 0, pages - 1);
+        fleet.Append(new MineLabel(112, 6, pages > 1 ? 316 : 454, () => mine.Fleet.Count == 0
+            ? Text(mine.AwaitingMiner ? "WaitingDeployment" : "NoRobots") : Guidance()));
+        if (pages > 1)
         {
-            int index = i;
+            Button(fleet, 434, 0, 36, () => "<", () => ChangeFleetPage((fleetPage + pages - 1) % pages), 28);
+            fleet.Append(new MineLabel(470, 4, 60, () => $"{fleetPage + 1}/{pages}"));
+            Button(fleet, 530, 0, 36, () => ">", () => ChangeFleetPage((fleetPage + 1) % pages), 28);
+        }
+        int first = fleetPage * pageSize;
+        int rows = Math.Min(pageSize, mine.Fleet.Count - first);
+        int spacing = Math.Min(48, 192 / Math.Max(1, rows));
+        for (int i = 0; i < rows; i++)
+        {
+            int index = first + i;
             fleet.Append(new MineLabel(10, 32 + i * spacing + (spacing - 24) / 2, 556, () => Status(index),
                 color: i % 2 == 0 ? Color.White : new Color(181, 214, 255)));
         }

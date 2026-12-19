@@ -245,7 +245,7 @@ public sealed class MiningRemote : MiningKit
     {
         if (!station.Installed || !player.WithinRange(station.Home, 240)) return "Nearby";
         if (!station.CheckRoom(true)) return "Repair";
-        if (station.Fleet.Count >= 8) return "Limit";
+        if (!ModContent.GetInstance<Common.Configs.MiningFleetConfig>().CanDeploy(station.Fleet.Count)) return "Limit";
         if (cargo.Length > 0)
         {
             station.UnloadCargo(cargo);

@@ -88,7 +88,7 @@ Mining: {
 	NoAccess: Rota 2×2. Verifique se há portas trancadas ou obstruídas.
 	AccessLimit: Limite de busca da rota alcançado. Tente um local mais próximo.
 	Nearby: Implantar dentro de 15 peças do computador de mineração.
-	Limit: Todos os oito mineiros estão a postos.
+	Limit: Limite de mineiros em campo atingido.
 	Computer: Computador de controle de mineração online. Defina a profundidade do poço e o comprimento de cada túnel lateral aqui.
 	Robot: Sentinela de mineração
 	Manage: Controle de mineração
