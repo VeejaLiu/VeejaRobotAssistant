@@ -1,0 +1,28 @@
+Configs: {
+  QuestConfig: {
+    DisplayName: "Wędkarz lizus"
+    RepeatQuests: {
+      Label: "Kolejne zadania"
+      Tooltip: "Domyślnie włączone. Po zapisaniu ustawień każde oddanie ryby daje wszystkim nowe zadanie."
+    }
+  }
+}
+
+Chat: {
+  Prince: "Mój książę"
+  Princess: "Moja księżniczko"
+  Welcome: "{0}, nawet fale biją brawo na twój widok! Czy mogę ucałować twe buty?"
+  Greeting: "{0}, posortowałem robaki według wielkości. Tylko najlepsze są godne twego haczyka!"
+  Request: "{0}, czy śmiem prosić o taki okaz? {1}! Twój blask sam go przyciągnie!"
+  Thanks: "{0}, cóż za boski rzut! Moje skromne dary są niegodne twych kieszeni!"
+  Tribute: "{0}, ta ryba już się chwali, że trafiła na twój haczyk! Przyjmij mój hołd!"
+  Rest: "{0}, dość już dla mnie zaszczytów na dziś! Odpocznij, a ja wypoleruję twą wędkę!"
+  Happiness: "{0}, pytasz o moje lokum? Od moich łez radości przybędzie wody w morzu!"
+}
+
+Items: {
+  AnglerToken: {
+    DisplayName: "Żeton wędkarza"
+    Tooltip: "Za każde zadanie wędkarza otrzymasz jeden żeton. Wymień żetony na sprzęt w jego sklepie."
+  }
+}

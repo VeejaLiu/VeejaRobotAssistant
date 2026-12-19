@@ -1,0 +1,28 @@
+Configs: {
+  QuestConfig: {
+    DisplayName: "Le pêcheur lèche-bottes"
+    RepeatQuests: {
+      Label: "Quêtes à la suite"
+      Tooltip: "Activé par défaut. Après enregistrement, chaque poisson remis donne une nouvelle quête à tous."
+    }
+  }
+}
+
+Chat: {
+  Prince: "Mon prince"
+  Princess: "Ma princesse"
+  Welcome: "{0}, même les vagues applaudissent votre arrivée ! Puis-je baiser vos bottes ?"
+  Greeting: "{0}, j’ai trié les vers par taille. Seuls les plus beaux méritent votre hameçon !"
+  Request: "{0}, oserais-je solliciter cette prise ? {1} ! Votre éclat suffira à la faire bondir dans vos bras !"
+  Thanks: "{0}, quel geste divin ! Mes modestes présents sont à peine dignes de vos poches !"
+  Tribute: "{0}, ce poisson se vante déjà de sa rencontre avec vous ! Daignez accepter mon tribut !"
+  Rest: "{0}, vous m’avez assez comblé pour aujourd’hui. Reposez-vous, je vais astiquer votre canne !"
+  Happiness: "{0}, vous vous souciez de mon logis ? Mes larmes de joie vont faire monter la marée !"
+}
+
+Items: {
+  AnglerToken: {
+    DisplayName: "Jeton du pêcheur"
+    Tooltip: "Chaque quête du pêcheur rapporte un jeton. Échangez vos jetons contre du matériel de pêche dans sa boutique."
+  }
+}

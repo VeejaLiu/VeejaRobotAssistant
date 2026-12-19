@@ -1,0 +1,28 @@
+Configs: {
+  QuestConfig: {
+    DisplayName: "El pescador pelota"
+    RepeatQuests: {
+      Label: "Misiones seguidas"
+      Tooltip: "Activado por defecto. Tras guardar, cada entrega da una misión nueva a todos."
+    }
+  }
+}
+
+Chat: {
+  Prince: "Mi príncipe"
+  Princess: "Mi princesa"
+  Welcome: "¡{0}, hasta las olas aplauden vuestra llegada! ¿Me dejáis besar vuestras botas?"
+  Greeting: "¡{0}, ordené los gusanos por tamaño! Solo los mejores merecen vuestro anzuelo."
+  Request: "{0}, ¿osaría pediros esta captura? ¡{1}! Vuestro esplendor hará que salte a vuestros brazos."
+  Thanks: "¡{0}, qué lance tan majestuoso! Mis humildes regalos apenas merecen rozar vuestras manos."
+  Tribute: "¡{0}, el pez presume de que lo pescasteis! ¡Aceptad mi tributo!"
+  Rest: "¡{0}, ya me habéis honrado bastante por hoy! Descansad mientras saco brillo a vuestra caña."
+  Happiness: "{0}, ¿os preocupa mi morada? ¡Mis lágrimas de alegría harán subir la marea!"
+}
+
+Items: {
+  AnglerToken: {
+    DisplayName: "Ficha del pescador"
+    Tooltip: "Ganas una por cada misión del pescador. Canjéala por equipo de pesca en su tienda."
+  }
+}

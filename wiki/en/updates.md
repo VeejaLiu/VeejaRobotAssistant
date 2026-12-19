@@ -1,15 +1,20 @@
 ---
 title: "Veeja Terraria mod changelog and version history"
-description: "Compare source versions, Steam Workshop status and changes to Robot Assistant, Auto Fishing, NPC Happiness Display and Keep Running."
+description: "Compare source versions, Steam Workshop status and changes to Robot Assistant, Auto Fishing, The Suck-Up Angler, NPC Happiness Display and Keep Running."
 ---
 # Updates
 
 Source versions and Steam Workshop status for each mod. Each mod is versioned and released independently and supports [nine game languages](./install.md#languages).
 
+## The Suck-Up Angler 1.0.0 · Unreleased {#angler}
+
+Repeat quests throughout the day. Earn one Angler Token per turn-in and exchange tokens for rods and gear. [Guide and prices](./angler/index.md).
+
 ## Robot Assistant 0.2.1 · Unreleased {#robots}
 
 <ReleaseBadge mod="robots" />
 
+- Idle Garden and Woodland Sentinels approach stationary players. Miners skip unnecessary access shafts.
 - Craft miners with spare pickaxes. Keep the strongest one for the shared slot. [Inspect each miner’s pack](./robots/mining.md#cargo) in single player.
 - Drag a window by its title bar to save its position for that robot type.
 - Woodland Sentinels can fly over slopes and around obstacles. Flying robots illuminate nearby terrain.
@@ -24,6 +29,8 @@ Fishing, Mining and Combat Sentinels join the workers. Shared commands, escort f
 ## Auto Fishing 1.0.0 · 2026-12-16 {#fishing}
 
 <ReleaseBadge mod="fishing" />
+
+The development build shows pool size and fishing power penalties. The Automatic Bug Net skips town NPCs.
 
 Automatic casts, reeling, bait priorities and catch filters for the automatic net. [Changelog](./fishing/updates.md).
 

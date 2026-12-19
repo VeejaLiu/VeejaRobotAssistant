@@ -1,0 +1,28 @@
+Configs: {
+  QuestConfig: {
+    DisplayName: "Il pescatore leccapiedi"
+    RepeatQuests: {
+      Label: "Missioni consecutive"
+      Tooltip: "Attivo di norma. Dopo il salvataggio, ogni consegna assegna a tutti una nuova missione."
+    }
+  }
+}
+
+Chat: {
+  Prince: "Mio principe"
+  Princess: "Mia principessa"
+  Welcome: "{0}, persino le onde vi applaudono! Posso baciarvi gli stivali?"
+  Greeting: "{0}, ho ordinato i vermi per grandezza. Solo i migliori sono degni del vostro amo!"
+  Request: "{0}, posso implorare questa preda? {1}! Il vostro splendore la farà saltare tra le vostre braccia!"
+  Thanks: "{0}, che lancio divino! I miei umili doni sono indegni delle vostre tasche!"
+  Tribute: "{0}, il pesce si vanta già di aver abboccato al vostro amo! Accettate il mio tributo!"
+  Rest: "{0}, mi avete già onorato abbastanza per oggi. Riposate, luciderò la vostra canna!"
+  Happiness: "{0}, vi curate del mio alloggio? Le mie lacrime di gioia alzeranno la marea!"
+}
+
+Items: {
+  AnglerToken: {
+    DisplayName: "Gettone del pescatore"
+    Tooltip: "Ottieni un gettone per ogni missione del pescatore. Scambialo con attrezzatura da pesca nel suo negozio."
+  }
+}

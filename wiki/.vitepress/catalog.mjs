@@ -14,6 +14,10 @@ export const materials = {
   LesserHealingPotion:['弱效治疗药水','Lesser Healing Potion']
 }
 
+export const questRewards = {
+  AnglerToken: { mod:'SuckUpAngler', page:'angler/index', name:['渔夫之证','Angler Token'] }
+}
+
 export const items = {}
 function item(id, mod, folder, page, zh, en, recipe) {
   items[id] = { id, mod, folder, page, name:[zh,en], recipe }

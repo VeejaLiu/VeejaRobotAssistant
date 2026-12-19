@@ -1,0 +1,28 @@
+Configs: {
+  QuestConfig: {
+    DisplayName: "The Suck-Up Angler"
+    RepeatQuests: {
+      Label: "Repeat quests"
+      Tooltip: "On by default. Once saved, each turn-in gives everyone a new quest."
+    }
+  }
+}
+
+Chat: {
+  Prince: "My prince"
+  Princess: "My princess"
+  Welcome: "{0}, even the waves are applauding your arrival! May I kiss your boots?"
+  Greeting: "{0}, I sorted the worms by plumpness. Only the finest may grace your hook!"
+  Request: "{0}, dare I beg for a {1}? One glimpse of your glory and it will leap into your arms!"
+  Thanks: "{0}, what a majestic flick of the wrist! My humble gifts hardly deserve a place in your pockets!"
+  Tribute: "{0}, this fish is bragging about the honor of being caught by you! Please accept my tribute!"
+  Rest: "{0}, you have blessed me enough today. Rest while I polish your rod!"
+  Happiness: "{0}, you care about my humble lodgings? My tears of joy could raise the tide!"
+}
+
+Items: {
+  AnglerToken: {
+    DisplayName: "Angler Token"
+    Tooltip: "Earn one per completed Angler quest. Spend it on fishing gear at the Angler’s shop."
+  }
+}

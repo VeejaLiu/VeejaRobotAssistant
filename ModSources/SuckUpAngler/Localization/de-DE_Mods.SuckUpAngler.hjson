@@ -1,0 +1,28 @@
+Configs: {
+  QuestConfig: {
+    DisplayName: "Der schleimige Angler"
+    RepeatQuests: {
+      Label: "Fortlaufende Aufträge"
+      Tooltip: "Standardmäßig aktiv. Nach dem Speichern erhalten alle bei jeder Abgabe einen neuen Auftrag."
+    }
+  }
+}
+
+Chat: {
+  Prince: "Mein Prinz"
+  Princess: "Meine Prinzessin"
+  Welcome: "{0}, selbst die Wellen klatschen Euch Beifall! Darf ich Eure Stiefel küssen?"
+  Greeting: "{0}, ich habe die Würmer nach Größe sortiert. Nur die besten sind Eures Hakens würdig!"
+  Request: "{0}, darf ich um diesen Fang bitten? {1}! Euer Glanz lockt ihn von ganz allein an!"
+  Thanks: "{0}, welch göttlicher Schwung! Meine Gaben sind Eurer Taschen kaum würdig!"
+  Tribute: "{0}, der Fisch prahlt schon damit, dass Ihr ihn gefangen habt! Nehmt meinen Tribut an!"
+  Rest: "{0}, genug der Gnade für heute! Ruht Euch aus, ich poliere Eure Angel!"
+  Happiness: "{0}, Ihr fragt nach meiner Bleibe? Meine Freudentränen lassen die Flut steigen!"
+}
+
+Items: {
+  AnglerToken: {
+    DisplayName: "Anglermarke"
+    Tooltip: "Du erhältst eine Marke pro Angelauftrag. Tausche sie beim Angler gegen Angelausrüstung ein."
+  }
+}

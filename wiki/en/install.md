@@ -4,11 +4,11 @@ description: "Install a local .tmod or build from source. Check ModSources paths
 ---
 # Installation
 
-Subscribe to each mod you want on Steam. In tModLoader, select Workshop → Manage Mods, enable it and reload.
+Subscribe to published mods on Steam. In tModLoader, select Workshop → Manage Mods, enable it and reload.
 
 ## Game languages {#languages}
 
-All four mods follow the game language. Choose English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese or Russian. In multiplayer, each player sees robot status messages and item names in their own language. Keep command words in English, as in `/vjra mine status`.
+The mods follow the game language. Choose English, Simplified Chinese, German, Spanish, French, Italian, Polish, Brazilian Portuguese or Russian. In multiplayer, each player sees robot status messages and item names in their own language. Keep command words in English, as in `/vjra mine status`.
 
 ## Local packages {#packages}
 

@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文** · [玩家指南](https://veejaliu.github.io/VeejaTerrariaMods/)
 
-四个模组都能独立使用。**只想玩游戏**，在 Steam 订阅后，进入 tModLoader「创意工坊 → 管理模组」，启用并重载即可，无需安装开发工具。
+五个模组都能独立使用。已发布的模组在 Steam 订阅后，进入 tModLoader「创意工坊 → 管理模组」，启用并重载即可，无需安装开发工具。
 
 | 模组 | Steam | 安装范围 |
 | --- | --- | --- |
@@ -10,6 +10,7 @@
 | [![NPC](ModSources/NPCHappinessDisplay/icon_small.png) NPC 幸福度显示](ModSources/NPCHappinessDisplay/) — 查看价格和邻居影响 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857681220) | 客户端 |
 | [![时钟](ModSources/KeepRunning/icon_small.png) 后台运行](ModSources/KeepRunning/) — 切换窗口时单人世界继续运行 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857684647) | 客户端，仅单人 |
 | [![钓鱼](ModSources/AutoFishingByVeeja/icon_small.png) 自动钓鱼](ModSources/AutoFishingByVeeja/README.zh-CN.md) — 按 K 钓鱼，自动虫网抓饵 | [订阅](https://steamcommunity.com/sharedfiles/filedetails/?id=3857187725) | 客户端和服务端 |
+| [![Angler](ModSources/SuckUpAngler/icon_small.png) 舔狗渔夫](ModSources/SuckUpAngler/) — 同一天连续完成渔夫任务 | 本地构建 | 客户端和服务端 |
 
 ## 本地安装
 

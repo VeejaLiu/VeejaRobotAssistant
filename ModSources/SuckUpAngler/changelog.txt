@@ -1,0 +1,9 @@
+1.0.0 (Unreleased / 未发布)
+- Added repeatable Angler quests with a server setting.
+- 新增渔夫连续任务，可在服务端配置中关闭。
+- Added royal greetings, quest dialogue and a 23-item fishing shop.
+- 新增殿下称谓、谄媚对话和出售 23 种商品的渔夫商店。
+- Added one Angler Token per quest. Gear costs tokens and consumable coin prices have doubled.
+- 每单额外奖励 1 枚渔夫之证，装备改用凭证兑换，消耗品基础币价翻倍。
+- Priced all 11 vanilla rods by fishing power, from 1 token for wood to 30 for gold.
+- 全部 11 把原版钓竿按渔力分档定价，木钓竿 1 枚证，金钓竿 30 枚证。

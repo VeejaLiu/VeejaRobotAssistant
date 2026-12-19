@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
-import { items, materials, totals, plan, tracks, chips, shoppingList, sentinels, upgradeTiers, combatChassis, combatChips, releases, configs, releaseLabel } from '../../wiki/.vitepress/catalog.mjs'
+import { items, questRewards, materials, totals, plan, tracks, chips, shoppingList, sentinels, upgradeTiers, combatChassis, combatChips, releases, configs, releaseLabel } from '../../wiki/.vitepress/catalog.mjs'
 import { recipes } from '../../wiki/.vitepress/recipes.mjs'
 import { replaceSpecs } from '../../wiki/.vitepress/specs.mjs'
 
@@ -22,7 +22,7 @@ test('Every concrete item and registered recipe has a bilingual catalog entry',(
   }
   const ids = [...code.matchAll(/(?<!abstract )class (\w+)(?:<[^>]*>)?\s*:\s*(\w+)/g)]
     .filter(([,id,parent])=>bases.has(parent)).map(m=>m[1])
-  assert.deepEqual(new Set(ids),new Set(Object.keys(items)))
+  assert.deepEqual(new Set(ids),new Set([...Object.keys(items), ...Object.keys(questRewards)]))
   assert.doesNotMatch(code,/\bRecipe\.Create\s*\(/,'Review new recipe registration syntax')
   let checked=0
   for (const source of sources) {
@@ -43,7 +43,7 @@ test('Every concrete item and registered recipe has a bilingual catalog entry',(
       checked++
     }
   }
-  assert.equal(checked,ids.length+1,'Supply I has two recipes')
+  assert.equal(checked,Object.keys(items).length+1,'Supply I has two recipes')
   for (const token of ['ItemID.CopperAxe, ItemID.TinAxe','.Where(IsCraftingPickaxe)',
     'ItemID.CopperBar, ItemID.TinBar','ItemID.SilverBar, ItemID.TungstenBar','ItemID.GoldBar, ItemID.PlatinumBar',
     'recipe.AddIngredient<BlankRobot>().AddTile(TileID.Anvils)','ItemID.WoodenArrow, 25','ItemID.MusketBall, 25',
@@ -58,6 +58,13 @@ test('Published recipes match both locales and every material resolves',()=>{
     assert(read(dir+'robots/craft.md').includes(recipes(l,'VeejaRobotAssistant')),dir+'robots/craft.md is stale')
     assert(!read(dir+'robots/craft.md').includes('AutomaticBugNet'),dir+'robots/craft.md must not include AutomaticBugNet')
     assert(read(dir+'fishing/index.md').includes('#automaticbugnet'),dir+'fishing/index.md missing #automaticbugnet')
+    for (const [id,{mod,name,page}] of Object.entries(questRewards)) {
+      const locale=read('ModSources/'+mod+'/Localization/'+(l?'en-US':'zh-Hans')+'_Mods.'+mod+'.hjson')
+      assert(locale.includes('DisplayName: "'+name[l]+'"'),id)
+      assert(read(dir+page+'.md').includes(name[l]),page)
+      assert(code.includes('rewardItems.Add(new Item(ModContent.ItemType<'+id+'>(), 1))'),id)
+      assert(!items[id],id+' must not appear in crafting recipes')
+    }
     for(const {id,mod,name,page} of Object.values(items)) {
       const locale=read('ModSources/'+mod+'/Localization/'+(l?'en-US':'zh-Hans')+'_Mods.'+mod+'.hjson')
       assert(locale.includes('DisplayName: '+name[l]),name[l])

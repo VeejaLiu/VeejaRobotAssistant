@@ -8,6 +8,7 @@ import { metadata, repo } from './seo.mjs'
 const mods = [
   ['VeejaRobotAssistant','robots','机器人助手','Robot Assistant','garden woodland mining combat'],
   ['AutoFishingByVeeja','fishing','自动钓鱼','Auto Fishing','bobber'],
+  ['SuckUpAngler','angler','舔狗渔夫','The Suck-Up Angler',''],
   ['NPCHappinessDisplay','town','NPC 幸福度显示','NPC Happiness Display','neighbors'],
   ['KeepRunning','running','后台运行','Keep Running','alt-tab']
 ]
@@ -19,7 +20,7 @@ for (const [id, slug,,, gifs] of mods) {
   const src = '../ModSources/' + id
   versions[slug] = readFileSync(src + '/build.txt','utf8').match(/^version\s*=\s*(\S+)/m)[1]
   cpSync(src + '/icon.png', 'public/' + slug + '.png')
-  for (const gif of gifs.split(' '))
+  for (const gif of gifs.split(' ').filter(Boolean))
     cpSync(src + '/docs/workshop/' + gif + '.gif', 'public/' + gif + '.gif')
 }
 // Keep existing public image URLs valid for external guide links.

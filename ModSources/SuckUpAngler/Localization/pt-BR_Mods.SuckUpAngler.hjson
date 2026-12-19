@@ -1,0 +1,28 @@
+Configs: {
+  QuestConfig: {
+    DisplayName: "O pescador puxa-saco"
+    RepeatQuests: {
+      Label: "Missões seguidas"
+      Tooltip: "Ativado por padrão. Após salvar, cada entrega dá uma nova missão a todos."
+    }
+  }
+}
+
+Chat: {
+  Prince: "Meu príncipe"
+  Princess: "Minha princesa"
+  Welcome: "{0}, até as ondas aplaudem sua chegada! Posso beijar suas botas?"
+  Greeting: "{0}, separei as minhocas por tamanho. Só as melhores são dignas do seu anzol!"
+  Request: "{0}, ouso pedir esta captura? {1}! Seu esplendor fará o peixe pular nos seus braços!"
+  Thanks: "{0}, que arremesso divino! Meus presentes mal são dignos dos seus bolsos!"
+  Tribute: "{0}, o peixe já se gaba de ter mordido seu anzol! Aceite meu tributo!"
+  Rest: "{0}, já recebi honras demais por hoje! Descanse enquanto lustro sua vara de pesca!"
+  Happiness: "{0}, você se importa com minha morada? Minhas lágrimas de alegria vão subir a maré!"
+}
+
+Items: {
+  AnglerToken: {
+    DisplayName: "Ficha do pescador"
+    Tooltip: "Ganhe uma ficha por missão do pescador. Troque suas fichas por equipamentos de pesca na loja dele."
+  }
+}
