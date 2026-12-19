@@ -172,6 +172,7 @@ public sealed class CombatManagementSystem : ModSystem
                 BackgroundColor = new Color(43, 59, 102) * .96f,
                 BorderColor = new Color(106, 137, 198)
             };
+            window.RestorePosition("combat");
             Append(window);
             window.Append(new RobotLabel(10, 10, 240, () => Text("Title", kit.Tier), alignLeft: true));
             Place(window, new DurabilityMeter(robot), 260, 6, 220, 30);

@@ -25,6 +25,7 @@ public sealed partial class RobotManagementSystem
     private sealed class StorageState(RobotManagementSystem owner) : UIState
     {
         private enum Page { Area, Warehouse, Service, Status, Power, Tackle }
+        private RobotWindow window = null!;
         private readonly UIElement content = new();
         private readonly UIElement tabs = new();
         private readonly RenamePopup rename = new(owner);
@@ -40,7 +41,7 @@ public sealed partial class RobotManagementSystem
 
         public override void OnInitialize()
         {
-            var window = new RobotWindow(350, owner.CloseFromButton)
+            window = new RobotWindow(350, owner.CloseFromButton)
             {
                 BackgroundColor = new Color(43, 59, 102) * .96f,
                 BorderColor = new Color(106, 137, 198)
@@ -98,6 +99,7 @@ public sealed partial class RobotManagementSystem
         public void Open()
         {
             ResetPages();
+            if (owner.GetRobot() is IStorageRobot selected) window.RestorePosition(selected.CenterKey);
             tabs.RemoveAllChildren();
             bool fishing = owner.GetRobot() is FishingSentinelRobot;
             Page[] pages = fishing ? [Page.Tackle, Page.Warehouse, Page.Power, Page.Service, Page.Status]

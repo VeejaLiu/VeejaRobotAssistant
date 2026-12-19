@@ -12,7 +12,51 @@ namespace VeejaRobotAssistant.Common.UI;
 internal sealed class RobotWindow : UIPanel
 {
     private Vector2 dragOffset;
-    private bool dragging;
+    private bool dragging, moved;
+    private string positionKey = "";
+    private Vector2? placement;
+
+    internal void RestorePosition(string key)
+    {
+        EndDrag();
+        positionKey = key;
+        placement = RobotWindowPositions.Local.Read(key);
+        if (placement == null && Parent != null)
+        {
+            // The storage panel is shared across garden, woodland and fishing.
+            HAlign = .5f;
+            VAlign = 1f;
+            Left.Set(0, 0);
+            Top.Set(-16, 0);
+        }
+        if (Parent != null) Recalculate();
+    }
+
+    public override void Recalculate()
+    {
+        if (placement is Vector2 saved && Parent != null)
+        {
+            var bounds = Parent.GetInnerDimensions();
+            HAlign = VAlign = 0f;
+            Left.Set(RobotWindowPositions.Offset(saved.X, bounds.Width - Width.Pixels), 0f);
+            Top.Set(RobotWindowPositions.Offset(saved.Y, bounds.Height - Height.Pixels), 0f);
+        }
+        base.Recalculate();
+    }
+
+    private void EndDrag()
+    {
+        dragging = false;
+        if (moved && placement is Vector2 saved)
+            RobotWindowPositions.Local.Save(positionKey, saved);
+        moved = false;
+    }
+
+    public override void OnDeactivate()
+    {
+        EndDrag();
+        base.OnDeactivate();
+    }
 
     public RobotWindow(float height, Action close)
     {
@@ -48,7 +92,7 @@ internal sealed class RobotWindow : UIPanel
     public override void LeftMouseUp(UIMouseEvent evt)
     {
         base.LeftMouseUp(evt);
-        dragging = false;
+        EndDrag();
     }
 
     public override void Update(GameTime gameTime)
@@ -61,18 +105,18 @@ internal sealed class RobotWindow : UIPanel
             return;
         if (!Main.mouseLeft)
         {
-            dragging = false;
+            EndDrag();
             return;
         }
 
         CalculatedStyle dimensions = GetDimensions();
+        var bounds = Parent.GetInnerDimensions();
         Vector2 next = Main.MouseScreen - dragOffset;
-        float maxX = Math.Max(8f, Parent.GetInnerDimensions().Width - dimensions.Width - 8f);
-        float maxY = Math.Max(8f, Parent.GetInnerDimensions().Height - dimensions.Height - 8f);
-        Left.Set(MathHelper.Clamp(next.X, 8f, maxX), 0f);
-        Top.Set(MathHelper.Clamp(next.Y, 8f, maxY), 0f);
-        HAlign = 0f;
-        VAlign = 0f;
+        if (next == dimensions.Position()) return;
+        placement = new Vector2(
+            RobotWindowPositions.Fraction(next.X - bounds.X, bounds.Width - dimensions.Width),
+            RobotWindowPositions.Fraction(next.Y - bounds.Y, bounds.Height - dimensions.Height));
+        moved = true;
         Recalculate();
         Main.LocalPlayer.mouseInterface = true;
     }
