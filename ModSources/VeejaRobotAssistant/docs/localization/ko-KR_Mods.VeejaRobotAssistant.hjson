@@ -137,6 +137,8 @@ Mining: {
 	Blocked: "타일에 방해 ({0}, {1}). 구출하기 전에 검사."
 	TabSettings: "광업 설정"
 	TabWarehouse: "창고"
+	TabCargo: "가방"
+	CargoHint: "아이템 위에 커서를 올려 확인하세요. 가방은 읽기 전용이며 복귀 시 자동으로 비웁니다."
 	TabUpgrades: "강화"
 	TabStatus: "실시간 상태"
 	PlanSize: "최대 깊이 {0}"

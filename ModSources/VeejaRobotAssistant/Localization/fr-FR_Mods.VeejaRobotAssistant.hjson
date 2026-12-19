@@ -151,6 +151,8 @@ Mining: {
 	Blocked: Obstruction à la tuile ({0}, {1}). Inspecter avant de réessayer.
 	TabSettings: Installation minière
 	TabWarehouse: Entrepôt
+	TabCargo: Sac
+	CargoHint: Survolez les objets. Consultation seule. Déchargement au retour.
 	TabUpgrades: Améliorations
 	TabStatus: Statut de vie
 	PlanSize: Profondeur maximale {0}

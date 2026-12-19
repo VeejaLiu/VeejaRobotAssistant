@@ -162,15 +162,20 @@ export const callouts = {
     [36, 136, 310, 165],  // Current fishing power at float
     [36, 336, 650, 368]   // Effective pond tiles readout
   ],
+  cargo: [
+    [365, 81, 535, 137],  // Miner packs
+    [27, 148, 260, 202],  // Miner selection
+    [662, 151, 872, 198]  // Page controls
+  ],
   pickaxe: [
-    [371, 74, 527, 114],  // Upgrades tab
-    [65, 162, 124, 222],  // Shared pickaxe slot
-    [336, 315, 684, 358], // Fleet Mobility upgrade button
-    [336, 440, 684, 483]  // Fleet Cargo upgrade button
+    [538, 81, 710, 137],
+    [51, 199, 136, 284],
+    [408, 396, 870, 456],
+    [408, 558, 870, 618]
   ],
   supplies: [
-    [204, 74, 361, 114],  // Warehouse tab
-    [448, 130, 685, 161]  // Import from chests button
+    [190, 81, 361, 137],
+    [555, 153, 873, 201]
   ],
   equipment: [
     [21, 70, 177, 110],   // Equipment tab

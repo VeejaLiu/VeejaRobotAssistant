@@ -151,6 +151,8 @@ Mining: {
 	Blocked: Ostruzione a piastrella ({0}, {1}). Ispezione prima di riprovare.
 	TabSettings: Configurazione dei minatori
 	TabWarehouse: Magazzino
+	TabCargo: Zaino
+	CargoHint: Passa il cursore sugli oggetti. Sola lettura. Scarico al rientro.
 	TabUpgrades: Potenziamenti
 	TabStatus: Situazione dal vivo
 	PlanSize: Profondità massima {0}

@@ -137,6 +137,8 @@ Mining: {
 	Blocked: "礦道受阻，方塊座標（{0}，{1}）。請檢查後重試。"
 	TabSettings: "挖礦設定"
 	TabWarehouse: "倉庫"
+	TabCargo: "背包"
+	CargoHint: "游標停留可查看物品。背包僅供查看，礦工返航後自動卸貨。"
 	TabUpgrades: "升級"
 	TabStatus: "當前狀態"
 	PlanSize: "最大深度 {0} 格"

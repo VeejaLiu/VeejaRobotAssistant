@@ -15,7 +15,7 @@ using VeejaRobotAssistant.Content.Robots.Shared;
 namespace VeejaRobotAssistant.Content.Robots.Mining;
 
 [Autoload(Side = ModSide.Client)]
-public sealed class MiningUI : ModSystem
+public sealed partial class MiningUI : ModSystem
 {
     private UserInterface? ui;
     private bool clearChat;
@@ -39,12 +39,12 @@ public sealed class MiningUI : ModSystem
         Main.npcChatText = string.Empty;
         terminal.NPC.active = false;
     }
-    internal void Open()
+    internal void Open(Miner? selected = null)
     {
         if (!Current.Installed || Main.netMode != NetmodeID.SinglePlayer) return;
-        if (!Current.CheckRoom(true)) return;
+        if (selected == null ? !Current.CheckRoom(true) : !Current.Fleet.Contains(selected)) return;
         ui ??= new UserInterface();
-        ui.SetState(new MinePanel(Close));
+        ui.SetState(new MinePanel(Close, selected));
         clearChat = true;
     }
 
@@ -92,7 +92,7 @@ public sealed class MiningUI : ModSystem
             Main.LocalPlayer.chest = -1;
             clearChat = false;
         }
-        if (!Current.Connected || Main.LocalPlayer.dead || Main.LocalPlayer.talkNPC >= 0 ||
+        if (ui.CurrentState is MinePanel { Available: false } || Main.LocalPlayer.dead || Main.LocalPlayer.talkNPC >= 0 ||
             (ui.CurrentState is MinePanel { UsesInventory: true } && !Main.playerInventory) || Main.LocalPlayer.chest != -1 ||
             Main.keyState.IsKeyDown(Microsoft.Xna.Framework.Input.Keys.Escape)) Close();
         else ui.Update(gameTime);
@@ -111,12 +111,12 @@ public sealed class MiningUI : ModSystem
     }
 }
 
-internal sealed class MinePanel(Action close) : UIState
+internal sealed partial class MinePanel(Action close, Miner? selected) : UIState
 {
     private readonly MiningStation mine = MiningStation.Current;
     internal MiningSupplyPanel Supplies { get; } = new();
     internal bool Preview { get; private set; } = Automation.Preview;
-    private enum Page { Settings, Warehouse, Upgrades, Status }
+    private enum Page { Settings, Warehouse, Upgrades, Status, Cargo }
     private readonly UIElement content = new();
     private Page? page;
     private bool openedInventory;
@@ -145,6 +145,9 @@ internal sealed class MinePanel(Action close) : UIState
                 openedInventory = !Main.playerInventory;
                 Main.playerInventory = true;
                 content.Append(Supplies);
+                break;
+            case Page.Cargo:
+                ShowCargo();
                 break;
             case Page.Upgrades:
                 openedInventory = !Main.playerInventory;
@@ -195,6 +198,7 @@ internal sealed class MinePanel(Action close) : UIState
     internal Layout Proposal => new(Site, Math.Min(requestedDepth, MaxDepth(Site)), requestedReach);
     private bool IsSelected => !following && Proposal == mine.Selected;
     private bool following;
+    internal bool Available => cargoOwner == null ? mine.Connected : mine.Fleet.Contains(cargoOwner);
     private int refresh;
     private ulong forceRetryUntil;
     internal Point Site { get; private set; }
@@ -210,6 +214,7 @@ internal sealed class MinePanel(Action close) : UIState
     public override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
+        if (cargoOwner != null) return;
         if (--refresh <= 0 || (following && Site != MinePreview.Underfoot)) RefreshSite();
         if (shownFleetSize != mine.Fleet.Count)
         {
@@ -267,6 +272,21 @@ internal sealed class MinePanel(Action close) : UIState
 
     public override void OnInitialize()
     {
+        if (cargoOwner != null)
+        {
+            Preview = false;
+            var pack = new RobotWindow(438, close) { HAlign = .5f, VAlign = .5f };
+            pack.RestorePosition("minerPack");
+            Append(pack);
+            pack.Append(new MineLabel(8, 8, 480, () => Text("TabCargo")));
+            content.Top.Set(52, 0);
+            content.Width.Set(576, 0);
+            content.Height.Set(318, 0);
+            pack.Append(content);
+            SelectPage(Page.Cargo);
+            pack.Append(new MineLabel(8, 378, 560, () => Text("CargoHint")));
+            return;
+        }
         SelectLayout(mine.Selected);
         var window = new RobotWindow(504, close)
         {
@@ -274,15 +294,17 @@ internal sealed class MinePanel(Action close) : UIState
             BackgroundColor = new Color(43, 59, 102) * .96f,
             BorderColor = new Color(106, 137, 198)
         };
-        Append(window);
         float margin = Math.Clamp(Main.screenWidth / Main.UIScale - 1180f, 16f, 210f);
         window.Left.Set(-margin, 0);
         window.Top.Set(0, 0);
         window.Append(new MineLabel(0, 10, 486, () => mine.DeepestBranch > mine.Routes[0].Done
             ? Text("SideTitle", mine.Fleet.Count, mine.Routes[0].Done, mine.DeepestBranch)
             : Text("Title", mine.Fleet.Count, mine.Routes[0].Done)));
+        window.RestorePosition("mining");
+        Append(window);
         foreach (Page target in Enum.GetValues<Page>())
         {
+            if (target == Page.Cargo) continue;
             var tab = new RobotTab(() => Text("Tab" + target), () => page == target, () => SelectPage(target));
             tab.Left.Set((int)target * 146, 0);
             tab.Top.Set(43, 0);

@@ -137,6 +137,8 @@ Mining: {
 	Blocked: "タイル ({0}, {1}) の閉塞。 再試行前の検査。"
 	TabSettings: "鉱山のセットアップ"
 	TabWarehouse: "倉庫"
+	TabCargo: "荷物"
+	CargoHint: "アイテムにカーソルを合わせると詳細を確認できます。閲覧専用で、帰還時に自動で荷下ろしします。"
 	TabUpgrades: "強化"
 	TabStatus: "ライブステータス"
 	PlanSize: "最高の深さ {0}"

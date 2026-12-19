@@ -151,6 +151,8 @@ Mining: {
 	Blocked: Obstruction at tile ({0}, {1}). Inspect before retrying.
 	TabSettings: Mining setup
 	TabWarehouse: Warehouse
+	TabCargo: Pack
+	CargoHint: Hover over items for details. Read-only. The miner unloads on return.
 	TabUpgrades: Upgrades
 	TabStatus: Live status
 	PlanSize: Max depth {0}

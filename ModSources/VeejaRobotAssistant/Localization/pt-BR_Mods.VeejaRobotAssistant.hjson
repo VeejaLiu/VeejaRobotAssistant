@@ -151,6 +151,8 @@ Mining: {
 	Blocked: Obstrução em azulejo ({0}, {1}). Inspecione antes de tentar novamente.
 	TabSettings: Configuração da mineração
 	TabWarehouse: Depósito
+	TabCargo: Mochila
+	CargoHint: Passe o cursor sobre os itens. Apenas consulta. Descarga ao voltar.
 	TabUpgrades: Melhorias
 	TabStatus: Estado de vida
 	PlanSize: Profundidade máxima {0}

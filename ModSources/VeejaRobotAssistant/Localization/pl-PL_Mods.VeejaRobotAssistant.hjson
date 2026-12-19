@@ -151,6 +151,8 @@ Mining: {
 	Blocked: Uszkodzenie w kafelkach ({0}, {1}).
 	TabSettings: Instalacja górnicza
 	TabWarehouse: Magazyn
+	TabCargo: Plecak
+	CargoHint: Najedź na przedmiot. Tylko podgląd. Rozładunek po powrocie.
 	TabUpgrades: Ulepszenia
 	TabStatus: Stan na żywo
 	PlanSize: Maksymalna głębokość {0}

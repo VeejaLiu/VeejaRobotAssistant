@@ -151,6 +151,8 @@ Mining: {
 	Blocked: Obstruktion bei Fliesen ({0}, {1}): Vor erneutem Versuch prüfen.
 	TabSettings: Mining-Einrichtung
 	TabWarehouse: Lager
+	TabCargo: Rucksack
+	CargoHint: Zum Prüfen über Gegenstände fahren. Nur Ansicht. Entladung bei Rückkehr.
 	TabUpgrades: Verbesserungen
 	TabStatus: Live-Status
 	PlanSize: Maximale Tiefe {0}

@@ -151,6 +151,8 @@ Mining: {
 	Blocked: Obstrucción a la baldosa ({0}, {1}). Inspección antes de reintentar.
 	TabSettings: Configuración minera
 	TabWarehouse: Almacén
+	TabCargo: Mochila
+	CargoHint: Pasa el cursor sobre los objetos. Solo lectura. Se vacía al volver.
 	TabUpgrades: Mejoras
 	TabStatus: Situación en vivo
 	PlanSize: Profundidad máxima {0}

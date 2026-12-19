@@ -151,6 +151,8 @@ Mining: {
 	Blocked: 矿道受阻，方块坐标（{0}，{1}）。请检查后重试。
 	TabSettings: 挖矿设置
 	TabWarehouse: 仓库
+	TabCargo: 背包
+	CargoHint: 悬停查看物品。背包仅供查看，矿工返航后自动卸货。
 	TabUpgrades: 升级
 	TabStatus: 当前状态
 	PlanSize: 最大深度 {0} 格
