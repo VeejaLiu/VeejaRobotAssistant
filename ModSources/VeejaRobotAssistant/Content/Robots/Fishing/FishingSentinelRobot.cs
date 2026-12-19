@@ -23,6 +23,8 @@ public sealed class FishingSentinelRobot : StorageRobotBase<FishingSentinelRobot
         public int ItemIndex => -1;
     }
 
+    protected override Vector3 ExhaustColor => ThrusterLight.Ice;
+    protected override Vector2 ExhaustOffset => new(-3, 15);
     protected override Vector2 SpriteAnchor => new(39, 35);
     public override void SetStaticDefaults() => Main.npcFrameCount[Type] = FishingAnimation.Wrist.Length;
 

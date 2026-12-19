@@ -5,6 +5,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using VeejaRobotAssistant.Common.UI;
+using VeejaRobotAssistant.Content.Robots.Shared;
 
 namespace VeejaRobotAssistant.Content.Robots.Combat;
 
@@ -15,6 +16,7 @@ public sealed partial class CombatSentinel
     private const int SidePose = 10;
     private int turn, holdSide;
     private float hoverPhase;
+    private readonly ThrusterLight thruster = new();
     private const int ArtWidth = 80, ArtHeight = 72;
     // SpriteBatch scales the entire source rectangle. Keep effect dimensions in world pixels.
     private static readonly Rectangle PixelSource = new(0, 0, 1, 1);
@@ -85,6 +87,15 @@ public sealed partial class CombatSentinel
         // Cross the front pose even on a fast reversal. Never flip a profile in place.
         if (goal * turn < 0) goal = 0;
         turn += Math.Clamp(goal - turn, -step, step);
+
+        // Tier 1 vents downward. Upgraded jets swing from below to behind the hull.
+        float profile = Math.Abs(turn) / (float)SidePose;
+        Vector2 nozzle = Kit.Tier == 1
+            ? new Vector2(cruising ? -6 * profile : 0, 17)
+            : Vector2.Lerp(new Vector2(0, 18), new Vector2(-26, 5), profile);
+        if (turn < 0) nozzle.X = -nozzle.X;
+        thruster.Emit(NPC, BodyCenter() + nozzle.RotatedBy(bank),
+            Kit.Tier == 2 ? ThrusterLight.Ice : ThrusterLight.Amber);
     }
 
     public override void FindFrame(int frameHeight)
@@ -100,9 +111,9 @@ public sealed partial class CombatSentinel
         NPC.frame = new Rectangle(0, frame * ArtHeight, ArtWidth, ArtHeight);
     }
 
-    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    private Vector2 BodyCenter()
     {
-        Vector2 p = NPC.Center - screenPos + new Vector2(0, NPC.gfxOffY);
+        Vector2 p = NPC.Center + new Vector2(0, NPC.gfxOffY);
         int firing = Math.Max(swings[0], swings[1]);
         if (!Kit.Disabled)
         {
@@ -110,6 +121,12 @@ public sealed partial class CombatSentinel
             if (firing > 0)
                 p.X -= facing * (firing >= 8 ? 2f : firing >= 5 ? 1f : 0f);
         }
+        return p;
+    }
+
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        Vector2 p = BodyCenter() - screenPos;
         p = new Vector2(MathF.Round(p.X), MathF.Round(p.Y));
         SpriteEffects flip = turn < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
         Texture2D body = Kit.Tier == 1 ? TextureAssets.Npc[Type].Value

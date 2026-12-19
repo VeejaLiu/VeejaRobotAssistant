@@ -217,6 +217,18 @@ public abstract partial class StorageRobotBase<TJob> : ModNPC, IStorageRobot whe
         NPC.frame = new Rectangle(0, frame * RobotAnimation.FrameHeight, RobotAnimation.FrameWidth, RobotAnimation.FrameHeight);
     }
 
+    private readonly ThrusterLight thruster = new();
+    protected virtual Vector3 ExhaustColor => IsWoodlandArt ? ThrusterLight.Amber : ThrusterLight.Mint;
+    protected virtual Vector2 ExhaustOffset => new(3, 15);
+
+    public override void PostAI()
+    {
+        if (Main.dedServ || !Flies || Rebuilding) return;
+        Vector2 offset = ExhaustOffset * NPC.scale;
+        if (NPC.spriteDirection < 0) offset.X = -offset.X;
+        thruster.Emit(NPC, SpritePosition(Vector2.Zero) + offset, ExhaustColor);
+    }
+
     protected Vector2 SpritePosition(Vector2 screenPos) =>
         (NPC.Bottom - screenPos + new Vector2(0, -30 + NPC.gfxOffY)).Floor();
 
